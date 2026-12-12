@@ -1,0 +1,134 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text.Json.Nodes;
+using DotDojo.Common.Domain;
+using DotDojo.IntegrationTests.Abstractions;
+using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
+using FluentAssertions;
+
+namespace DotDojo.IntegrationTests.Web;
+
+/// <summary>The user interface served by the API host: pages in both languages, static assets, themes listed.</summary>
+public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
+{
+    private static readonly JsonArray EfCoreFile =
+        JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, "dotnet.efcore.json")))!.AsArray();
+
+    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
+        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+
+    [Fact]
+    public async Task Home_Should_ShowTheHook_AndTheFamilies()
+    {
+        string html = await PageAsync("/");
+
+        html.Should().Contain("<html lang=\"fr\">");
+        html.Should().Contain("Une question, une explication, zéro trou en entretien.");
+        html.Should().Contain("href=\"katas?famille=data\"").And.Contain("Données");
+    }
+
+    [Fact]
+    public async Task Home_Should_SpeakEnglish_UnderEn()
+    {
+        string html = await PageAsync("/en");
+
+        html.Should().Contain("<html lang=\"en\">");
+        html.Should().Contain("One question, one explanation, no gap at the interview.");
+        html.Should().Contain("href=\"en/katas?famille=data\"");
+        html.Should().Contain("href=\"./\"", "the language switch leads back to the French home page");
+    }
+
+    [Fact]
+    public async Task Katas_Should_ListTheThemes_WithALinkToStartAKata()
+    {
+        await LoadBankAsync();
+
+        string html = await PageAsync("/katas");
+
+        html.Should().Contain("EF Core").And.Contain("href=\"katas/new/dotnet.efcore\"");
+        html.Should().Contain($"{EfCoreFile.Count} questions");
+    }
+
+    [Fact]
+    public async Task Katas_Should_CountAndStartAtTheChosenLevel()
+    {
+        await LoadBankAsync();
+        int senior = EfCoreFile.Count(q => q!["level"]!.GetValue<string>() == "senior");
+
+        string html = await PageAsync("/katas?niveau=Senior&famille=data");
+
+        html.Should().Contain("href=\"katas/new/dotnet.efcore?niveau=Senior\"");
+        html.Should().Contain($"{senior} questions");
+        html.Should().NotContain("katas/new/dotnet.csharp", "C# belongs to another family");
+    }
+
+    [Fact]
+    public async Task ThemesApi_Should_CountTheActiveQuestionsOfEachTheme()
+    {
+        await LoadBankAsync();
+
+        JsonArray themes = (await Client.GetFromJsonAsync<JsonArray>("api/themes"))!;
+
+        JsonNode efCore = themes.Single(t => t!["themeCode"]!.GetValue<string>() == "dotnet.efcore")!;
+        efCore["questionCount"]!.GetValue<int>().Should().Be(EfCoreFile.Count);
+        themes.Sum(t => t!["questionCount"]!.GetValue<int>()).Should().Be(QuestionsInBank);
+    }
+
+    [Theory]
+    [InlineData("/a-propos", "Un dojo ouvert à tous.")]
+    [InlineData("/en/a-propos", "A dojo open to all.")]
+    [InlineData("/confidentialite", "ni traceur, ni cookie")]
+    [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]
+    [InlineData("/en/question-du-jour", "<dotdojo-question-du-jour lang=\"en\">")]
+    [InlineData("/examen", "Un examen = jusqu'à 20 questions sur un thème, 90 secondes chacune, corrigé à la fin.")]
+    [InlineData("/en/examen", "An exam = up to 20 questions on one theme, 90 seconds each, corrected at the end.")]
+    public async Task StaticPages_Should_BeServed(string path, string text)
+    {
+        string html = await PageAsync(path);
+
+        html.Should().Contain(text);
+    }
+
+    [Theory]
+    [InlineData("/progression")]
+    [InlineData("/en/progression")]
+    [InlineData("/katas/new/dotnet.efcore")]
+    [InlineData("/katas/00000000-0000-0000-0000-000000000001")]
+    [InlineData("/en/katas/00000000-0000-0000-0000-000000000001")]
+    [InlineData("/examen/new/dotnet.efcore")]
+    [InlineData("/examen/00000000-0000-0000-0000-000000000001")]
+    public async Task InteractivePages_Should_BeServed(string path)
+    {
+        string html = await PageAsync(path);
+
+        html.Should().Contain("_framework/blazor.web.js", "the page must start the interactive circuit");
+    }
+
+    [Theory]
+    [InlineData("/_framework/blazor.web.js")]
+    [InlineData("/_content/DotDojo.Web/app.css")]
+    [InlineData("/_content/DotDojo.Web/dotdojo-ceinture-noire.svg")]
+    [InlineData("/_content/DotDojo.Web/fonts/inter-latin-900-normal.woff2")]
+    public async Task StaticAssets_Should_BeServed(string path)
+    {
+        HttpResponseMessage response = await Client.GetAsync(path);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    private async Task<string> PageAsync(string path)
+    {
+        HttpResponseMessage response = await Client.GetAsync(path);
+        response.StatusCode.Should().Be(HttpStatusCode.OK, path);
+
+        // Blazor writes accented letters as entities ("&#xE9;"): compare what the reader sees.
+        return WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+    }
+
+    private async Task LoadBankAsync()
+    {
+        Result<ImportQuestionsReport> import = await Sender.Send(new ImportQuestionsCommand(ContentFolder));
+        import.IsSuccess.Should().BeTrue();
+        await ShouldReachAsync("sessions.questions", QuestionsInBank);
+    }
+}

@@ -1,0 +1,336 @@
+using DotDojo.Web.Api;
+using DotDojo.Web.Catalog;
+
+namespace DotDojo.Web.Localization;
+
+/// <summary>Les textes de l'interface, en français et en anglais.</summary>
+internal static class UiText
+{
+    // Shared: header, footer, buttons.
+    public static readonly Text Tagline = new(
+        "One question, one explanation, no gap at the interview.",
+        "Une question, une explication, zéro trou en entretien.");
+
+    public static readonly Text Katas = new("Katas", "Katas");
+
+    public static readonly Text Progress = new("Progress", "Progression");
+
+    public static readonly Text About = new("About", "À propos");
+
+    public static readonly Text Start = new("Start", "Commencer");
+
+    public static readonly Text MainNavigation = new("Main navigation", "Navigation principale");
+
+    public static readonly Text OtherLanguage = new("Lire en français", "Read in English");
+
+    public static readonly Text AProject = new("a project by", "un projet");
+
+    public static readonly Text Licenses = new(
+        "code under the MIT licence · questions under CC BY-SA 4.0",
+        "code sous licence MIT · questions sous CC BY-SA 4.0");
+
+    public static readonly Text SourceCode = new("Source code", "Code source");
+
+    public static readonly Text Documentation = new("Documentation", "Documentation");
+
+    public static readonly Text Privacy = new("Privacy", "Confidentialité");
+
+    public static readonly Text Loading = new("Loading…", "Chargement…");
+
+    /// <summary>« 1 question », « 14 questions ».</summary>
+    public static Text QuestionCount(int count) => count == 1
+        ? new("1 question", "1 question")
+        : new($"{count} questions", $"{count} questions");
+
+    // Home.
+    public static readonly Text HomeBadge = new("Free · no account · FR / EN", "Gratuit · sans compte · FR / EN");
+
+    public static readonly Text HomeTitle = new("Practise .NET and Scrum like at the dojo.", "Révise .NET et Scrum comme au dojo.");
+
+    public static readonly Text StartAKata = new("Start a kata", "Commencer un kata");
+
+    public static readonly Text ChooseDiscipline = new("Choose your discipline", "Choisis ta discipline");
+
+    public static readonly Text HowItWorks = new("How it works", "Comment ça marche");
+
+    public static readonly Text StepTheme = new("1. Choose a theme", "1. Choisis un thème");
+
+    public static readonly Text StepThemeText = new(
+        "EF Core, async, Scrum… and a level, from Junior to Expert.",
+        "EF Core, async, Scrum… et un niveau, de Junior à Expert.");
+
+    public static readonly Text StepKata = new("2. Do your kata", "2. Fais ton kata");
+
+    public static readonly Text StepKataText = new(
+        "Ten short questions. Every answer is corrected and explained.",
+        "Dix questions courtes. Chaque réponse est corrigée et expliquée.");
+
+    public static readonly Text StepBelt = new("3. Earn your belt", "3. Gagne ta ceinture");
+
+    public static readonly Text StepBeltText = new(
+        "White, yellow, green… up to black, theme by theme.",
+        "Blanche, jaune, verte… jusqu'à la noire, thème par thème.");
+
+    public static readonly Text Soon = new("soon", "bientôt");
+
+    public static readonly Text EmptyBank = new(
+        "The question bank is empty: import it with import-questions (see the README).",
+        "La banque de questions est vide : importe-la avec import-questions (voir le README).");
+
+    // Question of the day.
+    public static readonly Text QuestionOfTheDay = new("Question of the day", "Question du jour");
+
+    public static readonly Text QuestionOfTheDayIntro = new(
+        "The same question for everyone today, corrected on the spot. Tomorrow, another one.",
+        "La même question pour tout le monde aujourd'hui, corrigée sur place. Demain, une autre.");
+
+    public static readonly Text EmbedTitle = new("Put it on your site", "Pose-la sur ton site");
+
+    public static readonly Text EmbedText = new(
+        "Two lines in your page, a few kilobytes, no cookie. Your site must be on the list of allowed origins: ask for it.",
+        "Deux lignes dans ta page, quelques kilo-octets, aucun cookie. Ton site doit figurer parmi les origines autorisées : demande-le.");
+
+    // Katas.
+    public static readonly Text KatasIntro = new(
+        "A kata = ten questions on one theme. Choose your level, then your theme.",
+        "Un kata = dix questions sur un thème. Choisis ton niveau, puis ton thème.");
+
+    public static readonly Text Level = new("Level", "Niveau");
+
+    public static readonly Text AllLevels = new("All", "Tous");
+
+    public static readonly Text Family = new("Family", "Famille");
+
+    public static readonly Text AllFamilies = new("All", "Toutes");
+
+    public static readonly Text Kata = new("Kata", "Kata");
+
+    public static readonly Text NoThemeAtLevel = new(
+        "No theme has questions at this level yet.",
+        "Aucun thème n'a encore de question à ce niveau.");
+
+    // Kata.
+    public static readonly Text Preparing = new("Preparing your kata…", "Préparation de ton kata…");
+
+    public static readonly Text BackToKatas = new("Back to the katas", "Retour aux katas");
+
+    public static readonly Text Question = new("Question", "Question");
+
+    public static readonly Text ChooseOne = new("One answer", "Une réponse");
+
+    public static readonly Text ChooseSeveral = new("Several answers", "Plusieurs réponses");
+
+    public static readonly Text Skip = new("Skip", "Passer");
+
+    public static readonly Text Validate = new("Check", "Valider");
+
+    public static readonly Text Next = new("Next question", "Question suivante");
+
+    public static readonly Text SeeResult = new("See my result", "Voir mon résultat");
+
+    public static readonly Text Correct = new("Correct", "Correct");
+
+    public static readonly Text ToReview = new("To review", "À revoir");
+
+    public static readonly Text Why = new("why?", "pourquoi ?");
+
+    public static readonly Text StampValid = new("RIGHT", "VALIDÉ");
+
+    public static readonly Text StampReview = new("REVIEW", "À REVOIR");
+
+    public static readonly Text RightAnswer = new("Right answer", "Bonne réponse");
+
+    public static readonly Text YourAnswer = new("Your answer", "Ta réponse");
+
+    // Result.
+    public static readonly Text YourAnswers = new("Your answers", "Tes réponses");
+
+    public static readonly Text WhatNow = new("What now?", "Et maintenant ?");
+
+    public static readonly Text AnotherKata = new("Another kata", "Autre kata");
+
+    public static readonly Text SeeProgress = new("See my progress", "Voir ma progression");
+
+    public static readonly Text ShareOnLinkedIn = new("Share on LinkedIn", "Partager sur LinkedIn");
+
+    // Exam.
+    public static readonly Text Exam = new("Exam", "Examen");
+
+    public static readonly Text ExamIntro = new(
+        $"An exam = up to {ExamFormat.QuestionCount} questions on one theme, 90 seconds each, corrected at the end. Choose your level, then your theme.",
+        $"Un examen = jusqu'à {ExamFormat.QuestionCount} questions sur un thème, 90 secondes chacune, corrigé à la fin. Choisis ton niveau, puis ton thème.");
+
+    public static readonly Text CorrectedAtTheEnd = new("corrected at the end", "correction à la fin");
+
+    public static readonly Text PreparingExam = new("Preparing your exam…", "Préparation de ton examen…");
+
+    public static readonly Text BackToExams = new("Back to the exams", "Retour aux examens");
+
+    public static readonly Text Navigation = new("Navigation", "Navigation");
+
+    public static readonly Text AnsweredLegend = new("answered", "répondue");
+
+    public static readonly Text MarkedLegend = new("to review", "à revoir");
+
+    public static readonly Text Mark = new("Mark for review", "Marquer pour revoir");
+
+    public static readonly Text Unmark = new("Remove the mark", "Retirer la marque");
+
+    public static readonly Text Previous = new("Previous", "Précédente");
+
+    public static readonly Text NextShort = new("Next", "Suivante");
+
+    public static readonly Text FinishExam = new("Finish the exam", "Terminer l'examen");
+
+    public static readonly Text ConfirmFinishExam = new("Yes, finish now", "Oui, terminer maintenant");
+
+    public static readonly Text TimeLeft = new("Time left", "Temps restant");
+
+    public static readonly Text TimerNote = new(
+        "The timer reflects the end time kept by the server.",
+        "Le minuteur affiché reflète l'heure de fin stockée côté serveur.");
+
+    public static readonly Text ExamDone = new("Exam completed", "Examen terminé");
+
+    public static readonly Text NoAnswer = new("No answer", "Sans réponse");
+
+    public static readonly Text Corrections = new("The correction", "La correction");
+
+    public static Text Unanswered(int count) => count == 1
+        ? new("One question has no answer yet.", "Une question n'a pas encore de réponse.")
+        : new($"{count} questions have no answer yet.", $"{count} questions n'ont pas encore de réponse.");
+
+    // Progress.
+    public static readonly Text Answered = new("answers", "réponses");
+
+    public static readonly Text RightOutOf = new("right out of", "justes sur");
+
+    public static readonly Text Readiness = new("Readiness", "Préparation");
+
+    public static readonly Text ReadinessHelp = new(
+        "Success rate over your 20 latest answers of the theme.",
+        "Taux de réussite sur tes 20 dernières réponses du thème.");
+
+    public static readonly Text QuestionsToReview = new("Questions to review", "Questions à revoir");
+
+    public static readonly Text NothingToReview = new("Nothing to review: well done.", "Rien à revoir : bravo.");
+
+    public static readonly Text NoProgressYet = new(
+        "No kata yet. Your progress is kept in this browser, without an account.",
+        "Pas encore de kata. Ta progression est gardée dans ce navigateur, sans compte.");
+
+    public static readonly Text KatasCompleted = new("Katas completed", "Katas terminés");
+
+    // About.
+    public static readonly Text AboutTitle = new("A dojo open to all.", "Un dojo ouvert à tous.");
+
+    public static readonly Text AboutIntro = new(
+        "DotDojo is free, without ads and without a mandatory account. The questions are original and reviewed; the code is public.",
+        "DotDojo est gratuit, sans publicité et sans compte obligatoire. Les questions sont originales et relues ; le code est public.");
+
+    public static readonly Text OpenCode = new("The code is open", "Le code est ouvert");
+
+    public static readonly Text OpenCodeText = new(
+        ".NET 10 modular monolith, EF Core, Dapper, messaging with outbox/inbox, Blazor. Every choice is explained in an ADR.",
+        "Monolithe modulaire .NET 10, EF Core, Dapper, messagerie avec outbox/inbox, Blazor. Chaque choix est expliqué dans un ADR.");
+
+    public static readonly Text SeeTheCode = new("See the code", "Voir le code");
+
+    public static readonly Text OpenDocs = new("So is the documentation", "La documentation aussi");
+
+    public static readonly Text OpenDocsText = new(
+        "The architecture, the modules and the decisions, with diagrams.",
+        "L'architecture, les modules et les décisions, avec des schémas.");
+
+    public static readonly Text ReadTheDocs = new("Read the docs", "Lire la doc");
+
+    public static readonly Text WhoIsBehind = new("Who is behind it?", "Qui est derrière ?");
+
+    public static readonly Text WhoIsBehindText = new(
+        "M.A CONSULT SRL, .NET architecture and development.",
+        "M.A CONSULT SRL, architecture et développement .NET.");
+
+    // Privacy.
+    public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");
+
+    public static readonly Text PrivacyNoAccount = new(
+        "DotDojo asks for no account, no e-mail address and no name. There is no advertising, no tracker and no cookie.",
+        "DotDojo ne demande ni compte, ni adresse mail, ni nom. Il n'y a ni publicité, ni traceur, ni cookie.");
+
+    public static readonly Text PrivacyLearnerId = new(
+        "To keep your progress, your browser draws a random identifier on your first kata and keeps it in its local storage. Your answers are recorded on the server under this identifier only, which says nothing about you.",
+        "Pour garder ta progression, ton navigateur tire un identifiant au hasard à ton premier kata et le garde dans son stockage local. Tes réponses sont enregistrées sur le serveur sous ce seul identifiant, qui ne dit rien de toi.");
+
+    public static readonly Text PrivacyErase = new(
+        "Clearing the data of this site in your browser cuts the link: your next kata starts a new progression.",
+        "Effacer les données de ce site dans ton navigateur coupe le lien : ton prochain kata démarre une nouvelle progression.");
+
+    // Errors, by the codes the application returns.
+    public static Text Error(string? code) => code switch
+    {
+        "Katas.NoQuestions" => new(
+            "This theme has no question at this level yet.",
+            "Ce thème n'a pas encore de question à ce niveau."),
+        "Katas.NotFound" => new("This kata does not exist.", "Ce kata n'existe pas."),
+        "Katas.AlreadyCompleted" => new("This kata is already completed.", "Ce kata est déjà terminé."),
+        "Katas.AlreadyAnswered" => new("This question already has an answer.", "Cette question a déjà sa réponse."),
+        "Katas.ConcurrentAnswer" => new(
+            "Another answer crossed yours: reload the page.",
+            "Une autre réponse a croisé la tienne : recharge la page."),
+        "Katas.NothingToReview" => new("Nothing left to review in this kata.", "Plus rien à revoir dans ce kata."),
+        "Katas.Expired" => new("Time is up: the exam is closed.", "Le temps est écoulé : l'examen est clos."),
+        _ => new("Something went wrong. Try again in a moment.", "Un souci est survenu. Réessaie dans un instant.")
+    };
+
+    /// <summary>Nombre de points de la pastille ; les niveaux gardent leur nom anglais dans les deux langues.</summary>
+    public static int LevelDots(string level) => level switch
+    {
+        "Junior" => 1,
+        "Medior" => 2,
+        "Senior" => 3,
+        "Expert" => 4,
+        _ => 0
+    };
+
+    /// <summary>Les niveaux, du plus simple au plus difficile, tels que les filtres les proposent.</summary>
+    public static IReadOnlyList<string> Levels { get; } = ["Junior", "Medior", "Senior", "Expert"];
+
+    public static Text FamilyName(ThemeFamily family) => family switch
+    {
+        ThemeFamily.Language => new("C# and the language", "C# et langage"),
+        ThemeFamily.Data => new("Data", "Données"),
+        ThemeFamily.Architecture => new("Architecture and web", "Architecture et web"),
+        ThemeFamily.Practices => new("Practices", "Pratiques"),
+        _ => new("Scrum", "Scrum")
+    };
+
+    public static Text FamilyTopics(ThemeFamily family) => family switch
+    {
+        ThemeFamily.Language => new("C#, async, LINQ, performance", "C#, async, LINQ, performance"),
+        ThemeFamily.Data => new("EF Core, SQL, caching", "EF Core, SQL, cache"),
+        ThemeFamily.Architecture => new("ASP.NET Core, Blazor, DI, messaging…", "ASP.NET Core, Blazor, DI, messaging…"),
+        ThemeFamily.Practices => new("Testing, DevOps, AI", "Tests, DevOps, IA"),
+        _ => new("Theory, roles, events, artifacts", "Théorie, rôles, événements, artefacts")
+    };
+
+    /// <summary>Le message sous le score d'un kata terminé.</summary>
+    public static Text ResultMessage(int correct, int total)
+    {
+        int missed = total - correct;
+        if (missed == 0)
+        {
+            return new("Flawless. Nothing to review on this kata.", "Sans faute. Rien à revoir sur ce kata.");
+        }
+
+        string notions = missed == 1 ? "One notion" : $"{missed} notions";
+        string notionsFr = missed == 1 ? "Une notion" : $"{missed} notions";
+        return correct * 100 / total >= 70
+            ? new($"Well done. {notions} to review before your next interview.", $"Bien joué. {notionsFr} à revoir avant ton prochain entretien.")
+            : new($"Keep going. {notions} to review: the explanations are there for that.", $"Continue. {notionsFr} à revoir : les explications sont là pour ça.");
+    }
+
+    /// <summary>Le libellé du bouton qui relance les questions ratées.</summary>
+    public static Text RedoMissed(int missed) => missed == 1
+        ? new("Redo the missed question", "Refaire la question ratée")
+        : new($"Redo the {missed} missed questions", $"Refaire les {missed} questions ratées");
+}

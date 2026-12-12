@@ -1,0 +1,12 @@
+@* The rubber stamp of the corrected question: a word, tilted, green or red; the word carries the meaning. *@
+<span class="stamp @(IsCorrect ? "is-correct" : "is-to-review")" aria-hidden="true">
+    @(IsCorrect ? UiText.StampValid.In(Language) : UiText.StampReview.In(Language))
+</span>
+
+@code {
+    [Parameter]
+    public bool IsCorrect { get; set; }
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+}

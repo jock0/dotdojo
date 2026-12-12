@@ -1,0 +1,71 @@
+@* One question with its options. Before the answer it shows no correction; after it, the right options and a
+   wrong choice are named in words, never with colour alone (docs/reference/interface.md). *@
+<article class="question-card">
+    <p class="small muted question-id">@Question.Id · @(Question.HasSeveralAnswers ? UiText.ChooseSeveral.In(Language) : UiText.ChooseOne.In(Language))</p>
+
+    <p class="statement">@Question.Statement.In(Language)</p>
+
+    <fieldset class="options" disabled="@IsLocked">
+        <legend class="visually-hidden">@Question.Statement.In(Language)</legend>
+        @foreach (OptionView option in Question.Options)
+        {
+            bool selected = SelectedKeys.Contains(option.Key);
+            <label class="option @OptionClass(option.Key, selected)">
+                <input class="visually-hidden"
+                       type="@(Question.HasSeveralAnswers ? "checkbox" : "radio")"
+                       name="question-@Question.Id"
+                       value="@option.Key"
+                       checked="@selected"
+                       @onchange="() => OnToggle.InvokeAsync(option.Key)" />
+                <span class="option-key" aria-hidden="true">@option.Key</span>
+                <span class="option-text">
+                    @option.Text.In(Language)
+                    @if (CorrectKeys is not null && CorrectKeys.Contains(option.Key))
+                    {
+                        <span class="option-mark">✔ @UiText.RightAnswer.In(Language)</span>
+                    }
+                    else if (CorrectKeys is not null && selected)
+                    {
+                        <span class="option-mark">✘ @UiText.YourAnswer.In(Language)</span>
+                    }
+                </span>
+            </label>
+        }
+    </fieldset>
+</article>
+
+@code {
+    [Parameter, EditorRequired]
+    public QuestionView Question { get; set; } = null!;
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    [Parameter]
+    public IReadOnlySet<string> SelectedKeys { get; set; } = new HashSet<string>();
+
+    /// <summary>The correct keys, known only once the answer has been given; null before.</summary>
+    [Parameter]
+    public IReadOnlyList<string>? CorrectKeys { get; set; }
+
+    [Parameter]
+    public EventCallback<string> OnToggle { get; set; }
+
+    private bool IsLocked => CorrectKeys is not null;
+
+    private string OptionClass(string key, bool selected)
+    {
+        if (CorrectKeys is null)
+        {
+            return selected ? "is-selected" : string.Empty;
+        }
+
+        bool right = CorrectKeys.Contains(key);
+        return (right, selected) switch
+        {
+            (true, _) => "is-right",
+            (false, true) => "is-wrong",
+            _ => string.Empty
+        };
+    }
+}

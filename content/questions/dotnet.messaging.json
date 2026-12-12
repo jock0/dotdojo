@@ -1,0 +1,701 @@
+[
+  {
+    "id": "dotnet.messaging-0001",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In Azure Service Bus, what is the difference between a queue and a topic?",
+      "fr": "Dans Azure Service Bus, quelle est la différence entre une queue et un topic ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Topics are faster",
+        "fr": "Les topics sont plus rapides"
+      },
+      {
+        "key": "B",
+        "en": "A queue delivers each message to one consumer; a topic copies each message to every subscription",
+        "fr": "Une queue livre chaque message à un seul consommateur ; un topic copie chaque message dans chaque abonnement"
+      },
+      {
+        "key": "C",
+        "en": "There is none",
+        "fr": "Il n'y en a aucune"
+      },
+      {
+        "key": "D",
+        "en": "Queues keep messages forever",
+        "fr": "Les queues gardent les messages indéfiniment"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A queue delivers each message to a single consumer among competing ones (point to point); a topic copies each message to every subscription (publish/subscribe). Neither is faster by nature, the difference is in who receives the message. Queues do not keep messages forever: a message is removed once completed, or expires according to its time to live.",
+      "fr": "Une file livre chaque message à un seul consommateur parmi ceux qui se la partagent (point à point) ; un topic copie chaque message dans chaque abonnement (publication/abonnement). Aucun n'est plus rapide par nature : la différence tient à qui reçoit le message. Les files ne gardent pas les messages pour toujours : un message disparaît une fois traité, ou expire selon sa durée de vie."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0002",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With PeekLock, a handler crashes before completing the message. What happens?",
+      "fr": "En mode PeekLock, un handler plante avant de compléter le message. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The queue is blocked",
+        "fr": "La queue est bloquée"
+      },
+      {
+        "key": "B",
+        "en": "The message goes to another queue at once",
+        "fr": "Le message part immédiatement dans une autre queue"
+      },
+      {
+        "key": "C",
+        "en": "The message is lost",
+        "fr": "Le message est perdu"
+      },
+      {
+        "key": "D",
+        "en": "The lock expires and the message is delivered again; handlers must be idempotent",
+        "fr": "Le verrou expire et le message est relivré ; les handlers doivent être idempotents"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "With PeekLock, the message is locked while the handler works; if the handler crashes without completing it, the lock expires and the message is delivered again. Delivery is therefore at-least-once and handlers must be idempotent. The queue is not blocked and the message is not lost. It moves to the dead-letter queue only after MaxDeliveryCount attempts, not at once.",
+      "fr": "Avec PeekLock, le message est verrouillé pendant que le handler travaille ; si le handler plante sans le compléter, le verrou expire et le message est livré à nouveau. La livraison est donc « au moins une fois » et les handlers doivent être idempotents. La file n'est pas bloquée et le message n'est pas perdu. Il ne part dans la dead-letter queue qu'après MaxDeliveryCount tentatives, pas tout de suite."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0003",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the dead-letter queue for?",
+      "fr": "À quoi sert la dead-letter queue ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Archiving all processed messages",
+        "fr": "Archiver tous les messages traités"
+      },
+      {
+        "key": "B",
+        "en": "Holding messages that cannot be processed or delivered, for inspection and replay",
+        "fr": "Garder les messages impossibles à traiter ou à livrer, pour analyse et rejeu"
+      },
+      {
+        "key": "C",
+        "en": "Speeding up delivery",
+        "fr": "Accélérer la livraison"
+      },
+      {
+        "key": "D",
+        "en": "Storing scheduled messages",
+        "fr": "Stocker les messages programmés"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The dead-letter queue holds messages that cannot be processed or delivered: too many delivery attempts, expiry when configured, or explicit dead-lettering by the handler. They wait there to be inspected and replayed, so it must be monitored. It does not archive processed messages, does not speed delivery up, and scheduled messages wait in the main queue until their time.",
+      "fr": "La dead-letter queue recueille les messages qui ne peuvent être ni traités ni livrés : trop de tentatives, expiration si elle est configurée, ou rejet explicite par le handler. Ils y attendent d'être inspectés et rejoués, d'où la nécessité de la surveiller. Elle n'archive pas les messages traités, n'accélère pas la livraison, et les messages planifiés attendent dans la file principale jusqu'à leur heure."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0004",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In NServiceBus, what distinguishes a command from an event?",
+      "fr": "Dans NServiceBus, qu'est-ce qui distingue une commande d'un événement ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Commands are asynchronous, events are synchronous",
+        "fr": "Les commandes sont asynchrones, les événements synchrones"
+      },
+      {
+        "key": "B",
+        "en": "There is no difference",
+        "fr": "Il n'y a aucune différence"
+      },
+      {
+        "key": "C",
+        "en": "Events cannot carry data",
+        "fr": "Les événements ne transportent pas de données"
+      },
+      {
+        "key": "D",
+        "en": "A command is sent to one logical endpoint (Send); an event is published to any number of subscribers (Publish)",
+        "fr": "Une commande est envoyée à un seul endpoint logique (Send) ; un événement est publié vers un nombre quelconque d'abonnés (Publish)"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A command is sent (Send) to one logical endpoint that owns it and asks for something to be done; an event is published (Publish) to any number of subscribers and reports something that happened. Commands are named in the imperative (PlaceOrder), events in the past tense (OrderPlaced). Both are asynchronous messages and both carry data.",
+      "fr": "Une commande est envoyée (Send) à un seul endpoint logique qui en est responsable et demande qu'une chose soit faite ; un événement est publié (Publish) vers un nombre quelconque d'abonnés et signale qu'une chose s'est produite. Les commandes se nomment à l'impératif (PlaceOrder), les événements au passé (OrderPlaced). Les deux sont des messages asynchrones et les deux transportent des données."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0005",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is an NServiceBus saga?",
+      "fr": "Qu'est-ce qu'une saga NServiceBus ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A message serializer",
+        "fr": "Un sérialiseur de messages"
+      },
+      {
+        "key": "B",
+        "en": "A long-running process whose state is persisted and correlated across several messages",
+        "fr": "Un processus de longue durée dont l'état est persisté et corrélé sur plusieurs messages"
+      },
+      {
+        "key": "C",
+        "en": "A retry policy",
+        "fr": "Une politique de retry"
+      },
+      {
+        "key": "D",
+        "en": "A batch of messages sent together",
+        "fr": "Un lot de messages envoyés ensemble"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A saga is a long-running process whose state is persisted and correlated across several messages: it coordinates steps, handles timeouts (RequestTimeout) and ends with MarkAsComplete(). It is not a serializer, which turns messages into bytes, not a retry policy, which belongs to recoverability, and not a batch of messages sent together.",
+      "fr": "Une saga est un processus de longue durée dont l'état est persisté et corrélé à travers plusieurs messages : elle coordonne des étapes, gère des délais (RequestTimeout) et se termine par MarkAsComplete(). Ce n'est ni un sérialiseur, qui transforme les messages en octets, ni une politique de nouvelle tentative, qui relève de la recoverability, ni un lot de messages envoyés ensemble."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0006",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What problem does the outbox pattern solve?",
+      "fr": "Quel problème le pattern outbox résout-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keeping a database change and the messages it produces consistent, by storing outgoing messages in the same transaction",
+        "fr": "Garder cohérents une modification en base et les messages qu'elle produit, en stockant les messages sortants dans la même transaction"
+      },
+      {
+        "key": "B",
+        "en": "Encrypting messages",
+        "fr": "Chiffrer les messages"
+      },
+      {
+        "key": "C",
+        "en": "Compressing large messages",
+        "fr": "Compresser les gros messages"
+      },
+      {
+        "key": "D",
+        "en": "Ordering messages",
+        "fr": "Ordonner les messages"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Without it you can commit data and fail to send, or send and roll back (ghost messages). NServiceBus has a built-in outbox.",
+      "fr": "Sans lui, on peut valider les données sans envoyer, ou envoyer puis annuler (messages fantômes). NServiceBus a un outbox intégré."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0007",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In NServiceBus recoverability, what happens to a message whose handler keeps failing?",
+      "fr": "Dans la récupération NServiceBus, que devient un message dont le handler échoue à chaque fois ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is deleted after the first failure",
+        "fr": "Il est supprimé au premier échec"
+      },
+      {
+        "key": "B",
+        "en": "It is retried forever",
+        "fr": "Il est réessayé indéfiniment"
+      },
+      {
+        "key": "C",
+        "en": "Immediate retries, then delayed retries, then it is moved to the error queue",
+        "fr": "Des retries immédiats, puis des retries différés, puis il part dans la error queue"
+      },
+      {
+        "key": "D",
+        "en": "The endpoint stops",
+        "fr": "L'endpoint s'arrête"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "NServiceBus recoverability first runs immediate retries, then delayed retries with increasing delays, then moves the message to the error queue, where it can be inspected and retried with ServicePulse or ServiceControl. A message is not deleted after one failure, is not retried forever, and the endpoint keeps processing the other messages.",
+      "fr": "La recoverability de NServiceBus lance d'abord des nouvelles tentatives immédiates, puis des tentatives différées aux délais croissants, puis déplace le message dans la file d'erreurs, où on peut l'inspecter et le rejouer avec ServicePulse ou ServiceControl. Un message n'est pas supprimé après un échec, n'est pas réessayé indéfiniment, et l'endpoint continue de traiter les autres messages."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0008",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "How do you guarantee processing order for related messages in Azure Service Bus?",
+      "fr": "Comment garantir l'ordre de traitement de messages liés dans Azure Service Bus ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use a topic",
+        "fr": "Utiliser un topic"
+      },
+      {
+        "key": "B",
+        "en": "It is always guaranteed",
+        "fr": "C'est toujours garanti"
+      },
+      {
+        "key": "C",
+        "en": "Use sessions: messages with the same SessionId are processed in order by one receiver",
+        "fr": "Utiliser les sessions : les messages de même SessionId sont traités dans l'ordre par un seul récepteur"
+      },
+      {
+        "key": "D",
+        "en": "Raise the prefetch count",
+        "fr": "Augmenter le prefetch"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With sessions, messages that share a SessionId are locked to one receiver at a time and processed in order. Without sessions, competing consumers and retries break the ordering, so it is not guaranteed by default. A topic changes who receives the messages, not their order, and a larger prefetch count only fetches more messages at once.",
+      "fr": "Avec les sessions, les messages qui partagent un SessionId sont réservés à un seul récepteur à la fois et traités dans l'ordre. Sans sessions, les consommateurs concurrents et les nouvelles tentatives cassent l'ordre : il n'est donc pas garanti par défaut. Un topic change qui reçoit les messages, pas leur ordre, et un prefetch plus grand ne fait que récupérer plus de messages d'un coup."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0009",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How do you build an idempotent message consumer?",
+      "fr": "Comment construire un consommateur de messages idempotent ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Record the processed message id in the same transaction as the side effects, and skip ids already seen",
+        "fr": "Enregistrer l'identifiant du message traité dans la même transaction que les effets, et ignorer les identifiants déjà vus"
+      },
+      {
+        "key": "B",
+        "en": "Process each message twice to be sure",
+        "fr": "Traiter chaque message deux fois pour être sûr"
+      },
+      {
+        "key": "C",
+        "en": "Use a topic instead of a queue",
+        "fr": "Utiliser un topic au lieu d'une queue"
+      },
+      {
+        "key": "D",
+        "en": "Increase MaxDeliveryCount",
+        "fr": "Augmenter MaxDeliveryCount"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "At-least-once delivery means duplicates will happen. Also design operations as naturally idempotent (set state rather than increment).",
+      "fr": "Une livraison au moins une fois implique des doublons. Concevoir aussi des opérations naturellement idempotentes (fixer un état plutôt qu'incrémenter)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0010",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two new problems does adding a message queue introduce?",
+      "fr": "Quels sont les deux nouveaux problèmes qu'introduit l'ajout d'une file de messages ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "SQL injection",
+        "fr": "De l'injection SQL"
+      },
+      {
+        "key": "B",
+        "en": "Loss of type safety in C#",
+        "fr": "La perte du typage en C#"
+      },
+      {
+        "key": "C",
+        "en": "Duplicate deliveries and ordering issues",
+        "fr": "Des livraisons en double et des problèmes d'ordre"
+      },
+      {
+        "key": "D",
+        "en": "Eventual consistency and poison messages to monitor",
+        "fr": "De la cohérence à terme et des messages empoisonnés à surveiller"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "A queue brings at-least-once delivery, hence duplicates and ordering issues, and eventual consistency between the sender and the consumers, plus poison messages to watch in the dead-letter queue. Plan idempotency, dead-letter monitoring, correlation ids and tracing from the start. SQL injection is about building queries from input, and messages are typed contracts that keep type safety.",
+      "fr": "Une file apporte la livraison « au moins une fois », donc des doublons et des problèmes d'ordre, ainsi que la cohérence à terme entre l'émetteur et les consommateurs, et des messages empoisonnés à surveiller dans la dead-letter queue. On prévoit dès le départ l'idempotence, la surveillance de la dead-letter queue, des identifiants de corrélation et le traçage. L'injection SQL vient de requêtes construites à partir de la saisie, et les messages sont des contrats typés qui gardent la sûreté de typage."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0011",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An order is saved, then an OrderPlaced event must be published to the broker. What prevents a lost event if the process crashes between the two?",
+      "fr": "Une commande est enregistrée, puis un événement OrderPlaced doit être publié vers le broker. Qu'est-ce qui évite de perdre l'événement si le processus plante entre les deux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Transactional outbox: write the event to an outbox table in the same DB transaction, a background relay publishes it afterwards",
+        "fr": "Outbox transactionnelle : écrire l'événement dans une table outbox dans la même transaction, un relais en arrière-plan le publie ensuite"
+      },
+      {
+        "key": "B",
+        "en": "Publish first, then save the order",
+        "fr": "Publier d'abord, puis enregistrer la commande"
+      },
+      {
+        "key": "C",
+        "en": "Increase the broker's retry count",
+        "fr": "Augmenter le nombre de retries du broker"
+      },
+      {
+        "key": "D",
+        "en": "Wrap the DB save and the publish in a TransactionScope",
+        "fr": "Englober l'enregistrement et la publication dans un TransactionScope"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The DB and the broker cannot share a transaction (no distributed transaction in practice). The outbox makes the write atomic with the business data; the relay retries until published, so delivery is at-least-once. MassTransit, NServiceBus and Wolverine all ship an outbox.",
+      "fr": "La base et le broker ne partagent pas de transaction (pas de transaction distribuée en pratique). L'outbox rend l'écriture atomique avec les données métier ; le relais réessaie jusqu'à publication, d'où une livraison au moins une fois. MassTransit, NServiceBus et Wolverine fournissent tous une outbox."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0012",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With at-least-once delivery, how do you prevent a message from being handled twice?",
+      "fr": "Avec une livraison « au moins une fois », comment éviter qu'un message soit traité deux fois ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Configure the broker for exactly-once delivery",
+        "fr": "Configurer le broker en livraison « exactement une fois »"
+      },
+      {
+        "key": "B",
+        "en": "Idempotent consumer: record processed message IDs (inbox table) in the same transaction as the side effects and skip duplicates",
+        "fr": "Consommateur idempotent : enregistrer les IDs de messages traités (table inbox) dans la même transaction que les effets et ignorer les doublons"
+      },
+      {
+        "key": "C",
+        "en": "Lower the lock duration",
+        "fr": "Réduire la durée du verrou"
+      },
+      {
+        "key": "D",
+        "en": "Disable retries",
+        "fr": "Désactiver les retries"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Outbox (no loss) + inbox/idempotent consumer (no double processing) is the standard pair. Broker-side 'exactly once' is limited (e.g. duplicate detection windows) and never covers your own side effects. Disabling retries trades duplicates for lost messages.",
+      "fr": "Outbox (pas de perte) + inbox/consommateur idempotent (pas de double traitement), c'est la paire standard. Le « exactement une fois » côté broker est limité (ex. fenêtres de détection des doublons) et ne couvre jamais tes propres effets. Désactiver les retries échange les doublons contre des pertes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0013",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With the outbox pattern and EF Core, how can domain events reach the outbox table without every handler having to write them?",
+      "fr": "Avec le pattern outbox et EF Core, comment les événements de domaine peuvent-ils arriver dans la table outbox sans que chaque handler doive les écrire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each repository method calls outbox.Add()",
+        "fr": "Chaque méthode de repository appelle outbox.Add()"
+      },
+      {
+        "key": "B",
+        "en": "A database trigger copies the changed rows",
+        "fr": "Un trigger en base copie les lignes modifiées"
+      },
+      {
+        "key": "C",
+        "en": "An EF Core SaveChangesInterceptor collects the DomainEvents of tracked entities, clears them and adds OutboxMessage rows in the same SaveChanges",
+        "fr": "Un SaveChangesInterceptor EF Core récupère les DomainEvents des entités suivies, les vide et ajoute des lignes OutboxMessage dans le même SaveChanges"
+      },
+      {
+        "key": "D",
+        "en": "A MediatR pipeline behavior publishes them to the broker after the command",
+        "fr": "Un pipeline behavior MediatR les publie vers le broker après la commande"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Because the interceptor runs inside SaveChanges, business rows and outbox rows commit in one transaction. Entities only raise events (Raise(new ...)); persisting them is an infrastructure concern. Calls in every repository are easy to forget, a trigger sees rows rather than events, and publishing after the command loses the event if the process crashes in between.",
+      "fr": "Comme l'intercepteur s'exécute dans SaveChanges, les lignes métier et les lignes outbox sont validées dans la même transaction. Les entités se contentent de lever des événements (Raise(new ...)) ; leur persistance relève de l'infrastructure. Un appel dans chaque repository s'oublie, un trigger voit des lignes et non des événements, et publier après la commande perd l'événement si le processus tombe entre les deux."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0014",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "An outbox processor runs as a Quartz job marked [DisallowConcurrentExecution] and locks its batch of rows when reading it (FOR UPDATE in PostgreSQL, WITH (UPDLOCK, READPAST) in SQL Server). Why both? (choose two)",
+      "fr": "Un processeur d'outbox tourne comme job Quartz marqué [DisallowConcurrentExecution] et verrouille son lot de lignes à la lecture (FOR UPDATE en PostgreSQL, WITH (UPDLOCK, READPAST) en SQL Server). Pourquoi les deux ? (deux réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "[DisallowConcurrentExecution] stops two runs of the job from overlapping in the same scheduler",
+        "fr": "[DisallowConcurrentExecution] empêche deux exécutions du job de se chevaucher dans le même scheduler"
+      },
+      {
+        "key": "B",
+        "en": "The row lock stops another instance of the application from processing the same messages at the same time",
+        "fr": "Le verrou de lignes empêche une autre instance de l'application de traiter les mêmes messages en même temps"
+      },
+      {
+        "key": "C",
+        "en": "The row lock makes processing exactly-once",
+        "fr": "Le verrou de lignes rend le traitement « exactement une fois »"
+      },
+      {
+        "key": "D",
+        "en": "[DisallowConcurrentExecution] coordinates every instance of the application",
+        "fr": "[DisallowConcurrentExecution] coordonne toutes les instances de l'application"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "The attribute works per scheduler, so per process unless Quartz is clustered; the row lock covers several instances. Neither gives exactly-once: a crash after handling but before the commit replays the message, hence the idempotent handlers.",
+      "fr": "L'attribut agit par scheduler, donc par processus sauf si Quartz est en cluster ; le verrou de lignes couvre plusieurs instances. Aucun des deux ne garantit l'« exactement une fois » : un crash après le traitement mais avant le commit rejoue le message, d'où les handlers idempotents."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0015",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An idempotent decorator wraps each event handler and records what was handled in a table keyed by (message id, handler name). Why include the handler name?",
+      "fr": "Un décorateur idempotent enveloppe chaque handler d'événement et enregistre ce qui a été traité dans une table indexée par (id du message, nom du handler). Pourquoi inclure le nom du handler ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One message can have several handlers; if one fails and the message is replayed, the handlers that succeeded are skipped and only the failed one runs again",
+        "fr": "Un message peut avoir plusieurs handlers ; si l'un échoue et que le message est rejoué, ceux qui ont réussi sont sautés et seul celui en échec est réexécuté"
+      },
+      {
+        "key": "B",
+        "en": "To route the message to the right module",
+        "fr": "Pour router le message vers le bon module"
+      },
+      {
+        "key": "C",
+        "en": "For logging only",
+        "fr": "Uniquement pour les logs"
+      },
+      {
+        "key": "D",
+        "en": "Because message ids are not unique",
+        "fr": "Parce que les ids de message ne sont pas uniques"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Idempotency at handler level, not message level: a flag per message would either skip the failed handler forever or run the successful ones again. It is the decorator pattern applied to reliability, and the same design works on the inbox side. Routing is the broker's job, and message ids are unique by design.",
+      "fr": "Idempotence au niveau du handler, pas du message : un indicateur par message sauterait pour toujours le handler en échec ou réexécuterait ceux qui ont réussi. C'est le pattern décorateur appliqué à la fiabilité, et le même design vaut côté inbox. Le routage relève du broker, et les ids de message sont uniques par construction."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0016",
+    "version": 2,
+    "theme": "dotnet.messaging",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Cancelling a conference requires refunding the payments and archiving the tickets, two steps owned by another module, before the cancellation is complete. How is it best coordinated?",
+      "fr": "Annuler une conférence exige de rembourser les paiements et d'archiver les billets, deux étapes qui appartiennent à un autre module, avant que l'annulation soit terminée. Comment la coordonner au mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A saga (a state machine, for example with MassTransit) correlated by the conference id waits for both integration events, in any order, then publishes CancellationCompleted",
+        "fr": "Une saga (machine à états, par exemple avec MassTransit) corrélée par l'id de la conférence attend les deux événements d'intégration, dans n'importe quel ordre, puis publie CancellationCompleted"
+      },
+      {
+        "key": "B",
+        "en": "A single SaveChanges on a shared DbContext",
+        "fr": "Un seul SaveChanges sur un DbContext partagé"
+      },
+      {
+        "key": "C",
+        "en": "The first module calls the other module's repositories directly",
+        "fr": "Le premier module appelle directement les repositories de l'autre"
+      },
+      {
+        "key": "D",
+        "en": "A distributed transaction across the two schemas",
+        "fr": "Une transaction distribuée sur les deux schémas"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Orchestrated saga: it stores its state, reacts to the events in any order (refund first or archive first) and completes when both have arrived. There is no cross-module transaction: each step is local and reported by an event. A shared DbContext or direct repository calls break the module boundary; a distributed transaction couples availability and scales poorly.",
+      "fr": "Saga orchestrée : elle conserve son état, réagit aux événements dans n'importe quel ordre (remboursement ou archivage d'abord) et se termine quand les deux sont arrivés. Pas de transaction entre modules : chaque étape est locale et signalée par un événement. Un DbContext partagé ou des appels directs aux repositories cassent la frontière du module ; une transaction distribuée couple la disponibilité et passe mal à l'échelle."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0017",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An inbox table has a unique constraint on EventId. The sender retries the same business request but generates a new EventId. What still prevents double processing?",
+      "fr": "Une table inbox a une contrainte unique sur EventId. L'émetteur renvoie la même demande métier mais avec un nouvel EventId. Qu'est-ce qui empêche encore un double traitement ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "RabbitMQ publisher confirms",
+        "fr": "Les publisher confirms de RabbitMQ"
+      },
+      {
+        "key": "B",
+        "en": "The inbox constraint on EventId",
+        "fr": "La contrainte de l'inbox sur EventId"
+      },
+      {
+        "key": "C",
+        "en": "Business-level idempotency: a unique business key (e.g. InspectionRequestId or an idempotency key) checked or constrained on the processing side",
+        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId ou une clé d'idempotence) vérifiée ou contrainte côté traitement"
+      },
+      {
+        "key": "D",
+        "en": "Increasing RetryCount",
+        "fr": "Augmenter RetryCount"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Message deduplication (same message delivered twice) and business idempotency (same intent sent twice) are two different problems. A reliable consumer handles both.",
+      "fr": "La déduplication de messages (le même message livré deux fois) et l'idempotence métier (la même intention envoyée deux fois) sont deux problèmes différents. Un consommateur fiable traite les deux."
+    },
+    "status": "published"
+  }
+]

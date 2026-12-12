@@ -1,0 +1,48 @@
+@page "/a-propos"
+@page "/en/a-propos"
+@inject NavigationManager Navigation
+@inject IOptions<SiteLinks> Links
+
+<PageTitle>DotDojo — @UiText.About.In(language)</PageTitle>
+
+<section class="bandeau">
+    <div class="wrap section hero">
+        <div>
+            <h1 class="stair">@UiText.AboutTitle.In(language)</h1>
+            <p class="intro">@UiText.AboutIntro.In(language)</p>
+        </div>
+        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-bleue.svg" alt="" width="260" height="260" />
+    </div>
+</section>
+
+<section class="wrap section">
+    <div class="grid g3">
+        <div class="card">
+            <h3>@UiText.OpenCode.In(language)</h3>
+            <p>@UiText.OpenCodeText.In(language)</p>
+            @if (!string.IsNullOrEmpty(Links.Value.SourceCodeUrl))
+            {
+                <a class="btn sec" href="@Links.Value.SourceCodeUrl">@UiText.SeeTheCode.In(language)</a>
+            }
+        </div>
+        <div class="card">
+            <h3>@UiText.OpenDocs.In(language)</h3>
+            <p>@UiText.OpenDocsText.In(language)</p>
+            @if (!string.IsNullOrEmpty(Links.Value.DocumentationUrl))
+            {
+                <a class="btn sec" href="@Links.Value.DocumentationUrl">@UiText.ReadTheDocs.In(language)</a>
+            }
+        </div>
+        <div class="card">
+            <h3>@UiText.WhoIsBehind.In(language)</h3>
+            <p>@UiText.WhoIsBehindText.In(language)</p>
+            <a class="btn sec" href="@Links.Value.CompanyUrl">maconsult.ltd</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string language = Languages.French;
+
+    protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+}

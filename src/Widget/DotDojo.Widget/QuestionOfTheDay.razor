@@ -1,0 +1,144 @@
+@* The question of the day as a custom element (<dotdojo-question-du-jour lang="fr">), corrected on the host page.
+   Same rendering and same endpoint as variant B; the verdict is said in words, never with colour alone. *@
+@inject HttpClient Http
+@inject IJSRuntime JS
+
+<div class="dd-card">
+    @if (question is null)
+    {
+        <div class="dd-body">@(failed ? Words.Failed : string.Empty)</div>
+    }
+    else
+    {
+        <header class="dd-head">
+            <img src="@($"{origin}_content/DotDojo.Web/dotdojo-ceinture-noire.svg")" alt="" width="28" height="28" />
+            <strong>@Words.Title</strong>
+            <span class="dd-level">@question.Level @Dots(question.Level)</span>
+        </header>
+        <div class="dd-body">
+            <p class="dd-statement">@question.Statement</p>
+            @foreach (Option option in question.Options)
+            {
+                <button type="button" class="dd-option @OptionClass(option.Key)" aria-pressed="@chosen.Contains(option.Key).ToString().ToLowerInvariant()"
+                        disabled="@answered" @onclick="() => Choose(option.Key)">
+                    <span class="dd-key">@option.Key</span>
+                    <span>
+                        @option.Text
+                        @if (answered && question.CorrectKeys.Contains(option.Key))
+                        {
+                            <span class="dd-mark">✔ @Words.Right</span>
+                        }
+                        else if (answered && chosen.Contains(option.Key))
+                        {
+                            <span class="dd-mark">✘ @Words.Yours</span>
+                        }
+                    </span>
+                </button>
+            }
+            @if (question.HasSeveralAnswers && !answered)
+            {
+                <button type="button" class="dd-check" disabled="@(chosen.Count == 0)" @onclick="() => answered = true">@Words.Check</button>
+            }
+            @if (answered)
+            {
+                <p class="dd-verdict">@(IsRight ? Words.Correct : Words.Review)</p>
+                <p class="dd-explanation">@question.Explanation</p>
+                <a href="@($"{origin}{(Lang == "en" ? "en/" : string.Empty)}katas/new/{Uri.EscapeDataString(question.ThemeCode)}")">@Words.More</a>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private readonly HashSet<string> chosen = new(StringComparer.Ordinal);
+    private Question? question;
+    private string origin = string.Empty;
+    private bool answered;
+    private bool failed;
+
+    /// <summary>The language of the widget, from its lang attribute: fr (default) or en.</summary>
+    [Parameter]
+    public string? Lang { get; set; }
+
+    private Texts Words => Lang == "en" ? Texts.English : Texts.French;
+
+    private bool IsRight => chosen.SetEquals(question!.CorrectKeys);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            origin = await JS.InvokeAsync<string>("DotDojoWidget.origin") + "/";
+            question = await Http.GetFromJsonAsync<Question>(
+                $"{origin}api/widget/question-of-the-day?lang={(Lang == "en" ? "en" : "fr")}");
+        }
+        catch (HttpRequestException)
+        {
+            failed = true;
+        }
+    }
+
+    private void Choose(string key)
+    {
+        if (!question!.HasSeveralAnswers)
+        {
+            chosen.Clear();
+            chosen.Add(key);
+            answered = true;
+            return;
+        }
+
+        if (!chosen.Remove(key))
+        {
+            chosen.Add(key);
+        }
+    }
+
+    private string OptionClass(string key)
+    {
+        if (!answered)
+        {
+            return string.Empty;
+        }
+
+        if (question!.CorrectKeys.Contains(key))
+        {
+            return "dd-right";
+        }
+
+        return chosen.Contains(key) ? "dd-wrong" : string.Empty;
+    }
+
+    private static string Dots(string level) => level switch
+    {
+        "Junior" => "●○○○",
+        "Medior" => "●●○○",
+        "Senior" => "●●●○",
+        "Expert" => "●●●●",
+        _ => string.Empty
+    };
+
+    private sealed record Question(
+        string Id,
+        string ThemeCode,
+        string Level,
+        bool HasSeveralAnswers,
+        string Statement,
+        IReadOnlyList<Option> Options,
+        IReadOnlyList<string> CorrectKeys,
+        string Explanation);
+
+    private sealed record Option(string Key, string Text);
+
+    private sealed record Texts(
+        string Title, string Check, string Right, string Yours, string Correct, string Review, string More, string Failed)
+    {
+        public static readonly Texts French = new(
+            "Question du jour", "Valider", "Bonne réponse", "Ta réponse", "✔ Correct", "✘ À revoir",
+            "Fais un kata complet sur DotDojo →", "Question indisponible.");
+
+        public static readonly Texts English = new(
+            "Question of the day", "Check", "Right answer", "Your answer", "✔ Correct", "✘ To review",
+            "Do a full kata on DotDojo →", "Question unavailable.");
+    }
+}

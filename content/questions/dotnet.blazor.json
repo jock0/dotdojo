@@ -1,0 +1,156 @@
+[
+  {
+    "id": "dotnet.blazor-0001",
+    "version": 2,
+    "theme": "dotnet.blazor",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which are the render modes introduced in .NET 8 Blazor Web Apps?",
+      "fr": "Quels sont les modes de rendu introduits par les Blazor Web Apps en .NET 8 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Server and Client only",
+        "fr": "Server et Client uniquement"
+      },
+      {
+        "key": "B",
+        "en": "MVC and Razor Pages",
+        "fr": "MVC et Razor Pages"
+      },
+      {
+        "key": "C",
+        "en": "Static SSR, Interactive Server, Interactive WebAssembly, Interactive Auto",
+        "fr": "SSR statique, Interactive Server, Interactive WebAssembly, Interactive Auto"
+      },
+      {
+        "key": "D",
+        "en": "Hybrid and Native",
+        "fr": "Hybrid et Native"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": ".NET 8 Blazor Web Apps bring four render modes: static SSR, Interactive Server, Interactive WebAssembly and Interactive Auto, which starts on the server and switches to WebAssembly once the runtime is downloaded. 'Server and Client only' misses static SSR and Auto. MVC and Razor Pages are other ASP.NET Core frameworks, and Hybrid refers to Blazor in native apps (MAUI), not a render mode.",
+      "fr": "Les Blazor Web Apps de .NET 8 apportent quatre modes de rendu : SSR statique, Interactive Server, Interactive WebAssembly et Interactive Auto, qui démarre sur le serveur puis bascule en WebAssembly une fois le runtime téléchargé. « Serveur et client seulement » oublie le SSR statique et Auto. MVC et Razor Pages sont d'autres frameworks d'ASP.NET Core, et Hybrid désigne Blazor dans des applications natives (MAUI), pas un mode de rendu."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.blazor-0002",
+    "version": 2,
+    "theme": "dotnet.blazor",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In Interactive Server mode, where does the component code run?",
+      "fr": "En mode Interactive Server, où s'exécute le code des composants ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "On the server; UI events and DOM updates travel over a SignalR circuit",
+        "fr": "Sur le serveur ; les événements et les mises à jour du DOM passent par un circuit SignalR"
+      },
+      {
+        "key": "B",
+        "en": "In a service worker",
+        "fr": "Dans un service worker"
+      },
+      {
+        "key": "C",
+        "en": "In a separate API",
+        "fr": "Dans une API séparée"
+      },
+      {
+        "key": "D",
+        "en": "In the browser via WebAssembly",
+        "fr": "Dans le navigateur via WebAssembly"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In Interactive Server mode, the component code runs on the server; UI events and DOM updates travel over a SignalR circuit. Each connected user holds a circuit and some server memory, and latency matters. It does not run in the browser through WebAssembly, which is the WebAssembly mode, nor in a service worker or a separate API.",
+      "fr": "En mode Interactive Server, le code du composant s'exécute sur le serveur ; les événements de l'interface et les mises à jour du DOM passent par un circuit SignalR. Chaque utilisateur connecté occupe un circuit et de la mémoire serveur, et la latence compte. Il ne s'exécute ni dans le navigateur via WebAssembly, c'est le mode WebAssembly, ni dans un service worker ou une API séparée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.blazor-0003",
+    "version": 2,
+    "theme": "dotnet.blazor",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How does a parent component pass a value to a child component?",
+      "fr": "Comment un composant parent transmet-il une valeur à un composant enfant ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Through a static field",
+        "fr": "Par un champ statique"
+      },
+      {
+        "key": "B",
+        "en": "Through a public property marked [Parameter] on the child",
+        "fr": "Par une propriété publique marquée [Parameter] sur l'enfant"
+      },
+      {
+        "key": "C",
+        "en": "Through dependency injection only",
+        "fr": "Uniquement par injection de dépendances"
+      },
+      {
+        "key": "D",
+        "en": "Through the query string only",
+        "fr": "Uniquement par la query string"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A parent passes a value to a child through a public property marked [Parameter] on the child, set as an attribute in the parent's markup. For a value shared by many descendants, use [CascadingParameter]. A static field is shared by every user and every instance. Dependency injection provides services, not per-component values, and the query string concerns routable pages only.",
+      "fr": "Un parent transmet une valeur à un enfant par une propriété publique marquée [Parameter] sur l'enfant, renseignée comme attribut dans le balisage du parent. Pour une valeur partagée par de nombreux descendants, on utilise [CascadingParameter]. Un champ statique est partagé par tous les utilisateurs et toutes les instances. L'injection de dépendances fournit des services, pas des valeurs propres à un composant, et la query string ne concerne que les pages routables."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.blazor-0004",
+    "version": 2,
+    "theme": "dotnet.blazor",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In Blazor WebAssembly, the C# code runs in the user's browser.",
+      "fr": "En Blazor WebAssembly, le code C# s'exécute dans le navigateur de l'utilisateur."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "True. In Blazor WebAssembly, the .NET runtime and the application's assemblies are downloaded and run in the user's browser. Everything shipped to the client can be inspected, so secrets must never be in client code: calls that need them go through a server API.",
+      "fr": "Vrai. En Blazor WebAssembly, le runtime .NET et les assemblies de l'application sont téléchargés et s'exécutent dans le navigateur de l'utilisateur. Tout ce qui part vers le client peut être inspecté : les secrets ne doivent donc jamais figurer dans le code client, et les appels qui en ont besoin passent par une API serveur."
+    },
+    "status": "published"
+  }
+]

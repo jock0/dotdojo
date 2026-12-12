@@ -1,0 +1,15 @@
+{
+  "Sessions": {
+    "Outbox": {
+      "IntervalInSeconds": 10,
+      "BatchSize": 50
+    },
+    "Inbox": {
+      "IntervalInSeconds": 10,
+      "BatchSize": 50
+    },
+    "Exams": {
+      "CloseIntervalInSeconds": 30
+    }
+  }
+}

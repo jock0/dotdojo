@@ -1,0 +1,402 @@
+[
+  {
+    "id": "dotnet.di-0001",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "With the default container, how long does a Scoped service live in a web app?",
+      "fr": "Avec le conteneur par défaut, combien de temps vit un service Scoped dans une application web ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One instance per thread",
+        "fr": "Une instance par thread"
+      },
+      {
+        "key": "B",
+        "en": "One instance per HTTP request",
+        "fr": "Une instance par requête HTTP"
+      },
+      {
+        "key": "C",
+        "en": "One instance for the whole application",
+        "fr": "Une instance pour toute l'application"
+      },
+      {
+        "key": "D",
+        "en": "One instance per resolution",
+        "fr": "Une instance par résolution"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Transient: new instance per resolution. Singleton: one for the app. Scoped: one per scope, and ASP.NET Core creates a scope per request.",
+      "fr": "Transient : une instance par résolution. Singleton : une pour l'application. Scoped : une par scope, et ASP.NET Core crée un scope par requête."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0002",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A Singleton service takes a Scoped service in its constructor. What is the problem?",
+      "fr": "Un service Singleton reçoit un service Scoped dans son constructeur. Quel est le problème ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It only fails in production",
+        "fr": "Cela échoue seulement en production"
+      },
+      {
+        "key": "B",
+        "en": "None, the container creates a new one per request",
+        "fr": "Aucun, le conteneur en crée un nouveau par requête"
+      },
+      {
+        "key": "C",
+        "en": "The scoped instance is captured and lives as long as the singleton (captive dependency)",
+        "fr": "L'instance scoped est capturée et vit aussi longtemps que le singleton (dépendance captive)"
+      },
+      {
+        "key": "D",
+        "en": "The singleton becomes scoped",
+        "fr": "Le singleton devient scoped"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With scope validation (on by default in Development) the container throws. Inject IServiceScopeFactory and create a scope instead.",
+      "fr": "Avec la validation des scopes (active par défaut en Development), le conteneur lève une exception. Injecter IServiceScopeFactory et créer un scope."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0003",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What lifetime does AddDbContext register by default?",
+      "fr": "Quelle durée de vie AddDbContext enregistre-t-il par défaut ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Transient",
+        "fr": "Transient"
+      },
+      {
+        "key": "B",
+        "en": "Pooled singleton",
+        "fr": "Singleton mutualisé"
+      },
+      {
+        "key": "C",
+        "en": "Scoped",
+        "fr": "Scoped"
+      },
+      {
+        "key": "D",
+        "en": "Singleton",
+        "fr": "Singleton"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A DbContext is a unit of work: one per request. AddDbContextPool reuses instances but keeps scoped semantics.",
+      "fr": "Un DbContext est une unité de travail : un par requête. AddDbContextPool réutilise les instances tout en gardant une sémantique scoped."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0004",
+    "version": 2,
+    "theme": "dotnet.di",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A BackgroundService needs a DbContext. How do you get one?",
+      "fr": "Un BackgroundService a besoin d'un DbContext. Comment l'obtenir ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Inject the DbContext in the constructor",
+        "fr": "Injecter le DbContext dans le constructeur"
+      },
+      {
+        "key": "B",
+        "en": "Inject IServiceScopeFactory, create a scope per unit of work and resolve the DbContext from it",
+        "fr": "Injecter IServiceScopeFactory, créer un scope par unité de travail et y résoudre le DbContext"
+      },
+      {
+        "key": "C",
+        "en": "Use HttpContext.RequestServices",
+        "fr": "Utiliser HttpContext.RequestServices"
+      },
+      {
+        "key": "D",
+        "en": "Create a static DbContext",
+        "fr": "Créer un DbContext statique"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A hosted service is a singleton and has no request scope: inject IServiceScopeFactory, create a scope for each unit of work and resolve the DbContext from it, then dispose the scope. Injecting the DbContext in the constructor would keep one context alive for the life of the application (a captive dependency). There is no HttpContext outside a request, and a static DbContext is not thread-safe.",
+      "fr": "Un service hébergé est un singleton et n'a pas de scope de requête : on injecte IServiceScopeFactory, on crée un scope par unité de travail et on y résout le DbContext, puis on libère le scope. Injecter le DbContext dans le constructeur garderait un seul contexte vivant pendant toute la vie de l'application (une dépendance captive). Il n'y a pas de HttpContext hors d'une requête, et un DbContext statique n'est pas thread-safe."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0005",
+    "version": 2,
+    "theme": "dotnet.di",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Within one HTTP request, a Transient service is injected into two different classes. How many instances exist?",
+      "fr": "Dans une même requête HTTP, un service Transient est injecté dans deux classes différentes. Combien d'instances existe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Zero until first use",
+        "fr": "Zéro jusqu'au premier usage"
+      },
+      {
+        "key": "B",
+        "en": "One for the whole application",
+        "fr": "Une pour toute l'application"
+      },
+      {
+        "key": "C",
+        "en": "One, shared by the request",
+        "fr": "Une, partagée par la requête"
+      },
+      {
+        "key": "D",
+        "en": "Two: a new instance per resolution",
+        "fr": "Deux : une nouvelle instance par résolution"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Transient means a new instance at each resolution: two classes that receive it get two instances, even within one request. One instance shared by the request is Scoped, one for the whole application is Singleton. Instances are created when they are resolved, at construction of the classes that depend on them, not lazily on first use.",
+      "fr": "Transient signifie une nouvelle instance à chaque résolution : deux classes qui le reçoivent obtiennent deux instances, même dans une seule requête. Une instance partagée par la requête, c'est Scoped ; une pour toute l'application, Singleton. Les instances sont créées à la résolution, lors de la construction des classes qui en dépendent, pas paresseusement au premier usage."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0006",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What must be true of a Singleton service?",
+      "fr": "Que doit garantir un service Singleton ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It must be a static class",
+        "fr": "Il doit être une classe statique"
+      },
+      {
+        "key": "B",
+        "en": "It must implement IDisposable",
+        "fr": "Il doit implémenter IDisposable"
+      },
+      {
+        "key": "C",
+        "en": "It must be thread-safe, since concurrent requests use the same instance",
+        "fr": "Il doit être thread-safe, car les requêtes concurrentes utilisent la même instance"
+      },
+      {
+        "key": "D",
+        "en": "It must not have dependencies",
+        "fr": "Il ne doit avoir aucune dépendance"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Use ConcurrentDictionary, Interlocked, immutable state or locks for shared mutable state, and depend only on singletons (or IServiceScopeFactory).",
+      "fr": "Utiliser ConcurrentDictionary, Interlocked, un état immuable ou des verrous pour l'état partagé modifiable, et ne dépendre que de singletons (ou d'IServiceScopeFactory)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0007",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Best lifetime for a lightweight stateless formatter (for example EmailFormatter)?",
+      "fr": "Meilleure durée de vie pour un formateur léger et sans état (par exemple EmailFormatter) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It must be registered as a static class",
+        "fr": "Il doit être enregistré comme classe statique"
+      },
+      {
+        "key": "B",
+        "en": "No lifetime: it cannot be injected",
+        "fr": "Aucune : il ne peut pas être injecté"
+      },
+      {
+        "key": "C",
+        "en": "Transient (Singleton is also fine since it holds no state)",
+        "fr": "Transient (Singleton convient aussi puisqu'il n'a pas d'état)"
+      },
+      {
+        "key": "D",
+        "en": "Scoped, always",
+        "fr": "Scoped, toujours"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "What matters is state and dependencies: a stateless service without scoped dependencies can be Transient or Singleton.",
+      "fr": "Ce qui compte, c'est l'état et les dépendances : un service sans état et sans dépendance scoped peut être Transient ou Singleton."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0008",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Resolving a Scoped service directly from the root IServiceProvider (app.Services) gives it, in effect, a singleton lifetime.",
+      "fr": "Résoudre un service Scoped directement depuis le IServiceProvider racine (app.Services) lui donne, en pratique, une durée de vie de singleton."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In Development, scope validation throws; in Production it silently works and the instance lives until shutdown. Create a scope first.",
+      "fr": "En Development, la validation des scopes lève une exception ; en Production cela fonctionne en silence et l'instance vit jusqu'à l'arrêt. Créer d'abord un scope."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0009",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Who disposes an IDisposable service created by the container?",
+      "fr": "Qui libère un service IDisposable créé par le conteneur ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The garbage collector, immediately after use",
+        "fr": "Le garbage collector, juste après usage"
+      },
+      {
+        "key": "B",
+        "en": "The container, when the scope (or the root provider for singletons) is disposed",
+        "fr": "Le conteneur, quand le scope (ou le provider racine pour les singletons) est libéré"
+      },
+      {
+        "key": "C",
+        "en": "The class that injected it, by calling Dispose",
+        "fr": "La classe qui l'a injecté, en appelant Dispose"
+      },
+      {
+        "key": "D",
+        "en": "Nobody: it leaks",
+        "fr": "Personne : il fuit"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Trap: disposable Transients resolved from the root provider are kept until shutdown, which leaks memory.",
+      "fr": "Piège : des Transient jetables résolus depuis le provider racine sont conservés jusqu'à l'arrêt, ce qui fait fuir la mémoire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.di-0010",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Two implementations of INotifier (email and SMS) must be injected by name. What does .NET 8 offer?",
+      "fr": "Deux implémentations d'INotifier (e-mail et SMS) doivent être injectées par nom. Que propose .NET 8 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use static fields",
+        "fr": "Utiliser des champs statiques"
+      },
+      {
+        "key": "B",
+        "en": "Register both: the last one is always injected and there is no other way",
+        "fr": "Enregistrer les deux : la dernière est toujours injectée et il n'y a pas d'autre moyen"
+      },
+      {
+        "key": "C",
+        "en": "It is impossible without a third-party container",
+        "fr": "C'est impossible sans conteneur tiers"
+      },
+      {
+        "key": "D",
+        "en": "Keyed services: AddKeyedScoped<INotifier, SmsNotifier>(\"sms\") and [FromKeyedServices(\"sms\")]",
+        "fr": "Les keyed services : AddKeyedScoped<INotifier, SmsNotifier>(\"sms\") et [FromKeyedServices(\"sms\")]"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Without keys, injecting IEnumerable<INotifier> gives all registrations; a single INotifier gives the last one registered.",
+      "fr": "Sans clé, injecter IEnumerable<INotifier> donne toutes les implémentations ; un INotifier seul donne la dernière enregistrée."
+    },
+    "status": "published"
+  }
+]

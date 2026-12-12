@@ -1,0 +1,13 @@
+.level-badge {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--encre);
+    border-radius: 20px;
+    padding: 2px 12px;
+    background: var(--encre);
+    color: var(--blanc);
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,40 @@
+@page "/question-du-jour"
+@page "/en/question-du-jour"
+@* Static server rendering: the page shows the same widget other sites embed (ADR 0008), served from here.
+   Links to this page skip enhanced navigation (data-enhance-nav="false"): a script added by enhanced navigation
+   would not run. *@
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.QuestionOfTheDay.In(language)</PageTitle>
+
+<section class="bandeau">
+    <div class="wrap intro">
+        <h1 class="stair">@UiText.QuestionOfTheDay.In(language)</h1>
+        <p>@UiText.QuestionOfTheDayIntro.In(language)</p>
+    </div>
+</section>
+
+<section class="wrap section layout">
+    <div class="widget">
+        <dotdojo-question-du-jour lang="@language"></dotdojo-question-du-jour>
+    </div>
+    <div class="embed">
+        <h2>@UiText.EmbedTitle.In(language)</h2>
+        <p>@UiText.EmbedText.In(language)</p>
+        <pre><code>@Snippet</code></pre>
+    </div>
+</section>
+
+<script src="_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+
+@code {
+    private string language = Languages.French;
+
+    private string Snippet =>
+        $"""
+         <script src="{Navigation.BaseUri}_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+         <dotdojo-question-du-jour lang="{language}"></dotdojo-question-du-jour>
+         """;
+
+    protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+}

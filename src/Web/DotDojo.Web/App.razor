@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="@SiteLanguage.Of(Navigation)">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <link rel="icon" type="image/svg+xml" href="_content/DotDojo.Web/dotdojo-ceinture-noire.svg" />
+    <link rel="preload" href="_content/DotDojo.Web/fonts/inter-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="_content/DotDojo.Web/app.css" />
+    <link rel="stylesheet" href="_content/DotDojo.Web/DotDojo.Web.bundle.scp.css" />
+    <HeadOutlet />
+</head>
+<body>
+    <Routes />
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = null!;
+}

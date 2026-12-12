@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    The DotDojo user interface (Blazor components). It knows no module: it talks to the application
+    through IDojoApi, which the API host implements. An architecture test checks it.
+  -->
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Texts, catalogue, language and browser storage serve the components only: internal, seen by their tests. -->
+    <InternalsVisibleTo Include="DotDojo.Web.Tests" />
+  </ItemGroup>
+
+</Project>

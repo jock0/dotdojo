@@ -1,0 +1,16 @@
+.intro {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.intro h1 {
+    font-size: 44px;
+}
+
+.text {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 18px;
+}

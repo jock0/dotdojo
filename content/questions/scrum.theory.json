@@ -1,0 +1,1120 @@
+[
+  {
+    "id": "scrum.theory-0001",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Scrum is founded on which two ideas?",
+      "fr": "Sur quelles deux idées Scrum est-il fondé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Iterations and velocity",
+        "fr": "Les itérations et la vélocité"
+      },
+      {
+        "key": "B",
+        "en": "Predictive planning and control",
+        "fr": "La planification prédictive et le contrôle"
+      },
+      {
+        "key": "C",
+        "en": "Agile values and DevOps",
+        "fr": "Les valeurs agiles et DevOps"
+      },
+      {
+        "key": "D",
+        "en": "Empiricism and lean thinking",
+        "fr": "L'empirisme et la pensée Lean"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum is founded on empiricism (knowledge comes from experience, decisions from what is observed) and lean thinking (reduce waste, focus on essentials). Predictive planning and control is the opposite of empiricism. Iterations and velocity are practices, not foundations, and velocity is not even part of Scrum. Agile values and DevOps are neighbouring ideas the Scrum Guide does not name as its basis.",
+      "fr": "Scrum repose sur l'empirisme (la connaissance vient de l'expérience, les décisions de l'observation) et sur la pensée Lean (réduire le gaspillage, se concentrer sur l'essentiel). La planification prédictive et le contrôle sont l'opposé de l'empirisme. Les itérations et la vélocité sont des pratiques, pas des fondements, et la vélocité ne fait même pas partie de Scrum. Les valeurs agiles et DevOps sont des idées voisines que le Guide Scrum ne présente pas comme sa base."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0002",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are the empirical pillars of Scrum?",
+      "fr": "Quels sont les trois piliers empiriques de Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Transparency",
+        "fr": "Transparence"
+      },
+      {
+        "key": "B",
+        "en": "Commitment",
+        "fr": "Engagement"
+      },
+      {
+        "key": "C",
+        "en": "Inspection",
+        "fr": "Inspection"
+      },
+      {
+        "key": "D",
+        "en": "Respect",
+        "fr": "Respect"
+      },
+      {
+        "key": "E",
+        "en": "Planning",
+        "fr": "Planification"
+      },
+      {
+        "key": "F",
+        "en": "Adaptation",
+        "fr": "Adaptation"
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "F"
+    ],
+    "explanation": {
+      "en": "The pillars are transparency, inspection and adaptation. Commitment and respect are Scrum Values, not pillars.",
+      "fr": "Les piliers sont la transparence, l'inspection et l'adaptation. L'engagement et le respect sont des valeurs Scrum, pas des piliers."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0003",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Scrum is a methodology that gives teams detailed instructions on how to build products.",
+      "fr": "Scrum est une méthodologie qui fournit aux équipes des instructions détaillées pour construire des produits."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Scrum is a lightweight framework, purposefully incomplete. Its rules guide relationships and interactions rather than give detailed instructions.",
+      "fr": "Scrum est un cadre de travail léger, volontairement incomplet. Ses règles guident les relations et les interactions au lieu de donner des instructions détaillées."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0004",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does empiricism assert?",
+      "fr": "Qu'affirme l'empirisme ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Decisions are made by the most experienced person",
+        "fr": "Les décisions sont prises par la personne la plus expérimentée"
+      },
+      {
+        "key": "B",
+        "en": "Decisions are based on the forecast in the project plan",
+        "fr": "Les décisions s'appuient sur les prévisions du plan de projet"
+      },
+      {
+        "key": "C",
+        "en": "Knowledge comes from experience and decisions are based on what is observed",
+        "fr": "La connaissance provient de l'expérience et les décisions s'appuient sur ce qui est observé"
+      },
+      {
+        "key": "D",
+        "en": "Knowledge comes from detailed upfront analysis",
+        "fr": "La connaissance provient d'une analyse détaillée en amont"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Empiricism asserts that knowledge comes from experience and that decisions are based on what is observed. Detailed upfront analysis and the forecast of a project plan are the predictive approach empiricism replaces. Leaving decisions to the most experienced person is about hierarchy, not about evidence.",
+      "fr": "L'empirisme affirme que la connaissance vient de l'expérience et que les décisions s'appuient sur ce qui est observé. L'analyse détaillée en amont et les prévisions d'un plan de projet relèvent de l'approche prédictive que l'empirisme remplace. Confier les décisions à la personne la plus expérimentée relève de la hiérarchie, pas des faits observés."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0005",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "According to the Scrum Guide, inspection without transparency is:",
+      "fr": "Selon le Guide Scrum, une inspection sans transparence est :"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Pointless",
+        "fr": "Infructueuse"
+      },
+      {
+        "key": "B",
+        "en": "Misleading and wasteful",
+        "fr": "Trompeuse et source de gaspillage"
+      },
+      {
+        "key": "C",
+        "en": "The Scrum Master's responsibility",
+        "fr": "De la responsabilité du Scrum Master"
+      },
+      {
+        "key": "D",
+        "en": "Acceptable for short Sprints",
+        "fr": "Acceptable pour des Sprints courts"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Transparency enables inspection; without it, inspection is misleading and wasteful. 'Pointless' is what the Guide says of inspection without adaptation.",
+      "fr": "La transparence permet l'inspection ; sans elle, l'inspection est trompeuse et source de gaspillage. « Infructueuse » qualifie l'inspection sans adaptation."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0006",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "According to the Scrum Guide, inspection without adaptation is considered:",
+      "fr": "Selon le Guide Scrum, une inspection sans adaptation est considérée comme :"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Misleading and wasteful",
+        "fr": "Trompeuse et source de gaspillage"
+      },
+      {
+        "key": "B",
+        "en": "A valid form of reporting",
+        "fr": "Une forme valable de reporting"
+      },
+      {
+        "key": "C",
+        "en": "Pointless",
+        "fr": "Infructueuse"
+      },
+      {
+        "key": "D",
+        "en": "Sufficient when the Sprint Goal is met",
+        "fr": "Suffisante si l'Objectif de Sprint est atteint"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Inspection enables adaptation: inspection without adaptation is considered pointless, since nothing changes as a result. 'Misleading and wasteful' is what the Scrum Guide says of inspection without transparency. Inspection is not reporting, and meeting the Sprint Goal does not make adaptation unnecessary.",
+      "fr": "L'inspection permet l'adaptation : une inspection sans adaptation est considérée comme infructueuse, puisque rien ne change à la suite. « Trompeuse et source de gaspillage » est ce que le Guide Scrum dit de l'inspection sans transparence. L'inspection n'est pas du reporting, et atteindre l'Objectif de Sprint ne rend pas l'adaptation inutile."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0007",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How many formal events for inspection and adaptation are contained within the Sprint?",
+      "fr": "Combien d'événements formels d'inspection et d'adaptation le Sprint contient-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Five",
+        "fr": "Cinq"
+      },
+      {
+        "key": "B",
+        "en": "Four",
+        "fr": "Quatre"
+      },
+      {
+        "key": "C",
+        "en": "Six",
+        "fr": "Six"
+      },
+      {
+        "key": "D",
+        "en": "Three",
+        "fr": "Trois"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Scrum has five events: the Sprint is the container for the four others (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective).",
+      "fr": "Scrum compte cinq événements : le Sprint contient les quatre autres (Sprint Planning, Daily Scrum, Sprint Review, Sprint Retrospective)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0008",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A team that uses Sprints and Daily Scrums but has no Product Owner is still doing Scrum.",
+      "fr": "Une équipe qui utilise des Sprints et des Daily Scrums mais n'a pas de Product Owner fait toujours du Scrum."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "End Note: implementing only parts of Scrum is possible, but the result is not Scrum. Scrum exists only in its entirety.",
+      "fr": "Note de fin : mettre en œuvre certaines parties de Scrum est possible, mais le résultat n'est pas du Scrum. Scrum n'existe que dans sa totalité."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0009",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How does Scrum relate to an organization's existing practices?",
+      "fr": "Comment Scrum se situe-t-il par rapport aux pratiques existantes d'une organisation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It requires them to be approved by the Scrum Master",
+        "fr": "Il exige qu'elles soient approuvées par le Scrum Master"
+      },
+      {
+        "key": "B",
+        "en": "It forbids any practice not named in the Scrum Guide",
+        "fr": "Il interdit toute pratique non citée dans le Guide Scrum"
+      },
+      {
+        "key": "C",
+        "en": "It wraps around them or renders them unnecessary",
+        "fr": "Il les englobe ou les rend inutiles"
+      },
+      {
+        "key": "D",
+        "en": "It replaces all of them",
+        "fr": "Il les remplace toutes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Scrum Definition: various processes, techniques and methods can be employed within the framework; Scrum wraps around existing practices or renders them unnecessary.",
+      "fr": "Définition de Scrum : divers processus, techniques et méthodes peuvent être employés dans le cadre ; Scrum englobe les pratiques existantes ou les rend inutiles."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0010",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Adaptation becomes more difficult when the people involved are:",
+      "fr": "L'adaptation devient plus difficile lorsque les personnes impliquées sont :"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Located in different time zones",
+        "fr": "Réparties sur plusieurs fuseaux horaires"
+      },
+      {
+        "key": "B",
+        "en": "Working in Sprints shorter than two weeks",
+        "fr": "En Sprints de moins de deux semaines"
+      },
+      {
+        "key": "C",
+        "en": "Not empowered or self-managing",
+        "fr": "Ni habilitées ni autogérées"
+      },
+      {
+        "key": "D",
+        "en": "More than seven in the team",
+        "fr": "Plus de sept dans l'équipe"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Scrum Guide states that adaptation becomes more difficult when the people involved are not empowered or self-managing: they cannot change course without asking someone else. Distance between time zones, short Sprints and team size can make collaboration harder, but they are not what the Guide names as obstacles to adaptation; short Sprints actually create more opportunities to adapt.",
+      "fr": "Le Guide Scrum indique que l'adaptation devient plus difficile quand les personnes impliquées ne sont ni habilitées ni autogérées : elles ne peuvent pas changer de cap sans demander à quelqu'un d'autre. L'éloignement des fuseaux horaires, des Sprints courts ou la taille de l'équipe peuvent compliquer la collaboration, mais ce ne sont pas les obstacles à l'adaptation que nomme le Guide ; des Sprints courts multiplient même les occasions de s'adapter."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0011",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three of the following are Scrum Values?",
+      "fr": "Parmi les propositions suivantes, lesquelles sont trois valeurs Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Courage",
+        "fr": "Courage"
+      },
+      {
+        "key": "B",
+        "en": "Focus",
+        "fr": "Focus"
+      },
+      {
+        "key": "C",
+        "en": "Openness",
+        "fr": "Ouverture"
+      },
+      {
+        "key": "D",
+        "en": "Transparency",
+        "fr": "Transparence"
+      },
+      {
+        "key": "E",
+        "en": "Inspection",
+        "fr": "Inspection"
+      },
+      {
+        "key": "F",
+        "en": "Simplicity",
+        "fr": "Simplicité"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "The five Scrum Values are Commitment, Focus, Openness, Respect and Courage. Transparency and inspection are pillars.",
+      "fr": "Les cinq valeurs Scrum sont l'engagement, le focus, l'ouverture, le respect et le courage. La transparence et l'inspection sont des piliers."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0012",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Developers tell the stakeholders plainly that the work is harder than expected and explain the challenges. Which Scrum Value does this show most directly?",
+      "fr": "Les Developers disent clairement aux parties prenantes que le travail est plus difficile que prévu et exposent les difficultés. Quelle valeur Scrum cela illustre-t-il le plus directement ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Focus",
+        "fr": "Focus"
+      },
+      {
+        "key": "B",
+        "en": "Openness",
+        "fr": "Ouverture"
+      },
+      {
+        "key": "C",
+        "en": "Respect",
+        "fr": "Respect"
+      },
+      {
+        "key": "D",
+        "en": "Commitment",
+        "fr": "Engagement"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Being open about the work and its challenges is the Scrum Value of openness, shared by the Scrum Team and its stakeholders. Focus is about the work of the Sprint and the goals, respect about considering each other capable people, and commitment about achieving the team's goals. Telling the truth about difficulties may involve courage too, but openness is the value this situation shows most directly.",
+      "fr": "Être transparent sur le travail et ses difficultés relève de la valeur d'ouverture, partagée par la Scrum Team et ses parties prenantes. Le focus porte sur le travail du Sprint et les objectifs, le respect sur la considération mutuelle de personnes compétentes, et l'engagement sur l'atteinte des objectifs de l'équipe. Dire la vérité sur les difficultés demande aussi du courage, mais c'est l'ouverture que cette situation illustre le plus directement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0013",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When the Scrum Values are embodied by the Scrum Team and the people they work with, the pillars come to life, building:",
+      "fr": "Lorsque les valeurs Scrum sont incarnées par la Scrum Team et les personnes avec lesquelles elle travaille, les piliers émergent en consolidant :"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Authority",
+        "fr": "L'autorité"
+      },
+      {
+        "key": "B",
+        "en": "Trust",
+        "fr": "La confiance"
+      },
+      {
+        "key": "C",
+        "en": "Predictability",
+        "fr": "La prédictibilité"
+      },
+      {
+        "key": "D",
+        "en": "Velocity",
+        "fr": "La vélocité"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "When the Scrum Values are embodied, the empirical pillars of transparency, inspection and adaptation come to life, building trust. Authority comes from accountability, not from the values. Predictability and velocity are not what the Scrum Guide says the values build; velocity is not even part of Scrum.",
+      "fr": "Quand les valeurs Scrum sont incarnées, les piliers empiriques de transparence, d'inspection et d'adaptation prennent vie et construisent la confiance. L'autorité découle des responsabilités, pas des valeurs. La prédictibilité et la vélocité ne sont pas ce que, selon le Guide Scrum, les valeurs construisent ; la vélocité ne fait même pas partie de Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0014",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "According to the Scrum Guide, Product Backlog refinement usually consumes no more than 10% of the capacity of the Developers.",
+      "fr": "Selon le Guide Scrum, l'affinement du Product Backlog ne consomme habituellement pas plus de 10 % de la capacité des Developers."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The 10% figure was in the 2017 Guide. The 2020 Guide only says refinement is an ongoing activity to add detail, order and size, done as needed.",
+      "fr": "Le chiffre de 10 % figurait dans le Guide 2017. Le Guide 2020 dit seulement que l'affinement est une activité continue d'ajout de détails, d'ordre et de taille, menée selon les besoins."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0015",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What does the Product Owner ensure regarding Sprint Planning?",
+      "fr": "Que garantit le Product Owner concernant le Sprint Planning ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "That the Sprint Goal is defined before the event starts",
+        "fr": "Que l'Objectif de Sprint est défini avant le début de l'événement"
+      },
+      {
+        "key": "B",
+        "en": "That attendees are prepared to discuss the most important Product Backlog items and how they map to the Product Goal",
+        "fr": "Que les participants sont prêts à discuter des éléments les plus importants du Product Backlog et de leur lien avec l'Objectif de Produit"
+      },
+      {
+        "key": "C",
+        "en": "That the Developers' projected capacity and past performance are presented as inputs",
+        "fr": "Que la capacité prévue et la performance passée des Developers sont présentées en entrée"
+      },
+      {
+        "key": "D",
+        "en": "That the stakeholders attend to validate the forecast",
+        "fr": "Que les parties prenantes assistent pour valider la prévision"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The 2017 Guide listed four inputs (Product Backlog, latest Increment, projected capacity, past performance). The 2020 Guide dropped that list and added the Product Goal.",
+      "fr": "Le Guide 2017 listait quatre entrées (Product Backlog, dernier Increment, capacité prévue, performance passée). Le Guide 2020 a supprimé cette liste et ajouté l'Objectif de Produit."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0016",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two words does the 2020 Scrum Guide use to describe how Scrum Teams are structured?",
+      "fr": "Quels sont les deux termes employés par le Guide Scrum 2020 pour décrire la structure des Scrum Teams ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Hierarchical",
+        "fr": "Hiérarchique"
+      },
+      {
+        "key": "B",
+        "en": "Flexible, creative and productive",
+        "fr": "Flexible, créative et productive"
+      },
+      {
+        "key": "C",
+        "en": "Self-managing",
+        "fr": "Autogérée"
+      },
+      {
+        "key": "D",
+        "en": "Cross-functional",
+        "fr": "Pluridisciplinaire"
+      },
+      {
+        "key": "E",
+        "en": "Self-organizing",
+        "fr": "Auto-organisée"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "'Self-organizing' and 'the team model is designed to optimize flexibility, creativity and productivity' are 2017 wordings. In 2020, Scrum Teams are cross-functional and self-managing.",
+      "fr": "« Auto-organisée » et « le modèle d'équipe vise à optimiser la flexibilité, la créativité et la productivité » sont des formulations de 2017. En 2020, les Scrum Teams sont pluridisciplinaires et autogérées."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0017",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When a Sprint is cancelled, the Scrum Guide requires that all incomplete Product Backlog items be re-estimated and put back on the Product Backlog.",
+      "fr": "Lorsqu'un Sprint est annulé, le Guide Scrum exige que tous les éléments non terminés soient réestimés et remis dans le Product Backlog."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "That procedure was in the 2017 Guide. The 2020 Guide only states that a Sprint could be cancelled if the Sprint Goal becomes obsolete and that only the Product Owner has that authority.",
+      "fr": "Cette procédure figurait dans le Guide 2017. Le Guide 2020 indique seulement qu'un Sprint peut être annulé si l'Objectif de Sprint devient obsolète et que seul le Product Owner en a le pouvoir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0018",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Where is progress toward the Product Goal discussed with the stakeholders?",
+      "fr": "Où la progression vers l'Objectif de Produit est-elle discutée avec les parties prenantes ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "At the Sprint Review",
+        "fr": "À la Sprint Review"
+      },
+      {
+        "key": "B",
+        "en": "At the Daily Scrum",
+        "fr": "Au Daily Scrum"
+      },
+      {
+        "key": "C",
+        "en": "In a monthly report prepared by the Product Owner",
+        "fr": "Dans un rapport mensuel préparé par le Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "At the Sprint Retrospective",
+        "fr": "À la Sprint Retrospective"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The 2017 section 'Monitoring Progress Toward Goals', where the Product Owner tracked remaining work at every Sprint Review, was removed. In 2020, progress toward the Product Goal is discussed at the Sprint Review.",
+      "fr": "La section 2017 « Suivi de la progression vers les objectifs », où le Product Owner suivait le travail restant à chaque Sprint Review, a été supprimée. En 2020, la progression vers l'Objectif de Produit est discutée à la Sprint Review."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0019",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How often do the Developers adapt their plan toward the Sprint Goal?",
+      "fr": "À quelle fréquence les Developers adaptent-ils leur plan vers l'Objectif de Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Whenever the Scrum Master asks for an update of the remaining work",
+        "fr": "Chaque fois que le Scrum Master demande une mise à jour du travail restant"
+      },
+      {
+        "key": "B",
+        "en": "At Sprint Planning only",
+        "fr": "Uniquement au Sprint Planning"
+      },
+      {
+        "key": "C",
+        "en": "Each day",
+        "fr": "Chaque jour"
+      },
+      {
+        "key": "D",
+        "en": "At the Sprint Review",
+        "fr": "À la Sprint Review"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Developers accountability (2020): adapting their plan each day toward the Sprint Goal. The 2017 text about tracking total remaining work at least every Daily Scrum is gone.",
+      "fr": "Responsabilité des Developers (2020) : adapter leur plan chaque jour vers l'Objectif de Sprint. Le texte de 2017 sur le suivi du travail restant à chaque Daily Scrum a disparu."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0020",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An organization has 10 developers and one Product Owner for one product. Which option is consistent with the 2020 Scrum Guide?",
+      "fr": "Une organisation a 10 développeurs et un Product Owner pour un produit. Quelle option est conforme au Guide Scrum 2020 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Two Scrum Teams, each with its own Product Owner",
+        "fr": "Deux Scrum Teams, chacune avec son propre Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "Two cross-functional Scrum Teams sharing the same Product Owner, Product Goal and Product Backlog",
+        "fr": "Deux Scrum Teams pluridisciplinaires partageant le même Product Owner, le même Objectif de Produit et le même Product Backlog"
+      },
+      {
+        "key": "C",
+        "en": "A development team of 6 and a test team of 4",
+        "fr": "Une équipe de développement de 6 et une équipe de test de 4"
+      },
+      {
+        "key": "D",
+        "en": "Any split is wrong because a Development Team must have between 3 and 9 members",
+        "fr": "Toute répartition est fausse car une Development Team doit compter entre 3 et 9 membres"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The 3-to-9 rule is 2017. In 2020 a Scrum Team is typically 10 or fewer people; if it gets too large it reorganizes into several cohesive teams sharing one Product Owner, one Product Goal and one Product Backlog.",
+      "fr": "La règle 3 à 9 date de 2017. En 2020, une Scrum Team compte habituellement dix personnes ou moins ; devenue trop grande, elle se réorganise en plusieurs équipes cohérentes partageant un Product Owner, un Objectif de Produit et un Product Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0021",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Sprint Backlog consists of the Product Backlog items selected for the Sprint plus a plan for delivering them, and nothing else.",
+      "fr": "Le Sprint Backlog est constitué des éléments du Product Backlog sélectionnés pour le Sprint plus un plan pour les livrer, et rien d'autre."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "That is the 2017 definition. In 2020 the Sprint Backlog has three parts: the Sprint Goal (why), the selected items (what) and the actionable plan (how).",
+      "fr": "C'est la définition de 2017. En 2020, le Sprint Backlog a trois composantes : l'Objectif de Sprint (pourquoi), les éléments sélectionnés (quoi) et le plan d'action (comment)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0022",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which of the following is an accountability of the Product Owner according to the Scrum Guide?",
+      "fr": "Laquelle des propositions suivantes est une responsabilité du Product Owner selon le Guide Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Being the product marketplace expert",
+        "fr": "Être l'expert du marché du produit"
+      },
+      {
+        "key": "B",
+        "en": "Facilitating Scrum events as requested or needed",
+        "fr": "Faciliter les événements Scrum selon les demandes ou les besoins"
+      },
+      {
+        "key": "C",
+        "en": "Developing and explicitly communicating the Product Goal",
+        "fr": "Formuler et communiquer explicitement l'Objectif de Produit"
+      },
+      {
+        "key": "D",
+        "en": "Accepting the Increment on behalf of the stakeholders",
+        "fr": "Accepter l'Increment au nom des parties prenantes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "'Product marketplace expert' and 'lead facilitator of stakeholder involvement' come from training material, not from the Guide. Facilitating events is a Scrum Master service.",
+      "fr": "« Expert du marché du produit » et « facilitateur principal de l'implication des parties prenantes » viennent de supports de formation, pas du Guide. Faciliter les événements est un service du Scrum Master."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0023",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "By the end of Sprint Planning, the Developers must be able to explain to the Product Owner and the Scrum Master how they intend to work as a self-organizing team.",
+      "fr": "À la fin du Sprint Planning, les Developers doivent pouvoir expliquer au Product Owner et au Scrum Master comment ils comptent travailler en équipe auto-organisée."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "2017 wording. The 2020 Guide says the Developers plan the work needed to create an Increment that meets the Definition of Done, at their sole discretion, and uses the term self-managing.",
+      "fr": "Formulation de 2017. Le Guide 2020 dit que les Developers planifient le travail nécessaire pour créer un Increment conforme à la Definition of Done, à leur seule discrétion, et emploie le terme autogéré."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0024",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which term does the 2020 Scrum Guide use instead of 'roles'?",
+      "fr": "Quel terme le Guide Scrum 2020 emploie-t-il à la place de « rôles » ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Positions",
+        "fr": "Postes"
+      },
+      {
+        "key": "B",
+        "en": "Functions",
+        "fr": "Fonctions"
+      },
+      {
+        "key": "C",
+        "en": "Titles",
+        "fr": "Titres"
+      },
+      {
+        "key": "D",
+        "en": "Accountabilities",
+        "fr": "Responsabilités (accountabilities)"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The 2020 Guide speaks of three accountabilities within the Scrum Team: Developers, Product Owner, Scrum Master. 'Roles' and 'Development Team' are 2017 vocabulary.",
+      "fr": "Le Guide 2020 parle de trois responsabilités au sein de la Scrum Team : Developers, Product Owner, Scrum Master. « Rôles » et « Development Team » relèvent du vocabulaire de 2017."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0025",
+    "version": 2,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which is the 2020 Scrum Guide definition of Scrum?",
+      "fr": "Quelle est la définition de Scrum dans le Guide Scrum 2020 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A lightweight framework that helps people, teams and organizations generate value through adaptive solutions for complex problems",
+        "fr": "Un cadre de travail léger qui aide les personnes, les équipes et les organisations à générer de la valeur grâce à des solutions adaptatives pour des problèmes complexes"
+      },
+      {
+        "key": "B",
+        "en": "A framework within which people can address complex adaptive problems while productively and creatively delivering products of the highest possible value",
+        "fr": "Un cadre de travail au sein duquel les gens peuvent traiter des problèmes complexes et adaptatifs tout en livrant de manière productive et créative des produits de la plus grande valeur possible"
+      },
+      {
+        "key": "C",
+        "en": "A set of best practices for managing projects",
+        "fr": "Un ensemble de bonnes pratiques de gestion de projet"
+      },
+      {
+        "key": "D",
+        "en": "A software development methodology intended to improve quality",
+        "fr": "Une méthodologie de développement logiciel destinée à améliorer la qualité"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The 2020 Scrum Guide defines Scrum as a lightweight framework that helps people, teams and organizations generate value through adaptive solutions for complex problems. 'A framework within which people can address complex adaptive problems…' is the 2017 definition, still found in many quizzes. Both versions reject the words 'methodology' and 'best practices': Scrum is purposefully incomplete.",
+      "fr": "Le Guide Scrum 2020 définit Scrum comme un cadre léger qui aide les personnes, les équipes et les organisations à générer de la valeur grâce à des solutions adaptatives à des problèmes complexes. « Un cadre dans lequel les personnes peuvent aborder des problèmes adaptatifs complexes… » est la définition de 2017, encore présente dans beaucoup de quiz. Les deux versions rejettent les mots « méthodologie » et « bonnes pratiques » : Scrum est volontairement incomplet."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0026",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about the Increment comes from the 2020 Scrum Guide?",
+      "fr": "Quelle affirmation sur l'Increment provient du Guide Scrum 2020 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Increment must be potentially releasable but does not need to be usable",
+        "fr": "L'Increment doit être potentiellement livrable mais pas nécessairement utilisable"
+      },
+      {
+        "key": "B",
+        "en": "An Increment exists only at the end of the Sprint",
+        "fr": "Un Increment n'existe qu'à la fin du Sprint"
+      },
+      {
+        "key": "C",
+        "en": "The Increment is the set of Sprint Backlog items that were started",
+        "fr": "L'Increment est l'ensemble des éléments du Sprint Backlog qui ont été commencés"
+      },
+      {
+        "key": "D",
+        "en": "Each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together",
+        "fr": "Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, garantissant que tous les Increments fonctionnent ensemble"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "'Potentially releasable' is 2017 vocabulary; 2020 says the Increment must be usable, and an Increment is born the moment an item meets the Definition of Done.",
+      "fr": "« Potentiellement livrable » est le vocabulaire de 2017 ; en 2020, l'Increment doit être utilisable, et un Increment naît dès qu'un élément satisfait à la Definition of Done."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0027",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How does the 2020 Scrum Guide describe the Scrum Master's leadership?",
+      "fr": "Comment le Guide Scrum 2020 décrit-il le leadership du Scrum Master ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A facilitator with no accountability for outcomes",
+        "fr": "Un facilitateur sans responsabilité sur les résultats"
+      },
+      {
+        "key": "B",
+        "en": "The team's manager and single point of contact for stakeholders",
+        "fr": "Le manager de l'équipe et point de contact unique des parties prenantes"
+      },
+      {
+        "key": "C",
+        "en": "A servant-leader for the Scrum Team",
+        "fr": "Un leader-serviteur pour la Scrum Team"
+      },
+      {
+        "key": "D",
+        "en": "A true leader who serves the Scrum Team and the larger organization",
+        "fr": "Un véritable leader au service de la Scrum Team et de l'ensemble de l'organisation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "'Servant-leader' is the 2017 phrase. In 2020 the Scrum Master is also accountable for the Scrum Team's effectiveness.",
+      "fr": "« Leader-serviteur » est la formulation de 2017. En 2020, le Scrum Master est aussi redevable de l'efficacité de la Scrum Team."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.theory-0028",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which commitment did the 2020 Scrum Guide introduce for the Product Backlog?",
+      "fr": "Quel engagement le Guide Scrum 2020 a-t-il introduit pour le Product Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Goal",
+        "fr": "L'Objectif de Produit"
+      },
+      {
+        "key": "B",
+        "en": "The Definition of Done",
+        "fr": "La Definition of Done"
+      },
+      {
+        "key": "C",
+        "en": "The release plan",
+        "fr": "Le plan de release"
+      },
+      {
+        "key": "D",
+        "en": "The Sprint Goal",
+        "fr": "L'Objectif de Sprint"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "2020 attached a commitment to each artifact: Product Goal for the Product Backlog (new), Sprint Goal for the Sprint Backlog, Definition of Done for the Increment.",
+      "fr": "Le Guide 2020 a rattaché un engagement à chaque artefact : l'Objectif de Produit pour le Product Backlog (nouveau), l'Objectif de Sprint pour le Sprint Backlog, la Definition of Done pour l'Increment."
+    },
+    "status": "published"
+  }
+]

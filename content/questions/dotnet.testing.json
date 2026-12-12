@@ -1,0 +1,289 @@
+[
+  {
+    "id": "dotnet.testing-0001",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In xUnit, what is the difference between [Fact] and [Theory]?",
+      "fr": "Dans xUnit, quelle est la différence entre [Fact] et [Theory] ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "[Theory] is ignored by default",
+        "fr": "[Theory] est ignoré par défaut"
+      },
+      {
+        "key": "B",
+        "en": "[Fact] runs only in Release",
+        "fr": "[Fact] ne s'exécute qu'en Release"
+      },
+      {
+        "key": "C",
+        "en": "[Theory] is a parameterized test fed by [InlineData] or [MemberData]",
+        "fr": "[Theory] est un test paramétré alimenté par [InlineData] ou [MemberData]"
+      },
+      {
+        "key": "D",
+        "en": "There is none",
+        "fr": "Il n'y en a aucune"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "[Fact] is a test without parameters for one scenario; [Theory] is a parameterized test, run once per data set supplied by [InlineData], [MemberData] or [ClassData]. A theory is not ignored by default, a fact runs in any configuration, and the difference is real: one test versus one test per data set.",
+      "fr": "[Fact] est un test sans paramètres pour un scénario unique ; [Theory] est un test paramétré, exécuté une fois par jeu de données fourni par [InlineData], [MemberData] ou [ClassData]. Une théorie n'est pas ignorée par défaut, un fait s'exécute dans toute configuration, et la différence est réelle : un test contre un test par jeu de données."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0002",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How does xUnit share an expensive setup (for example a database) between tests of one class?",
+      "fr": "Comment xUnit partage-t-il une préparation coûteuse (par exemple une base) entre les tests d'une classe ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "With [SetUp] and [TearDown]",
+        "fr": "Avec [SetUp] et [TearDown]"
+      },
+      {
+        "key": "B",
+        "en": "With IClassFixture<T>, since xUnit creates a new class instance for each test",
+        "fr": "Avec IClassFixture<T>, car xUnit crée une nouvelle instance de la classe pour chaque test"
+      },
+      {
+        "key": "C",
+        "en": "With static fields only",
+        "fr": "Uniquement avec des champs statiques"
+      },
+      {
+        "key": "D",
+        "en": "It cannot",
+        "fr": "C'est impossible"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "xUnit creates a new instance of the test class for every test, so an expensive setup shared by the tests of one class goes in a fixture injected through IClassFixture<T>; ICollectionFixture shares it across classes. Per-test setup goes in the constructor and cleanup in Dispose. [SetUp] and [TearDown] belong to NUnit. Static fields work but bypass the fixture's lifetime and disposal, and sharing is entirely possible.",
+      "fr": "xUnit crée une nouvelle instance de la classe de test pour chaque test : une préparation coûteuse partagée par les tests d'une classe va donc dans une fixture injectée via IClassFixture<T> ; ICollectionFixture la partage entre plusieurs classes. La préparation par test se fait dans le constructeur et le nettoyage dans Dispose. [SetUp] et [TearDown] appartiennent à NUnit. Des champs statiques marchent mais contournent la durée de vie et la libération de la fixture, et le partage est tout à fait possible."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0003",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does mock.Verify(m => m.Send(It.IsAny<Mail>()), Times.Once) check with Moq?",
+      "fr": "Que vérifie mock.Verify(m => m.Send(It.IsAny<Mail>()), Times.Once) avec Moq ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "That Mail is not null",
+        "fr": "Que Mail n'est pas null"
+      },
+      {
+        "key": "B",
+        "en": "That Send throws",
+        "fr": "Que Send lève une exception"
+      },
+      {
+        "key": "C",
+        "en": "That Send returns a Mail",
+        "fr": "Que Send renvoie un Mail"
+      },
+      {
+        "key": "D",
+        "en": "That Send was called exactly once with any Mail",
+        "fr": "Que Send a été appelé exactement une fois avec n'importe quel Mail"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Verify checks an interaction: here, that Send was called exactly once, with any Mail as argument (It.IsAny<Mail>()). Setup configures behaviour, such as a return value or an exception; Verify asserts what happened. This line checks neither the return value of Send, nor an exception, nor whether the Mail is null.",
+      "fr": "Verify vérifie une interaction : ici, que Send a été appelé exactement une fois, avec n'importe quel Mail en argument (It.IsAny<Mail>()). Setup configure un comportement, comme une valeur de retour ou une exception ; Verify contrôle ce qui s'est passé. Cette ligne ne vérifie ni la valeur renvoyée par Send, ni une exception, ni si le Mail est null."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0004",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is WebApplicationFactory<TProgram> used for?",
+      "fr": "À quoi sert WebApplicationFactory<TProgram> ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Running the real app in memory for integration tests, with the option to replace services",
+        "fr": "Exécuter l'application réelle en mémoire pour des tests d'intégration, avec la possibilité de remplacer des services"
+      },
+      {
+        "key": "B",
+        "en": "Mocking HttpClient",
+        "fr": "Simuler HttpClient"
+      },
+      {
+        "key": "C",
+        "en": "Deploying to Azure",
+        "fr": "Déployer sur Azure"
+      },
+      {
+        "key": "D",
+        "en": "Generating controllers",
+        "fr": "Générer des contrôleurs"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "WebApplicationFactory<TProgram> starts the real application in memory on a TestServer: CreateClient() returns an HttpClient wired to it, and ConfigureWebHost replaces services for the tests, a database for example. It does not mock HttpClient, it gives a real one aimed at the in-memory app. It deploys nothing and generates no controllers.",
+      "fr": "WebApplicationFactory<TProgram> démarre la vraie application en mémoire sur un TestServer : CreateClient() renvoie un HttpClient branché dessus, et ConfigureWebHost remplace des services pour les tests, une base de données par exemple. Il ne simule pas HttpClient, il en fournit un vrai, dirigé vers l'application en mémoire. Il ne déploie rien et ne génère aucun contrôleur."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0005",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the TDD cycle?",
+      "fr": "Quel est le cycle du TDD ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Red, green, refactor",
+        "fr": "Rouge, vert, refactoring"
+      },
+      {
+        "key": "B",
+        "en": "Design, code, test",
+        "fr": "Conception, code, test"
+      },
+      {
+        "key": "C",
+        "en": "Test, deploy, fix",
+        "fr": "Test, déploiement, correction"
+      },
+      {
+        "key": "D",
+        "en": "Code, test, deploy",
+        "fr": "Code, test, déploiement"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Red, green, refactor: write a failing test (red), make it pass with the simplest code (green), then improve the design while the tests stay green. The test comes first, which is the whole point of TDD. Design, code then test, or code, test then deploy, put the test after the code, and 'test, deploy, fix' describes production firefighting, not TDD.",
+      "fr": "Rouge, vert, refactorisation : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, test » ou « code, test, déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0006",
+    "version": 2,
+    "theme": "dotnet.testing",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Why is the EF Core InMemory provider risky for testing data access?",
+      "fr": "Pourquoi le fournisseur InMemory d'EF Core est-il risqué pour tester l'accès aux données ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It cannot store strings",
+        "fr": "Il ne stocke pas les chaînes"
+      },
+      {
+        "key": "B",
+        "en": "It is too slow",
+        "fr": "Il est trop lent"
+      },
+      {
+        "key": "C",
+        "en": "It is not relational: no SQL, constraints or real transactions, so tests can pass while production fails",
+        "fr": "Il n'est pas relationnel : pas de SQL, de contraintes ni de vraies transactions, les tests peuvent passer alors que la production échoue"
+      },
+      {
+        "key": "D",
+        "en": "It requires Docker",
+        "fr": "Il exige Docker"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The InMemory provider is not relational: no SQL is generated, and there are no constraints, no real transactions, no case sensitivity rules. A test can pass while the same code fails on SQL Server. Prefer SQLite in memory, or a real SQL Server in a container with Testcontainers. It stores strings fine, it is fast, and it needs no Docker, which is precisely why it tempts.",
+      "fr": "Le fournisseur InMemory n'est pas relationnel : aucun SQL n'est généré, et il n'y a ni contraintes, ni vraies transactions, ni règles de casse. Un test peut passer alors que le même code échoue sur SQL Server. On préfère SQLite en mémoire, ou un vrai SQL Server en conteneur avec Testcontainers. Il stocke très bien les chaînes, il est rapide et ne demande pas Docker : c'est justement ce qui le rend tentant."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0007",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How do you stop a developer from making Ticketing reference Events.Domain in a modular monolith?",
+      "fr": "Comment empêcher un développeur de faire référencer Events.Domain par Ticketing dans un monolithe modulaire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Architecture tests (NetArchTest or ArchUnitNET) run in CI that fail when a module depends on another module's internals",
+        "fr": "Des tests d'architecture (NetArchTest ou ArchUnitNET) exécutés en CI, qui échouent quand un module dépend des internes d'un autre"
+      },
+      {
+        "key": "B",
+        "en": "A code review checklist only",
+        "fr": "Seulement une checklist de revue de code"
+      },
+      {
+        "key": "C",
+        "en": "Putting all modules in one project",
+        "fr": "Mettre tous les modules dans un seul projet"
+      },
+      {
+        "key": "D",
+        "en": "Making all classes sealed",
+        "fr": "Rendre toutes les classes sealed"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Boundaries that are not enforced erode. Architecture tests turn the rule (only *.IntegrationEvents / public API may be referenced) into a failing build. internal visibility helps too, but tests catch project-level dependencies.",
+      "fr": "Des frontières non contrôlées s'érodent. Les tests d'architecture transforment la règle (seuls *.IntegrationEvents / l'API publique peuvent être référencés) en build en échec. La visibilité internal aide aussi, mais les tests détectent les dépendances entre projets."
+    },
+    "status": "published"
+  }
+]

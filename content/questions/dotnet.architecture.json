@@ -1,0 +1,1116 @@
+[
+  {
+    "id": "dotnet.architecture-0001",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does the Dependency Inversion Principle (the D of SOLID) state?",
+      "fr": "Qu'énonce le principe d'inversion des dépendances (le D de SOLID) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A class has one reason to change",
+        "fr": "Une classe a une seule raison de changer"
+      },
+      {
+        "key": "B",
+        "en": "High-level modules depend on abstractions, not on low-level details",
+        "fr": "Les modules de haut niveau dépendent d'abstractions, pas des détails de bas niveau"
+      },
+      {
+        "key": "C",
+        "en": "Every class must have an interface",
+        "fr": "Chaque classe doit avoir une interface"
+      },
+      {
+        "key": "D",
+        "en": "Dependencies are created with 'new'",
+        "fr": "Les dépendances sont créées avec 'new'"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Dependency Inversion: high-level modules depend on abstractions, not on low-level details, and the details implement those abstractions. 'One reason to change' is the Single Responsibility Principle. The principle does not require an interface for every class, only at the boundaries that matter. Creating dependencies with 'new' is precisely what it avoids, by injecting them.",
+      "fr": "Inversion des dépendances : les modules de haut niveau dépendent d'abstractions, pas de détails de bas niveau, et ce sont les détails qui implémentent ces abstractions. « Une seule raison de changer » est le principe de responsabilité unique. Le principe n'exige pas une interface par classe, seulement aux frontières qui comptent. Créer ses dépendances avec « new » est justement ce qu'il évite, en les injectant."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0002",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In Clean Architecture, which way do source code dependencies point?",
+      "fr": "En Clean Architecture, dans quel sens pointent les dépendances du code ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It does not matter",
+        "fr": "Peu importe"
+      },
+      {
+        "key": "B",
+        "en": "Outward, from the domain to the database",
+        "fr": "Vers l'extérieur, du domaine vers la base"
+      },
+      {
+        "key": "C",
+        "en": "Inward, toward the domain; the domain references neither infrastructure nor the UI",
+        "fr": "Vers l'intérieur, vers le domaine ; le domaine ne référence ni l'infrastructure ni l'interface"
+      },
+      {
+        "key": "D",
+        "en": "Both ways",
+        "fr": "Dans les deux sens"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In Clean Architecture, source code dependencies point inward, toward the domain: the domain references neither the infrastructure nor the UI, and the infrastructure implements interfaces declared in the inner layers. Dependencies pointing outward would tie the domain to the database. Both ways would create cycles, and the direction is the very point of the architecture, so it does matter.",
+      "fr": "En Clean Architecture, les dépendances du code pointent vers l'intérieur, vers le domaine : le domaine ne référence ni l'infrastructure ni l'interface, et l'infrastructure implémente des interfaces déclarées dans les couches internes. Des dépendances vers l'extérieur lieraient le domaine à la base de données. Dans les deux sens, elles créeraient des cycles ; et le sens est le cœur même de cette architecture, il compte donc."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0003",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which pattern fits incremental modernization of a legacy system, replacing features one by one behind a single entry point?",
+      "fr": "Quel pattern convient à la modernisation progressive d'un système legacy, en remplaçant les fonctionnalités une à une derrière un point d'entrée unique ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Active Record",
+        "fr": "Active Record"
+      },
+      {
+        "key": "B",
+        "en": "Strangler fig",
+        "fr": "Strangler fig (figuier étrangleur)"
+      },
+      {
+        "key": "C",
+        "en": "Singleton",
+        "fr": "Singleton"
+      },
+      {
+        "key": "D",
+        "en": "Big-bang rewrite",
+        "fr": "Réécriture complète en une fois"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A façade or gateway routes each feature to the old or the new system until the old one can be retired.",
+      "fr": "Une façade ou une passerelle route chaque fonctionnalité vers l'ancien ou le nouveau système jusqu'au retrait de l'ancien."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0004",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "You want to add caching to an IProductRepository without changing its implementation. Which pattern?",
+      "fr": "On veut ajouter un cache à un IProductRepository sans modifier son implémentation. Quel pattern ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Decorator: a class implementing IProductRepository that wraps the real one",
+        "fr": "Décorateur : une classe qui implémente IProductRepository et enveloppe la vraie"
+      },
+      {
+        "key": "B",
+        "en": "Builder",
+        "fr": "Builder"
+      },
+      {
+        "key": "C",
+        "en": "Observer",
+        "fr": "Observateur"
+      },
+      {
+        "key": "D",
+        "en": "Factory",
+        "fr": "Fabrique"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A decorator implements IProductRepository and wraps the real repository: it serves from the cache and calls the inner one on a miss, without changing it. Decorators compose cross-cutting behaviour (cache, logging, retry) behind the same interface. A builder assembles a complex object step by step, an observer notifies subscribers of changes, and a factory chooses which object to create.",
+      "fr": "Un décorateur implémente IProductRepository et enveloppe le vrai repository : il sert depuis le cache et appelle le repository interne en cas d'absence, sans le modifier. Les décorateurs composent des comportements transverses (cache, logs, nouvelle tentative) derrière la même interface. Un builder assemble un objet complexe étape par étape, un observer notifie des abonnés, et une factory choisit quel objet créer."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0005",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does CQRS separate?",
+      "fr": "Que sépare CQRS ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Development from production",
+        "fr": "Le développement de la production"
+      },
+      {
+        "key": "B",
+        "en": "The model used to change data (commands) from the model used to read it (queries)",
+        "fr": "Le modèle qui modifie les données (commandes) de celui qui les lit (requêtes)"
+      },
+      {
+        "key": "C",
+        "en": "Classes from interfaces",
+        "fr": "Les classes des interfaces"
+      },
+      {
+        "key": "D",
+        "en": "The front-end from the back-end",
+        "fr": "Le front-end du back-end"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "CQRS separates the model used to change data (commands) from the model used to read it (queries), so each one can be shaped for its job. Separate stores and event sourcing are optional extensions, not part of CQRS itself. It is not about environments, about classes versus interfaces, or about splitting front-end and back-end.",
+      "fr": "CQRS sépare le modèle qui modifie les données (commandes) du modèle qui les lit (requêtes), pour que chacun soit taillé pour son usage. Des bases séparées et l'event sourcing sont des extensions possibles, pas CQRS lui-même. Il ne s'agit ni d'environnements, ni de classes contre interfaces, ni de la séparation entre front-end et back-end."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0006",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement describes the Liskov Substitution Principle?",
+      "fr": "Quelle affirmation décrit le principe de substitution de Liskov ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Interfaces should be small",
+        "fr": "Les interfaces doivent être petites"
+      },
+      {
+        "key": "B",
+        "en": "Use inheritance rather than composition",
+        "fr": "Préférer l'héritage à la composition"
+      },
+      {
+        "key": "C",
+        "en": "A subtype must be usable wherever its base type is expected without breaking behaviour",
+        "fr": "Un sous-type doit pouvoir remplacer son type de base sans casser le comportement"
+      },
+      {
+        "key": "D",
+        "en": "Classes should be open for extension, closed for modification",
+        "fr": "Les classes doivent être ouvertes à l'extension, fermées à la modification"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Liskov Substitution: a subtype must be usable wherever its base type is expected without breaking its behaviour, for example a subclass that throws on a method its base type supports breaks it. Small interfaces is Interface Segregation; open for extension, closed for modification is Open/Closed. No SOLID principle favours inheritance over composition; the usual advice is the reverse.",
+      "fr": "Substitution de Liskov : un sous-type doit pouvoir remplacer son type de base partout sans en casser le comportement ; une sous-classe qui lève une exception sur une méthode que la base supporte la viole, par exemple. Des interfaces petites relèvent de la ségrégation des interfaces ; ouvert à l'extension, fermé à la modification, du principe ouvert/fermé. Aucun principe SOLID ne préfère l'héritage à la composition ; le conseil habituel est l'inverse."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0007",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does the circuit breaker pattern do?",
+      "fr": "Que fait le pattern circuit breaker ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It encrypts calls between services",
+        "fr": "Il chiffre les appels entre services"
+      },
+      {
+        "key": "B",
+        "en": "It balances load across servers",
+        "fr": "Il répartit la charge entre serveurs"
+      },
+      {
+        "key": "C",
+        "en": "After repeated failures it stops calling the dependency for a while (open), then tests again (half-open)",
+        "fr": "Après des échecs répétés, il cesse d'appeler la dépendance un moment (ouvert), puis réessaie (semi-ouvert)"
+      },
+      {
+        "key": "D",
+        "en": "It retries a call forever",
+        "fr": "Il réessaie un appel indéfiniment"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A circuit breaker stops calling a failing dependency for a while after repeated failures (open), then lets a test call through (half-open) and closes again if it succeeds: callers fail fast instead of piling up. In .NET, use Polly or Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). It does not encrypt calls or balance load, and retrying forever is the behaviour it prevents.",
+      "fr": "Un disjoncteur cesse d'appeler une dépendance défaillante pendant un temps après des échecs répétés (ouvert), puis laisse passer un appel de test (semi-ouvert) et se referme s'il réussit : les appelants échouent vite au lieu de s'empiler. En .NET : Polly ou Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). Il ne chiffre pas les appels et ne répartit pas la charge, et réessayer indéfiniment est justement ce qu'il empêche."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0008",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When should you retry a failed call?",
+      "fr": "Quand faut-il réessayer un appel en échec ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Never",
+        "fr": "Jamais"
+      },
+      {
+        "key": "B",
+        "en": "For every error, immediately",
+        "fr": "Pour toute erreur, immédiatement"
+      },
+      {
+        "key": "C",
+        "en": "For transient faults on idempotent operations, with exponential backoff and jitter",
+        "fr": "Pour des erreurs transitoires sur des opérations idempotentes, avec un backoff exponentiel et du jitter"
+      },
+      {
+        "key": "D",
+        "en": "Only for 400 Bad Request",
+        "fr": "Seulement pour un 400 Bad Request"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Retry transient faults (timeouts, 503, dropped connections) on idempotent operations, with exponential backoff and jitter so that clients do not all retry at once. Never retrying gives up on faults that would pass a second later. Retrying every error immediately hammers a struggling service, and retrying a non-idempotent POST can duplicate a payment. A 400 Bad Request will fail again: the request itself is wrong.",
+      "fr": "On réessaie les erreurs transitoires (délai dépassé, 503, connexion coupée) sur des opérations idempotentes, avec un délai exponentiel et une part d'aléa pour que les clients ne réessaient pas tous en même temps. Ne jamais réessayer abandonne des erreurs qui passeraient une seconde plus tard. Tout réessayer immédiatement assomme un service déjà en difficulté, et réessayer un POST non idempotent peut doubler un paiement. Une 400 Bad Request échouera encore : c'est la requête elle-même qui est fausse."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0009",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the bulkhead pattern?",
+      "fr": "Qu'est-ce que le pattern bulkhead ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Isolating resources (thread pools, connections, concurrency limits) per dependency so one failure cannot exhaust everything",
+        "fr": "Isoler les ressources (pools, connexions, limites de concurrence) par dépendance pour qu'une panne n'épuise pas tout"
+      },
+      {
+        "key": "B",
+        "en": "Splitting a database into shards",
+        "fr": "Découper une base en shards"
+      },
+      {
+        "key": "C",
+        "en": "A caching layer",
+        "fr": "Une couche de cache"
+      },
+      {
+        "key": "D",
+        "en": "A retry policy",
+        "fr": "Une politique de retry"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A bulkhead isolates resources per dependency (thread pools, connections, concurrency limits), so that one slow or failing dependency cannot exhaust everything; the name comes from ship compartments, where a leak floods only one. Sharding splits data across databases, a cache avoids calls, and a retry policy repeats calls: none of them isolates resources.",
+      "fr": "Une cloison (bulkhead) isole les ressources par dépendance (pools de threads, connexions, limites de concurrence), pour qu'une dépendance lente ou en panne ne puisse pas tout épuiser ; le nom vient des compartiments d'un navire, où une voie d'eau n'en inonde qu'un. Le sharding répartit les données entre bases, un cache évite des appels, une politique de nouvelle tentative répète des appels : aucun n'isole les ressources."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0010",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Core idea of hexagonal architecture (ports and adapters)?",
+      "fr": "Idée centrale de l'architecture hexagonale (ports et adaptateurs) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It requires six layers",
+        "fr": "Elle exige six couches"
+      },
+      {
+        "key": "B",
+        "en": "The database is the center of the design",
+        "fr": "La base de données est le centre de la conception"
+      },
+      {
+        "key": "C",
+        "en": "Every layer may reference every other",
+        "fr": "Chaque couche peut référencer toutes les autres"
+      },
+      {
+        "key": "D",
+        "en": "The domain sits at the center and talks through ports (interfaces); adapters connect the database, UI or queues",
+        "fr": "Le domaine est au centre et communique par des ports (interfaces) ; des adaptateurs branchent la base, l'UI ou les files"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "In hexagonal architecture, the domain sits at the center and talks through ports (interfaces); adapters plug in the database, the UI or the queues. The goal is the same as Clean Architecture: the domain does not depend on infrastructure, which makes it testable. The hexagon is only a drawing, not six layers. Putting the database at the center or letting every layer reference every other is the opposite of the idea.",
+      "fr": "En architecture hexagonale, le domaine est au centre et communique par des ports (interfaces) ; des adaptateurs y branchent la base de données, l'interface ou les files de messages. Le but est le même que la Clean Architecture : le domaine ne dépend pas de l'infrastructure, ce qui le rend testable. L'hexagone n'est qu'un dessin, pas six couches. Mettre la base au centre ou laisser chaque couche référencer toutes les autres est l'inverse de l'idée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0011",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is event sourcing?",
+      "fr": "Qu'est-ce que l'event sourcing ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The events are the source of truth; current state is rebuilt by replaying them",
+        "fr": "Les événements sont la source de vérité ; l'état courant est reconstruit en les rejouant"
+      },
+      {
+        "key": "B",
+        "en": "Publishing events after saving the state",
+        "fr": "Publier des événements après avoir enregistré l'état"
+      },
+      {
+        "key": "C",
+        "en": "A synonym of CQRS",
+        "fr": "Un synonyme de CQRS"
+      },
+      {
+        "key": "D",
+        "en": "Logging every HTTP request",
+        "fr": "Logger chaque requête HTTP"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "With event sourcing, the events are the source of truth and the current state is rebuilt by replaying them. It gives a full audit trail, at the cost of event versioning, snapshots and projections. Publishing events after saving the state is ordinary event-driven design, where the state remains the truth. It is not a synonym of CQRS, though the two are often combined, and an HTTP request log is not a model of the domain.",
+      "fr": "Avec l'event sourcing, les événements sont la source de vérité et l'état courant se reconstruit en les rejouant. On gagne un historique complet, au prix du versionnement des événements, des snapshots et des projections. Publier des événements après avoir sauvegardé l'état relève de l'architecture événementielle classique, où l'état reste la vérité. Ce n'est pas un synonyme de CQRS, même si les deux vont souvent ensemble, et un journal des requêtes HTTP n'est pas un modèle du domaine."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0012",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How does a saga handle a distributed transaction?",
+      "fr": "Comment une saga gère-t-elle une transaction distribuée ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A sequence of local transactions, each with a compensating action if a later step fails",
+        "fr": "Une suite de transactions locales, chacune avec une action de compensation si une étape suivante échoue"
+      },
+      {
+        "key": "B",
+        "en": "By locking all services until the end",
+        "fr": "En verrouillant tous les services jusqu'à la fin"
+      },
+      {
+        "key": "C",
+        "en": "With a two-phase commit across all databases",
+        "fr": "Avec un commit en deux phases sur toutes les bases"
+      },
+      {
+        "key": "D",
+        "en": "It cannot",
+        "fr": "Elle ne le peut pas"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Orchestration (a coordinator, e.g. an NServiceBus saga) or choreography (services react to events).",
+      "fr": "Orchestration (un coordinateur, par exemple une saga NServiceBus) ou chorégraphie (les services réagissent aux événements)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0013",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Kafka versus RabbitMQ: which statement is correct?",
+      "fr": "Kafka ou RabbitMQ : quelle affirmation est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Kafka is a partitioned log with retention and replay; RabbitMQ is a broker that routes messages to queues and removes them once acknowledged",
+        "fr": "Kafka est un journal partitionné avec rétention et rejeu ; RabbitMQ est un broker qui route les messages vers des files et les supprime après acquittement"
+      },
+      {
+        "key": "B",
+        "en": "RabbitMQ keeps messages for replay by default",
+        "fr": "RabbitMQ garde les messages pour rejeu par défaut"
+      },
+      {
+        "key": "C",
+        "en": "They are the same product",
+        "fr": "C'est le même produit"
+      },
+      {
+        "key": "D",
+        "en": "Kafka cannot guarantee any ordering",
+        "fr": "Kafka ne peut garantir aucun ordre"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Kafka is a partitioned log: messages are retained and can be replayed, and order is guaranteed within a partition. RabbitMQ is a broker that routes messages to queues through exchanges and removes them once acknowledged. RabbitMQ does not keep messages for replay by default, the two are different products, and Kafka does guarantee ordering within a partition.",
+      "fr": "Kafka est un journal partitionné : les messages sont conservés et peuvent être relus, et l'ordre est garanti à l'intérieur d'une partition. RabbitMQ est un broker qui route les messages vers des files via des exchanges et les supprime une fois acquittés. RabbitMQ ne garde pas les messages pour relecture par défaut, ce sont deux produits différents, et Kafka garantit bien l'ordre à l'intérieur d'une partition."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0014",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "When are microservices the wrong choice?",
+      "fr": "Quand les microservices sont-ils un mauvais choix ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Never, they are always better",
+        "fr": "Jamais, ils sont toujours meilleurs"
+      },
+      {
+        "key": "B",
+        "en": "A small team with unclear domain boundaries: a modular monolith is simpler and scales horizontally too",
+        "fr": "Une petite équipe avec des frontières de domaine floues : un monolithe modulaire est plus simple et monte aussi en charge horizontalement"
+      },
+      {
+        "key": "C",
+        "en": "Whenever the app has more than ten users",
+        "fr": "Dès que l'application a plus de dix utilisateurs"
+      },
+      {
+        "key": "D",
+        "en": "When using .NET",
+        "fr": "Quand on utilise .NET"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Microservices bring network failures, distributed data and heavy operations; their main benefit is independent teams and deployments.",
+      "fr": "Les microservices apportent pannes réseau, données distribuées et exploitation lourde ; leur principal intérêt est l'indépendance des équipes et des déploiements."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0015",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Role of an API gateway?",
+      "fr": "Rôle d'une API gateway ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It replaces the message broker",
+        "fr": "Il remplace le broker de messages"
+      },
+      {
+        "key": "B",
+        "en": "A single entry point that handles routing, authentication, rate limiting and sometimes aggregation",
+        "fr": "Un point d'entrée unique qui gère le routage, l'authentification, le rate limiting et parfois l'agrégation"
+      },
+      {
+        "key": "C",
+        "en": "It compiles the services",
+        "fr": "Il compile les services"
+      },
+      {
+        "key": "D",
+        "en": "It stores the data of every service",
+        "fr": "Il stocke les données de chaque service"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An API gateway is the single entry point in front of the services: routing, authentication, rate limiting and sometimes aggregation of several calls. Examples are Azure API Management and YARP. Business logic stays out of it. It does not replace the message broker, which carries asynchronous messages between services, it compiles nothing, and each service keeps its own data.",
+      "fr": "Une API gateway est le point d'entrée unique devant les services : routage, authentification, limitation de débit et parfois agrégation de plusieurs appels. Exemples : Azure API Management, YARP. La logique métier reste en dehors. Elle ne remplace pas le broker de messages, qui transporte les messages asynchrones entre services, elle ne compile rien, et chaque service garde ses propres données."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0016",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In a system design interview, what should you do first?",
+      "fr": "Dans un entretien de system design, que faut-il faire en premier ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write code",
+        "fr": "Écrire du code"
+      },
+      {
+        "key": "B",
+        "en": "Choose the database brand",
+        "fr": "Choisir la marque de la base de données"
+      },
+      {
+        "key": "C",
+        "en": "Clarify functional and non-functional requirements (users, volumes, latency, consistency) before drawing anything",
+        "fr": "Clarifier les exigences fonctionnelles et non fonctionnelles (utilisateurs, volumes, latence, cohérence) avant de dessiner quoi que ce soit"
+      },
+      {
+        "key": "D",
+        "en": "Draw microservices",
+        "fr": "Dessiner des microservices"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A common 5-step flow: requirements, estimates, high-level design, deep dive on critical parts, trade-offs and bottlenecks.",
+      "fr": "Déroulé courant en 5 étapes : exigences, estimations, conception d'ensemble, approfondissement des parties critiques, compromis et goulots."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0017",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A common criticism of a generic Repository on top of EF Core?",
+      "fr": "Critique courante d'un Repository générique au-dessus d'EF Core ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "DbSet and DbContext already implement Repository and Unit of Work; a thin generic wrapper often hides EF features (Include, projections, AsNoTracking) without real benefit",
+        "fr": "DbSet et DbContext implémentent déjà Repository et Unit of Work ; une fine couche générique masque souvent des fonctions d'EF (Include, projections, AsNoTracking) sans vrai bénéfice"
+      },
+      {
+        "key": "B",
+        "en": "Repositories make EF Core slower by design",
+        "fr": "Les repositories rendent EF Core plus lent par nature"
+      },
+      {
+        "key": "C",
+        "en": "EF Core forbids repositories",
+        "fr": "EF Core interdit les repositories"
+      },
+      {
+        "key": "D",
+        "en": "Repositories cannot be unit tested",
+        "fr": "Les repositories ne peuvent pas être testés unitairement"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A specific repository per aggregate, exposing business queries, is still a sound choice in DDD or Clean Architecture.",
+      "fr": "Un repository spécifique par agrégat, qui expose des requêtes métier, reste un choix sain en DDD ou en Clean Architecture."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0018",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When is the Factory pattern useful?",
+      "fr": "Quand le pattern Factory est-il utile ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "When the concrete type to create depends on runtime data or configuration, so callers depend only on an abstraction",
+        "fr": "Quand le type concret à créer dépend de données ou de la configuration à l'exécution, pour que l'appelant ne dépende que d'une abstraction"
+      },
+      {
+        "key": "B",
+        "en": "To notify several listeners",
+        "fr": "Pour notifier plusieurs écouteurs"
+      },
+      {
+        "key": "C",
+        "en": "To guarantee a single instance",
+        "fr": "Pour garantir une instance unique"
+      },
+      {
+        "key": "D",
+        "en": "To add behaviour around an existing object",
+        "fr": "Pour ajouter un comportement autour d'un objet existant"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Single instance = Singleton; behaviour around an object = Decorator; notifying listeners = Observer. In ASP.NET Core, a factory is often a Func<T> or an IXxxFactory registered in DI (IHttpClientFactory).",
+      "fr": "Instance unique = Singleton ; comportement autour d'un objet = Décorateur ; notification d'écouteurs = Observateur. En ASP.NET Core, une fabrique est souvent un Func<T> ou un IXxxFactory enregistré dans la DI (IHttpClientFactory)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0019",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Thread-safe, lazy Singleton pattern in modern C# without a DI container?",
+      "fr": "Pattern Singleton thread-safe et paresseux en C# moderne, sans conteneur DI ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "if (_instance == null) _instance = new T(); without any lock",
+        "fr": "if (_instance == null) _instance = new T(); sans aucun verrou"
+      },
+      {
+        "key": "B",
+        "en": "private static readonly Lazy<T> _instance = new(() => new T()); public static T Instance => _instance.Value;",
+        "fr": "private static readonly Lazy<T> _instance = new(() => new T()); public static T Instance => _instance.Value;"
+      },
+      {
+        "key": "C",
+        "en": "A [ThreadStatic] field",
+        "fr": "Un champ [ThreadStatic]"
+      },
+      {
+        "key": "D",
+        "en": "A public static field set in every constructor",
+        "fr": "Un champ statique public affecté dans chaque constructeur"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Lazy<T> is thread-safe by default. In ASP.NET Core, prefer AddSingleton: same lifetime, but testable and injectable.",
+      "fr": "Lazy<T> est thread-safe par défaut. En ASP.NET Core, préférer AddSingleton : même durée de vie, mais testable et injectable."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0020",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which traits define a modular monolith? (choose three)",
+      "fr": "Quelles caractéristiques définissent un monolithe modulaire ? (trois réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Modules with explicit boundaries that talk through public contracts or in-process events, never each other's internals",
+        "fr": "Des modules aux frontières explicites qui communiquent par des contrats publics ou des événements in-process, jamais par leurs internes"
+      },
+      {
+        "key": "B",
+        "en": "Each module owns its data (own schema or tables), no cross-module joins",
+        "fr": "Chaque module possède ses données (schéma ou tables propres), pas de jointures entre modules"
+      },
+      {
+        "key": "C",
+        "en": "One deployable unit (one process, one release)",
+        "fr": "Une seule unité déployable (un processus, une mise en production)"
+      },
+      {
+        "key": "D",
+        "en": "Each module is deployed in its own container",
+        "fr": "Chaque module est déployé dans son propre conteneur"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Modular monolith = microservice-style boundaries without the distributed system. One deployment; modules isolated by contracts and data ownership, so one can be extracted later if needed. Separate deployment per module is microservices.",
+      "fr": "Monolithe modulaire = des frontières à la microservices sans système distribué. Un seul déploiement ; modules isolés par contrats et propriété des données, ce qui permet d'en extraire un plus tard si nécessaire. Un déploiement par module, ce sont des microservices."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0021",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Why do many teams remove MediatR and AutoMapper from .NET codebases in 2025-2026? (choose two)",
+      "fr": "Pourquoi beaucoup d'équipes retirent-elles MediatR et AutoMapper de leurs projets .NET en 2025-2026 ? (deux réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Their recent versions moved to a commercial license (free tier only for small companies)",
+        "fr": "Leurs versions récentes sont passées sous licence commerciale (gratuite seulement pour les petites entreprises)"
+      },
+      {
+        "key": "B",
+        "en": "They are incompatible with minimal APIs",
+        "fr": "Elles sont incompatibles avec les minimal APIs"
+      },
+      {
+        "key": "C",
+        "en": "The indirection hides the call flow: 'Go to definition' lands on Send() or Map(), errors appear at runtime instead of compile time",
+        "fr": "L'indirection cache le flux d'appel : « Aller à la définition » tombe sur Send() ou Map(), les erreurs apparaissent à l'exécution au lieu de la compilation"
+      },
+      {
+        "key": "D",
+        "en": "Microsoft marked them obsolete in .NET 10",
+        "fr": "Microsoft les a marquées obsolètes dans .NET 10"
+      }
+    ],
+    "correct": [
+      "A",
+      "C"
+    ],
+    "explanation": {
+      "en": "In 2025 Jimmy Bogard announced commercial licensing for MediatR and AutoMapper. Combined with the long-standing critique (magic indirection, runtime mapping errors), teams replace them with direct handler injection and explicit mapping. They still work with minimal APIs and are not obsolete: it is a choice, not a forced migration.",
+      "fr": "En 2025, Jimmy Bogard a annoncé une licence commerciale pour MediatR et AutoMapper. Ajouté à la critique ancienne (indirection « magique », erreurs de mapping à l'exécution), les équipes les remplacent par l'injection directe des handlers et un mapping explicite. Elles restent compatibles avec les minimal APIs et ne sont pas obsolètes : c'est un choix, pas une migration forcée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0022",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the usual replacement for AutoMapper when modernizing?",
+      "fr": "Par quoi remplace-t-on généralement AutoMapper lors d'une modernisation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Explicit mapping code (extension methods or constructors), or a compile-time source generator such as Mapperly",
+        "fr": "Du code de mapping explicite (méthodes d'extension ou constructeurs), ou un générateur de source à la compilation comme Mapperly"
+      },
+      {
+        "key": "B",
+        "en": "JSON serialize then deserialize into the DTO",
+        "fr": "Sérialiser en JSON puis désérialiser dans le DTO"
+      },
+      {
+        "key": "C",
+        "en": "Returning EF Core entities directly from the API",
+        "fr": "Renvoyer directement les entités EF Core depuis l'API"
+      },
+      {
+        "key": "D",
+        "en": "Reflection-based mapping written by hand",
+        "fr": "Un mapping par réflexion écrit à la main"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Explicit mapping is debuggable, refactor-safe and fails at compile time when a property is renamed. Source generators give the same guarantees without hand-written code. Exposing entities leaks the persistence model; JSON round-trips and reflection are slow and hide errors.",
+      "fr": "Le mapping explicite se débogue, résiste au refactoring et échoue à la compilation si une propriété est renommée. Les générateurs de source offrent les mêmes garanties sans code manuel. Exposer les entités fait fuiter le modèle de persistance ; l'aller-retour JSON et la réflexion sont lents et masquent les erreurs."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0023",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "An API runs on 3 instances and a nightly job must run on only one of them. Which statements are correct? (choose two)",
+      "fr": "Une API tourne sur 3 instances et un job nocturne ne doit s'exécuter que sur l'une d'elles. Quelles affirmations sont correctes ? (deux réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A C# lock statement is enough",
+        "fr": "Une instruction lock C# suffit"
+      },
+      {
+        "key": "B",
+        "en": "The lock needs a lease/expiry so a crashed holder does not block forever, and the job should stay idempotent",
+        "fr": "Le verrou doit avoir un bail/une expiration pour qu'un détenteur planté ne bloque pas indéfiniment, et le job doit rester idempotent"
+      },
+      {
+        "key": "C",
+        "en": "SemaphoreSlim(1) registered as singleton is enough",
+        "fr": "Un SemaphoreSlim(1) enregistré en singleton suffit"
+      },
+      {
+        "key": "D",
+        "en": "A distributed lock is needed: e.g. Redis lock, SQL Server sp_getapplock or PostgreSQL advisory lock",
+        "fr": "Il faut un verrou distribué : ex. verrou Redis, sp_getapplock SQL Server ou advisory lock PostgreSQL"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "lock and SemaphoreSlim only work inside one process. Across instances the lock must live in a shared store. Because a lease can expire while work is still running, the job must tolerate running twice.",
+      "fr": "lock et SemaphoreSlim ne fonctionnent qu'à l'intérieur d'un processus. Entre instances, le verrou doit vivre dans un stockage partagé. Comme un bail peut expirer pendant le traitement, le job doit supporter une double exécution."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0024",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "A modular monolith uses one PostgreSQL database with one schema per module (events.*, ticketing.*, users.*). Which statements are correct? (choose two)",
+      "fr": "Un monolithe modulaire utilise une seule base PostgreSQL avec un schéma par module (events.*, ticketing.*, users.*). Quelles affirmations sont correctes ? (deux réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It prevents extracting a module to its own database later",
+        "fr": "Cela empêche d'extraire plus tard un module dans sa propre base"
+      },
+      {
+        "key": "B",
+        "en": "It gives logical data isolation with a single database to operate, back up and pay for",
+        "fr": "Cela donne une isolation logique des données avec une seule base à exploiter, sauvegarder et payer"
+      },
+      {
+        "key": "C",
+        "en": "A module must never query or join another module's schema; it goes through that module's public API or its own copy of the data",
+        "fr": "Un module ne doit jamais interroger ni joindre le schéma d'un autre module ; il passe par l'API publique de ce module ou par sa propre copie des données"
+      },
+      {
+        "key": "D",
+        "en": "Foreign keys between schemas are recommended to keep integrity",
+        "fr": "Les clés étrangères entre schémas sont recommandées pour garder l'intégrité"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Schema-per-module is the pragmatic middle ground: cheap to run, yet each schema can later move to its own database because nothing crosses the boundary. Cross-schema FKs or joins would re-couple the modules and block that extraction.",
+      "fr": "Un schéma par module est le compromis pragmatique : peu coûteux à exploiter, et chaque schéma peut ensuite partir dans sa propre base puisque rien ne traverse la frontière. Des FK ou jointures entre schémas recoupleraient les modules et bloqueraient cette extraction."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0025",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "The Ticketing module needs customer names that the Users module owns. Which option keeps Ticketing working when Users is slow or down?",
+      "fr": "Le module Ticketing a besoin des noms des clients, qui appartiennent au module Users. Quelle option permet à Ticketing de fonctionner même si Users est lent ou indisponible ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Users publishes integration events (UserRegistered, UserProfileUpdated); Ticketing keeps its own Customers copy, accepting eventual consistency",
+        "fr": "Users publie des événements d'intégration (UserRegistered, UserProfileUpdated) ; Ticketing garde sa propre copie Customers, en acceptant la cohérence à terme"
+      },
+      {
+        "key": "B",
+        "en": "Ticketing references the Users.Domain project",
+        "fr": "Ticketing référence le projet Users.Domain"
+      },
+      {
+        "key": "C",
+        "en": "Ticketing reads the users schema directly",
+        "fr": "Ticketing lit directement le schéma users"
+      },
+      {
+        "key": "D",
+        "en": "Ticketing calls the Users public API synchronously on every request",
+        "fr": "Ticketing appelle l'API publique de Users en synchrone à chaque requête"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Data duplication through events removes runtime coupling: Ticketing has what it needs locally. The synchronous call is simpler and always up to date but couples availability. Reading the other schema or its domain breaks the boundary.",
+      "fr": "La duplication de données par événements supprime le couplage à l'exécution : Ticketing a localement ce qu'il lui faut. L'appel synchrone est plus simple et toujours à jour, mais couple la disponibilité. Lire l'autre schéma ou son domaine casse la frontière."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0026",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "In a .NET modular monolith, which pairings of a tool and its role are correct? (choose three)",
+      "fr": "Dans un monolithe modulaire .NET, quelles associations entre un outil et son rôle sont correctes ? (trois réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keycloak, or another OpenID Connect provider: issues the JWT tokens the API validates",
+        "fr": "Keycloak, ou un autre fournisseur OpenID Connect : émet les jetons JWT que l'API valide"
+      },
+      {
+        "key": "B",
+        "en": "Redis: distributed cache shared by every instance of the application",
+        "fr": "Redis : cache distribué partagé par toutes les instances de l'application"
+      },
+      {
+        "key": "C",
+        "en": "OpenTelemetry with Jaeger: distributed tracing; Seq: search in structured logs",
+        "fr": "OpenTelemetry avec Jaeger : traçage distribué ; Seq : recherche dans les logs structurés"
+      },
+      {
+        "key": "D",
+        "en": "MassTransit: the database migration tool",
+        "fr": "MassTransit : l'outil de migration de base de données"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "MassTransit is a messaging abstraction over a transport (in memory inside one process, RabbitMQ or Azure Service Bus between processes); migrations belong to EF Core. Cross-cutting infrastructure such as identity, cache, tracing and logs is shared, while business data stays inside each module.",
+      "fr": "MassTransit est une abstraction de messagerie au-dessus d'un transport (en mémoire dans un seul processus, RabbitMQ ou Azure Service Bus entre processus) ; les migrations relèvent d'EF Core. L'infrastructure transverse (identité, cache, traçage, logs) est partagée, tandis que les données métier restent dans chaque module."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0027",
+    "version": 2,
+    "theme": "dotnet.architecture",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A booking service checks that a new booking does not overlap an existing one, then inserts it. Two requests for the same apartment pass the check at the same moment, on two instances of the API. Which fix prevents the double booking?",
+      "fr": "Un service de réservation vérifie qu'une nouvelle réservation n'en chevauche pas une autre, puis l'insère. Deux requêtes pour le même appartement passent ce contrôle au même moment, sur deux instances de l'API. Quelle correction empêche la double réservation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A C# lock around the handler",
+        "fr": "Un lock C# autour du handler"
+      },
+      {
+        "key": "B",
+        "en": "The Serializable isolation level on every request of the application",
+        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application"
+      },
+      {
+        "key": "C",
+        "en": "A unique index on (apartment_id, start_date)",
+        "fr": "Un index unique sur (apartment_id, start_date)"
+      },
+      {
+        "key": "D",
+        "en": "Make both transactions update the same parent row (for example Apartment.LastBookedOnUtc) protected by a row version: the second SaveChanges throws a concurrency exception, returned as a booking conflict",
+        "fr": "Faire mettre à jour la même ligne parente par les deux transactions (par exemple Apartment.LastBookedOnUtc), protégée par une version de ligne : le second SaveChanges lève une exception de concurrence, renvoyée comme conflit de réservation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Inserting a booking alone creates no conflict, so the handler also updates the parent aggregate: both transactions now write the same row and optimistic concurrency lets only one of them commit. A lock only protects one process; a unique index on the start date misses overlapping ranges; Serializable everywhere blocks and deadlocks far beyond this case.",
+      "fr": "Insérer une réservation seule ne crée aucun conflit ; le handler met donc aussi à jour l'agrégat parent : les deux transactions écrivent la même ligne et la concurrence optimiste n'en laisse passer qu'une. Un lock ne protège qu'un processus ; un index unique sur la date de début rate les plages qui se chevauchent ; Serializable partout bloque et provoque des interblocages bien au-delà de ce cas."
+    },
+    "status": "published"
+  }
+]

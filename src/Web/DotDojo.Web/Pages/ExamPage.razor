@@ -1,0 +1,295 @@
+@page "/examen/{ExamId:guid}"
+@page "/en/examen/{ExamId:guid}"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IDojoApi Api
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.Exam.In(language)</PageTitle>
+
+@if (exam is null)
+{
+    <section class="wrap section">
+        @if (error is null)
+        {
+            <p class="muted" role="status">@UiText.Loading.In(language)</p>
+        }
+        else
+        {
+            <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+        }
+    </section>
+}
+else if (exam.IsCompleted)
+{
+    <ExamResult Exam="exam" Language="@language" />
+}
+else
+{
+    ThemeEntry theme = ThemeCatalog.Get(exam.ThemeCode);
+    ExamQuestionView current = exam.Questions[index];
+    <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+        <div class="wrap exam-head">
+            <h1>@UiText.Exam.In(language) — @theme.Label.In(language)</h1>
+            @if (exam.Level is not null)
+            {
+                <LevelBadge Level="@exam.Level" />
+            }
+            <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
+            <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
+        </div>
+    </section>
+
+    <section class="wrap section exam-body">
+        <div class="exam-main">
+            <p class="small muted">@UiText.Question.In(language) @(index + 1) / @exam.Questions.Count</p>
+            <QuestionCard Question="current.Question"
+                          Language="@language"
+                          SelectedKeys="SelectedFor(current.Question.Id)"
+                          OnToggle="ToggleAsync" />
+            <div class="actions">
+                <button type="button" class="btn sec mark" @onclick="ToggleMark">
+                    @(marked.Contains(current.Question.Id) ? UiText.Unmark.In(language) : UiText.Mark.In(language))
+                </button>
+                @if (index > 0)
+                {
+                    <button type="button" class="btn sec previous" @onclick="() => GoTo(index - 1)">@UiText.Previous.In(language)</button>
+                }
+                @if (index < exam.Questions.Count - 1)
+                {
+                    <button type="button" class="btn following" @onclick="() => GoTo(index + 1)">@UiText.NextShort.In(language)</button>
+                }
+            </div>
+            @if (error is not null)
+            {
+                <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+            }
+        </div>
+
+        <aside class="exam-aside">
+            <div class="card">
+                <h2>@UiText.Navigation.In(language)</h2>
+                <ol class="numbers">
+                    @for (int i = 0; i < exam.Questions.Count; i++)
+                    {
+                        int target = i;
+                        string id = exam.Questions[i].Question.Id;
+                        <li>
+                            <button type="button" class="number @NumberClass(i, id)" aria-current="@(i == index ? "step" : null)" @onclick="() => GoTo(target)">
+                                @(i + 1)
+                            </button>
+                        </li>
+                    }
+                </ol>
+                <p class="legend">
+                    <span class="pill answered">@UiText.AnsweredLegend.In(language)</span>
+                    <span class="pill marked">@UiText.MarkedLegend.In(language)</span>
+                </p>
+                @if (confirming)
+                {
+                    <p class="small">@UiText.Unanswered(Unanswered).In(language)</p>
+                    <button type="button" class="btn finish" disabled="@finishing" @onclick="FinishAsync">@UiText.ConfirmFinishExam.In(language)</button>
+                }
+                else
+                {
+                    <button type="button" class="btn sec finish" disabled="@finishing" @onclick="AskFinishAsync">@UiText.FinishExam.In(language)</button>
+                }
+            </div>
+            <p class="small muted note">@UiText.TimerNote.In(language)</p>
+        </aside>
+    </section>
+}
+
+@code {
+    private readonly Dictionary<string, HashSet<string>> selected = new(StringComparer.Ordinal);
+    private readonly HashSet<string> marked = new(StringComparer.Ordinal);
+    private readonly CancellationTokenSource stop = new();
+    private string language = Languages.French;
+    private ExamView? exam;
+    private int index;
+    private int remaining;
+    private string? error;
+    private bool confirming;
+    private bool finishing;
+
+    [Parameter]
+    public Guid ExamId { get; set; }
+
+    private string Clock => $"{remaining / 60:00}:{remaining % 60:00}";
+
+    private int Unanswered => exam!.Questions.Count(q => SelectedFor(q.Question.Id).Count == 0);
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Loaded once interactive, so that prerendering and the circuit do not both fetch the exam.
+        if (!firstRender)
+        {
+            return;
+        }
+
+        await LoadAsync();
+        if (exam is { IsCompleted: false })
+        {
+            _ = RunClockAsync(stop.Token);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        await stop.CancelAsync();
+        stop.Dispose();
+    }
+
+    private async Task LoadAsync()
+    {
+        ApiResult<ExamView> result = await Api.GetExamAsync(ExamId);
+        if (!result.IsSuccess)
+        {
+            error = result.Error;
+            StateHasChanged();
+            return;
+        }
+
+        exam = result.Value!;
+        remaining = exam.RemainingSeconds;
+        foreach (ExamQuestionView question in exam.Questions)
+        {
+            selected[question.Question.Id] = new HashSet<string>(question.SelectedKeys, StringComparer.Ordinal);
+        }
+
+        StateHasChanged();
+
+        if (!exam.IsCompleted && remaining == 0)
+        {
+            await FinishAsync();
+        }
+    }
+
+    // The server holds the end time; the screen only counts down the seconds it was given.
+    private async Task RunClockAsync(CancellationToken cancellationToken)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        try
+        {
+            while (await timer.WaitForNextTickAsync(cancellationToken) && exam is { IsCompleted: false })
+            {
+                // State changes on the renderer's thread, like every other change of this page.
+                await InvokeAsync(TickAsync);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // The page was left: the closing job finishes the exam if its time runs out.
+        }
+    }
+
+    private async Task TickAsync()
+    {
+        remaining = Math.Max(0, remaining - 1);
+        if (remaining == 0)
+        {
+            await FinishAsync();
+            return;
+        }
+
+        StateHasChanged();
+    }
+
+    private HashSet<string> SelectedFor(string questionId)
+    {
+        if (!selected.TryGetValue(questionId, out HashSet<string>? keys))
+        {
+            keys = new HashSet<string>(StringComparer.Ordinal);
+            selected[questionId] = keys;
+        }
+
+        return keys;
+    }
+
+    private async Task ToggleAsync(string key)
+    {
+        ExamQuestionView current = exam!.Questions[index];
+        HashSet<string> keys = SelectedFor(current.Question.Id);
+        if (current.Question.HasSeveralAnswers)
+        {
+            if (!keys.Remove(key))
+            {
+                keys.Add(key);
+            }
+        }
+        else
+        {
+            keys.Clear();
+            keys.Add(key);
+        }
+
+        // Saved at once: a closed tab or a time-out keeps every answer given so far.
+        ApiResult<bool> saved = await Api.RecordExamAnswerAsync(ExamId, current.Question.Id, [.. keys]);
+        error = saved.IsSuccess ? null : saved.Error;
+        if (saved.Error == "Katas.Expired")
+        {
+            await FinishAsync();
+        }
+    }
+
+    private void ToggleMark()
+    {
+        string id = exam!.Questions[index].Question.Id;
+        if (!marked.Remove(id))
+        {
+            marked.Add(id);
+        }
+    }
+
+    private void GoTo(int target)
+    {
+        index = target;
+        confirming = false;
+    }
+
+    private async Task AskFinishAsync()
+    {
+        if (Unanswered > 0)
+        {
+            confirming = true;
+            return;
+        }
+
+        await FinishAsync();
+    }
+
+    private async Task FinishAsync()
+    {
+        if (finishing)
+        {
+            return;
+        }
+
+        finishing = true;
+        ApiResult<bool> finished = await Api.FinishExamAsync(ExamId);
+        if (!finished.IsSuccess)
+        {
+            error = finished.Error;
+        }
+
+        await LoadAsync();
+        finishing = false;
+    }
+
+    private string NumberClass(int i, string id)
+    {
+        string state = string.Empty;
+        if (marked.Contains(id))
+        {
+            state = "marked";
+        }
+        else if (SelectedFor(id).Count > 0)
+        {
+            state = "answered";
+        }
+
+        return i == index ? $"{state} current" : state;
+    }
+}

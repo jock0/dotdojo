@@ -1,0 +1,104 @@
+.exam-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.exam-head h1 {
+    font-size: 32px;
+}
+
+.timer {
+    margin-left: auto;
+    font-family: var(--mono);
+    font-weight: 800;
+    font-size: 28px;
+    border: 3px solid var(--encre);
+    border-radius: 12px;
+    padding: 6px 16px;
+    background: var(--jaune-c);
+}
+
+.exam-body {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 40px;
+    align-items: start;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.following {
+    margin-left: auto;
+}
+
+.exam-aside h2 {
+    font-size: 20px;
+}
+
+.numbers {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 44px);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.number {
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--encre);
+    border-radius: 8px;
+    background: var(--blanc);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.number.answered,
+.pill.answered {
+    background: var(--bleu-c);
+}
+
+.number.marked,
+.pill.marked {
+    background: var(--jaune-c);
+}
+
+.number.current {
+    outline: 3px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+.legend {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.finish {
+    width: 100%;
+    text-align: center;
+}
+
+.note {
+    margin-top: 12px;
+    font-style: italic;
+}
+
+@media (max-width: 700px) {
+    .exam-body {
+        grid-template-columns: 1fr;
+    }
+
+    .timer {
+        margin-left: 0;
+    }
+}

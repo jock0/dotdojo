@@ -1,0 +1,25 @@
+@page "/katas"
+@page "/en/katas"
+@* Static server rendering: the filters are plain links (?niveau=Senior&famille=data), no script needed. *@
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.Katas.In(language)</PageTitle>
+
+<ThemeChooser Language="@language" Level="@Level" Family="@Family" PagePath="katas" StartPath="katas/new" ButtonLabel="UiText.Kata">
+    <Header>
+        <h1 class="stair">@UiText.Katas.In(language)</h1>
+        <p>@UiText.KatasIntro.In(language)</p>
+    </Header>
+</ThemeChooser>
+
+@code {
+    private string language = Languages.French;
+
+    [SupplyParameterFromQuery(Name = "niveau")]
+    public string? Level { get; set; }
+
+    [SupplyParameterFromQuery(Name = "famille")]
+    public string? Family { get; set; }
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+}

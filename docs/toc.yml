@@ -1,0 +1,12 @@
+- name: Guide
+  href: guide/
+- name: Architecture
+  href: architecture.md
+- name: Modules
+  href: modules/
+- name: Référence
+  href: reference/
+- name: Décisions
+  href: adr/
+- name: Code
+  href: api/

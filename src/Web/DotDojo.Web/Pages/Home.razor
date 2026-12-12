@@ -1,0 +1,58 @@
+@page "/"
+@page "/en"
+@* Static server rendering: a public page that search engines can read. *@
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.Tagline.In(language)</PageTitle>
+
+<section class="bandeau">
+    <div class="wrap section hero">
+        <div>
+            <p class="pill family-architecture badge">@UiText.HomeBadge.In(language)</p>
+            <h1 class="stair">@UiText.HomeTitle.In(language)</h1>
+            <p class="tagline">@UiText.Tagline.In(language)</p>
+            <div class="actions">
+                <a class="btn" href="@SiteLanguage.Href(language, "katas")">@UiText.StartAKata.In(language)</a>
+                <a class="btn sec" href="@SiteLanguage.Href(language, "question-du-jour")" data-enhance-nav="false">@UiText.QuestionOfTheDay.In(language)</a>
+            </div>
+        </div>
+        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-verte.svg" alt="" width="340" height="340" />
+    </div>
+</section>
+
+<section class="wrap section">
+    <h2>@UiText.ChooseDiscipline.In(language)</h2>
+    <div class="grid g5">
+        @foreach (ThemeFamily family in ThemeCatalog.Families)
+        {
+            <a class="card family @ThemeCatalog.CssClass(family)" href="@SiteLanguage.Href(language, $"katas?famille={ThemeCatalog.Slug(family)}")">
+                <h3>@UiText.FamilyName(family).In(language)</h3>
+                <p class="small">@UiText.FamilyTopics(family).In(language)</p>
+            </a>
+        }
+    </div>
+</section>
+
+<section class="wrap steps">
+    <h2>@UiText.HowItWorks.In(language)</h2>
+    <div class="grid g3">
+        <div class="card">
+            <h3>@UiText.StepTheme.In(language)</h3>
+            <p>@UiText.StepThemeText.In(language)</p>
+        </div>
+        <div class="card">
+            <h3>@UiText.StepKata.In(language)</h3>
+            <p>@UiText.StepKataText.In(language)</p>
+        </div>
+        <div class="card">
+            <h3>@UiText.StepBelt.In(language)</h3>
+            <p>@UiText.StepBeltText.In(language) <span class="pill">@UiText.Soon.In(language)</span></p>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string language = Languages.French;
+
+    protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+}

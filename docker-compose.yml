@@ -1,0 +1,61 @@
+# DotDojo on one machine: SQL Server, the migrations, the question import, then the site on http://localhost:8080.
+#   docker compose up --build
+# Development with `dotnet run` only needs the database: docker compose up -d --wait database
+#
+# The SA password comes from a .env file next to this one, never committed (.gitignore):
+#   MSSQL_SA_PASSWORD=<8+ characters, three of: uppercase, lowercase, digit, symbol>
+
+x-dotdojo: &dotdojo
+  image: dotdojo-web:local
+  build: .
+  environment:
+    ConnectionStrings__Database: "Server=database,1433;Database=dotdojo;User Id=sa;Password=${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env};TrustServerCertificate=True"
+
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-CU27-ubuntu-22.04
+    container_name: DotDojo.Database
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env, see the header of this file}
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - dotdojo-sql:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' -b -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  # The three schemas, created or updated (idempotent).
+  migrate:
+    <<: *dotdojo
+    command: ["migrate-database"]
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
+
+  # The 425 questions of content/questions, loaded or updated (idempotent).
+  import:
+    <<: *dotdojo
+    command: ["import-questions", "content/questions"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  web:
+    <<: *dotdojo
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      import:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  dotdojo-sql:

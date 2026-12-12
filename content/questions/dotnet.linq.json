@@ -1,0 +1,330 @@
+[
+  {
+    "id": "dotnet.linq-0001",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "var q = list.Where(x => x > 2); list.Add(5); var n = q.Count(); Is the added 5 counted?",
+      "fr": "var q = list.Where(x => x > 2); list.Add(5); var n = q.Count(); Le 5 ajouté est-il compté ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes: the query runs when it is enumerated (deferred execution)",
+        "fr": "Oui : la requête s'exécute au moment de l'énumération (exécution différée)"
+      },
+      {
+        "key": "B",
+        "en": "No: modifying the list throws an exception",
+        "fr": "Non : modifier la liste lève une exception"
+      },
+      {
+        "key": "C",
+        "en": "No: Where copies the list when it is called",
+        "fr": "Non : Where copie la liste au moment de l'appel"
+      },
+      {
+        "key": "D",
+        "en": "It depends on the list size",
+        "fr": "Cela dépend de la taille de la liste"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Yes: Where is deferred, so the query runs when Count() enumerates it, after the 5 was added. Where does not copy the list when it is called, and the list is not modified during an enumeration here, so nothing throws. The size of the list changes nothing. ToList(), Count(), First() and similar operators are what force execution.",
+      "fr": "Oui : Where est différé, la requête s'exécute quand Count() l'énumère, après l'ajout du 5. Where ne copie pas la liste au moment de l'appel, et la liste n'est pas modifiée pendant une énumération ici, donc rien ne lève d'exception. La taille de la liste n'y change rien. Ce sont ToList(), Count(), First() et apparentés qui forcent l'exécution."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0002",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With EF Core, what is the difference between filtering an IQueryable and filtering after AsEnumerable()?",
+      "fr": "Avec EF Core, quelle est la différence entre filtrer un IQueryable et filtrer après AsEnumerable() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "AsEnumerable() makes the query faster",
+        "fr": "AsEnumerable() rend la requête plus rapide"
+      },
+      {
+        "key": "B",
+        "en": "IQueryable always loads the whole table",
+        "fr": "IQueryable charge toujours toute la table"
+      },
+      {
+        "key": "C",
+        "en": "There is no difference",
+        "fr": "Il n'y a aucune différence"
+      },
+      {
+        "key": "D",
+        "en": "On IQueryable the filter is translated to SQL; after AsEnumerable() rows are loaded and filtered in memory",
+        "fr": "Sur IQueryable le filtre est traduit en SQL ; après AsEnumerable() les lignes sont chargées puis filtrées en mémoire"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "On an IQueryable, the filter becomes part of an expression tree that EF Core translates to SQL: only the matching rows come back. After AsEnumerable(), the rows are loaded and the filter runs in memory as a delegate. So there is a real difference, AsEnumerable() makes a filtered query slower, not faster, and an IQueryable loads only what the final SQL selects.",
+      "fr": "Sur un IQueryable, le filtre entre dans un arbre d'expressions qu'EF Core traduit en SQL : seules les lignes qui correspondent reviennent. Après AsEnumerable(), les lignes sont chargées et le filtre s'exécute en mémoire comme un délégué. La différence est donc réelle, AsEnumerable() ralentit une requête filtrée au lieu de l'accélérer, et un IQueryable ne charge que ce que le SQL final sélectionne."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0003",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A method returns an IEnumerable from a database query. You call .Count() and then loop over it. What happens?",
+      "fr": "Une méthode renvoie un IEnumerable issu d'une requête en base. On appelle .Count() puis on boucle dessus. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The second enumeration throws",
+        "fr": "La seconde énumération lève une exception"
+      },
+      {
+        "key": "B",
+        "en": "The query can run twice; materialize it with ToList() first",
+        "fr": "La requête peut s'exécuter deux fois ; il faut la matérialiser avec ToList() d'abord"
+      },
+      {
+        "key": "C",
+        "en": "Results are cached automatically",
+        "fr": "Les résultats sont mis en cache automatiquement"
+      },
+      {
+        "key": "D",
+        "en": "Count() returns 0",
+        "fr": "Count() renvoie 0"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A deferred IEnumerable runs its query again at each enumeration: Count() runs it once, the loop runs it a second time, and the data may even differ between the two. Materialize it once with ToList(). Nothing is cached automatically, the second enumeration does not throw, and Count() returns the real number of rows.",
+      "fr": "Un IEnumerable différé réexécute sa requête à chaque énumération : Count() l'exécute une fois, la boucle une seconde fois, et les données peuvent même différer entre les deux. On le matérialise une fois avec ToList(). Rien n'est mis en cache automatiquement, la seconde énumération ne lève pas d'exception, et Count() renvoie le vrai nombre de lignes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0004",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which method throws if the sequence contains more than one element?",
+      "fr": "Quelle méthode lève une exception si la séquence contient plus d'un élément ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Take(1)",
+        "fr": "Take(1)"
+      },
+      {
+        "key": "B",
+        "en": "FirstOrDefault()",
+        "fr": "FirstOrDefault()"
+      },
+      {
+        "key": "C",
+        "en": "Single()",
+        "fr": "Single()"
+      },
+      {
+        "key": "D",
+        "en": "First()",
+        "fr": "First()"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Single() asserts that the sequence contains exactly one element and throws when there are more, or none. First() and FirstOrDefault() take the first element and ignore the rest; FirstOrDefault returns the default value on an empty sequence. Take(1) returns a sequence of at most one element and never throws.",
+      "fr": "Single() affirme que la séquence contient exactement un élément et lève une exception s'il y en a plusieurs, ou aucun. First() et FirstOrDefault() prennent le premier élément et ignorent la suite ; FirstOrDefault renvoie la valeur par défaut sur une séquence vide. Take(1) renvoie une séquence d'au plus un élément et ne lève jamais d'exception."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0005",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does SelectMany do?",
+      "fr": "Que fait SelectMany ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Selects several properties at once",
+        "fr": "Sélectionne plusieurs propriétés à la fois"
+      },
+      {
+        "key": "B",
+        "en": "Runs Select in parallel",
+        "fr": "Exécute Select en parallèle"
+      },
+      {
+        "key": "C",
+        "en": "Projects each element to a sequence and flattens the results into one sequence",
+        "fr": "Projette chaque élément en une séquence et aplatit les résultats en une seule"
+      },
+      {
+        "key": "D",
+        "en": "Removes duplicates",
+        "fr": "Supprime les doublons"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "SelectMany projects each element to a sequence and flattens the results into one sequence: customers.SelectMany(c => c.Orders) gives all the orders of all the customers. Selecting several properties is a Select to an anonymous type or a record. Running in parallel is PLINQ (AsParallel). Removing duplicates is Distinct.",
+      "fr": "SelectMany projette chaque élément en une séquence et aplatit les résultats en une seule séquence : customers.SelectMany(c => c.Orders) donne toutes les commandes de tous les clients. Sélectionner plusieurs propriétés, c'est un Select vers un type anonyme ou un record. L'exécution en parallèle, c'est PLINQ (AsParallel). Supprimer les doublons, c'est Distinct."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0006",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With EF Core, why prefer Any() over Count() > 0 to test existence?",
+      "fr": "Avec EF Core, pourquoi préférer Any() à Count() > 0 pour tester l'existence ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "There is no difference",
+        "fr": "Il n'y a aucune différence"
+      },
+      {
+        "key": "B",
+        "en": "Count() is not supported by EF Core",
+        "fr": "Count() n'est pas supporté par EF Core"
+      },
+      {
+        "key": "C",
+        "en": "Any() translates to EXISTS and stops at the first row",
+        "fr": "Any() se traduit en EXISTS et s'arrête à la première ligne"
+      },
+      {
+        "key": "D",
+        "en": "Any() loads the rows into memory",
+        "fr": "Any() charge les lignes en mémoire"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Any() translates to EXISTS, which can stop at the first matching row; Count() > 0 translates to COUNT, which has to go through every matching row. Both stay in the database: Any() loads no row into memory. Count() is supported by EF Core, it is simply more work than needed to test existence.",
+      "fr": "Any() se traduit en EXISTS, qui peut s'arrêter à la première ligne trouvée ; Count() > 0 se traduit en COUNT, qui doit parcourir toutes les lignes correspondantes. Les deux restent en base : Any() ne charge aucune ligne en mémoire. Count() est bien supporté par EF Core, il fait simplement plus de travail que nécessaire pour tester l'existence."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0007",
+    "version": 2,
+    "theme": "dotnet.linq",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How do you write a LEFT JOIN in LINQ (query syntax, before .NET 10)?",
+      "fr": "Comment écrire un LEFT JOIN en LINQ (syntaxe de requête, avant .NET 10) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use Union",
+        "fr": "Utiliser Union"
+      },
+      {
+        "key": "B",
+        "en": "join … on … equals … only",
+        "fr": "join … on … equals … seulement"
+      },
+      {
+        "key": "C",
+        "en": "join … into g, then from x in g.DefaultIfEmpty()",
+        "fr": "join … into g, puis from x in g.DefaultIfEmpty()"
+      },
+      {
+        "key": "D",
+        "en": "It is impossible in LINQ",
+        "fr": "C'est impossible en LINQ"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In query syntax, a left join is a group join followed by DefaultIfEmpty: join … into g, then from x in g.DefaultIfEmpty(). In method syntax it is GroupJoin then SelectMany with DefaultIfEmpty, and .NET 10 adds a LeftJoin operator. A plain join … on … equals … is an inner join. Union concatenates two sequences, and the join is entirely possible in LINQ.",
+      "fr": "En syntaxe de requête, une jointure gauche est une jointure groupée suivie de DefaultIfEmpty : join … into g, puis from x in g.DefaultIfEmpty(). En syntaxe de méthodes, c'est GroupJoin puis SelectMany avec DefaultIfEmpty, et .NET 10 ajoute un opérateur LeftJoin. Un simple join … on … equals … est une jointure interne. Union concatène deux séquences, et la jointure est tout à fait possible en LINQ."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0008",
+    "version": 1,
+    "theme": "dotnet.linq",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Why does EF Core need Expression<Func<T,bool>> rather than Func<T,bool> in Where?",
+      "fr": "Pourquoi EF Core a-t-il besoin d'Expression<Func<T,bool>> plutôt que de Func<T,bool> dans Where ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Expression trees run on the GPU",
+        "fr": "Les arbres d'expressions s'exécutent sur le GPU"
+      },
+      {
+        "key": "B",
+        "en": "There is no difference",
+        "fr": "Il n'y a aucune différence"
+      },
+      {
+        "key": "C",
+        "en": "Func is slower to compile",
+        "fr": "Func est plus lent à compiler"
+      },
+      {
+        "key": "D",
+        "en": "An expression tree is code as data that the provider can translate into SQL; a Func is compiled code that only runs in memory",
+        "fr": "Un arbre d'expressions est du code sous forme de données que le provider traduit en SQL ; un Func est du code compilé qui ne s'exécute qu'en mémoire"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Passing a Func to Where on an IQueryable selects Enumerable.Where: all rows are loaded, then filtered in memory.",
+      "fr": "Passer un Func à Where sur un IQueryable sélectionne Enumerable.Where : toutes les lignes sont chargées puis filtrées en mémoire."
+    },
+    "status": "published"
+  }
+]

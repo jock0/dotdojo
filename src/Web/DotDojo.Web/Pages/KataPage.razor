@@ -1,0 +1,183 @@
+@page "/katas/{KataId:guid}"
+@page "/en/katas/{KataId:guid}"
+@rendermode InteractiveServer
+@inject IDojoApi Api
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.Kata.In(language) @(kata is null ? null : ThemeCatalog.Get(kata.ThemeCode).Label.In(language))</PageTitle>
+
+@if (kata is null)
+{
+    <section class="wrap section">
+        @if (error is null)
+        {
+            <p class="muted" role="status">@UiText.Loading.In(language)</p>
+        }
+        else
+        {
+            <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+        }
+    </section>
+}
+else if (kata.IsCompleted && answer is null)
+{
+    <KataResult Kata="kata" Language="@language" />
+}
+else if (question is not null)
+{
+    ThemeEntry theme = ThemeCatalog.Get(kata.ThemeCode);
+    <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+        <div class="wrap kata-head">
+            <div class="kata-title">
+                <h1>@UiText.Kata.In(language) @theme.Label.In(language)</h1>
+                <LevelBadge Level="@question.Level" />
+                <span class="position">@UiText.Question.In(language) @Position / @kata.QuestionCount</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="@kata.QuestionCount" aria-valuenow="@Done">
+                <span style="width: @(Done * 100 / kata.QuestionCount)%"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="wrap section kata-body">
+        @if (answer is not null)
+        {
+            <div class="stamp-place"><Stamp IsCorrect="answer.IsCorrect" Language="@language" /></div>
+        }
+
+        <QuestionCard Question="question"
+                      Language="@language"
+                      SelectedKeys="selected"
+                      CorrectKeys="answer?.CorrectKeys"
+                      OnToggle="Toggle" />
+
+        @if (answer is null)
+        {
+            <div class="actions">
+                @if (CanSkip)
+                {
+                    <button type="button" class="btn sec" disabled="@busy" @onclick="SkipAsync">@UiText.Skip.In(language)</button>
+                }
+                <button type="button" class="btn validate" disabled="@(selected.Count == 0 || busy)" @onclick="SubmitAsync">
+                    @UiText.Validate.In(language)
+                </button>
+            </div>
+        }
+        else
+        {
+            <Correction Answer="answer" Language="@language" />
+            <div class="actions">
+                <button type="button" class="btn next" disabled="@busy" @onclick="LoadAsync">
+                    @(answer.IsKataCompleted ? UiText.SeeResult.In(language) : UiText.Next.In(language))
+                </button>
+            </div>
+        }
+
+        @if (error is not null)
+        {
+            <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+        }
+    </section>
+}
+
+@code {
+    private readonly HashSet<string> selected = new(StringComparer.Ordinal);
+    private string language = Languages.French;
+    private KataView? kata;
+    private QuestionView? question;
+    private AnswerView? answer;
+    private string? error;
+    private bool busy;
+
+    [Parameter]
+    public Guid KataId { get; set; }
+
+    /// <summary>Rank of the question on screen; the kata is only reloaded for the next one, so it stays put.</summary>
+    private int Position => kata!.AnsweredCount + 1;
+
+    /// <summary>Questions answered so far, the one just corrected included: fills the progress bar.</summary>
+    private int Done => kata!.AnsweredCount + (answer is null ? 0 : 1);
+
+    /// <summary>Skipping the last question left would only ask it again.</summary>
+    private bool CanSkip => kata!.QuestionCount - kata.AnsweredCount > 1;
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Loaded once interactive, so that prerendering and the circuit do not both fetch the kata.
+        if (firstRender)
+        {
+            await LoadAsync();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        busy = true;
+        ApiResult<KataView> result = await Api.GetKataAsync(KataId);
+        busy = false;
+
+        if (!result.IsSuccess)
+        {
+            error = result.Error;
+            StateHasChanged();
+            return;
+        }
+
+        kata = result.Value;
+        question = kata!.NextQuestion;
+        answer = null;
+        error = null;
+        selected.Clear();
+        StateHasChanged();
+    }
+
+    private void Toggle(string key)
+    {
+        if (question!.HasSeveralAnswers)
+        {
+            if (!selected.Remove(key))
+            {
+                selected.Add(key);
+            }
+
+            return;
+        }
+
+        selected.Clear();
+        selected.Add(key);
+    }
+
+    private async Task SubmitAsync()
+    {
+        busy = true;
+        ApiResult<AnswerView> result = await Api.AnswerAsync(KataId, question!.Id, [.. selected]);
+        busy = false;
+
+        if (result.IsSuccess)
+        {
+            answer = result.Value;
+            error = null;
+        }
+        else
+        {
+            error = result.Error;
+        }
+    }
+
+    private async Task SkipAsync()
+    {
+        busy = true;
+        ApiResult<bool> result = await Api.SkipAsync(KataId, question!.Id);
+        busy = false;
+
+        if (result.IsSuccess)
+        {
+            await LoadAsync();
+            return;
+        }
+
+        error = result.Error;
+    }
+}

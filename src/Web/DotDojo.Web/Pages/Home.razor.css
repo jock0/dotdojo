@@ -1,0 +1,56 @@
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.badge {
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.tagline {
+    font-size: 20px;
+    margin: 28px 0;
+}
+
+.mascot {
+    justify-self: center;
+    max-width: 100%;
+    height: auto;
+}
+
+.family {
+    box-shadow: 4px 4px 0 var(--encre);
+    color: var(--encre);
+}
+
+.family:hover {
+    text-decoration: none;
+    box-shadow: 6px 6px 0 var(--encre);
+}
+
+.family p,
+.steps p {
+    margin-top: 8px;
+}
+
+.steps {
+    padding-bottom: 56px;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .mascot {
+        width: 200px;
+    }
+}

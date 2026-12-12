@@ -1,0 +1,114 @@
+@* The theme cards of the Katas and Exam pages, with their level and family
+   filters as plain links: static rendering, no script needed. *@
+@inject IDojoApi Api
+
+<section class="bandeau">
+    <div class="wrap intro">
+        @Header
+        <div class="filters">
+            <span class="small label">@UiText.Level.In(Language) :</span>
+            <a class="pill @(level is null ? "on" : null)" href="@Filter(null, Family)">@UiText.AllLevels.In(Language)</a>
+            @foreach (string each in UiText.Levels)
+            {
+                <a class="pill level @(level == each ? "on" : null)" href="@Filter(each, Family)" aria-current="@(level == each ? "true" : null)">
+                    @each <i aria-hidden="true">@LevelBadge.Dots(each)</i>
+                </a>
+            }
+        </div>
+        <div class="filters">
+            <span class="small label">@UiText.Family.In(Language) :</span>
+            <a class="pill @(family is null ? "on" : null)" href="@Filter(level, null)">@UiText.AllFamilies.In(Language)</a>
+            @foreach (ThemeFamily f in ThemeCatalog.Families)
+            {
+                <a class="pill @ThemeCatalog.CssClass(f) @(family == f ? "on" : null)" href="@Filter(level, ThemeCatalog.Slug(f))">
+                    @UiText.FamilyName(f).In(Language)
+                </a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="wrap section">
+    @if (themes.Count == 0)
+    {
+        <p class="muted">@UiText.EmptyBank.In(Language)</p>
+    }
+    else if (shown.Length == 0)
+    {
+        <p class="muted">@UiText.NoThemeAtLevel.In(Language)</p>
+    }
+    else
+    {
+        <ul class="grid g3 themes">
+            @foreach ((ThemeEntry entry, int count) in shown)
+            {
+                <li class="card theme">
+                    <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
+                        <h3>@entry.Label.In(Language)</h3>
+                        <span class="small muted">@entry.Code</span>
+                    </div>
+                    <div class="theme-foot">
+                        <span class="small">@UiText.QuestionCount(count).In(Language)</span>
+                        <a class="btn small" href="@SiteLanguage.Href(Language, StartHref(entry.Code))">@ButtonLabel.In(Language)</a>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+@code {
+    private IReadOnlyList<ThemeInfo> themes = [];
+    private string? level;
+    private ThemeFamily? family;
+    private (ThemeEntry Entry, int Count)[] shown = [];
+
+    /// <summary>The title and introduction shown above the filters.</summary>
+    [Parameter, EditorRequired]
+    public RenderFragment Header { get; set; } = null!;
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    /// <summary>The French path of the page, where the filter links lead (<c>katas</c>, <c>examen</c>).</summary>
+    [Parameter, EditorRequired]
+    public string PagePath { get; set; } = string.Empty;
+
+    /// <summary>The French path that starts a session on a theme, followed by its code (<c>katas/new</c>).</summary>
+    [Parameter, EditorRequired]
+    public string StartPath { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public Text ButtonLabel { get; set; } = null!;
+
+    /// <summary>The level asked by the address, if any; an unknown one means all levels.</summary>
+    [Parameter]
+    public string? Level { get; set; }
+
+    /// <summary>The family asked by the address (<c>data</c>…), if any.</summary>
+    [Parameter]
+    public string? Family { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        level = UiText.Levels.Contains(Level) ? Level : null;
+        family = ThemeCatalog.FromSlug(Family);
+
+        themes = await Api.GetThemesAsync();
+        shown = [.. themes
+            .Select(t => (Entry: ThemeCatalog.Get(t.Code), Count: t.CountAt(level)))
+            .Where(t => t.Count > 0 && (family is null || t.Entry.Family == family))
+            .OrderBy(t => ThemeCatalog.Families.ToList().IndexOf(t.Entry.Family))
+            .ThenBy(t => t.Entry.Code, StringComparer.Ordinal)];
+    }
+
+    private string Filter(string? chosenLevel, string? familySlug)
+    {
+        string[] query = [.. new[] { chosenLevel is null ? null : $"niveau={chosenLevel}", familySlug is null ? null : $"famille={familySlug}" }
+            .OfType<string>()];
+        return SiteLanguage.Href(Language, query.Length == 0 ? PagePath : $"{PagePath}?{string.Join('&', query)}");
+    }
+
+    private string StartHref(string themeCode) =>
+        level is null ? $"{StartPath}/{themeCode}" : $"{StartPath}/{themeCode}?niveau={level}";
+}

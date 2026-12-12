@@ -1,0 +1,804 @@
+[
+  {
+    "id": "dotnet.performance-0001",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Where does the .NET GC place most newly allocated small objects?",
+      "fr": "Où le GC .NET place-t-il la plupart des petits objets nouvellement alloués ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Large Object Heap",
+        "fr": "Le Large Object Heap"
+      },
+      {
+        "key": "B",
+        "en": "Generation 0",
+        "fr": "Génération 0"
+      },
+      {
+        "key": "C",
+        "en": "The stack",
+        "fr": "La pile"
+      },
+      {
+        "key": "D",
+        "en": "Generation 2",
+        "fr": "Génération 2"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Gen 0 is collected often and cheaply; survivors are promoted to gen 1 then gen 2 (long-lived objects).",
+      "fr": "La gen 0 est collectée souvent et à faible coût ; les survivants passent en gen 1 puis en gen 2 (objets à longue durée de vie)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0002",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is true about the Large Object Heap (LOH)?",
+      "fr": "Qu'est-ce qui est vrai à propos du Large Object Heap (LOH) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Objects of 85,000 bytes or more go there; it is collected with gen 2 and not compacted by default",
+        "fr": "Les objets de 85 000 octets ou plus y vont ; il est collecté avec la gen 2 et n'est pas compacté par défaut"
+      },
+      {
+        "key": "B",
+        "en": "It stores value types only",
+        "fr": "Il ne stocke que des types valeur"
+      },
+      {
+        "key": "C",
+        "en": "It is collected at every gen 0 collection",
+        "fr": "Il est collecté à chaque collecte de gen 0"
+      },
+      {
+        "key": "D",
+        "en": "It holds only strings",
+        "fr": "Il ne contient que des chaînes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Frequent large allocations cause fragmentation and expensive gen 2 collections: reuse buffers (ArrayPool).",
+      "fr": "Des grosses allocations fréquentes provoquent de la fragmentation et des collectes gen 2 coûteuses : réutiliser les buffers (ArrayPool)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0003",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which line causes boxing?",
+      "fr": "Quelle ligne provoque un boxing ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "int x = 42;",
+        "fr": "int x = 42;"
+      },
+      {
+        "key": "B",
+        "en": "long y = 42;",
+        "fr": "long y = 42;"
+      },
+      {
+        "key": "C",
+        "en": "var list = new List<int> { 42 };",
+        "fr": "var list = new List<int> { 42 };"
+      },
+      {
+        "key": "D",
+        "en": "object o = 42;",
+        "fr": "object o = 42;"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Boxing copies a value type into a new heap object. Generic collections such as List<int> avoid it; ArrayList or object parameters cause it.",
+      "fr": "Le boxing copie un type valeur dans un nouvel objet sur le tas. Les collections génériques comme List<int> l'évitent ; ArrayList ou un paramètre object le provoquent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0004",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Why call GC.SuppressFinalize(this) in Dispose()?",
+      "fr": "Pourquoi appeler GC.SuppressFinalize(this) dans Dispose() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The resources are already released, so the finalizer need not run and the object is not kept for an extra GC",
+        "fr": "Les ressources sont déjà libérées : le finaliseur n'a pas à s'exécuter et l'objet n'est pas gardé pour un GC de plus"
+      },
+      {
+        "key": "B",
+        "en": "It forces an immediate garbage collection",
+        "fr": "Il force un garbage collection immédiat"
+      },
+      {
+        "key": "C",
+        "en": "It is required for every class",
+        "fr": "Il est obligatoire pour toute classe"
+      },
+      {
+        "key": "D",
+        "en": "It prevents the object from being collected",
+        "fr": "Il empêche l'objet d'être collecté"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Finalizers run on a dedicated thread at an unpredictable time; objects with a finalizer survive one more collection.",
+      "fr": "Les finaliseurs s'exécutent sur un thread dédié à un moment imprévisible ; un objet avec finaliseur survit à une collecte de plus."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0005",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Which situation typically causes a memory leak in .NET?",
+      "fr": "Quelle situation provoque typiquement une fuite mémoire en .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A short-lived object subscribes to a static event and never unsubscribes",
+        "fr": "Un objet de courte durée s'abonne à un événement statique et ne se désabonne jamais"
+      },
+      {
+        "key": "B",
+        "en": "Allocating many small objects",
+        "fr": "Allouer beaucoup de petits objets"
+      },
+      {
+        "key": "C",
+        "en": "Declaring local variables in a loop",
+        "fr": "Déclarer des variables locales dans une boucle"
+      },
+      {
+        "key": "D",
+        "en": "Using async/await",
+        "fr": "Utiliser async/await"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The publisher keeps a reference to the subscriber. Other classics: static collections that grow, undisposed timers, caches without eviction.",
+      "fr": "L'émetteur garde une référence vers l'abonné. Autres classiques : collections statiques qui grossissent, timers non libérés, caches sans éviction."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0006",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "You need to keep a slice of a buffer across an await. What do you use?",
+      "fr": "Tu dois conserver une portion de buffer au-delà d'un await. Qu'utilises-tu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Span<T>",
+        "fr": "Span<T>"
+      },
+      {
+        "key": "B",
+        "en": "Memory<T>",
+        "fr": "Memory<T>"
+      },
+      {
+        "key": "C",
+        "en": "stackalloc",
+        "fr": "stackalloc"
+      },
+      {
+        "key": "D",
+        "en": "A ref local",
+        "fr": "Une variable locale ref"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Span<T> is a ref struct limited to the stack; Memory<T> can be stored on the heap and get a Span when needed (.Span).",
+      "fr": "Span<T> est un ref struct limité à la pile ; Memory<T> peut être stocké sur le tas et fournir un Span au besoin (.Span)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0007",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about ArrayPool<T>.Shared.Rent(1000) is correct?",
+      "fr": "Quelle affirmation sur ArrayPool<T>.Shared.Rent(1000) est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The array is always exactly 1,000 elements",
+        "fr": "Le tableau fait toujours exactement 1 000 éléments"
+      },
+      {
+        "key": "B",
+        "en": "The array is zeroed and can be used after Return()",
+        "fr": "Le tableau est remis à zéro et utilisable après Return()"
+      },
+      {
+        "key": "C",
+        "en": "The array may be larger than 1,000 elements and must be returned with Return()",
+        "fr": "Le tableau peut faire plus de 1 000 éléments et doit être rendu avec Return()"
+      },
+      {
+        "key": "D",
+        "en": "It allocates a new array on every call",
+        "fr": "Il alloue un nouveau tableau à chaque appel"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Pooling reduces allocations and GC pressure. Track the length you actually use; never touch the array after returning it.",
+      "fr": "Le pooling réduit les allocations et la pression sur le GC. Garder la longueur réellement utilisée ; ne plus toucher au tableau après l'avoir rendu."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0008",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Two identical string literals in the same program refer to the same string instance.",
+      "fr": "Deux littéraux de chaîne identiques dans un même programme désignent la même instance de chaîne."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Literals are interned by the runtime. Strings built at runtime are not, unless you call string.Intern.",
+      "fr": "Les littéraux sont internés par le runtime. Les chaînes construites à l'exécution ne le sont pas, sauf appel à string.Intern."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0009",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When should you use StringBuilder instead of string concatenation?",
+      "fr": "Quand utiliser StringBuilder plutôt que la concaténation de chaînes ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Never: the compiler optimizes everything",
+        "fr": "Jamais : le compilateur optimise tout"
+      },
+      {
+        "key": "B",
+        "en": "Only for strings over 85,000 characters",
+        "fr": "Seulement pour les chaînes de plus de 85 000 caractères"
+      },
+      {
+        "key": "C",
+        "en": "Always, even for two strings",
+        "fr": "Toujours, même pour deux chaînes"
+      },
+      {
+        "key": "D",
+        "en": "When building a string through many appends, for example in a loop",
+        "fr": "Pour construire une chaîne par de nombreux ajouts, par exemple dans une boucle"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Strings are immutable: each + in a loop allocates a new string (quadratic cost). A few concatenations or interpolation are fine.",
+      "fr": "Les chaînes sont immuables : chaque + dans une boucle alloue une nouvelle chaîne (coût quadratique). Quelques concaténations ou une interpolation restent correctes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0010",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An ASP.NET Core endpoint spends 2 seconds computing a hash on the CPU. Does wrapping it in Task.Run help?",
+      "fr": "Un endpoint ASP.NET Core passe 2 secondes à calculer un hash sur le CPU. L'envelopper dans Task.Run aide-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes, it halves the response time",
+        "fr": "Oui, il divise le temps de réponse par deux"
+      },
+      {
+        "key": "B",
+        "en": "Yes, because Task.Run uses the GPU",
+        "fr": "Oui, car Task.Run utilise le GPU"
+      },
+      {
+        "key": "C",
+        "en": "Yes, it frees the CPU",
+        "fr": "Oui, il libère le CPU"
+      },
+      {
+        "key": "D",
+        "en": "No: the work just moves to another thread-pool thread; async helps I/O-bound work",
+        "fr": "Non : le travail passe simplement sur un autre thread du pool ; l'async aide le travail lié aux E/S"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "CPU-bound work needs less work, caching, or offloading to a background queue; Task.Run is for keeping a UI thread responsive.",
+      "fr": "Le travail CPU demande moins de calcul, du cache ou un déport vers une file en arrière-plan ; Task.Run sert à garder un thread d'UI réactif."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0011",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "With BenchmarkDotNet, which attribute reports allocations per operation?",
+      "fr": "Avec BenchmarkDotNet, quel attribut affiche les allocations par opération ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "[Benchmark(Baseline = true)]",
+        "fr": "[Benchmark(Baseline = true)]"
+      },
+      {
+        "key": "B",
+        "en": "[Params]",
+        "fr": "[Params]"
+      },
+      {
+        "key": "C",
+        "en": "[GlobalSetup]",
+        "fr": "[GlobalSetup]"
+      },
+      {
+        "key": "D",
+        "en": "[MemoryDiagnoser]",
+        "fr": "[MemoryDiagnoser]"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Always run benchmarks in Release, outside the debugger; BenchmarkDotNet handles warm-up and statistics, unlike a Stopwatch.",
+      "fr": "Toujours exécuter en Release, hors débogueur ; BenchmarkDotNet gère le préchauffage et les statistiques, contrairement à un Stopwatch."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0012",
+    "version": 2,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about a struct is correct?",
+      "fr": "Quelle affirmation sur un struct est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It cannot inherit from another type but can implement interfaces",
+        "fr": "Il ne peut pas hériter d'un autre type mais peut implémenter des interfaces"
+      },
+      {
+        "key": "B",
+        "en": "It is always allocated on the heap",
+        "fr": "Il est toujours alloué sur le tas"
+      },
+      {
+        "key": "C",
+        "en": "It must be larger than 16 bytes",
+        "fr": "Il doit dépasser 16 octets"
+      },
+      {
+        "key": "D",
+        "en": "Assigning it copies a reference",
+        "fr": "L'affecter copie une référence"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A struct cannot inherit from another type, apart from its implicit System.ValueType base, but it can implement interfaces. It is a value type: assignment copies the value, not a reference, and it is not always on the heap, only when boxed or stored inside a heap object. The guideline is the opposite of a minimum size: keep structs small, ideally under 16 bytes, immutable and logically a single value.",
+      "fr": "Un struct ne peut pas hériter d'un autre type, hormis sa base implicite System.ValueType, mais il peut implémenter des interfaces. C'est un type valeur : l'affectation copie la valeur, pas une référence, et il n'est pas toujours sur le tas, seulement s'il est boxé ou stocké dans un objet du tas. La recommandation est l'inverse d'une taille minimale : garder les structs petits, idéalement sous 16 octets, immuables et représentant une seule valeur."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0013",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When is an abstract class preferable to an interface?",
+      "fr": "Quand une classe abstraite est-elle préférable à une interface ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Never: interfaces can do everything",
+        "fr": "Jamais : les interfaces font tout"
+      },
+      {
+        "key": "B",
+        "en": "When structs must implement it",
+        "fr": "Quand des structs doivent l'implémenter"
+      },
+      {
+        "key": "C",
+        "en": "When a class must implement several contracts",
+        "fr": "Quand une classe doit implémenter plusieurs contrats"
+      },
+      {
+        "key": "D",
+        "en": "When closely related types share state, constructors or implementation",
+        "fr": "Quand des types proches partagent un état, des constructeurs ou une implémentation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A class inherits from one base class only; it can implement many interfaces. Default interface methods (C# 8) do not hold instance state.",
+      "fr": "Une classe n'hérite que d'une classe de base ; elle peut implémenter plusieurs interfaces. Les méthodes d'interface par défaut (C# 8) ne portent pas d'état d'instance."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0014",
+    "version": 2,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What does the event keyword add to a delegate field?",
+      "fr": "Qu'ajoute le mot-clé event à un champ délégué ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Outside code can only subscribe (+=) and unsubscribe (-=); only the declaring class can raise it",
+        "fr": "Le code extérieur peut seulement s'abonner (+=) et se désabonner (-=) ; seule la classe déclarante peut le déclencher"
+      },
+      {
+        "key": "B",
+        "en": "It makes the delegate asynchronous",
+        "fr": "Il rend le délégué asynchrone"
+      },
+      {
+        "key": "C",
+        "en": "Nothing, it is decoration",
+        "fr": "Rien, c'est décoratif"
+      },
+      {
+        "key": "D",
+        "en": "It allows only one subscriber",
+        "fr": "Il n'autorise qu'un abonné"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The event keyword restricts a delegate field: code outside the class can only subscribe (+=) and unsubscribe (-=), and only the declaring class can raise it. Without event, any caller could overwrite the delegate with = or invoke it. It is not decoration, it does not make the delegate asynchronous, and an event accepts any number of subscribers.",
+      "fr": "Le mot-clé event restreint un champ délégué : le code extérieur à la classe peut seulement s'abonner (+=) et se désabonner (-=), et seule la classe qui le déclare peut le déclencher. Sans event, n'importe quel appelant pourrait écraser le délégué avec = ou l'invoquer. Ce n'est pas décoratif, cela ne rend pas le délégué asynchrone, et un événement accepte autant d'abonnés que nécessaire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0015",
+    "version": 2,
+    "theme": "dotnet.performance",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about extension methods is correct?",
+      "fr": "Quelle affirmation sur les méthodes d'extension est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They are resolved at runtime",
+        "fr": "Elles sont résolues à l'exécution"
+      },
+      {
+        "key": "B",
+        "en": "They are static methods in a static class with this on the first parameter, resolved at compile time",
+        "fr": "Ce sont des méthodes statiques d'une classe statique avec this sur le premier paramètre, résolues à la compilation"
+      },
+      {
+        "key": "C",
+        "en": "They can access private members of the extended type",
+        "fr": "Elles peuvent accéder aux membres privés du type étendu"
+      },
+      {
+        "key": "D",
+        "en": "They override instance methods with the same name",
+        "fr": "Elles remplacent les méthodes d'instance de même nom"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An extension method is a static method in a static class, with 'this' on its first parameter; the compiler resolves it at compile time, which is how LINQ is built. It sees only the public surface of the extended type, never its private members. And an instance method with the same signature always wins: an extension method never overrides it.",
+      "fr": "Une méthode d'extension est une méthode statique dans une classe statique, avec « this » sur son premier paramètre ; le compilateur la résout à la compilation, et c'est ainsi que LINQ est construit. Elle ne voit que la surface publique du type étendu, jamais ses membres privés. Et une méthode d'instance de même signature l'emporte toujours : une méthode d'extension ne la remplace jamais."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0016",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Primary constructor parameters of a class (C# 12) automatically become public properties.",
+      "fr": "Les paramètres du constructeur principal d'une classe (C# 12) deviennent automatiquement des propriétés publiques."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "That is true for records only. In a class they are parameters in scope across the type; declare properties explicitly if needed.",
+      "fr": "C'est vrai seulement pour les records. Dans une classe, ce sont des paramètres visibles dans tout le type ; déclarer des propriétés si nécessaire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0017",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Main trade-off of the dynamic type?",
+      "fr": "Principal compromis du type dynamic ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It works only with COM",
+        "fr": "Il ne fonctionne qu'avec COM"
+      },
+      {
+        "key": "B",
+        "en": "It is the same as var",
+        "fr": "C'est la même chose que var"
+      },
+      {
+        "key": "C",
+        "en": "It cannot hold null",
+        "fr": "Il ne peut pas contenir null"
+      },
+      {
+        "key": "D",
+        "en": "No compile-time checking: errors appear at runtime and calls are slower",
+        "fr": "Pas de vérification à la compilation : les erreurs apparaissent à l'exécution et les appels sont plus lents"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "var is statically typed and inferred at compile time; dynamic defers binding to runtime (RuntimeBinderException).",
+      "fr": "var est typé statiquement et inféré à la compilation ; dynamic reporte la liaison à l'exécution (RuntimeBinderException)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0018",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "expert",
+    "type": "multiple",
+    "statement": {
+      "en": "The GC finds live objects by tracing from the GC roots. Which of these are roots? (choose three)",
+      "fr": "Le GC trouve les objets vivants en partant des racines (GC roots). Lesquelles sont des racines ? (trois réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "GC handles, e.g. pinned or strong GCHandle",
+        "fr": "Les GC handles, par ex. GCHandle épinglé ou fort"
+      },
+      {
+        "key": "B",
+        "en": "Local variables and parameters of methods currently on a thread's stack (and CPU registers)",
+        "fr": "Les variables locales et paramètres des méthodes en cours sur la pile d'un thread (et les registres CPU)"
+      },
+      {
+        "key": "C",
+        "en": "Static fields",
+        "fr": "Les champs statiques"
+      },
+      {
+        "key": "D",
+        "en": "Any object that has a finalizer",
+        "fr": "Tout objet qui possède un finaliseur"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Everything reachable from a root is live; the rest is garbage, even if unreachable objects reference each other (cycles are not a problem, unlike reference counting). A static event or static cache keeping objects reachable is the classic 'leak'.",
+      "fr": "Tout ce qui est atteignable depuis une racine est vivant ; le reste est collectable, même si les objets inatteignables se référencent entre eux (les cycles ne posent pas de problème, contrairement au comptage de références). Un événement ou un cache statique qui garde des objets atteignables est la « fuite » classique."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0019",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An object survives a Gen 0 collection. What happens to it, and why is the GC generational?",
+      "fr": "Un objet survit à une collecte de génération 0. Que lui arrive-t-il, et pourquoi le GC est-il générationnel ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It stays in Gen 0 until the next full GC",
+        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet"
+      },
+      {
+        "key": "B",
+        "en": "It is finalized",
+        "fr": "Il est finalisé"
+      },
+      {
+        "key": "C",
+        "en": "It moves to the Large Object Heap",
+        "fr": "Il passe dans le Large Object Heap"
+      },
+      {
+        "key": "D",
+        "en": "It is promoted to Gen 1 (then Gen 2); most objects die young, so collecting the small Gen 0 often is cheap and Gen 2 is collected rarely",
+        "fr": "Il est promu en Gen 1 (puis Gen 2) ; la plupart des objets meurent jeunes, donc collecter souvent la petite Gen 0 coûte peu et la Gen 2 est collectée rarement"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A Gen 2 (full) collection also collects Gen 0 and 1 and is the expensive one. Medium-lived objects (caches that expire after minutes) are the worst case: they reach Gen 2 and then die there.",
+      "fr": "Une collecte Gen 2 (complète) collecte aussi Gen 0 et 1 et c'est la plus coûteuse. Les objets à durée de vie moyenne (caches qui expirent après quelques minutes) sont le pire cas : ils atteignent la Gen 2 puis y meurent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0020",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Why can pinning many buffers for a long time (fixed, GCHandle.Alloc(..., Pinned)) hurt performance?",
+      "fr": "Pourquoi épingler beaucoup de buffers longtemps (fixed, GCHandle.Alloc(..., Pinned)) peut-il nuire aux performances ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Pinning forces a Gen 2 collection",
+        "fr": "L'épinglage force une collecte Gen 2"
+      },
+      {
+        "key": "B",
+        "en": "The GC compacts by moving objects; pinned objects cannot move, which fragments the heap",
+        "fr": "Le GC compacte en déplaçant les objets ; un objet épinglé ne peut pas bouger, ce qui fragmente le tas"
+      },
+      {
+        "key": "C",
+        "en": "Pinned objects are copied to native memory",
+        "fr": "Les objets épinglés sont copiés en mémoire native"
+      },
+      {
+        "key": "D",
+        "en": "Pinned objects are never collected",
+        "fr": "Les objets épinglés ne sont jamais collectés"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "After marking, the GC frees unreachable objects and slides survivors together, updating references. Keep pins short, or use the Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) for long-lived pinned buffers.",
+      "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les buffers épinglés durablement."
+    },
+    "status": "published"
+  }
+]

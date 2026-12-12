@@ -1,0 +1,52 @@
+<Solution>
+  <Folder Name="/API/">
+    <Project Path="src/API/DotDojo.Api/DotDojo.Api.csproj" />
+  </Folder>
+  <Folder Name="/Common/">
+    <Project Path="src/Common/DotDojo.Common.Application/DotDojo.Common.Application.csproj" />
+    <Project Path="src/Common/DotDojo.Common.Domain/DotDojo.Common.Domain.csproj" />
+    <Project Path="src/Common/DotDojo.Common.Infrastructure/DotDojo.Common.Infrastructure.csproj" />
+    <Project Path="src/Common/DotDojo.Common.Presentation/DotDojo.Common.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Progression/">
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Application/DotDojo.Modules.Progression.Application.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.ArchitectureTests/DotDojo.Modules.Progression.ArchitectureTests.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Domain/DotDojo.Modules.Progression.Domain.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Infrastructure/DotDojo.Modules.Progression.Infrastructure.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.IntegrationEvents/DotDojo.Modules.Progression.IntegrationEvents.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Presentation/DotDojo.Modules.Progression.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Questions/">
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.Application/DotDojo.Modules.Questions.Application.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.ArchitectureTests/DotDojo.Modules.Questions.ArchitectureTests.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.Domain/DotDojo.Modules.Questions.Domain.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.Infrastructure/DotDojo.Modules.Questions.Infrastructure.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.IntegrationEvents/DotDojo.Modules.Questions.IntegrationEvents.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.IntegrationTests/DotDojo.Modules.Questions.IntegrationTests.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.Presentation/DotDojo.Modules.Questions.Presentation.csproj" />
+    <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.UnitTests/DotDojo.Modules.Questions.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Sessions/">
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.Application/DotDojo.Modules.Sessions.Application.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.ArchitectureTests/DotDojo.Modules.Sessions.ArchitectureTests.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.Domain/DotDojo.Modules.Sessions.Domain.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.Infrastructure/DotDojo.Modules.Sessions.Infrastructure.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.IntegrationEvents/DotDojo.Modules.Sessions.IntegrationEvents.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.Presentation/DotDojo.Modules.Sessions.Presentation.csproj" />
+    <Project Path="src/Modules/Sessions/DotDojo.Modules.Sessions.UnitTests/DotDojo.Modules.Sessions.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/DotDojo.Web.Tests/DotDojo.Web.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="test/DotDojo.ArchitectureTests/DotDojo.ArchitectureTests.csproj" />
+    <Project Path="test/DotDojo.IntegrationTests/DotDojo.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/Web/">
+    <Project Path="src/Web/DotDojo.Web/DotDojo.Web.csproj" />
+  </Folder>
+  <Folder Name="/Widget/">
+    <Project Path="src/Widget/DotDojo.Widget/DotDojo.Widget.csproj" />
+  </Folder>
+</Solution>

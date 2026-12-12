@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Infrastructure\DotDojo.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Sessions.Application\DotDojo.Modules.Sessions.Application.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Sessions.Presentation\DotDojo.Modules.Sessions.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

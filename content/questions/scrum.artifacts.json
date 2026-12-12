@@ -1,0 +1,722 @@
+[
+  {
+    "id": "scrum.artifacts-0001",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are the Scrum artifacts?",
+      "fr": "Quels sont les trois artefacts de Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Sprint Goal",
+        "fr": "Objectif de Sprint"
+      },
+      {
+        "key": "B",
+        "en": "Burn-down chart",
+        "fr": "Burn-down chart"
+      },
+      {
+        "key": "C",
+        "en": "Increment",
+        "fr": "Increment"
+      },
+      {
+        "key": "D",
+        "en": "Product Backlog",
+        "fr": "Product Backlog"
+      },
+      {
+        "key": "E",
+        "en": "Definition of Done",
+        "fr": "Definition of Done"
+      },
+      {
+        "key": "F",
+        "en": "Sprint Backlog",
+        "fr": "Sprint Backlog"
+      }
+    ],
+    "correct": [
+      "C",
+      "D",
+      "F"
+    ],
+    "explanation": {
+      "en": "The three Scrum artifacts are the Product Backlog, the Sprint Backlog and the Increment. The Sprint Goal and the Definition of Done are commitments attached to artifacts (the Sprint Backlog and the Increment), not artifacts themselves. A burn-down chart is an optional practice some teams use; Scrum does not require it.",
+      "fr": "Les trois artefacts de Scrum sont le Product Backlog, le Sprint Backlog et l'Increment. L'Objectif de Sprint et la Definition of Done sont des engagements rattachés à des artefacts (le Sprint Backlog et l'Increment), pas des artefacts eux-mêmes. Un burn-down chart est une pratique facultative que certaines équipes utilisent ; Scrum ne l'impose pas."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0002",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which commitment is attached to the Increment?",
+      "fr": "Quel engagement est rattaché à l'Increment ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The release plan",
+        "fr": "Le plan de release"
+      },
+      {
+        "key": "B",
+        "en": "The Definition of Done",
+        "fr": "La Definition of Done"
+      },
+      {
+        "key": "C",
+        "en": "The Product Goal",
+        "fr": "L'Objectif de Produit"
+      },
+      {
+        "key": "D",
+        "en": "The Sprint Goal",
+        "fr": "L'Objectif de Sprint"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Each artifact has its commitment: the Product Goal for the Product Backlog, the Sprint Goal for the Sprint Backlog, and the Definition of Done for the Increment, which states the quality a Done Increment meets. A release plan is not part of Scrum. The Product Goal and the Sprint Goal belong to the two other artifacts.",
+      "fr": "Chaque artefact a son engagement : l'Objectif de Produit pour le Product Backlog, l'Objectif de Sprint pour le Sprint Backlog, et la Definition of Done pour l'Increment, qui fixe la qualité qu'un Increment terminé respecte. Un plan de release ne fait pas partie de Scrum. L'Objectif de Produit et l'Objectif de Sprint appartiennent aux deux autres artefacts."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0003",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which commitment is attached to the Sprint Backlog?",
+      "fr": "Quel engagement est rattaché au Sprint Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Sprint Goal",
+        "fr": "L'Objectif de Sprint"
+      },
+      {
+        "key": "B",
+        "en": "The Sprint forecast",
+        "fr": "La prévision de Sprint"
+      },
+      {
+        "key": "C",
+        "en": "The Product Goal",
+        "fr": "L'Objectif de Produit"
+      },
+      {
+        "key": "D",
+        "en": "The Definition of Done",
+        "fr": "La Definition of Done"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Sprint Goal is the commitment of the Sprint Backlog: the single objective of the Sprint, which gives the Developers focus and flexibility on the work. The 2017 'forecast' is no longer a commitment in the 2020 Guide. The Product Goal is the commitment of the Product Backlog, and the Definition of Done that of the Increment.",
+      "fr": "L'Objectif de Sprint est l'engagement du Sprint Backlog : l'objectif unique du Sprint, qui donne aux Developers un cap et de la souplesse sur le travail. La « prévision » de 2017 n'est plus un engagement dans le Guide 2020. L'Objectif de Produit est l'engagement du Product Backlog, et la Definition of Done celui de l'Increment."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0004",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Where is the Product Goal?",
+      "fr": "Où se trouve l'Objectif de Produit ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In the Product Backlog",
+        "fr": "Dans le Product Backlog"
+      },
+      {
+        "key": "B",
+        "en": "In the Sprint Backlog",
+        "fr": "Dans le Sprint Backlog"
+      },
+      {
+        "key": "C",
+        "en": "In the Definition of Done",
+        "fr": "Dans la Definition of Done"
+      },
+      {
+        "key": "D",
+        "en": "In the product vision document",
+        "fr": "Dans le document de vision produit"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Product Goal is in the Product Backlog. The rest of the Product Backlog emerges to define what will fulfill it.",
+      "fr": "L'Objectif de Produit est dans le Product Backlog. Le reste du Product Backlog émerge pour définir ce qui permettra de l'atteindre."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0005",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team can pursue two Product Goals at the same time when the product is large enough.",
+      "fr": "Une Scrum Team peut poursuivre deux Objectifs de Produit en même temps si le produit est assez vaste."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "False. The Product Goal is the long-term objective of the Scrum Team, and the team must fulfill or abandon one objective before taking on the next. A large product is handled by several Scrum Teams sharing that single Product Goal, not by pursuing two goals at once.",
+      "fr": "Faux. L'Objectif de Produit est l'objectif à long terme de la Scrum Team, qui doit atteindre ou abandonner un objectif avant d'en prendre un autre. Un grand produit se traite avec plusieurs Scrum Teams qui partagent cet unique Objectif de Produit, pas en poursuivant deux objectifs à la fois."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0006",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement describes the Product Backlog?",
+      "fr": "Quelle affirmation décrit le Product Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The list of tasks the Developers perform during the Sprint",
+        "fr": "La liste des tâches réalisées par les Developers pendant le Sprint"
+      },
+      {
+        "key": "B",
+        "en": "A complete list of requirements agreed before the first Sprint",
+        "fr": "Une liste complète d'exigences validée avant le premier Sprint"
+      },
+      {
+        "key": "C",
+        "en": "A prioritized list maintained jointly by the stakeholders",
+        "fr": "Une liste priorisée tenue conjointement par les parties prenantes"
+      },
+      {
+        "key": "D",
+        "en": "An emergent, ordered list of what is needed to improve the product, and the single source of work undertaken by the Scrum Team",
+        "fr": "Une liste ordonnée et émergente de ce qui est nécessaire pour améliorer le produit, et l'unique source du travail entrepris par la Scrum Team"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Product Backlog is an emergent, ordered list of what is needed to improve the product, and the single source of work undertaken by the Scrum Team. The tasks of the Sprint belong to the Sprint Backlog. It is never complete or agreed once and for all before the first Sprint: it evolves. The Product Owner orders it; stakeholders influence it but do not maintain it jointly.",
+      "fr": "Le Product Backlog est une liste émergente et ordonnée de ce qui est nécessaire pour améliorer le produit, et l'unique source du travail de la Scrum Team. Les tâches du Sprint relèvent du Sprint Backlog. Il n'est jamais complet ni figé avant le premier Sprint : il évolue. Le Product Owner l'ordonne ; les parties prenantes l'influencent, sans le tenir ensemble."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0007",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When does Product Backlog refinement take place?",
+      "fr": "Quand l'affinement du Product Backlog a-t-il lieu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In a dedicated refinement event held mid-Sprint",
+        "fr": "Lors d'un événement d'affinement dédié en milieu de Sprint"
+      },
+      {
+        "key": "B",
+        "en": "Only between two Sprints",
+        "fr": "Uniquement entre deux Sprints"
+      },
+      {
+        "key": "C",
+        "en": "Only during Sprint Planning",
+        "fr": "Uniquement pendant le Sprint Planning"
+      },
+      {
+        "key": "D",
+        "en": "It is an ongoing activity, carried out as needed",
+        "fr": "C'est une activité continue, menée selon les besoins"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Refinement is an ongoing activity, not one of the five events. During the Sprint, the Product Backlog is refined as needed.",
+      "fr": "L'affinement est une activité continue, pas l'un des cinq événements. Durant le Sprint, le Product Backlog est affiné si nécessaire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0008",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the Sprint Backlog composed of?",
+      "fr": "De quoi le Sprint Backlog est-il composé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Sprint Goal, the Product Backlog items selected for the Sprint, and an actionable plan for delivering the Increment",
+        "fr": "L'Objectif de Sprint, les éléments du Product Backlog choisis pour le Sprint et un plan d'action pour réaliser l'Increment"
+      },
+      {
+        "key": "B",
+        "en": "All Product Backlog items that are ready",
+        "fr": "Tous les éléments du Product Backlog qui sont prêts"
+      },
+      {
+        "key": "C",
+        "en": "The Product Backlog items selected for the Sprint and their tasks",
+        "fr": "Les éléments du Product Backlog choisis pour le Sprint et leurs tâches"
+      },
+      {
+        "key": "D",
+        "en": "The Sprint Goal and the Definition of Done",
+        "fr": "L'Objectif de Sprint et la Definition of Done"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Sprint Backlog holds the why (the Sprint Goal), the what (the Product Backlog items selected for the Sprint) and the how (an actionable plan for delivering the Increment). It does not contain every ready item of the Product Backlog, only the selected ones. Leaving out the Sprint Goal drops its commitment, and the Definition of Done belongs to the Increment, not to the Sprint Backlog.",
+      "fr": "Le Sprint Backlog contient le pourquoi (l'Objectif de Sprint), le quoi (les éléments du Product Backlog sélectionnés pour le Sprint) et le comment (un plan d'action pour livrer l'Increment). Il ne contient pas tous les éléments prêts du Product Backlog, seulement ceux sélectionnés. Omettre l'Objectif de Sprint retire son engagement, et la Definition of Done appartient à l'Increment, pas au Sprint Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0009",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When is the Sprint Backlog updated?",
+      "fr": "Quand le Sprint Backlog est-il mis à jour ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Throughout the Sprint, as more is learned",
+        "fr": "Tout au long du Sprint, selon ce qu'on en apprend"
+      },
+      {
+        "key": "B",
+        "en": "Only during the Daily Scrum",
+        "fr": "Uniquement pendant le Daily Scrum"
+      },
+      {
+        "key": "C",
+        "en": "Only during Sprint Planning",
+        "fr": "Uniquement pendant le Sprint Planning"
+      },
+      {
+        "key": "D",
+        "en": "Only with the Product Owner's approval",
+        "fr": "Uniquement avec l'accord du Product Owner"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Sprint Backlog is a highly visible, real-time picture of the work, updated throughout the Sprint as more is learned.",
+      "fr": "Le Sprint Backlog est une image très visible et en temps réel du travail, mise à jour tout au long du Sprint selon ce qu'on en apprend."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0010",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Mid-Sprint, the Developers find that the work is quite different from what they expected. What do they do?",
+      "fr": "En milieu de Sprint, les Developers constatent que le travail est très différent de ce qu'ils attendaient. Que font-ils ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Cancel the Sprint and plan a new one",
+        "fr": "Annuler le Sprint et en planifier un nouveau"
+      },
+      {
+        "key": "B",
+        "en": "Collaborate with the Product Owner to negotiate the scope of the Sprint Backlog without affecting the Sprint Goal",
+        "fr": "Collaborer avec le Product Owner pour négocier le périmètre du Sprint Backlog sans affecter l'Objectif de Sprint"
+      },
+      {
+        "key": "C",
+        "en": "Ask the Scrum Master to extend the Sprint",
+        "fr": "Demander au Scrum Master de prolonger le Sprint"
+      },
+      {
+        "key": "D",
+        "en": "Lower the Definition of Done to finish on time",
+        "fr": "Abaisser la Definition of Done pour finir à temps"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Sprint Goal: scope is negotiated with the Product Owner within the Sprint without affecting the Sprint Goal. Sprint length is fixed and quality does not decrease.",
+      "fr": "Objectif de Sprint : le périmètre est négocié avec le Product Owner sans affecter l'Objectif de Sprint. La durée du Sprint est fixe et la qualité ne baisse pas."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0011",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Multiple Increments may be created within a single Sprint.",
+      "fr": "Plusieurs Increments peuvent être créés durant un même Sprint."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Increment: multiple Increments may be created within a Sprint. Their sum is presented at the Sprint Review.",
+      "fr": "Increment : plusieurs Increments peuvent être créés durant un Sprint. Leur somme est présentée lors de la Sprint Review."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0012",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An Increment can only be delivered to stakeholders after it has been inspected at the Sprint Review.",
+      "fr": "Un Increment ne peut être livré aux parties prenantes qu'après avoir été inspecté à la Sprint Review."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An Increment may be delivered prior to the end of the Sprint. The Sprint Review should never be considered a gate to releasing value.",
+      "fr": "Un Increment peut être livré avant la fin du Sprint. La Sprint Review ne doit jamais être considérée comme une barrière à la livraison de valeur."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0013",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In order to provide value, the Increment must be:",
+      "fr": "Afin de fournir de la valeur, l'Increment doit être :"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Approved by the Product Owner",
+        "fr": "Approuvé par le Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "Usable",
+        "fr": "Utilisable"
+      },
+      {
+        "key": "C",
+        "en": "Released to production",
+        "fr": "Mis en production"
+      },
+      {
+        "key": "D",
+        "en": "Complete with respect to the Product Goal",
+        "fr": "Complet au regard de l'Objectif de Produit"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Increment: in order to provide value, the Increment must be usable. Releasing it is a separate decision.",
+      "fr": "Increment : afin de fournir une valeur, l'Increment doit être utilisable. Sa mise en production est une décision distincte."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0014",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "At the end of the Sprint, a Product Backlog item does not meet the Definition of Done. What happens to it?",
+      "fr": "À la fin du Sprint, un élément du Product Backlog ne satisfait pas à la Definition of Done. Que devient-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Sprint is extended until it is Done",
+        "fr": "Le Sprint est prolongé jusqu'à ce qu'il soit Fini"
+      },
+      {
+        "key": "B",
+        "en": "It is presented at the Sprint Review as partially done",
+        "fr": "Il est présenté à la Sprint Review comme partiellement fini"
+      },
+      {
+        "key": "C",
+        "en": "It is automatically carried into the next Sprint Backlog",
+        "fr": "Il est automatiquement reporté dans le prochain Sprint Backlog"
+      },
+      {
+        "key": "D",
+        "en": "It cannot be released or presented at the Sprint Review; it returns to the Product Backlog for future consideration",
+        "fr": "Il ne peut être ni publié ni présenté à la Sprint Review ; il retourne au Product Backlog pour être pris en compte ultérieurement"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Definition of Done: such an item cannot be released or even presented at the Sprint Review. It returns to the Product Backlog.",
+      "fr": "Definition of Done : un tel élément ne peut pas être publié ni même présenté lors de la Sprint Review. Il est renvoyé au Product Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0015",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The organization has no standard Definition of Done. Who creates one for the product?",
+      "fr": "L'organisation n'a pas de Definition of Done standard. Qui en crée une pour le produit ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Owner",
+        "fr": "Le Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "The Scrum Team",
+        "fr": "La Scrum Team"
+      },
+      {
+        "key": "C",
+        "en": "The Developers alone",
+        "fr": "Les Developers seuls"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "If it is not an organizational standard, the Scrum Team must create a Definition of Done appropriate for the product. 'The Development Team' is the 2017 answer.",
+      "fr": "Si elle ne fait pas partie des standards de l'organisation, la Scrum Team doit créer sa propre Definition of Done. « La Development Team » est la réponse de 2017."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0016",
+    "version": 2,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The organization has a Definition of Done as part of its standards. What does this mean for the Scrum Teams?",
+      "fr": "L'organisation possède une Definition of Done dans ses standards. Qu'est-ce que cela implique pour les Scrum Teams ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It applies only to teams that release to production",
+        "fr": "Elle ne s'applique qu'aux équipes qui mettent en production"
+      },
+      {
+        "key": "B",
+        "en": "Teams cannot add any criteria to it",
+        "fr": "Les équipes ne peuvent y ajouter aucun critère"
+      },
+      {
+        "key": "C",
+        "en": "All Scrum Teams must follow it as a minimum",
+        "fr": "Toutes les Scrum Teams doivent la suivre au minimum"
+      },
+      {
+        "key": "D",
+        "en": "Each Scrum Team may replace it with its own",
+        "fr": "Chaque Scrum Team peut la remplacer par la sienne"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "An organizational Definition of Done is a minimum that every Scrum Team must follow: a team may make its own stricter by adding criteria, never weaker. It applies to every team, whether or not it releases to production. Teams can add criteria, and no team may replace it with a less demanding one.",
+      "fr": "Une Definition of Done d'organisation est un minimum que toutes les Scrum Teams doivent suivre : une équipe peut rendre la sienne plus exigeante en ajoutant des critères, jamais moins. Elle s'applique à toutes les équipes, qu'elles livrent en production ou non. Les équipes peuvent y ajouter des critères, et aucune ne peut la remplacer par une version moins exigeante."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0017",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When is an Increment born?",
+      "fr": "Quand un Increment naît-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The moment a Product Backlog item meets the Definition of Done",
+        "fr": "Dès qu'un élément du Product Backlog satisfait à la Definition of Done"
+      },
+      {
+        "key": "B",
+        "en": "When the Product Owner accepts it at the Sprint Review",
+        "fr": "Quand le Product Owner l'accepte à la Sprint Review"
+      },
+      {
+        "key": "C",
+        "en": "When it is released to users",
+        "fr": "Quand il est livré aux utilisateurs"
+      },
+      {
+        "key": "D",
+        "en": "At the end of the Sprint",
+        "fr": "À la fin du Sprint"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Definition of Done: the moment a Product Backlog item meets the Definition of Done, an Increment is born.",
+      "fr": "Definition of Done : dès qu'un élément du Product Backlog satisfait à la Definition of Done, il se transforme en Increment."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0018",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How does the Definition of Done create transparency?",
+      "fr": "Comment la Definition of Done apporte-t-elle de la transparence ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "By documenting the Sprint Goal",
+        "fr": "En documentant l'Objectif de Sprint"
+      },
+      {
+        "key": "B",
+        "en": "By listing the tasks each Developer has completed",
+        "fr": "En listant les tâches terminées par chaque Developer"
+      },
+      {
+        "key": "C",
+        "en": "By giving everyone a shared understanding of what work was completed as part of the Increment",
+        "fr": "En donnant à chacun une compréhension commune du travail Fini dans le cadre de l'Increment"
+      },
+      {
+        "key": "D",
+        "en": "By describing the acceptance criteria of each Product Backlog item",
+        "fr": "En décrivant les critères d'acceptation de chaque élément du Product Backlog"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product.",
+      "fr": "La Definition of Done est une description formelle de l'état de l'Increment lorsqu'il satisfait les mesures de qualité requises pour le produit."
+    },
+    "status": "published"
+  }
+]

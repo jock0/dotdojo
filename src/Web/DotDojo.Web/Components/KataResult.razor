@@ -1,0 +1,82 @@
+@* The end of a kata: the score, the answers one by one, and what to do next. *@
+<section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+    <div class="wrap section result-head">
+        <div>
+            <p class="pill">@UiText.Kata.In(Language) @theme.Label.In(Language)@(Kata.Level is null ? null : $" · {Kata.Level}")</p>
+            <h1 class="stair score">@Kata.CorrectCount / @Kata.QuestionCount</h1>
+            <p class="message">@UiText.ResultMessage(Kata.CorrectCount, Kata.QuestionCount).In(Language)</p>
+        </div>
+        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-jaune.svg" alt="" width="220" height="220" />
+    </div>
+</section>
+
+<section class="wrap section result-body">
+    <div>
+        <h2>@UiText.YourAnswers.In(Language)</h2>
+        <ol class="answers">
+            @foreach (KataAnswerView answer in Kata.Answers)
+            {
+                <li class="answer @(answer.IsCorrect ? "is-right" : "is-wrong")">
+                    <span class="answer-mark" aria-hidden="true">@(answer.IsCorrect ? "✔" : "✘")</span>
+                    <span class="visually-hidden">@(answer.IsCorrect ? UiText.Correct.In(Language) : UiText.ToReview.In(Language)) :</span>
+                    <span class="answer-text">@answer.Statement.In(Language)</span>
+                </li>
+            }
+        </ol>
+    </div>
+    <div class="next">
+        <h2>@UiText.WhatNow.In(Language)</h2>
+        @if (Missed > 0)
+        {
+            <button type="button" class="btn" disabled="@busy" @onclick="RedoAsync">@UiText.RedoMissed(Missed).In(Language)</button>
+        }
+        <a class="btn sec" href="@SiteLanguage.Href(Language, "katas")">@UiText.AnotherKata.In(Language)</a>
+        <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+        <a class="btn sec" href="@ShareUrl" target="_blank" rel="noopener">@UiText.ShareOnLinkedIn.In(Language)</a>
+        @if (error is not null)
+        {
+            <p class="error" role="alert">@UiText.Error(error).In(Language)</p>
+        }
+    </div>
+</section>
+
+@code {
+    private ThemeEntry theme = null!;
+    private bool busy;
+    private string? error;
+
+    [Parameter, EditorRequired]
+    public KataView Kata { get; set; } = null!;
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    [Inject]
+    private IDojoApi Api { get; set; } = null!;
+
+    [Inject]
+    private NavigationManager Navigation { get; set; } = null!;
+
+    private int Missed => Kata.Answers.Count(a => !a.IsCorrect);
+
+    // LinkedIn shares the home page of the site: a kata of someone else means nothing to the reader.
+    private string ShareUrl =>
+        $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(Navigation.BaseUri)}";
+
+    protected override void OnParametersSet() => theme = ThemeCatalog.Get(Kata.ThemeCode);
+
+    private async Task RedoAsync()
+    {
+        busy = true;
+        ApiResult<Guid> review = await Api.StartReviewAsync(Kata.Id);
+        busy = false;
+
+        if (review.IsSuccess)
+        {
+            Navigation.NavigateTo(SiteLanguage.Href(Language, $"katas/{review.Value}"));
+            return;
+        }
+
+        error = review.Error;
+    }
+}

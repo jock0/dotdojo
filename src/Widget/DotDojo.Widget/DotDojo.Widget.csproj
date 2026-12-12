@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!--
+    Variant A of the question-of-the-day widget: a Blazor custom element on WebAssembly, served by the host
+    under /widget/a. Variant B (a native web component) lives in DotDojo.Web/wwwroot/widget. ADR 0008 compares them.
+  -->
+
+  <PropertyGroup>
+    <StaticWebAssetBasePath>widget/a</StaticWebAssetBasePath>
+    <!-- The widget shows texts already translated by the API: no culture data (ICU) to download. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.CustomElements" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+  </ItemGroup>
+
+</Project>

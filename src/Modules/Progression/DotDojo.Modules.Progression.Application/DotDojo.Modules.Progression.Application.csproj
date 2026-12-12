@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Application\DotDojo.Common.Application.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Progression.Domain\DotDojo.Modules.Progression.Domain.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Progression.IntegrationEvents\DotDojo.Modules.Progression.IntegrationEvents.csproj" />
+  </ItemGroup>
+
+</Project>

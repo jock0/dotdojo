@@ -1,0 +1,896 @@
+[
+  {
+    "id": "dotnet.csharp-0001",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does a record class give you that a regular class does not, by default?",
+      "fr": "Qu'apporte un record class par rapport à une classe ordinaire, par défaut ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It cannot contain methods",
+        "fr": "Il ne peut pas contenir de méthodes"
+      },
+      {
+        "key": "B",
+        "en": "Value-based equality and non-destructive mutation with 'with'",
+        "fr": "Une égalité par valeur et la copie modifiée avec 'with'"
+      },
+      {
+        "key": "C",
+        "en": "It is a value type stored on the stack",
+        "fr": "C'est un type valeur stocké sur la pile"
+      },
+      {
+        "key": "D",
+        "en": "All its properties are always immutable",
+        "fr": "Toutes ses propriétés sont toujours immuables"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Records compare by value (Equals/GetHashCode generated) and support 'with' expressions. A record class is still a reference type; positional properties are init-only but you can declare mutable ones.",
+      "fr": "Les records se comparent par valeur (Equals/GetHashCode générés) et supportent 'with'. Un record class reste un type référence ; les propriétés positionnelles sont init-only, mais on peut en déclarer de modifiables."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0002",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A 'record struct' is a reference type.",
+      "fr": "Un 'record struct' est un type référence."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "False. A record struct is a value type: it is copied on assignment, like any struct, and the compiler generates value equality, ToString and a 'with' expression for it. A plain 'record', or 'record class', is the reference type.",
+      "fr": "Faux. Un record struct est un type valeur : il est copié à l'affectation, comme tout struct, et le compilateur génère pour lui l'égalité par valeur, ToString et l'expression « with ». C'est un « record » simple, ou « record class », qui est un type référence."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0003",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With <Nullable>enable</Nullable>, what happens when you assign null to a variable declared as 'string'?",
+      "fr": "Avec <Nullable>enable</Nullable>, que se passe-t-il si on affecte null à une variable déclarée 'string' ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An ArgumentNullException is thrown at runtime",
+        "fr": "Une ArgumentNullException est levée à l'exécution"
+      },
+      {
+        "key": "B",
+        "en": "The code does not compile",
+        "fr": "Le code ne compile pas"
+      },
+      {
+        "key": "C",
+        "en": "The variable is converted to string.Empty",
+        "fr": "La variable est convertie en string.Empty"
+      },
+      {
+        "key": "D",
+        "en": "The compiler emits a warning; nothing changes at runtime",
+        "fr": "Le compilateur émet un avertissement ; rien ne change à l'exécution"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Nullable reference types are a static analysis feature: warnings only (unless you turn warnings into errors).",
+      "fr": "Les types référence nullables sont une analyse statique : uniquement des avertissements (sauf si on les transforme en erreurs)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0004",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does 'using var conn = new SqlConnection(cs);' do?",
+      "fr": "Que fait 'using var conn = new SqlConnection(cs);' ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Disposes conn at the end of the enclosing scope",
+        "fr": "Libère conn à la fin du bloc englobant"
+      },
+      {
+        "key": "B",
+        "en": "Disposes conn immediately after the declaration",
+        "fr": "Libère conn juste après la déclaration"
+      },
+      {
+        "key": "C",
+        "en": "Opens the connection automatically",
+        "fr": "Ouvre automatiquement la connexion"
+      },
+      {
+        "key": "D",
+        "en": "Keeps the connection for the whole application",
+        "fr": "Garde la connexion pour toute l'application"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A using declaration calls Dispose on conn when the variable goes out of scope, at the end of the enclosing method or block, even if an exception is thrown. It does not dispose right after the declaration, otherwise the connection would be useless. It does not open the connection: Open or OpenAsync is still needed. And it limits the lifetime instead of keeping it for the whole application.",
+      "fr": "Une déclaration using appelle Dispose sur conn quand la variable sort de portée, à la fin de la méthode ou du bloc englobant, même si une exception est levée. Elle ne libère pas juste après la déclaration, sinon la connexion serait inutilisable. Elle n'ouvre pas la connexion : Open ou OpenAsync restent nécessaires. Et elle borne la durée de vie au lieu de garder la connexion pour toute l'application."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0005",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A struct is passed to a method that changes one of its fields. What does the caller see?",
+      "fr": "Un struct est passé à une méthode qui modifie l'un de ses champs. Que voit l'appelant ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing changes: the method worked on a copy",
+        "fr": "Rien ne change : la méthode a travaillé sur une copie"
+      },
+      {
+        "key": "B",
+        "en": "The change, because structs live on the heap",
+        "fr": "La modification, car les structs vivent sur le tas"
+      },
+      {
+        "key": "C",
+        "en": "The change, because fields are always shared",
+        "fr": "La modification, car les champs sont toujours partagés"
+      },
+      {
+        "key": "D",
+        "en": "A compile error",
+        "fr": "Une erreur de compilation"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Value types are copied when passed by value. Use 'ref' (or return the new value) to change the caller's instance.",
+      "fr": "Les types valeur sont copiés lors d'un passage par valeur. Il faut 'ref' (ou renvoyer la nouvelle valeur) pour modifier l'instance de l'appelant."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0006",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the difference between 'const' and 'readonly' fields?",
+      "fr": "Quelle est la différence entre un champ 'const' et un champ 'readonly' ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "readonly is a compile-time constant; const can be set in the constructor",
+        "fr": "readonly est une constante de compilation ; const peut être affecté dans le constructeur"
+      },
+      {
+        "key": "B",
+        "en": "const can only be used for strings",
+        "fr": "const ne s'utilise que pour les chaînes"
+      },
+      {
+        "key": "C",
+        "en": "They are identical",
+        "fr": "Ils sont identiques"
+      },
+      {
+        "key": "D",
+        "en": "const is a compile-time constant; readonly is set once at runtime, in the declaration or a constructor",
+        "fr": "const est une constante de compilation ; readonly est affecté une fois à l'exécution, à la déclaration ou dans un constructeur"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "const values are baked into calling assemblies at compile time, which matters when a shared library changes them.",
+      "fr": "Les valeurs const sont copiées dans les assemblies appelantes à la compilation, ce qui compte quand une bibliothèque partagée les modifie."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0007",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which C# feature is used here: 'x switch { > 0 => \"pos\", < 0 => \"neg\", _ => \"zero\" }'?",
+      "fr": "Quelle fonctionnalité de C# est utilisée ici : 'x switch { > 0 => \"pos\", < 0 => \"neg\", _ => \"zero\" }' ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A LINQ query expression",
+        "fr": "Une expression de requête LINQ"
+      },
+      {
+        "key": "B",
+        "en": "A switch expression with relational patterns",
+        "fr": "Une switch expression avec des patterns relationnels"
+      },
+      {
+        "key": "C",
+        "en": "A lambda with default parameters",
+        "fr": "Une lambda avec paramètres par défaut"
+      },
+      {
+        "key": "D",
+        "en": "A switch statement with fall-through",
+        "fr": "Une instruction switch avec passage au cas suivant"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "It is a switch expression (C# 8) using relational patterns (> 0, < 0, C# 9), with '_' as the discard pattern for every other case; it returns a value. A switch statement uses case labels and break, and C# forbids implicit fall-through anyway. A LINQ query expression starts with 'from', and a lambda uses '=>' with parameters, not patterns.",
+      "fr": "C'est une switch expression (C# 8) avec des patterns relationnels (> 0, < 0, C# 9), et « _ » comme pattern discard pour tous les autres cas ; elle renvoie une valeur. Une instruction switch utilise des étiquettes case et break, et C# interdit de toute façon le passage implicite au cas suivant. Une expression de requête LINQ commence par « from », et une lambda utilise « => » avec des paramètres, pas des patterns."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0008",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two statements about IDisposable are correct?",
+      "fr": "Quelles sont deux affirmations correctes sur IDisposable ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The garbage collector calls Dispose automatically",
+        "fr": "Le ramasse-miettes appelle Dispose automatiquement"
+      },
+      {
+        "key": "B",
+        "en": "'await using' calls DisposeAsync on an IAsyncDisposable",
+        "fr": "'await using' appelle DisposeAsync sur un IAsyncDisposable"
+      },
+      {
+        "key": "C",
+        "en": "Dispose should be safe to call more than once",
+        "fr": "Dispose doit pouvoir être appelé plusieurs fois sans erreur"
+      },
+      {
+        "key": "D",
+        "en": "Every class implementing IDisposable must have a finalizer",
+        "fr": "Toute classe implémentant IDisposable doit avoir un finaliseur"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "The GC runs finalizers, not Dispose. A finalizer is only needed when you own unmanaged resources directly.",
+      "fr": "Le GC exécute les finaliseurs, pas Dispose. Un finaliseur n'est utile que si l'on possède directement des ressources non managées."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0009",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "What is Span<T> mainly for?",
+      "fr": "À quoi sert principalement Span<T> ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A lazy sequence like IEnumerable<T>",
+        "fr": "Une séquence paresseuse comme IEnumerable<T>"
+      },
+      {
+        "key": "B",
+        "en": "Storing data across await points",
+        "fr": "Stocker des données au-delà d'un await"
+      },
+      {
+        "key": "C",
+        "en": "A view over contiguous memory without allocating, for example slicing an array or a string",
+        "fr": "Une vue sur de la mémoire contiguë sans allocation, par exemple pour découper un tableau ou une chaîne"
+      },
+      {
+        "key": "D",
+        "en": "A thread-safe collection",
+        "fr": "Une collection thread-safe"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Span<T> is a ref struct: it cannot be stored in a class field or live across an await. Use Memory<T> there.",
+      "fr": "Span<T> est un ref struct : il ne peut pas être stocké dans un champ de classe ni traverser un await. On utilise alors Memory<T>."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0010",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When does a static constructor run?",
+      "fr": "Quand un constructeur statique s'exécute-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only when called explicitly",
+        "fr": "Seulement quand on l'appelle explicitement"
+      },
+      {
+        "key": "B",
+        "en": "Once, before the first instance is created or a static member is accessed",
+        "fr": "Une fois, avant la première instanciation ou le premier accès à un membre statique"
+      },
+      {
+        "key": "C",
+        "en": "When the application starts, for every class",
+        "fr": "Au démarrage de l'application, pour chaque classe"
+      },
+      {
+        "key": "D",
+        "en": "Every time an instance is created",
+        "fr": "À chaque création d'instance"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "It is thread-safe, takes no parameters and no access modifier. An exception becomes TypeInitializationException and the type stays unusable.",
+      "fr": "Il est thread-safe, sans paramètre ni modificateur d'accès. Une exception devient TypeInitializationException et le type reste inutilisable."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0011",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How does ToLookup differ from GroupBy?",
+      "fr": "En quoi ToLookup diffère-t-il de GroupBy ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "ToLookup requires unique keys",
+        "fr": "ToLookup exige des clés uniques"
+      },
+      {
+        "key": "B",
+        "en": "ToLookup executes immediately and returns an ILookup; a missing key returns an empty sequence",
+        "fr": "ToLookup s'exécute immédiatement et renvoie un ILookup ; une clé absente renvoie une séquence vide"
+      },
+      {
+        "key": "C",
+        "en": "ToLookup is deferred like GroupBy",
+        "fr": "ToLookup est différé comme GroupBy"
+      },
+      {
+        "key": "D",
+        "en": "ToLookup only works with strings",
+        "fr": "ToLookup ne fonctionne qu'avec des chaînes"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "ToLookup executes immediately and returns an ILookup: looking up a missing key returns an empty sequence instead of throwing. GroupBy is deferred and runs again at each enumeration. ToLookup does not require unique keys, that is ToDictionary, which also throws on a missing key. It works with any key type, not only strings.",
+      "fr": "ToLookup s'exécute immédiatement et renvoie un ILookup : chercher une clé absente renvoie une séquence vide au lieu de lever une exception. GroupBy est différé et se réexécute à chaque énumération. ToLookup n'exige pas des clés uniques, c'est ToDictionary, qui lève aussi une exception sur une clé absente. Il fonctionne avec tout type de clé, pas seulement des chaînes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0012",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Correct way to create 'today 09:00 in Brussels' as an unambiguous point in time?",
+      "fr": "Bonne façon de créer « aujourd'hui 9 h à Bruxelles » comme instant non ambigu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "DateTime.UtcNow.Date.AddHours(9)",
+        "fr": "DateTime.UtcNow.Date.AddHours(9)"
+      },
+      {
+        "key": "B",
+        "en": "TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), then new DateTimeOffset(dt, tz.GetUtcOffset(dt))",
+        "fr": "TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), puis new DateTimeOffset(dt, tz.GetUtcOffset(dt))"
+      },
+      {
+        "key": "C",
+        "en": "DateTime.Now.Date.AddHours(9)",
+        "fr": "DateTime.Now.Date.AddHours(9)"
+      },
+      {
+        "key": "D",
+        "en": "new DateTime(..., DateTimeKind.Local) on the server",
+        "fr": "new DateTime(..., DateTimeKind.Local) sur le serveur"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "IANA IDs work on all platforms since .NET 6. DateTime.Now depends on the server's time zone. Store UTC, display local.",
+      "fr": "Les identifiants IANA fonctionnent sur toutes les plateformes depuis .NET 6. DateTime.Now dépend du fuseau du serveur. Stocker en UTC, afficher en local."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0013",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about volatile and Interlocked is correct?",
+      "fr": "Quelle affirmation sur volatile et Interlocked est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "volatile makes x++ thread-safe",
+        "fr": "volatile rend x++ thread-safe"
+      },
+      {
+        "key": "B",
+        "en": "volatile guarantees visibility, not atomicity; Interlocked.Increment is atomic",
+        "fr": "volatile garantit la visibilité, pas l'atomicité ; Interlocked.Increment est atomique"
+      },
+      {
+        "key": "C",
+        "en": "They are interchangeable",
+        "fr": "Ils sont interchangeables"
+      },
+      {
+        "key": "D",
+        "en": "Interlocked works only on strings",
+        "fr": "Interlocked ne fonctionne que sur des chaînes"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "x++ is read-modify-write: three operations. Use Interlocked.Increment, CompareExchange, or a lock.",
+      "fr": "x++ est une lecture-modification-écriture : trois opérations. Utiliser Interlocked.Increment, CompareExchange ou un lock."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0014",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Difference between AutoResetEvent and ManualResetEvent?",
+      "fr": "Différence entre AutoResetEvent et ManualResetEvent ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Auto is asynchronous, Manual is synchronous",
+        "fr": "Auto est asynchrone, Manual est synchrone"
+      },
+      {
+        "key": "B",
+        "en": "There is no difference",
+        "fr": "Il n'y a aucune différence"
+      },
+      {
+        "key": "C",
+        "en": "Manual can only be used once",
+        "fr": "Manual ne s'utilise qu'une fois"
+      },
+      {
+        "key": "D",
+        "en": "Auto releases one waiting thread then resets; Manual stays signaled and releases all until Reset()",
+        "fr": "Auto libère un thread en attente puis se réarme ; Manual reste signalé et libère tous les threads jusqu'à Reset()"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An AutoResetEvent releases one waiting thread, then resets itself, like a turnstile; a ManualResetEvent stays signaled and releases every waiting thread until Reset() is called, like a gate. Both are synchronous wait handles, so the difference is not async versus sync. A ManualResetEvent can be set and reset as often as needed. Lighter variants exist: ManualResetEventSlim and SemaphoreSlim.",
+      "fr": "Un AutoResetEvent libère un seul thread en attente puis se réarme, comme un tourniquet ; un ManualResetEvent reste signalé et libère tous les threads en attente jusqu'à l'appel de Reset(), comme une barrière ouverte. Les deux sont des handles d'attente synchrones : la différence n'est pas asynchrone contre synchrone. Un ManualResetEvent peut être signalé et réarmé autant de fois que nécessaire. Il existe des variantes plus légères : ManualResetEventSlim et SemaphoreSlim."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0015",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Difference between ref, out and in parameters?",
+      "fr": "Différence entre les paramètres ref, out et in ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "ref: initialized, read and write; out: must be assigned by the method; in: read-only reference",
+        "fr": "ref : initialisé, lecture et écriture ; out : doit être assigné par la méthode ; in : référence en lecture seule"
+      },
+      {
+        "key": "B",
+        "en": "out requires the variable to be initialized first",
+        "fr": "out exige que la variable soit initialisée avant"
+      },
+      {
+        "key": "C",
+        "en": "in must be assigned by the method",
+        "fr": "in doit être assigné par la méthode"
+      },
+      {
+        "key": "D",
+        "en": "They are all passed by value",
+        "fr": "Ils sont tous passés par valeur"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "ref passes an initialized variable the method can read and write; out passes a variable the method must assign before returning; in passes a read-only reference, which avoids copying large structs. So out does not require prior initialization, in is never assigned by the method, and none of them passes by value: all three pass a reference to the variable.",
+      "fr": "ref passe une variable initialisée que la méthode peut lire et modifier ; out passe une variable que la méthode doit affecter avant de rendre la main ; in passe une référence en lecture seule, ce qui évite de copier de gros structs. out n'exige donc pas d'initialisation préalable, in n'est jamais affecté par la méthode, et aucun des trois ne passe par valeur : tous passent une référence à la variable."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0016",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Method overloading versus overriding?",
+      "fr": "Surcharge (overloading) ou redéfinition (overriding) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "new and override are identical",
+        "fr": "new et override sont identiques"
+      },
+      {
+        "key": "B",
+        "en": "Overloading: same name, different signatures, resolved at compile time; overriding: virtual method redefined with override, resolved at runtime",
+        "fr": "Surcharge : même nom, signatures différentes, choisie à la compilation ; redéfinition : méthode virtual redéfinie avec override, choisie à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "Both are resolved at runtime",
+        "fr": "Les deux sont résolues à l'exécution"
+      },
+      {
+        "key": "D",
+        "en": "Overriding requires a different signature",
+        "fr": "La redéfinition exige une signature différente"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Overloading means the same name with different signatures, chosen by the compiler; overriding redefines a virtual method with override, chosen at runtime from the actual type of the object. So the two are not both resolved at runtime, and an override keeps exactly the same signature. 'new' is not the same as 'override': it hides the base member, which is still called through a base-type reference.",
+      "fr": "La surcharge, c'est le même nom avec des signatures différentes, choisie par le compilateur ; la redéfinition réécrit une méthode virtual avec override, choisie à l'exécution selon le type réel de l'objet. Les deux ne sont donc pas résolues à l'exécution, et une redéfinition garde exactement la même signature. « new » n'équivaut pas à « override » : il masque le membre de base, qui reste appelé à travers une référence du type de base."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0017",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which type is truly immutable once created?",
+      "fr": "Quel type est réellement immuable une fois créé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A class with a readonly field of type int[]",
+        "fr": "Une classe avec un champ readonly de type int[]"
+      },
+      {
+        "key": "B",
+        "en": "A record with only init properties whose values are themselves immutable (string, int, ImmutableList)",
+        "fr": "Un record aux propriétés init dont les valeurs sont elles-mêmes immuables (string, int, ImmutableList)"
+      },
+      {
+        "key": "C",
+        "en": "A record with an init property of type List<string>",
+        "fr": "Un record avec une propriété init de type List<string>"
+      },
+      {
+        "key": "D",
+        "en": "Any class marked sealed",
+        "fr": "Toute classe marquée sealed"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A record with only init properties whose values are themselves immutable (string, int, ImmutableList) cannot change once created. init and readonly protect the reference, not the object it points to: a readonly int[] or an init List<string> can still be modified through Add or an index. sealed only forbids inheritance and says nothing about mutability.",
+      "fr": "Un record dont toutes les propriétés sont init et dont les valeurs sont elles-mêmes immuables (string, int, ImmutableList) ne peut plus changer une fois créé. init et readonly protègent la référence, pas l'objet référencé : un int[] readonly ou une List<string> init restent modifiables par Add ou par index. sealed interdit seulement l'héritage et ne dit rien de la mutabilité."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0018",
+    "version": 2,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "What does a readonly struct guarantee?",
+      "fr": "Que garantit un readonly struct ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "All fields are readonly, so the compiler can avoid defensive copies (for example with in parameters)",
+        "fr": "Tous les champs sont readonly, ce qui permet au compilateur d'éviter les copies défensives (par exemple avec des paramètres in)"
+      },
+      {
+        "key": "B",
+        "en": "It cannot be passed to methods",
+        "fr": "Il ne peut pas être passé à des méthodes"
+      },
+      {
+        "key": "C",
+        "en": "It is allocated on the heap",
+        "fr": "Il est alloué sur le tas"
+      },
+      {
+        "key": "D",
+        "en": "It is thread-safe for writes",
+        "fr": "Il est thread-safe en écriture"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In a readonly struct every field is readonly, so the compiler knows no member can modify it and avoids defensive copies, for example when the struct is passed as an in parameter or stored in a readonly field. It can be passed to methods like any struct, it lives wherever any value type lives (on the stack or inline), and readonly is about the struct's own fields, not about thread safety of writes.",
+      "fr": "Dans un readonly struct, tous les champs sont readonly : le compilateur sait qu'aucun membre ne peut le modifier et évite les copies défensives, par exemple quand le struct est passé en paramètre in ou stocké dans un champ readonly. Il se passe aux méthodes comme tout struct, il vit là où vit tout type valeur (sur la pile ou en ligne), et readonly porte sur ses propres champs, pas sur la sûreté des écritures entre threads."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0019",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Main benefit of immutable objects in a multi-threaded service?",
+      "fr": "Principal avantage des objets immuables dans un service multi-thread ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They are faster to create",
+        "fr": "Ils sont plus rapides à créer"
+      },
+      {
+        "key": "B",
+        "en": "They can be shared between threads without locks, since nobody can change them",
+        "fr": "Ils peuvent être partagés entre threads sans verrou, puisque personne ne peut les modifier"
+      },
+      {
+        "key": "C",
+        "en": "They use less memory",
+        "fr": "Ils consomment moins de mémoire"
+      },
+      {
+        "key": "D",
+        "en": "They avoid the garbage collector",
+        "fr": "Ils échappent au garbage collector"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Changes produce a new instance (with expressions, ImmutableList.Add): easier reasoning, at the cost of extra allocations.",
+      "fr": "Une modification produit une nouvelle instance (expression with, ImmutableList.Add) : raisonnement plus simple, au prix d'allocations supplémentaires."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0020",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement best describes polymorphism?",
+      "fr": "Quelle affirmation décrit le mieux le polymorphisme ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Reusing code by copying it",
+        "fr": "Réutiliser du code en le copiant"
+      },
+      {
+        "key": "B",
+        "en": "Code written against a base type or interface runs the right derived implementation at runtime",
+        "fr": "Du code écrit contre un type de base ou une interface exécute la bonne implémentation dérivée à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "Hiding fields behind properties",
+        "fr": "Cacher des champs derrière des propriétés"
+      },
+      {
+        "key": "D",
+        "en": "Having several constructors",
+        "fr": "Avoir plusieurs constructeurs"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Hiding state behind members is encapsulation; abstraction exposes what an object does, not how; inheritance reuses and specializes a base type.",
+      "fr": "Cacher l'état derrière des membres, c'est l'encapsulation ; l'abstraction expose ce que fait un objet, pas comment ; l'héritage réutilise et spécialise un type de base."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0021",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "Strongly typed IDs (e.g. readonly record struct OrderId(Guid Value)): which statements are correct? (choose two)",
+      "fr": "IDs fortement typés (ex. readonly record struct OrderId(Guid Value)) : quelles affirmations sont correctes ? (deux réponses)"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They make the database column type change to a custom SQL type",
+        "fr": "Ils changent le type de la colonne en un type SQL personnalisé"
+      },
+      {
+        "key": "B",
+        "en": "EF Core needs a value converter (HasConversion) to store them as a plain column",
+        "fr": "EF Core a besoin d'un value converter (HasConversion) pour les stocker dans une colonne simple"
+      },
+      {
+        "key": "C",
+        "en": "They require a class, a struct cannot be used",
+        "fr": "Ils exigent une classe, une struct n'est pas utilisable"
+      },
+      {
+        "key": "D",
+        "en": "The compiler rejects passing an OrderId where a CustomerId is expected",
+        "fr": "Le compilateur refuse de passer un OrderId là où un CustomerId est attendu"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "Typed IDs remove 'primitive obsession' bugs (swapped Guid parameters). A readonly record struct gives value equality with no allocation. In the database the column stays a uniqueidentifier/int thanks to a value converter (or ConfigureConventions for all IDs).",
+      "fr": "Les IDs typés éliminent les bugs d'« obsession des primitives » (paramètres Guid inversés). Une readonly record struct donne l'égalité par valeur sans allocation. En base, la colonne reste un uniqueidentifier/int grâce à un value converter (ou ConfigureConventions pour tous les IDs)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0022",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the main benefit of a discriminated union type (a value that is exactly one of a closed set of cases, e.g. Success | NotFound | ValidationError)?",
+      "fr": "Quel est le principal intérêt d'un type union discriminé (une valeur qui est exactement l'un d'un ensemble fermé de cas, ex. Success | NotFound | ValidationError) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It speeds up serialization",
+        "fr": "Il accélère la sérialisation"
+      },
+      {
+        "key": "B",
+        "en": "The compiler can check that a switch handles every case, replacing exceptions or nullable flags for expected outcomes",
+        "fr": "Le compilateur peut vérifier qu'un switch traite tous les cas, à la place des exceptions ou d'indicateurs nullables pour les résultats attendus"
+      },
+      {
+        "key": "C",
+        "en": "It removes the need for interfaces",
+        "fr": "Il supprime le besoin d'interfaces"
+      },
+      {
+        "key": "D",
+        "en": "It makes objects immutable",
+        "fr": "Il rend les objets immuables"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Unions model 'one of N' results explicitly (Result/OneOf libraries did it before native support, which C# 15 / .NET 11 introduces). Value: exhaustive pattern matching, so adding a case breaks compilation where it is not handled. Check the exact syntax in the current docs before quoting it in an interview.",
+      "fr": "Les unions modélisent explicitement un résultat « un parmi N » (les bibliothèques Result/OneOf le faisaient avant le support natif, introduit avec C# 15 / .NET 11). Intérêt : pattern matching exhaustif, donc ajouter un cas casse la compilation là où il n'est pas traité. Vérifier la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
+    },
+    "status": "published"
+  }
+]

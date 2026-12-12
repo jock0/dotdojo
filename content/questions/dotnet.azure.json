@@ -1,0 +1,248 @@
+[
+  {
+    "id": "dotnet.azure-0001",
+    "version": 2,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is Azure API Management mainly used for?",
+      "fr": "À quoi sert principalement Azure API Management ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A gateway in front of APIs: policies (rate limits, auth, transformations), products, subscriptions and a developer portal",
+        "fr": "Une passerelle devant les API : politiques (quotas, authentification, transformations), produits, abonnements et portail développeur"
+      },
+      {
+        "key": "B",
+        "en": "Running containers",
+        "fr": "Exécuter des conteneurs"
+      },
+      {
+        "key": "C",
+        "en": "Hosting databases",
+        "fr": "Héberger des bases de données"
+      },
+      {
+        "key": "D",
+        "en": "Storing secrets",
+        "fr": "Stocker des secrets"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Azure API Management is a gateway in front of APIs: policies (rate limits, authentication, transformations) applied at global, product, API or operation scope, plus products, subscriptions and a developer portal. Running containers is the job of Azure Container Apps or AKS, hosting databases of Azure SQL, and storing secrets of Key Vault.",
+      "fr": "Azure API Management est une passerelle devant les API : des politiques (limitation de débit, authentification, transformations) appliquées au niveau global, d'un produit, d'une API ou d'une opération, plus des produits, des abonnements et un portail développeur. Exécuter des conteneurs relève d'Azure Container Apps ou d'AKS, héberger des bases d'Azure SQL, et stocker des secrets de Key Vault."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0002",
+    "version": 2,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How is an Azure DevOps YAML pipeline structured?",
+      "fr": "Comment est structuré un pipeline YAML Azure DevOps ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only a list of scripts",
+        "fr": "Seulement une liste de scripts"
+      },
+      {
+        "key": "B",
+        "en": "Jobs contain pipelines",
+        "fr": "Des jobs contiennent des pipelines"
+      },
+      {
+        "key": "C",
+        "en": "Steps contain stages",
+        "fr": "Des steps contiennent des stages"
+      },
+      {
+        "key": "D",
+        "en": "Stages contain jobs, jobs contain steps (tasks or scripts)",
+        "fr": "Des stages contiennent des jobs, qui contiennent des steps (tâches ou scripts)"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An Azure DevOps YAML pipeline nests stages, which contain jobs, which contain steps (tasks or scripts); environments and approvals attach to deployment jobs. A pipeline is more than a list of scripts, and the nesting goes the other way round: jobs do not contain pipelines, and steps do not contain stages.",
+      "fr": "Un pipeline YAML Azure DevOps imbrique des stages, qui contiennent des jobs, qui contiennent des steps (tâches ou scripts) ; les environnements et les approbations se rattachent aux jobs de déploiement. Un pipeline est plus qu'une liste de scripts, et l'imbrication va dans l'autre sens : les jobs ne contiennent pas de pipelines, et les steps ne contiennent pas de stages."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0003",
+    "version": 2,
+    "theme": "dotnet.azure",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What does a managed identity give an Azure-hosted app?",
+      "fr": "Qu'apporte une managed identity à une application hébergée sur Azure ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An identity to access other Azure resources (Key Vault, SQL, Service Bus) without secrets in code or configuration",
+        "fr": "Une identité pour accéder à d'autres ressources Azure (Key Vault, SQL, Service Bus) sans secret dans le code ou la configuration"
+      },
+      {
+        "key": "B",
+        "en": "A public IP address",
+        "fr": "Une adresse IP publique"
+      },
+      {
+        "key": "C",
+        "en": "A free SSL certificate",
+        "fr": "Un certificat SSL gratuit"
+      },
+      {
+        "key": "D",
+        "en": "User login for the app",
+        "fr": "La connexion des utilisateurs à l'application"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A managed identity gives the app an identity in Entra ID, so it can access Key Vault, SQL or Service Bus without any secret in code or configuration; in code, DefaultAzureCredential picks it up in Azure and uses your developer login locally. It is not a public IP address, not a certificate, and not a login system for the app's own users.",
+      "fr": "Une identité managée donne à l'application une identité dans Entra ID : elle accède à Key Vault, SQL ou Service Bus sans aucun secret dans le code ni la configuration ; dans le code, DefaultAzureCredential l'utilise dans Azure et prend ta connexion de développeur en local. Ce n'est ni une adresse IP publique, ni un certificat, ni un système de connexion pour les utilisateurs de l'application."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0004",
+    "version": 2,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Why use a multi-stage Dockerfile for a .NET app?",
+      "fr": "Pourquoi un Dockerfile multi-stage pour une application .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Build with the SDK image, then copy the published output into the smaller runtime image",
+        "fr": "Compiler avec l'image SDK, puis copier le résultat publié dans l'image runtime, plus petite"
+      },
+      {
+        "key": "B",
+        "en": "To include the source code in production",
+        "fr": "Pour inclure le code source en production"
+      },
+      {
+        "key": "C",
+        "en": "To run several apps in one container",
+        "fr": "Pour exécuter plusieurs applications dans un conteneur"
+      },
+      {
+        "key": "D",
+        "en": "It is required by Docker",
+        "fr": "Docker l'exige"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A multi-stage Dockerfile builds with the SDK image, then copies only the published output into the smaller runtime image: the final image holds neither the SDK nor the sources, which reduces its size and attack surface. Shipping the source code to production is exactly what it avoids, one container still runs one app, and Docker does not require several stages.",
+      "fr": "Un Dockerfile multi-étapes compile avec l'image SDK, puis ne copie que le résultat publié dans l'image runtime, plus légère : l'image finale ne contient ni le SDK ni les sources, ce qui réduit sa taille et sa surface d'attaque. Embarquer le code source en production est justement ce qu'il évite, un conteneur exécute toujours une seule application, et Docker n'impose pas plusieurs étapes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0005",
+    "version": 2,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is Bicep?",
+      "fr": "Qu'est-ce que Bicep ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A container orchestrator",
+        "fr": "Un orchestrateur de conteneurs"
+      },
+      {
+        "key": "B",
+        "en": "An Azure CLI extension for logs",
+        "fr": "Une extension Azure CLI pour les logs"
+      },
+      {
+        "key": "C",
+        "en": "A .NET testing framework",
+        "fr": "Un framework de test .NET"
+      },
+      {
+        "key": "D",
+        "en": "A declarative infrastructure-as-code language for Azure that compiles to ARM templates",
+        "fr": "Un langage déclaratif d'infrastructure as code pour Azure, compilé en templates ARM"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Bicep is a declarative infrastructure-as-code language for Azure that compiles to ARM templates; you deploy it with 'az deployment group create --template-file main.bicep'. It does not orchestrate containers, which is Kubernetes or Container Apps, it is not an Azure CLI extension for logs, and it has nothing to do with .NET testing.",
+      "fr": "Bicep est un langage déclaratif d'infrastructure as code pour Azure, compilé en templates ARM ; on le déploie avec « az deployment group create --template-file main.bicep ». Il n'orchestre pas de conteneurs, c'est le rôle de Kubernetes ou de Container Apps, ce n'est pas une extension de l'Azure CLI pour les logs, et il n'a rien à voir avec les tests .NET."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0006",
+    "version": 1,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "How does Central Package Management work in a .NET solution?",
+      "fr": "Comment fonctionne la gestion centralisée des packages (Central Package Management) dans une solution .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Directory.Packages.props sets ManagePackageVersionsCentrally=true and lists PackageVersion items; projects keep PackageReference without a Version",
+        "fr": "Directory.Packages.props active ManagePackageVersionsCentrally=true et liste les PackageVersion ; les projets gardent des PackageReference sans Version"
+      },
+      {
+        "key": "B",
+        "en": "NuGet automatically aligns versions to the latest at each build",
+        "fr": "NuGet aligne automatiquement les versions sur la dernière à chaque build"
+      },
+      {
+        "key": "C",
+        "en": "The .sln file stores package versions",
+        "fr": "Le fichier .sln stocke les versions des packages"
+      },
+      {
+        "key": "D",
+        "en": "All projects reference a shared packages.config file",
+        "fr": "Tous les projets référencent un fichier packages.config partagé"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "One file at the solution root, one version per package for every project: no drift between projects, simpler upgrades. A project can still override with VersionOverride when strictly needed.",
+      "fr": "Un fichier à la racine de la solution, une version par package pour tous les projets : plus de divergence entre projets, mises à jour simplifiées. Un projet peut encore surcharger avec VersionOverride si c'est strictement nécessaire."
+    },
+    "status": "published"
+  }
+]

@@ -1,0 +1,34 @@
+.hero {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.intro {
+    font-size: 18px;
+    margin-top: 28px;
+}
+
+.mascot {
+    justify-self: center;
+    max-width: 100%;
+    height: auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .mascot {
+        width: 160px;
+    }
+}

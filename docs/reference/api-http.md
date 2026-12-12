@@ -1,0 +1,41 @@
+# API HTTP et ligne de commande
+
+## API
+
+Toutes les adresses sont sous `/api`. `learnerId` est l'identifiant anonyme du navigateur : facultatif, sans lui rien
+n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif, sans lui tous les niveaux.
+
+| Méthode | Adresse | Effet |
+|---|---|---|
+| `GET` | `/api/themes` | Les thèmes et leur nombre de questions, en tout et par niveau |
+| `POST` | `/api/katas` | Démarre un kata : `themeCode`, `questionCount`, `learnerId`, `level`. Renvoie `201` et l'adresse du kata |
+| `GET` | `/api/katas/{id}` | La question suivante (jamais la bonne réponse) et les réponses déjà données |
+| `POST` | `/api/katas/{id}/answers` | Répond : `questionId`, `selectedKeys`. Renvoie la correction et l'explication |
+| `POST` | `/api/katas/{id}/skips` | Passe une question : elle revient en fin de kata |
+| `POST` | `/api/katas/{id}/review` | Kata terminé : nouveau kata avec ses questions ratées |
+| `POST` | `/api/exams` | Démarre un examen : `themeCode`, `learnerId`, `level`. 20 questions au plus, 90 s chacune |
+| `GET` | `/api/exams/{id}` | Questions, réponses choisies, temps restant ; la correction à la fin |
+| `PUT` | `/api/exams/{id}/answers/{questionId}` | Enregistre, remplace ou efface (liste vide) une réponse ; refusé après l'heure de fin |
+| `POST` | `/api/exams/{id}/finish` | Termine l'examen |
+| `GET` | `/api/questions/summaries?ids=…` | Énoncé, thème et niveau de questions données |
+| `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant |
+| `GET` | `/api/widget/question-of-the-day?lang=fr` | La question du jour et sa correction (CORS limité) |
+| `GET` | `/health` | Répond si la base répond |
+
+Exemple : un kata de 5 questions sur EF Core.
+
+```bash
+curl -i -X POST http://localhost:8080/api/katas -H "Content-Type: application/json" \
+  -d '{"themeCode":"dotnet.efcore","questionCount":5,"level":"Senior"}'
+```
+
+## Ligne de commande
+
+L'exécutable de l'hôte (`dotnet run --project src/API/DotDojo.Api --` en local, l'image en production) accepte un
+verbe ; sans verbe, il lance le site.
+
+| Verbe | Effet |
+|---|---|
+| `migrate-database` | Crée ou met à jour les trois schémas |
+| `import-questions <dossier>` | Charge ou met à jour les questions d'un dossier |
+| `republish-questions` | Republie toute la banque vers Sessions |

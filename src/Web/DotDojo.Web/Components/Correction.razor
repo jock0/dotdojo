@@ -1,0 +1,16 @@
+@* The verdict says it in words and with an icon, never with colour alone (docs/reference/interface.md). *@
+<section class="correction" role="status">
+    <p class="verdict">
+        <span aria-hidden="true">@(Answer.IsCorrect ? "✔" : "✗")</span>
+        @(Answer.IsCorrect ? UiText.Correct.In(Language) : UiText.ToReview.In(Language)) — @UiText.Why.In(Language)
+    </p>
+    <p class="explanation">@Answer.Explanation.In(Language)</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired]
+    public AnswerView Answer { get; set; } = null!;
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+}

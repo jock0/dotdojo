@@ -1,0 +1,77 @@
+.question-id {
+    margin-bottom: 8px;
+}
+
+.statement {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 24px;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: none;
+}
+
+.option {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    border: 3px solid var(--encre);
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: var(--blanc);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.option:focus-within {
+    outline: 3px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+.options:disabled .option {
+    cursor: default;
+}
+
+.option-key {
+    flex: 0 0 32px;
+    height: 32px;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+}
+
+.option-mark {
+    display: block;
+    margin-top: 4px;
+    font-weight: 800;
+}
+
+.option.is-selected {
+    background: var(--bleu-c);
+}
+
+.option.is-right {
+    background: var(--vert-c);
+}
+
+.option.is-right .option-key {
+    background: var(--vert);
+    color: var(--blanc);
+}
+
+.option.is-wrong {
+    background: var(--rouge-c);
+}
+
+.option.is-wrong .option-key {
+    background: var(--rouge);
+    color: var(--blanc);
+}

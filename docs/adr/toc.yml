@@ -1,0 +1,16 @@
+- name: 0001 — Monolithe modulaire
+  href: 0001-monolithe-modulaire.md
+- name: 0002 — Un schéma par module, des événements entre modules
+  href: 0002-schema-par-module-evenements.md
+- name: 0003 — Outbox et inbox dès le bus en mémoire
+  href: 0003-outbox-inbox-des-le-bus-memoire.md
+- name: 0004 — MassTransit v8
+  href: 0004-masstransit-v8.md
+- name: 0005 — SQL Server à la place de PostgreSQL
+  href: 0005-sql-server-a-la-place-de-postgresql.md
+- name: 0006 — EF Core pour écrire, Dapper pour lire
+  href: 0006-ef-core-en-ecriture-dapper-en-lecture.md
+- name: 0007 — Pas de comptes, un identifiant anonyme
+  href: 0007-pas-de-comptes-au-mvp.md
+- name: "0008 — Widget : le web component natif"
+  href: 0008-widget-web-component-natif.md

@@ -1,0 +1,331 @@
+[
+  {
+    "id": "dotnet.caching-0001",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the cache-aside pattern?",
+      "fr": "Qu'est-ce que le pattern cache-aside ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "All reads go to the database",
+        "fr": "Toutes les lectures vont en base"
+      },
+      {
+        "key": "B",
+        "en": "The cache writes to the database itself",
+        "fr": "Le cache écrit lui-même dans la base"
+      },
+      {
+        "key": "C",
+        "en": "The app reads the cache; on a miss it reads the database and fills the cache; on a write it updates the database and invalidates the key",
+        "fr": "L'application lit le cache ; en cas d'absence elle lit la base et remplit le cache ; à l'écriture elle met à jour la base et invalide la clé"
+      },
+      {
+        "key": "D",
+        "en": "The database pushes changes to the cache",
+        "fr": "La base pousse les changements vers le cache"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In cache-aside, the application reads the cache first; on a miss it reads the database and fills the cache; on a write it updates the database and invalidates the key. It is the most common pattern with IMemoryCache, IDistributedCache, HybridCache or Redis. Sending every read to the database means no cache at all. A cache that writes to the database itself is write-through, and a database pushing changes to the cache is a different, event-based approach.",
+      "fr": "En cache-aside, l'application lit d'abord le cache ; en cas d'absence, elle lit la base et remplit le cache ; à l'écriture, elle met à jour la base et invalide la clé. C'est le modèle le plus courant avec IMemoryCache, IDistributedCache, HybridCache ou Redis. Envoyer toutes les lectures à la base revient à n'avoir aucun cache. Un cache qui écrit lui-même en base, c'est le write-through, et une base qui pousse ses changements vers le cache relève d'une autre approche, par événements."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0002",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Write-through versus write-behind?",
+      "fr": "Write-through ou write-behind ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Write-through writes cache and database synchronously; write-behind writes the cache and persists later, risking data loss",
+        "fr": "Write-through écrit cache et base de façon synchrone ; write-behind écrit le cache et persiste plus tard, avec un risque de perte"
+      },
+      {
+        "key": "B",
+        "en": "They are identical",
+        "fr": "Ils sont identiques"
+      },
+      {
+        "key": "C",
+        "en": "Write-through never touches the database",
+        "fr": "Write-through ne touche jamais la base"
+      },
+      {
+        "key": "D",
+        "en": "Write-behind is always safer",
+        "fr": "Write-behind est toujours plus sûr"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Write-through writes the cache and the database in the same operation, so both stay consistent; write-behind writes the cache and persists to the database later, for fast writes at the risk of losing data if the cache fails first. So the two are not identical, write-through does touch the database, and write-behind is the less safe of the two.",
+      "fr": "Le write-through écrit dans le cache et dans la base au cours de la même opération, ce qui les garde cohérents ; le write-behind écrit dans le cache et persiste en base plus tard, pour des écritures rapides au risque de perdre des données si le cache tombe avant. Les deux ne sont donc pas identiques, le write-through écrit bien en base, et le write-behind est le moins sûr des deux."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0003",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "What is a cache stampede and how do you prevent it?",
+      "fr": "Qu'est-ce qu'une cache stampede et comment l'éviter ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keys collide; change the hash",
+        "fr": "Les clés entrent en collision ; changer le hash"
+      },
+      {
+        "key": "B",
+        "en": "Redis crashes; restart it",
+        "fr": "Redis plante ; le redémarrer"
+      },
+      {
+        "key": "C",
+        "en": "Many requests miss at once when a hot key expires and all hit the database; use a single recompute (lock), early refresh or HybridCache",
+        "fr": "Beaucoup de requêtes ratent en même temps quand une clé chaude expire et frappent toutes la base ; un seul recalcul (verrou), un rafraîchissement anticipé ou HybridCache"
+      },
+      {
+        "key": "D",
+        "en": "The cache is full; add memory",
+        "fr": "Le cache est plein ; ajouter de la mémoire"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A cache stampede happens when a hot key expires and many requests miss at the same time, all recomputing it against the database. Prevent it with a single recompute (a lock per key), early refresh before expiry, or HybridCache (.NET 9), where only one caller computes a missing entry. It is not a key collision, not a Redis crash, and not a full cache: adding memory changes nothing to simultaneous misses.",
+      "fr": "Une ruée sur le cache (cache stampede) survient quand une clé très demandée expire et que de nombreuses requêtes la ratent en même temps, toutes en train de la recalculer contre la base. On l'évite avec un seul recalcul (un verrou par clé), un rafraîchissement anticipé avant l'expiration, ou HybridCache (.NET 9), où un seul appelant calcule une entrée manquante. Ce n'est ni une collision de clés, ni une panne de Redis, ni un cache plein : ajouter de la mémoire ne change rien aux absences simultanées."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0004",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Requests for ids that do not exist always miss the cache and hit the database. What is it called, and the fix?",
+      "fr": "Des requêtes sur des identifiants inexistants ratent toujours le cache et frappent la base. Comment cela s'appelle-t-il, et quelle parade ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Cache penetration; cache the negative result for a short time or use a Bloom filter",
+        "fr": "Cache penetration ; mettre en cache le résultat négatif peu de temps ou utiliser un filtre de Bloom"
+      },
+      {
+        "key": "B",
+        "en": "Cache warming; restart the app",
+        "fr": "Cache warming ; redémarrer l'application"
+      },
+      {
+        "key": "C",
+        "en": "Cache stampede; lower the TTL",
+        "fr": "Cache stampede ; baisser le TTL"
+      },
+      {
+        "key": "D",
+        "en": "Cache avalanche; add replicas",
+        "fr": "Cache avalanche ; ajouter des réplicas"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Cache penetration: requests for ids that do not exist are never cached, so every one reaches the database. Cache the negative result for a short time, or put a Bloom filter in front, and validate inputs early, since random ids are a common attack. Cache warming preloads data and does not help with missing ids. A stampede is about a hot key expiring, and an avalanche about many keys expiring at once.",
+      "fr": "La pénétration du cache : les requêtes sur des identifiants inexistants ne sont jamais mises en cache, donc chacune atteint la base. On met en cache le résultat négatif pour une courte durée, ou on place un filtre de Bloom en amont, et on valide les entrées au plus tôt, car des identifiants aléatoires sont une attaque courante. Le préchauffage charge des données à l'avance et n'aide pas pour des identifiants absents. La ruée concerne une clé très demandée qui expire, l'avalanche de nombreuses clés qui expirent en même temps."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0005",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Many keys expire at the same moment and the database is flooded. What helps?",
+      "fr": "Beaucoup de clés expirent au même moment et la base est submergée. Qu'est-ce qui aide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use the same TTL for every key",
+        "fr": "Utiliser le même TTL pour toutes les clés"
+      },
+      {
+        "key": "B",
+        "en": "Disable the cache",
+        "fr": "Désactiver le cache"
+      },
+      {
+        "key": "C",
+        "en": "Store everything forever",
+        "fr": "Tout stocker indéfiniment"
+      },
+      {
+        "key": "D",
+        "en": "Add random jitter to TTLs (cache avalanche)",
+        "fr": "Ajouter une variation aléatoire aux TTL (cache avalanche)"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "When many keys expire at the same moment, the database takes all the misses at once: a cache avalanche. Adding random jitter to the TTLs spreads the expirations over time. Using the same TTL for every key is exactly what causes it. Disabling the cache sends every request to the database, and storing everything forever serves stale data. An avalanche also covers the cache going down entirely: plan circuit breakers and graceful degradation.",
+      "fr": "Quand de nombreuses clés expirent au même moment, la base encaisse toutes les absences d'un coup : c'est une avalanche. Ajouter une part d'aléa aux durées de vie étale les expirations dans le temps. Utiliser la même durée de vie pour toutes les clés est justement ce qui la provoque. Désactiver le cache envoie toutes les requêtes à la base, et tout garder indéfiniment sert des données périmées. L'avalanche couvre aussi la panne complète du cache : on prévoit des disjoncteurs et un mode dégradé."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0006",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Three instances of an API run behind a load balancer. Why prefer IDistributedCache (Redis) over IMemoryCache?",
+      "fr": "Trois instances d'une API tournent derrière un load balancer. Pourquoi préférer IDistributedCache (Redis) à IMemoryCache ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IDistributedCache needs no serialization",
+        "fr": "IDistributedCache ne demande aucune sérialisation"
+      },
+      {
+        "key": "B",
+        "en": "Redis is always faster than memory",
+        "fr": "Redis est toujours plus rapide que la mémoire"
+      },
+      {
+        "key": "C",
+        "en": "The cache is shared, so instances return consistent data and an invalidation applies everywhere",
+        "fr": "Le cache est partagé : les instances renvoient des données cohérentes et une invalidation s'applique partout"
+      },
+      {
+        "key": "D",
+        "en": "IMemoryCache does not work in ASP.NET Core",
+        "fr": "IMemoryCache ne fonctionne pas dans ASP.NET Core"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With several instances, IMemoryCache gives each one its own copy: they can return different data, and an invalidation on one instance does not reach the others. A distributed cache is shared, so the data stays consistent and an invalidation applies everywhere. IDistributedCache does need serialization, Redis is slower than local memory (it adds a network call), and IMemoryCache works fine in ASP.NET Core. HybridCache combines both: a local L1 cache and a distributed L2 cache.",
+      "fr": "Avec plusieurs instances, IMemoryCache donne à chacune sa propre copie : elles peuvent renvoyer des données différentes, et une invalidation sur une instance n'atteint pas les autres. Un cache distribué est partagé : les données restent cohérentes et une invalidation s'applique partout. IDistributedCache demande bien une sérialisation, Redis est plus lent que la mémoire locale (il ajoute un appel réseau), et IMemoryCache fonctionne très bien dans ASP.NET Core. HybridCache combine les deux : un cache local L1 et un cache distribué L2."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0007",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two kinds of data should not go into a shared cache as is?",
+      "fr": "Quels sont les deux types de données à ne pas mettre tels quels dans un cache partagé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Reference lists such as countries",
+        "fr": "Les listes de référence comme les pays"
+      },
+      {
+        "key": "B",
+        "en": "Secrets and access tokens",
+        "fr": "Les secrets et les jetons d'accès"
+      },
+      {
+        "key": "C",
+        "en": "Product catalogue pages",
+        "fr": "Les pages du catalogue produits"
+      },
+      {
+        "key": "D",
+        "en": "Data that must be strictly consistent at the moment of use, such as a balance checked before a payment",
+        "fr": "Les données qui doivent être strictement cohérentes au moment de l'usage, comme un solde vérifié avant un paiement"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "Secrets and access tokens should not sit in a shared cache as they are: anyone with access to the cache can read them. Data that must be strictly consistent at the moment of use, such as a balance checked before a payment, cannot tolerate a stale copy. Reference lists and catalogue pages are typical good candidates. Also beware of per-user data stored under keys that do not include the user id.",
+      "fr": "Les secrets et les jetons d'accès ne doivent pas aller tels quels dans un cache partagé : quiconque accède au cache peut les lire. Les données qui doivent être strictement cohérentes au moment de leur usage, comme un solde vérifié avant un paiement, ne supportent pas une copie périmée. Les listes de référence et les pages de catalogue sont au contraire de bons candidats. Attention aussi aux données propres à un utilisateur rangées sous des clés qui n'incluent pas son identifiant."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0008",
+    "version": 2,
+    "theme": "dotnet.caching",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A query class implements a marker interface, ICachedQuery, that exposes a CacheKey and an Expiration. A MediatR pipeline behavior handles every such query. What does the behavior typically do?",
+      "fr": "Une classe de requête implémente une interface marqueur, ICachedQuery, qui expose une CacheKey et une Expiration. Un pipeline behavior MediatR traite toutes ces requêtes. Que fait-il en général ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Invalidates the entry automatically when the underlying data changes",
+        "fr": "Il invalide automatiquement l'entrée quand la donnée sous-jacente change"
+      },
+      {
+        "key": "B",
+        "en": "Adds HTTP response caching headers",
+        "fr": "Il ajoute des en-têtes HTTP de mise en cache des réponses"
+      },
+      {
+        "key": "C",
+        "en": "Reads the cache with the query's CacheKey and, on a miss, runs the handler and stores the result for the query's Expiration",
+        "fr": "Il lit le cache avec la CacheKey de la requête et, en cas d'absence, exécute le handler puis stocke le résultat pour la durée Expiration"
+      },
+      {
+        "key": "D",
+        "en": "Turns on the EF Core second-level cache",
+        "fr": "Il active le cache de second niveau d'EF Core"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Caching becomes a cross-cutting concern that each query opts into. The catch: nothing invalidates the entry on write, so the data can be stale until it expires unless the commands remove the key. It works at the application layer, not on HTTP headers, and EF Core has no built-in second-level cache.",
+      "fr": "Le cache devient une préoccupation transverse que chaque requête active. Le piège : rien n'invalide l'entrée à l'écriture, donc la donnée peut rester périmée jusqu'à son expiration si les commandes ne suppriment pas la clé. Le mécanisme agit dans la couche application, pas sur les en-têtes HTTP, et EF Core n'a pas de cache de second niveau intégré."
+    },
+    "status": "published"
+  }
+]

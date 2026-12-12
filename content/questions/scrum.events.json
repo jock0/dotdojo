@@ -1,0 +1,1118 @@
+[
+  {
+    "id": "scrum.events-0001",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the maximum length of a Sprint?",
+      "fr": "Quelle est la durée maximale d'un Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Six weeks",
+        "fr": "Six semaines"
+      },
+      {
+        "key": "B",
+        "en": "One month",
+        "fr": "Un mois"
+      },
+      {
+        "key": "C",
+        "en": "Whatever the Scrum Team needs to finish the selected work",
+        "fr": "Ce dont la Scrum Team a besoin pour finir le travail sélectionné"
+      },
+      {
+        "key": "D",
+        "en": "Two weeks",
+        "fr": "Deux semaines"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Sprints are fixed-length events of one month or less, which keeps a regular rhythm of inspection and adaptation. Six weeks exceeds that limit. Two weeks is a common choice, not a rule. The length is fixed in advance: it never stretches to fit the selected work.",
+      "fr": "Les Sprints sont des événements de durée fixe, d'un mois ou moins, ce qui garde un rythme régulier d'inspection et d'adaptation. Six semaines dépassent cette limite. Deux semaines est un choix courant, pas une règle. La durée est fixée à l'avance : elle ne s'allonge jamais pour finir le travail sélectionné."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0002",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the timebox of Sprint Planning for a one-month Sprint?",
+      "fr": "Quelle est la timebox du Sprint Planning pour un Sprint d'un mois ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One day per week of Sprint",
+        "fr": "Un jour par semaine de Sprint"
+      },
+      {
+        "key": "B",
+        "en": "Three hours",
+        "fr": "Trois heures"
+      },
+      {
+        "key": "C",
+        "en": "Four hours",
+        "fr": "Quatre heures"
+      },
+      {
+        "key": "D",
+        "en": "Eight hours",
+        "fr": "Huit heures"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Sprint Planning is timeboxed to a maximum of eight hours for a one-month Sprint, and is usually shorter for shorter Sprints. Four hours is the Sprint Review and three hours the Sprint Retrospective, for the same Sprint length. 'One day per week of Sprint' is not a rule of the Scrum Guide.",
+      "fr": "Le Sprint Planning dure au maximum huit heures pour un Sprint d'un mois, et généralement moins pour des Sprints plus courts. Quatre heures correspondent à la Sprint Review et trois heures à la Sprint Retrospective, pour la même durée de Sprint. « Un jour par semaine de Sprint » n'est pas une règle du Guide Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0003",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the timebox of the Sprint Review for a one-month Sprint?",
+      "fr": "Quelle est la timebox de la Sprint Review pour un Sprint d'un mois ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Three hours",
+        "fr": "Trois heures"
+      },
+      {
+        "key": "B",
+        "en": "Two hours",
+        "fr": "Deux heures"
+      },
+      {
+        "key": "C",
+        "en": "Eight hours",
+        "fr": "Huit heures"
+      },
+      {
+        "key": "D",
+        "en": "Four hours",
+        "fr": "Quatre heures"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Sprint Review is timeboxed to a maximum of four hours for a one-month Sprint, and is usually shorter for shorter Sprints. Eight hours is Sprint Planning and three hours the Sprint Retrospective. Two hours is not a timebox of the Scrum Guide.",
+      "fr": "La Sprint Review dure au maximum quatre heures pour un Sprint d'un mois, et généralement moins pour des Sprints plus courts. Huit heures correspondent au Sprint Planning et trois heures à la Sprint Retrospective. Deux heures n'est pas une timebox du Guide Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0004",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the timebox of the Sprint Retrospective for a one-month Sprint?",
+      "fr": "Quelle est la timebox de la Sprint Retrospective pour un Sprint d'un mois ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One hour",
+        "fr": "Une heure"
+      },
+      {
+        "key": "B",
+        "en": "Four hours",
+        "fr": "Quatre heures"
+      },
+      {
+        "key": "C",
+        "en": "Three hours",
+        "fr": "Trois heures"
+      },
+      {
+        "key": "D",
+        "en": "Ninety minutes",
+        "fr": "Quatre-vingt-dix minutes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Sprint Retrospective is timeboxed to a maximum of three hours for a one-month Sprint, and is usually shorter for shorter Sprints. Four hours is the Sprint Review. One hour and ninety minutes are durations a team may use in shorter Sprints, but they are not the maximum the Scrum Guide sets.",
+      "fr": "La Sprint Retrospective dure au maximum trois heures pour un Sprint d'un mois, et généralement moins pour des Sprints plus courts. Quatre heures correspondent à la Sprint Review. Une heure et quatre-vingt-dix minutes sont des durées possibles pour des Sprints plus courts, mais pas le maximum fixé par le Guide Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0005",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team of nine people works in two-week Sprints. How long is their Daily Scrum?",
+      "fr": "Une Scrum Team de neuf personnes travaille en Sprints de deux semaines. Combien de temps dure son Daily Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "2 minutes per Developer",
+        "fr": "2 minutes par Developer"
+      },
+      {
+        "key": "B",
+        "en": "15 minutes",
+        "fr": "15 minutes"
+      },
+      {
+        "key": "C",
+        "en": "As long as needed to synchronize",
+        "fr": "Aussi longtemps que nécessaire pour se synchroniser"
+      },
+      {
+        "key": "D",
+        "en": "7 to 8 minutes, proportional to the Sprint length",
+        "fr": "7 à 8 minutes, au prorata de la durée du Sprint"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Daily Scrum is a 15-minute event for the Developers, whatever the Sprint length or the team size. Unlike the other events, it is not scaled to the Sprint length, nor to the number of Developers. 'As long as needed' contradicts the very idea of a timebox.",
+      "fr": "Le Daily Scrum est un événement de 15 minutes pour les Developers, quelle que soit la durée du Sprint ou la taille de l'équipe. Contrairement aux autres événements, il n'est proportionnel ni à la durée du Sprint ni au nombre de Developers. « Aussi longtemps que nécessaire » contredit l'idée même de timebox."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0006",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "For a two-week Sprint, the Scrum Guide sets the Sprint Planning timebox at exactly four hours.",
+      "fr": "Pour un Sprint de deux semaines, le Guide Scrum fixe la timebox du Sprint Planning à exactement quatre heures."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Guide only sets the maximum for a one-month Sprint (eight hours) and says that for shorter Sprints the event is usually shorter.",
+      "fr": "Le Guide ne fixe que le maximum pour un Sprint d'un mois (huit heures) et indique que, pour des Sprints plus courts, l'événement est généralement plus court."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0007",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "When does a new Sprint start?",
+      "fr": "Quand un nouveau Sprint commence-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "After a short stabilization period",
+        "fr": "Après une courte période de stabilisation"
+      },
+      {
+        "key": "B",
+        "en": "Once the Product Owner has approved the previous Increment",
+        "fr": "Une fois l'Increment précédent approuvé par le Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "Immediately after the conclusion of the previous Sprint",
+        "fr": "Immédiatement après la fin du précédent"
+      },
+      {
+        "key": "D",
+        "en": "The Monday following the Sprint Review",
+        "fr": "Le lundi suivant la Sprint Review"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A new Sprint starts immediately after the conclusion of the previous Sprint: there is no gap between Sprints. A stabilization period would be a hidden Sprint. Starting does not wait for the Product Owner's approval of the Increment, nor for a given day of the week.",
+      "fr": "Un nouveau Sprint commence immédiatement après la fin du précédent : il n'y a pas d'intervalle entre deux Sprints. Une période de stabilisation serait un Sprint caché. Le démarrage n'attend ni l'approbation de l'Increment par le Product Owner, ni un jour particulier de la semaine."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0008",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which topics does Sprint Planning address?",
+      "fr": "Quels thèmes le Sprint Planning aborde-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Why is this Sprint valuable, what can be Done this Sprint, how will the chosen work get done",
+        "fr": "Pourquoi ce Sprint est-il important, que peut-on faire durant ce Sprint, comment le travail choisi sera-t-il réalisé"
+      },
+      {
+        "key": "B",
+        "en": "What went well, what went wrong, what to improve",
+        "fr": "Ce qui s'est bien passé, ce qui s'est mal passé, ce qu'il faut améliorer"
+      },
+      {
+        "key": "C",
+        "en": "Who does what, by when, and at what cost",
+        "fr": "Qui fait quoi, pour quand et à quel coût"
+      },
+      {
+        "key": "D",
+        "en": "What can be Done this Sprint and how will the chosen work get done, only",
+        "fr": "Uniquement ce qui peut être fait durant ce Sprint et comment le travail sera réalisé"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The 2020 Guide added the 'Why' as Topic One. 'What' and 'How' only is the 2017 wording.",
+      "fr": "Le Guide 2020 a ajouté le « Pourquoi » comme thème 1. « Quoi » et « Comment » seuls correspondent à la formulation de 2017."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0009",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who defines the Sprint Goal?",
+      "fr": "Qui définit l'Objectif de Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Master, after consulting the stakeholders",
+        "fr": "Le Scrum Master, après consultation des parties prenantes"
+      },
+      {
+        "key": "B",
+        "en": "The whole Scrum Team, collaboratively",
+        "fr": "L'ensemble de la Scrum Team, en collaboration"
+      },
+      {
+        "key": "C",
+        "en": "The Developers alone",
+        "fr": "Les Developers seuls"
+      },
+      {
+        "key": "D",
+        "en": "The Product Owner alone",
+        "fr": "Le Product Owner seul"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Sprint Planning, Topic One: the Product Owner proposes how the product could increase its value; the whole Scrum Team then collaborates to define the Sprint Goal.",
+      "fr": "Sprint Planning, thème 1 : le Product Owner propose comment augmenter la valeur du produit ; toute la Scrum Team collabore ensuite à définir l'Objectif de Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0010",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "By when must the Sprint Goal be finalized?",
+      "fr": "À quel moment l'Objectif de Sprint doit-il être finalisé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Prior to the end of Sprint Planning",
+        "fr": "Avant la fin du Sprint Planning"
+      },
+      {
+        "key": "B",
+        "en": "Before Sprint Planning starts",
+        "fr": "Avant le début du Sprint Planning"
+      },
+      {
+        "key": "C",
+        "en": "By the Sprint Review",
+        "fr": "À la Sprint Review"
+      },
+      {
+        "key": "D",
+        "en": "By the first Daily Scrum",
+        "fr": "Au premier Daily Scrum"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Sprint Goal is crafted by the whole Scrum Team during Sprint Planning and must be finalized prior to its end. It cannot be final before Sprint Planning starts, since the team builds it together during the event. Waiting for the first Daily Scrum or the Sprint Review would leave the Sprint without a goal.",
+      "fr": "L'Objectif de Sprint est élaboré par toute la Scrum Team pendant le Sprint Planning et doit être finalisé avant la fin de cet événement. Il ne peut pas être figé avant le début du Sprint Planning, puisque l'équipe le construit ensemble pendant l'événement. Attendre le premier Daily Scrum ou la Sprint Review laisserait le Sprint sans objectif."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0011",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the purpose of the Daily Scrum?",
+      "fr": "Quel est l'objectif du Daily Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "To let the Product Owner reorder the Sprint Backlog",
+        "fr": "Permettre au Product Owner de réordonner le Sprint Backlog"
+      },
+      {
+        "key": "B",
+        "en": "To inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary",
+        "fr": "Inspecter la progression vers l'Objectif de Sprint et adapter le Sprint Backlog si nécessaire"
+      },
+      {
+        "key": "C",
+        "en": "To report status to the Scrum Master",
+        "fr": "Rapporter l'avancement au Scrum Master"
+      },
+      {
+        "key": "D",
+        "en": "To update the burn-down chart",
+        "fr": "Mettre à jour le burn-down chart"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Daily Scrum: inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary, adjusting the upcoming planned work.",
+      "fr": "Daily Scrum : inspecter la progression vers l'Objectif de Sprint et adapter le Sprint Backlog si nécessaire, en ajustant les futurs travaux planifiés."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0012",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "During the Daily Scrum, each Developer must answer three questions: what I did yesterday, what I will do today, and what impediments I have.",
+      "fr": "Pendant le Daily Scrum, chaque Developer doit répondre à trois questions : ce que j'ai fait hier, ce que je ferai aujourd'hui, et quels obstacles je rencontre."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The 2020 Guide removed the three questions. The Developers can select whatever structure and techniques they want.",
+      "fr": "Le Guide 2020 a supprimé les trois questions. Les Developers peuvent choisir la structure et les techniques qu'ils souhaitent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0013",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Why is the Daily Scrum held at the same time and place every working day of the Sprint?",
+      "fr": "Pourquoi le Daily Scrum se tient-il à la même heure et au même lieu chaque jour ouvré du Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "So that the Scrum Master can book the room",
+        "fr": "Pour que le Scrum Master puisse réserver la salle"
+      },
+      {
+        "key": "B",
+        "en": "Because the Product Owner requires it",
+        "fr": "Parce que le Product Owner l'exige"
+      },
+      {
+        "key": "C",
+        "en": "So that the stakeholders know where to get status",
+        "fr": "Pour que les parties prenantes sachent où obtenir l'avancement"
+      },
+      {
+        "key": "D",
+        "en": "To reduce complexity",
+        "fr": "Pour réduire la complexité"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Daily Scrum is held at the same time and place every working day to reduce complexity: nobody has to organize it again. It is the Developers' event, not a status meeting for stakeholders. The Product Owner does not impose it, and booking a room is not a reason given by the Scrum Guide.",
+      "fr": "Le Daily Scrum se tient chaque jour ouvré à la même heure et au même endroit pour réduire la complexité : personne n'a à le réorganiser. C'est l'événement des Developers, pas une réunion d'avancement pour les parties prenantes. Le Product Owner ne l'impose pas, et réserver une salle n'est pas une raison donnée par le Guide Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0014",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Daily Scrum is the only time during the day when the Developers are allowed to adjust their plan.",
+      "fr": "Le Daily Scrum est le seul moment de la journée où les Developers sont autorisés à ajuster leur plan."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Developers often meet throughout the day for more detailed discussions about adapting or re-planning the rest of the Sprint's work.",
+      "fr": "Les Developers se réunissent souvent tout au long de la journée pour des discussions plus détaillées sur l'adaptation ou la re-planification du reste du travail du Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0015",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the purpose of the Sprint Review?",
+      "fr": "Quel est l'objectif de la Sprint Review ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "To evaluate the performance of the Developers",
+        "fr": "Évaluer la performance des Developers"
+      },
+      {
+        "key": "B",
+        "en": "To inspect the outcome of the Sprint and determine future adaptations",
+        "fr": "Inspecter le résultat du Sprint et déterminer les adaptations futures"
+      },
+      {
+        "key": "C",
+        "en": "To plan ways to increase quality and effectiveness",
+        "fr": "Réfléchir à des pistes pour améliorer la qualité et l'efficacité"
+      },
+      {
+        "key": "D",
+        "en": "To obtain the stakeholders' formal acceptance of the Increment",
+        "fr": "Obtenir l'acceptation formelle de l'Increment par les parties prenantes"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Sprint Review inspects the outcome of the Sprint with the stakeholders and determines future adaptations, often by adjusting the Product Backlog. It does not evaluate the Developers' performance. Planning ways to increase quality and effectiveness is the purpose of the Sprint Retrospective. Formal acceptance is not required: an Increment may even be delivered before the Sprint Review.",
+      "fr": "La Sprint Review inspecte le résultat du Sprint avec les parties prenantes et détermine les adaptations à venir, souvent en ajustant le Product Backlog. Elle n'évalue pas la performance des Developers. Chercher à améliorer la qualité et l'efficacité est l'objectif de la Sprint Retrospective. Aucune acceptation formelle n'est requise : un Increment peut même être livré avant la Sprint Review."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0016",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Sprint Review is a presentation in which the Scrum Team demonstrates the Increment to obtain sign-off.",
+      "fr": "La Sprint Review est une présentation où la Scrum Team démontre l'Increment pour obtenir une validation."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "False. The Sprint Review is a working session: the Scrum Team and the stakeholders review what was accomplished and what changed, and discuss what to do next. The Scrum Team should avoid limiting it to a presentation. No sign-off is required, since an Increment may be delivered to stakeholders before the end of the Sprint.",
+      "fr": "Faux. La Sprint Review est une session de travail : la Scrum Team et les parties prenantes examinent ce qui a été accompli et ce qui a changé, puis discutent de la suite. La Scrum Team doit éviter de la limiter à une présentation. Aucune validation formelle n'est requise, puisqu'un Increment peut être livré aux parties prenantes avant la fin du Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0017",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the purpose of the Sprint Retrospective?",
+      "fr": "Quel est l'objectif de la Sprint Retrospective ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "To plan ways to increase quality and effectiveness",
+        "fr": "Réfléchir à des pistes pour améliorer la qualité et l'efficacité"
+      },
+      {
+        "key": "B",
+        "en": "To identify who caused the problems of the Sprint",
+        "fr": "Identifier qui a causé les problèmes du Sprint"
+      },
+      {
+        "key": "C",
+        "en": "To inspect the Increment with the stakeholders",
+        "fr": "Inspecter l'Increment avec les parties prenantes"
+      },
+      {
+        "key": "D",
+        "en": "To refine the Product Backlog for the next Sprint",
+        "fr": "Affiner le Product Backlog pour le prochain Sprint"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Sprint Retrospective plans ways to increase quality and effectiveness: the Scrum Team inspects individuals, interactions, processes, tools and its Definition of Done, then chooses improvements. It looks for causes, never for someone to blame. Inspecting the Increment with stakeholders is the Sprint Review, and refining the Product Backlog is an ongoing activity, not the purpose of this event.",
+      "fr": "La Sprint Retrospective cherche comment améliorer la qualité et l'efficacité : la Scrum Team inspecte les individus, les interactions, les processus, les outils et sa Definition of Done, puis choisit des améliorations. Elle cherche des causes, jamais des coupables. Inspecter l'Increment avec les parties prenantes relève de la Sprint Review, et l'affinage du Product Backlog est une activité continue, pas l'objet de cet événement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0018",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which event concludes the Sprint?",
+      "fr": "Quel événement conclut le Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The release of the Increment",
+        "fr": "La mise en production de l'Increment"
+      },
+      {
+        "key": "B",
+        "en": "The Sprint Review",
+        "fr": "La Sprint Review"
+      },
+      {
+        "key": "C",
+        "en": "The Sprint Retrospective",
+        "fr": "La Sprint Retrospective"
+      },
+      {
+        "key": "D",
+        "en": "The last Daily Scrum",
+        "fr": "Le dernier Daily Scrum"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Sprint Retrospective concludes the Sprint; the Sprint Review is the second to last event. Releasing an Increment can happen at any time during the Sprint and does not end it. The last Daily Scrum is followed by the Sprint Review and the Sprint Retrospective.",
+      "fr": "La Sprint Retrospective conclut le Sprint ; la Sprint Review en est l'avant-dernier événement. La livraison d'un Increment peut avoir lieu à tout moment du Sprint et ne le termine pas. Le dernier Daily Scrum est suivi de la Sprint Review puis de la Sprint Retrospective."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0019",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who takes part in the Sprint Review?",
+      "fr": "Qui participe à la Sprint Review ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Team and key stakeholders",
+        "fr": "La Scrum Team et les principales parties prenantes"
+      },
+      {
+        "key": "B",
+        "en": "The Developers and the Product Owner only",
+        "fr": "Uniquement les Developers et le Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner and the stakeholders only",
+        "fr": "Uniquement le Product Owner et les parties prenantes"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Team only",
+        "fr": "Uniquement la Scrum Team"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Scrum Team presents the results of its work to key stakeholders and progress toward the Product Goal is discussed.",
+      "fr": "La Scrum Team présente les résultats de son travail aux principales parties prenantes et la progression vers l'Objectif de Produit est discutée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0020",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two statements are true during the Sprint?",
+      "fr": "Quelles sont deux affirmations vraies durant le Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Sprint Goal may be replaced if the Product Owner finds a more valuable one",
+        "fr": "L'Objectif de Sprint peut être remplacé si le Product Owner en trouve un plus intéressant"
+      },
+      {
+        "key": "B",
+        "en": "The Product Backlog is frozen until the Sprint Review",
+        "fr": "Le Product Backlog est figé jusqu'à la Sprint Review"
+      },
+      {
+        "key": "C",
+        "en": "The Sprint Backlog cannot change after Sprint Planning",
+        "fr": "Le Sprint Backlog ne peut plus changer après le Sprint Planning"
+      },
+      {
+        "key": "D",
+        "en": "Quality does not decrease",
+        "fr": "Les objectifs de qualité ne sont jamais revus à la baisse"
+      },
+      {
+        "key": "E",
+        "en": "Scope may be clarified and renegotiated with the Product Owner as more is learned",
+        "fr": "Le périmètre peut être clarifié et renégocié avec le Product Owner selon ce qu'on en apprend"
+      }
+    ],
+    "correct": [
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "en": "During the Sprint, quality does not decrease, and scope may be clarified and renegotiated with the Product Owner as more is learned. The Sprint Goal is not replaced by a more attractive one: no changes are made that would endanger it. The Product Backlog is not frozen, it is refined as needed. The Sprint Backlog emerges and is updated throughout the Sprint.",
+      "fr": "Pendant le Sprint, la qualité ne diminue pas, et le périmètre peut être clarifié et renégocié avec le Product Owner au fil de l'apprentissage. L'Objectif de Sprint n'est pas remplacé par un plus attrayant : aucun changement ne doit le mettre en péril. Le Product Backlog n'est pas figé, il est affiné selon les besoins. Le Sprint Backlog émerge et se met à jour tout au long du Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0021",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Team must add at least one improvement identified in the Sprint Retrospective to the next Sprint Backlog.",
+      "fr": "La Scrum Team doit ajouter au prochain Sprint Backlog au moins une amélioration identifiée lors de la Sprint Retrospective."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "That obligation was in the 2017 Guide. In 2020, the most impactful improvements are addressed as soon as possible and may even be added to the Sprint Backlog.",
+      "fr": "Cette obligation figurait dans le Guide 2017. En 2020, les améliorations les plus impactantes sont traitées dès que possible et peuvent même être ajoutées au Sprint Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0022",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What may happen when a Sprint's horizon is too long?",
+      "fr": "Que peut-il arriver lorsque l'horizon d'un Sprint est trop lointain ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Owner must split the Product Backlog",
+        "fr": "Le Product Owner doit scinder le Product Backlog"
+      },
+      {
+        "key": "B",
+        "en": "The Developers lose the right to self-manage",
+        "fr": "Les Developers perdent le droit de s'autogérer"
+      },
+      {
+        "key": "C",
+        "en": "The Sprint Goal may become invalid, complexity may rise, and risk may increase",
+        "fr": "L'Objectif de Sprint risque de ne plus être le bon, la complexité augmente et le risque aussi"
+      },
+      {
+        "key": "D",
+        "en": "The Definition of Done must be rewritten",
+        "fr": "La Definition of Done doit être réécrite"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When a Sprint's horizon is too long, the Sprint Goal may become invalid, complexity may rise and risk may increase. Shorter Sprints create more learning cycles and limit the risk of cost and effort to a smaller time frame. A long Sprint does not force a split of the Product Backlog, a rewrite of the Definition of Done, or a loss of self-management.",
+      "fr": "Quand l'horizon d'un Sprint est trop long, l'Objectif de Sprint peut devenir caduc, la complexité peut augmenter et le risque aussi. Des Sprints plus courts multiplient les cycles d'apprentissage et limitent le risque de coût et d'effort à une période plus courte. Un Sprint long n'oblige ni à découper le Product Backlog, ni à réécrire la Definition of Done, ni à renoncer à l'autogestion."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0023",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Scrum requires the Developers to maintain a burn-down chart to show progress.",
+      "fr": "Scrum impose aux Developers de tenir un burn-down chart pour montrer la progression."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Burn-downs, burn-ups and cumulative flows are optional practices. While proven useful, they do not replace the importance of empiricism.",
+      "fr": "Les burn-down, burn-up et diagrammes de flux cumulatifs sont des pratiques optionnelles. Bien qu'utiles, elles ne remplacent pas l'empirisme."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0024",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When should a Scrum Team run a 'hardening' Sprint dedicated to testing and stabilizing before a release?",
+      "fr": "Quand une Scrum Team doit-elle mener un Sprint de « stabilisation » dédié aux tests avant une mise en production ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Before each major release",
+        "fr": "Avant chaque version majeure"
+      },
+      {
+        "key": "B",
+        "en": "Never. Every Sprint produces a usable Increment that meets the Definition of Done",
+        "fr": "Jamais. Chaque Sprint produit un Increment utilisable conforme à la Definition of Done"
+      },
+      {
+        "key": "C",
+        "en": "Every third Sprint",
+        "fr": "Tous les trois Sprints"
+      },
+      {
+        "key": "D",
+        "en": "Whenever the Product Owner requests it",
+        "fr": "Chaque fois que le Product Owner le demande"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Not a Scrum Guide term: each Increment is thoroughly verified and must be usable, and quality does not decrease during the Sprint, so there is nothing left to harden.",
+      "fr": "Ce terme n'existe pas dans le Guide Scrum : chaque Increment fait l'objet d'une vérification approfondie et doit être utilisable, et la qualité ne baisse pas pendant le Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0025",
+    "version": 2,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Under which condition could a Sprint be cancelled?",
+      "fr": "À quelle condition un Sprint peut-il être annulé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Sprint Goal becomes obsolete",
+        "fr": "L'Objectif de Sprint devient obsolète"
+      },
+      {
+        "key": "B",
+        "en": "A stakeholder requests a higher-priority feature",
+        "fr": "Une partie prenante demande une fonctionnalité plus prioritaire"
+      },
+      {
+        "key": "C",
+        "en": "A Developer is absent for more than three days",
+        "fr": "Un Developer est absent plus de trois jours"
+      },
+      {
+        "key": "D",
+        "en": "The Developers cannot finish all the selected items",
+        "fr": "Les Developers ne peuvent pas terminer tous les éléments sélectionnés"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A Sprint could be cancelled if the Sprint Goal becomes obsolete, and only the Product Owner has the authority to cancel it. A stakeholder request goes through the Product Owner into the Product Backlog. An absent Developer or work that cannot all be finished leads to renegotiating scope with the Product Owner, not to cancelling the Sprint.",
+      "fr": "Un Sprint peut être annulé si l'Objectif de Sprint devient obsolète, et seul le Product Owner a le pouvoir de l'annuler. La demande d'une partie prenante passe par le Product Owner et entre dans le Product Backlog. Un Developer absent ou un travail qu'on ne peut pas terminer entièrement conduit à renégocier le périmètre avec le Product Owner, pas à annuler le Sprint."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0026",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Team may invite other people to attend Sprint Planning to provide advice.",
+      "fr": "La Scrum Team peut inviter d'autres personnes à participer au Sprint Planning pour donner des conseils."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Sprint Planning: the Scrum Team may also invite other people to attend Sprint Planning to provide advice.",
+      "fr": "Sprint Planning : la Scrum Team peut également inviter d'autres personnes à participer au Sprint Planning pour donner des conseils."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0027",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Whatever structure the Developers choose for it, what must the Daily Scrum produce?",
+      "fr": "Quelle que soit la structure choisie par les Developers, que doit produire le Daily Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An updated status report for the Product Owner",
+        "fr": "Un rapport d'avancement à jour pour le Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "An actionable plan for the next day of work",
+        "fr": "Un plan d'action pour la prochaine journée de travail"
+      },
+      {
+        "key": "C",
+        "en": "A list of impediments for the Scrum Master",
+        "fr": "Une liste d'obstacles pour le Scrum Master"
+      },
+      {
+        "key": "D",
+        "en": "An updated Product Backlog",
+        "fr": "Un Product Backlog à jour"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Daily Scrum focuses on progress toward the Sprint Goal and produces an actionable plan for the next day of work.",
+      "fr": "Le Daily Scrum se focalise sur la progression vers l'Objectif de Sprint et produit un plan d'action pour la prochaine journée de travail."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0028",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "In which two Scrum events may people from outside the Scrum Team take part?",
+      "fr": "À quels deux événements Scrum des personnes extérieures à la Scrum Team peuvent-elles participer ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Daily Scrum",
+        "fr": "Le Daily Scrum"
+      },
+      {
+        "key": "B",
+        "en": "Sprint Review, as key stakeholders",
+        "fr": "La Sprint Review, en tant que principales parties prenantes"
+      },
+      {
+        "key": "C",
+        "en": "Sprint Planning, to provide advice",
+        "fr": "Le Sprint Planning, pour donner des conseils"
+      },
+      {
+        "key": "D",
+        "en": "Sprint Retrospective",
+        "fr": "La Sprint Retrospective"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "The Scrum Team may invite others to Sprint Planning for advice; the Sprint Review brings in key stakeholders. The Daily Scrum is for the Developers and the Retrospective for the Scrum Team.",
+      "fr": "La Scrum Team peut inviter d'autres personnes au Sprint Planning pour des conseils ; la Sprint Review réunit les principales parties prenantes. Le Daily Scrum est pour les Developers et la Retrospective pour la Scrum Team."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.events-0029",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Sprint Planning can end even if only the work for the first days of the Sprint has been decomposed into smaller items.",
+      "fr": "Le Sprint Planning peut se terminer même si seul le travail des premiers jours du Sprint a été décomposé en éléments plus petits."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Developers plan the work needed; this is often done by decomposing items into smaller work items of one day or less, but the Guide does not require the whole Sprint to be decomposed.",
+      "fr": "Les Developers planifient le travail nécessaire ; souvent en décomposant les éléments en tâches d'un jour ou moins, mais le Guide n'exige pas que tout le Sprint soit décomposé."
+    },
+    "status": "published"
+  }
+]

@@ -1,0 +1,823 @@
+[
+  {
+    "id": "dotnet.aspnetcore-0001",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In which order should these middlewares be registered?",
+      "fr": "Dans quel ordre faut-il enregistrer ces middlewares ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "UseRouting, UseAuthentication, UseAuthorization, then the endpoints",
+        "fr": "UseRouting, UseAuthentication, UseAuthorization, puis les endpoints"
+      },
+      {
+        "key": "B",
+        "en": "The order does not matter",
+        "fr": "L'ordre n'a pas d'importance"
+      },
+      {
+        "key": "C",
+        "en": "Endpoints first, then authentication",
+        "fr": "Les endpoints d'abord, puis l'authentification"
+      },
+      {
+        "key": "D",
+        "en": "UseAuthorization, UseAuthentication, UseRouting",
+        "fr": "UseAuthorization, UseAuthentication, UseRouting"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Middlewares run in registration order: authorization needs the authenticated user and the selected endpoint.",
+      "fr": "Les middlewares s'exécutent dans l'ordre d'enregistrement : l'autorisation a besoin de l'utilisateur authentifié et de l'endpoint choisi."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0002",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What does the [ApiController] attribute add?",
+      "fr": "Qu'apporte l'attribut [ApiController] ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Authentication of every request",
+        "fr": "L'authentification de chaque requête"
+      },
+      {
+        "key": "B",
+        "en": "Automatic caching of responses",
+        "fr": "La mise en cache automatique des réponses"
+      },
+      {
+        "key": "C",
+        "en": "Automatic 400 responses with ProblemDetails on invalid models, binding source inference and attribute routing",
+        "fr": "Des réponses 400 automatiques en ProblemDetails si le modèle est invalide, l'inférence des sources de binding et le routage par attributs"
+      },
+      {
+        "key": "D",
+        "en": "Swagger documentation without configuration",
+        "fr": "La documentation Swagger sans configuration"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "[ApiController] returns automatic 400 responses with ProblemDetails when the model is invalid, infers binding sources (a complex parameter comes from the body without [FromBody]) and requires attribute routing. It does not authenticate requests, which is [Authorize] with an authentication scheme, does not cache responses, and Swagger documentation still needs its own registration.",
+      "fr": "[ApiController] renvoie des réponses 400 automatiques en ProblemDetails quand le modèle est invalide, déduit les sources de liaison (un paramètre complexe vient du corps sans [FromBody]) et impose le routage par attributs. Il n'authentifie pas les requêtes, c'est le rôle de [Authorize] avec un schéma d'authentification, ne met pas les réponses en cache, et la documentation Swagger demande toujours son propre enregistrement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0003",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is ProblemDetails?",
+      "fr": "Qu'est-ce que ProblemDetails ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An exception type",
+        "fr": "Un type d'exception"
+      },
+      {
+        "key": "B",
+        "en": "A health check endpoint",
+        "fr": "Un endpoint de health check"
+      },
+      {
+        "key": "C",
+        "en": "A standard JSON format for HTTP API errors (RFC 9457, formerly 7807)",
+        "fr": "Un format JSON standard pour les erreurs d'API HTTP (RFC 9457, ex-7807)"
+      },
+      {
+        "key": "D",
+        "en": "A logging library",
+        "fr": "Une bibliothèque de logs"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "builder.Services.AddProblemDetails() plus UseExceptionHandler returns consistent error bodies with type, title, status, detail.",
+      "fr": "builder.Services.AddProblemDetails() avec UseExceptionHandler renvoie des erreurs homogènes avec type, title, status, detail."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0004",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the main difference between a middleware and an MVC action filter?",
+      "fr": "Quelle est la principale différence entre un middleware et un filtre d'action MVC ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They are the same thing",
+        "fr": "C'est la même chose"
+      },
+      {
+        "key": "B",
+        "en": "Middlewares cannot short-circuit a request",
+        "fr": "Les middlewares ne peuvent pas court-circuiter une requête"
+      },
+      {
+        "key": "C",
+        "en": "Filters run before middlewares",
+        "fr": "Les filtres s'exécutent avant les middlewares"
+      },
+      {
+        "key": "D",
+        "en": "A middleware runs for every request in the pipeline; a filter runs inside MVC with access to the action context and arguments",
+        "fr": "Un middleware s'exécute pour chaque requête du pipeline ; un filtre s'exécute dans MVC avec accès au contexte et aux arguments de l'action"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A middleware runs for every request that goes through the pipeline; an action filter runs inside MVC, with access to the action context, its arguments and its result. Use a middleware for cross-cutting HTTP concerns and a filter when you need MVC details such as the model. They are not the same thing, filters run after the middlewares that come before routing, and a middleware can short-circuit a request by not calling next.",
+      "fr": "Un middleware s'exécute pour chaque requête qui traverse le pipeline ; un filtre d'action s'exécute dans MVC, avec accès au contexte de l'action, à ses arguments et à son résultat. On prend un middleware pour les préoccupations HTTP transverses, un filtre quand on a besoin des détails MVC comme le modèle. Ce n'est pas la même chose, les filtres s'exécutent après les middlewares placés avant le routage, et un middleware peut court-circuiter une requête en n'appelant pas next."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0005",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which options interface is recomputed for each request and picks up configuration changes?",
+      "fr": "Quelle interface d'options est recalculée à chaque requête et prend en compte les changements de configuration ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IOptionsSnapshot<T>",
+        "fr": "IOptionsSnapshot<T>"
+      },
+      {
+        "key": "B",
+        "en": "IConfigurationSection",
+        "fr": "IConfigurationSection"
+      },
+      {
+        "key": "C",
+        "en": "IOptionsFactory<T> only",
+        "fr": "IOptionsFactory<T> seulement"
+      },
+      {
+        "key": "D",
+        "en": "IOptions<T>",
+        "fr": "IOptions<T>"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "IOptions is a singleton read once; IOptionsSnapshot is scoped; IOptionsMonitor is a singleton with change notifications.",
+      "fr": "IOptions est un singleton lu une fois ; IOptionsSnapshot est scoped ; IOptionsMonitor est un singleton avec notifications de changement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0006",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What should a POST that creates a resource return?",
+      "fr": "Que doit renvoyer un POST qui crée une ressource ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "204 No Content",
+        "fr": "204 No Content"
+      },
+      {
+        "key": "B",
+        "en": "200 OK with an empty body",
+        "fr": "200 OK avec un corps vide"
+      },
+      {
+        "key": "C",
+        "en": "201 Created with a Location header pointing to the new resource",
+        "fr": "201 Created avec un en-tête Location vers la nouvelle ressource"
+      },
+      {
+        "key": "D",
+        "en": "302 Found",
+        "fr": "302 Found"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A POST that creates a resource returns 201 Created with a Location header pointing to it, usually with its representation: CreatedAtAction in a controller, Results.Created in a minimal API. 204 No Content and an empty 200 OK hide the new resource's address. 302 Found is a redirect, meant for browsers, not for an API.",
+      "fr": "Un POST qui crée une ressource renvoie 201 Created avec un en-tête Location qui pointe vers elle, généralement avec sa représentation : CreatedAtAction dans un contrôleur, Results.Created en minimal API. 204 No Content et un 200 OK vide cachent l'adresse de la nouvelle ressource. 302 Found est une redirection, destinée aux navigateurs, pas à une API."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0007",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which HTTP method is NOT idempotent?",
+      "fr": "Quelle méthode HTTP n'est PAS idempotente ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "POST",
+        "fr": "POST"
+      },
+      {
+        "key": "B",
+        "en": "DELETE",
+        "fr": "DELETE"
+      },
+      {
+        "key": "C",
+        "en": "GET",
+        "fr": "GET"
+      },
+      {
+        "key": "D",
+        "en": "PUT",
+        "fr": "PUT"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "POST is not idempotent: repeating it can create a second resource or a second payment. PUT and DELETE are idempotent, since repeating them leaves the same state as doing it once. GET is safe, so it is idempotent too: it changes nothing.",
+      "fr": "POST n'est pas idempotent : le répéter peut créer une seconde ressource ou un second paiement. PUT et DELETE sont idempotents, car les répéter laisse le même état qu'une seule fois. GET est sûr, donc idempotent aussi : il ne modifie rien."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0008",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Why use IHttpClientFactory instead of 'new HttpClient()' for each call?",
+      "fr": "Pourquoi utiliser IHttpClientFactory plutôt que 'new HttpClient()' à chaque appel ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It disables TLS checks in development",
+        "fr": "Il désactive les contrôles TLS en développement"
+      },
+      {
+        "key": "B",
+        "en": "It makes requests synchronous",
+        "fr": "Il rend les requêtes synchrones"
+      },
+      {
+        "key": "C",
+        "en": "It pools and recycles message handlers, avoiding socket exhaustion and stale DNS",
+        "fr": "Il mutualise et recycle les handlers, ce qui évite l'épuisement des sockets et un DNS périmé"
+      },
+      {
+        "key": "D",
+        "en": "HttpClient cannot be instantiated directly",
+        "fr": "HttpClient ne peut pas être instancié directement"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "IHttpClientFactory pools and recycles message handlers: reusing them avoids exhausting sockets, and recycling them picks up DNS changes. Typed clients (AddHttpClient<TClient>) also centralize base addresses and resilience policies. It does not disable TLS checks, requests stay asynchronous, and HttpClient can be instantiated directly; the problem is creating one per call.",
+      "fr": "IHttpClientFactory mutualise et recycle les handlers de messages : les réutiliser évite d'épuiser les sockets, et les recycler prend en compte les changements de DNS. Les clients typés (AddHttpClient<TClient>) centralisent aussi les adresses de base et les politiques de résilience. Il ne désactive pas les contrôles TLS, les requêtes restent asynchrones, et HttpClient peut s'instancier directement ; le problème est d'en créer un par appel."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0009",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With the default WebApplication builder, which configuration source wins when the same key is defined everywhere?",
+      "fr": "Avec le builder WebApplication par défaut, quelle source de configuration l'emporte quand une même clé est définie partout ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "appsettings.json",
+        "fr": "appsettings.json"
+      },
+      {
+        "key": "B",
+        "en": "User secrets",
+        "fr": "Les user secrets"
+      },
+      {
+        "key": "C",
+        "en": "Command-line arguments",
+        "fr": "Les arguments de ligne de commande"
+      },
+      {
+        "key": "D",
+        "en": "appsettings.{Environment}.json",
+        "fr": "appsettings.{Environment}.json"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Order: appsettings.json, appsettings.{Environment}.json, user secrets (Development), environment variables, command line. The last provider added wins.",
+      "fr": "Ordre : appsettings.json, appsettings.{Environment}.json, user secrets (Development), variables d'environnement, ligne de commande. Le dernier fournisseur ajouté gagne."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0010",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A singleton background service must always read the latest value of a reloadable setting. Which interface should it inject?",
+      "fr": "Un service d'arrière-plan singleton doit toujours lire la dernière valeur d'un réglage rechargeable. Quelle interface doit-il injecter ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IConfiguration only, read once in the constructor",
+        "fr": "IConfiguration seulement, lu une fois dans le constructeur"
+      },
+      {
+        "key": "B",
+        "en": "IOptionsMonitor<T>",
+        "fr": "IOptionsMonitor<T>"
+      },
+      {
+        "key": "C",
+        "en": "IOptionsSnapshot<T>",
+        "fr": "IOptionsSnapshot<T>"
+      },
+      {
+        "key": "D",
+        "en": "IOptions<T>",
+        "fr": "IOptions<T>"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "IOptionsSnapshot is scoped and cannot go into a singleton; IOptions never reloads. IOptionsMonitor.CurrentValue is always current and OnChange notifies changes.",
+      "fr": "IOptionsSnapshot est scoped et ne peut pas aller dans un singleton ; IOptions ne recharge jamais. IOptionsMonitor.CurrentValue est toujours à jour et OnChange notifie les changements."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0011",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "How do you make an application refuse to start when a required setting is invalid?",
+      "fr": "Comment faire refuser le démarrage d'une application quand un réglage obligatoire est invalide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Throw in the controller that uses it",
+        "fr": "Lever une exception dans le contrôleur qui l'utilise"
+      },
+      {
+        "key": "B",
+        "en": "Use IOptionsSnapshot instead of IOptions",
+        "fr": "Utiliser IOptionsSnapshot au lieu de IOptions"
+      },
+      {
+        "key": "C",
+        "en": "Validation is not possible for options",
+        "fr": "La validation des options est impossible"
+      },
+      {
+        "key": "D",
+        "en": "AddOptions<T>().Bind(...).ValidateDataAnnotations().ValidateOnStart()",
+        "fr": "AddOptions<T>().Bind(...).ValidateDataAnnotations().ValidateOnStart()"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Without ValidateOnStart, validation runs at first access. IValidateOptions<T> and the .NET 8 [OptionsValidator] source generator are alternatives.",
+      "fr": "Sans ValidateOnStart, la validation se fait au premier accès. IValidateOptions<T> et le générateur [OptionsValidator] de .NET 8 sont des alternatives."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0012",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does refresh token rotation mean?",
+      "fr": "Que signifie la rotation des refresh tokens ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The refresh token is a JWT with a longer expiry",
+        "fr": "Le refresh token est un JWT avec une expiration plus longue"
+      },
+      {
+        "key": "B",
+        "en": "The server keeps no state at all",
+        "fr": "Le serveur ne garde aucun état"
+      },
+      {
+        "key": "C",
+        "en": "Each refresh returns a new refresh token and revokes the old one; reuse of a revoked token signals theft",
+        "fr": "Chaque rafraîchissement renvoie un nouveau refresh token et révoque l'ancien ; la réutilisation d'un token révoqué signale un vol"
+      },
+      {
+        "key": "D",
+        "en": "The access token is re-signed with a new key every hour",
+        "fr": "L'access token est re-signé avec une nouvelle clé toutes les heures"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Short access JWT plus long opaque refresh token stored hashed on the server (HttpOnly cookie on the client). On reuse of a revoked token, revoke the whole token family.",
+      "fr": "Access JWT court plus refresh token opaque et long, stocké haché côté serveur (cookie HttpOnly côté client). En cas de réutilisation d'un token révoqué, révoquer toute la famille."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0013",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With ASP.NET Core output caching (.NET 7+), how do you invalidate all cached responses for products after an update?",
+      "fr": "Avec l'output caching d'ASP.NET Core (.NET 7+), comment invalider toutes les réponses en cache des produits après une mise à jour ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Tag the endpoints (\"produits\") and call IOutputCacheStore.EvictByTagAsync",
+        "fr": "Taguer les endpoints (\"produits\") et appeler IOutputCacheStore.EvictByTagAsync"
+      },
+      {
+        "key": "B",
+        "en": "Output cache entries cannot be invalidated",
+        "fr": "Les entrées d'output cache ne peuvent pas être invalidées"
+      },
+      {
+        "key": "C",
+        "en": "Send a Cache-Control: no-cache header from the server",
+        "fr": "Envoyer un en-tête Cache-Control: no-cache depuis le serveur"
+      },
+      {
+        "key": "D",
+        "en": "Restart the application",
+        "fr": "Redémarrer l'application"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Output caching is server-side and does not depend on client headers, unlike response caching. Redis can be used as store since .NET 8.",
+      "fr": "L'output caching est côté serveur et ne dépend pas des en-têtes du client, contrairement au response caching. Redis peut servir de stockage depuis .NET 8."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0014",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "You must add API versioning without changing existing URLs. Which two approaches fit?",
+      "fr": "Tu dois versionner une API sans modifier les URL existantes. Quelles sont les deux approches adaptées ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A new domain name per version",
+        "fr": "Un nouveau nom de domaine par version"
+      },
+      {
+        "key": "B",
+        "en": "A version header (for example api-version)",
+        "fr": "Un en-tête de version (par exemple api-version)"
+      },
+      {
+        "key": "C",
+        "en": "A version in the media type (Accept: application/json;v=2)",
+        "fr": "Une version dans le media type (Accept: application/json;v=2)"
+      },
+      {
+        "key": "D",
+        "en": "A /v2/ segment in the path",
+        "fr": "Un segment /v2/ dans le chemin"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "With Asp.Versioning, also set AssumeDefaultVersionWhenUnspecified so existing clients keep working.",
+      "fr": "Avec Asp.Versioning, activer aussi AssumeDefaultVersionWhenUnspecified pour que les clients existants continuent à fonctionner."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0015",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does [FromServices] on an action parameter do?",
+      "fr": "Que fait [FromServices] sur un paramètre d'action ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It makes the service a singleton",
+        "fr": "Il rend le service singleton"
+      },
+      {
+        "key": "B",
+        "en": "It registers the service in the container",
+        "fr": "Il enregistre le service dans le conteneur"
+      },
+      {
+        "key": "C",
+        "en": "It binds the parameter from the request body",
+        "fr": "Il lie le paramètre depuis le corps de la requête"
+      },
+      {
+        "key": "D",
+        "en": "Method injection: the service is resolved only when that action runs",
+        "fr": "Injection par méthode : le service n'est résolu que quand cette action s'exécute"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Since .NET 7 the attribute is inferred for registered services. Constructor injection serves the whole controller.",
+      "fr": "Depuis .NET 7, l'attribut est inféré pour les services enregistrés. L'injection par constructeur sert tout le contrôleur."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0016",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Best way to return a 2 GB file from an API endpoint?",
+      "fr": "Meilleure façon de renvoyer un fichier de 2 Go depuis un endpoint d'API ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Base64-encode it in a JSON response",
+        "fr": "L'encoder en Base64 dans une réponse JSON"
+      },
+      {
+        "key": "B",
+        "en": "Return a Stream with File(stream, contentType, enableRangeProcessing: true)",
+        "fr": "Renvoyer un Stream avec File(stream, contentType, enableRangeProcessing: true)"
+      },
+      {
+        "key": "C",
+        "en": "Split it into 2,000 endpoints",
+        "fr": "Le découper en 2 000 endpoints"
+      },
+      {
+        "key": "D",
+        "en": "Read it into a byte[] and return File(bytes, contentType)",
+        "fr": "Le lire dans un byte[] et renvoyer File(bytes, contentType)"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Streaming avoids loading the file in memory; range processing allows 206 Partial Content for resume.",
+      "fr": "Le streaming évite de charger le fichier en mémoire ; le range processing permet le 206 Partial Content pour la reprise."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0017",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Difference between a liveness and a readiness health check?",
+      "fr": "Différence entre un health check de liveness et de readiness ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Liveness: is the process alive (restart if not); readiness: can it serve traffic now (database reachable, warm-up done)",
+        "fr": "Liveness : le processus est-il vivant (redémarrage sinon) ; readiness : peut-il servir du trafic maintenant (base joignable, préchauffage terminé)"
+      },
+      {
+        "key": "B",
+        "en": "Liveness checks every dependency",
+        "fr": "La liveness vérifie chaque dépendance"
+      },
+      {
+        "key": "C",
+        "en": "They are the same check",
+        "fr": "C'est le même contrôle"
+      },
+      {
+        "key": "D",
+        "en": "Readiness restarts the container",
+        "fr": "La readiness redémarre le conteneur"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In ASP.NET Core: AddHealthChecks with tags and MapHealthChecks with a filter per endpoint. Don't put the database in liveness, or a DB outage restarts every instance.",
+      "fr": "En ASP.NET Core : AddHealthChecks avec des tags et MapHealthChecks filtré par endpoint. Ne pas mettre la base dans la liveness, sinon une panne de base redémarre toutes les instances."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0018",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Quickest way to add retries, timeout and circuit breaker to an HttpClient in .NET 8+?",
+      "fr": "Façon la plus rapide d'ajouter retries, délai et circuit breaker à un HttpClient en .NET 8+ ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "AddHttpClient<TClient>().AddStandardResilienceHandler()",
+        "fr": "AddHttpClient<TClient>().AddStandardResilienceHandler()"
+      },
+      {
+        "key": "B",
+        "en": "Create a new HttpClient per retry",
+        "fr": "Créer un nouveau HttpClient à chaque retry"
+      },
+      {
+        "key": "C",
+        "en": "Wrap every call in try/catch with a loop",
+        "fr": "Entourer chaque appel d'un try/catch dans une boucle"
+      },
+      {
+        "key": "D",
+        "en": "Set HttpClient.Timeout to infinite",
+        "fr": "Mettre HttpClient.Timeout à l'infini"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Microsoft.Extensions.Http.Resilience is built on Polly v8: rate limiter, total timeout, retry, circuit breaker, attempt timeout.",
+      "fr": "Microsoft.Extensions.Http.Resilience s'appuie sur Polly v8 : rate limiter, délai total, retry, circuit breaker, délai par tentative."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0019",
+    "version": 2,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Where should a production connection string password live?",
+      "fr": "Où doit se trouver le mot de passe d'une chaîne de connexion en production ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In appsettings.json committed to Git",
+        "fr": "Dans appsettings.json versionné dans Git"
+      },
+      {
+        "key": "B",
+        "en": "In the README",
+        "fr": "Dans le README"
+      },
+      {
+        "key": "C",
+        "en": "In a secret store such as Azure Key Vault, or better, no password at all with a managed identity",
+        "fr": "Dans un coffre de secrets comme Azure Key Vault, ou mieux, aucun mot de passe grâce à une managed identity"
+      },
+      {
+        "key": "D",
+        "en": "In a code constant",
+        "fr": "Dans une constante du code"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A production password belongs in a secret store such as Azure Key Vault, or better, disappears altogether with a managed identity. Locally, use dotnet user-secrets. appsettings.json committed to Git, the README and a code constant all put the secret in the repository and its history, where anyone with access can read it. Never log configuration values either.",
+      "fr": "Un mot de passe de production va dans un coffre de secrets comme Azure Key Vault, ou mieux, disparaît grâce à une identité managée. En local, on utilise dotnet user-secrets. Un appsettings.json commité dans Git, le README ou une constante dans le code mettent tous le secret dans le dépôt et son historique, lisible par quiconque y a accès. On ne journalise jamais non plus les valeurs de configuration."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0020",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Difference between app.Use, app.Run and app.Map?",
+      "fr": "Différence entre app.Use, app.Run et app.Map ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Use adds a middleware that can call next; Run is terminal and never calls next; Map branches the pipeline on a path prefix",
+        "fr": "Use ajoute un middleware qui peut appeler next ; Run est terminal et n'appelle jamais next ; Map crée une branche du pipeline selon un préfixe de chemin"
+      },
+      {
+        "key": "B",
+        "en": "They are aliases",
+        "fr": "Ce sont des alias"
+      },
+      {
+        "key": "C",
+        "en": "Run executes the middleware asynchronously, Use synchronously",
+        "fr": "Run exécute le middleware en asynchrone, Use en synchrone"
+      },
+      {
+        "key": "D",
+        "en": "Map registers a controller",
+        "fr": "Map enregistre un contrôleur"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Anything registered after app.Run never executes. MapWhen branches on any predicate; UseWhen branches and rejoins the main pipeline.",
+      "fr": "Tout ce qui est enregistré après app.Run ne s'exécute jamais. MapWhen crée une branche selon un prédicat ; UseWhen crée une branche qui rejoint ensuite le pipeline principal."
+    },
+    "status": "published"
+  }
+]

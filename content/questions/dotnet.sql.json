@@ -1,0 +1,576 @@
+[
+  {
+    "id": "dotnet.sql-0001",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is true about a clustered index in SQL Server?",
+      "fr": "Qu'est-ce qui est vrai pour un index clustered dans SQL Server ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A table has at most one; its leaf level holds the data rows in key order",
+        "fr": "Une table en a au plus un ; son niveau feuille contient les lignes dans l'ordre de la clé"
+      },
+      {
+        "key": "B",
+        "en": "A table can have several",
+        "fr": "Une table peut en avoir plusieurs"
+      },
+      {
+        "key": "C",
+        "en": "It is created only on foreign keys",
+        "fr": "Il n'est créé que sur les clés étrangères"
+      },
+      {
+        "key": "D",
+        "en": "It is stored separately from the data",
+        "fr": "Il est stocké séparément des données"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A table has at most one clustered index, because its leaf level is the table itself: the data rows stored in key order. Nonclustered indexes are separate structures that point to the clustered key, or to a row identifier on a heap. It is not stored apart from the data, and SQL Server does not create it on foreign keys: by default it goes with the primary key.",
+      "fr": "Une table a au plus un index cluster, parce que son niveau feuille est la table elle-même : les lignes rangées dans l'ordre de la clé. Les index non cluster sont des structures séparées qui pointent vers la clé cluster, ou vers un identifiant de ligne sur un heap. Il n'est pas stocké à part des données, et SQL Server ne le crée pas sur les clés étrangères : par défaut, il accompagne la clé primaire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0002",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An execution plan shows many Key Lookups after an Index Seek. What usually fixes it?",
+      "fr": "Un plan d'exécution montre beaucoup de Key Lookups après un Index Seek. Quelle est la correction habituelle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Drop the clustered index",
+        "fr": "Supprimer l'index clustered"
+      },
+      {
+        "key": "B",
+        "en": "Make the index covering with INCLUDE columns",
+        "fr": "Rendre l'index couvrant avec des colonnes INCLUDE"
+      },
+      {
+        "key": "C",
+        "en": "Rebuild statistics only",
+        "fr": "Recalculer uniquement les statistiques"
+      },
+      {
+        "key": "D",
+        "en": "Add NOLOCK",
+        "fr": "Ajouter NOLOCK"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A Key Lookup fetches, from the clustered index, columns missing from the nonclustered index used by the seek: one lookup per row. Adding those columns with INCLUDE makes the index covering and removes the extra reads. Dropping the clustered index turns the table into a heap and makes lookups no better. Fresh statistics do not add the missing columns, and NOLOCK changes isolation, not the plan.",
+      "fr": "Un Key Lookup va chercher dans l'index cluster les colonnes absentes de l'index non cluster utilisé par le seek : un lookup par ligne. Ajouter ces colonnes avec INCLUDE rend l'index couvrant et supprime ces lectures. Supprimer l'index cluster transforme la table en heap sans améliorer les lookups. Des statistiques à jour n'ajoutent pas les colonnes manquantes, et NOLOCK change l'isolation, pas le plan."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0003",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the default isolation level in SQL Server?",
+      "fr": "Quel est le niveau d'isolation par défaut de SQL Server ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "READ COMMITTED",
+        "fr": "READ COMMITTED"
+      },
+      {
+        "key": "B",
+        "en": "READ UNCOMMITTED",
+        "fr": "READ UNCOMMITTED"
+      },
+      {
+        "key": "C",
+        "en": "SERIALIZABLE",
+        "fr": "SERIALIZABLE"
+      },
+      {
+        "key": "D",
+        "en": "SNAPSHOT",
+        "fr": "SNAPSHOT"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "With READ_COMMITTED_SNAPSHOT on (Azure SQL default) readers use row versions instead of shared locks.",
+      "fr": "Avec READ_COMMITTED_SNAPSHOT actif (par défaut sur Azure SQL), les lectures utilisent des versions de lignes au lieu de verrous partagés."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0004",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Why is 'WHERE YEAR(OrderDate) = 2026' slow on an indexed OrderDate column?",
+      "fr": "Pourquoi 'WHERE YEAR(OrderDate) = 2026' est-il lent sur une colonne OrderDate indexée ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The function on the column prevents an index seek; use a range on OrderDate",
+        "fr": "La fonction sur la colonne empêche un index seek ; utiliser une plage sur OrderDate"
+      },
+      {
+        "key": "B",
+        "en": "It is not slow",
+        "fr": "Ce n'est pas lent"
+      },
+      {
+        "key": "C",
+        "en": "Dates cannot be indexed",
+        "fr": "Les dates ne peuvent pas être indexées"
+      },
+      {
+        "key": "D",
+        "en": "YEAR() is not supported in WHERE",
+        "fr": "YEAR() n'est pas supporté dans WHERE"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Wrapping the column in a function, YEAR(OrderDate), means SQL Server must compute it for every row: the predicate is no longer SARGable and the index can only be scanned. Write a range on the bare column instead: OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. It is slow on a large table, dates index perfectly well, and YEAR() is allowed in WHERE, it just defeats the index.",
+      "fr": "Envelopper la colonne dans une fonction, YEAR(OrderDate), oblige SQL Server à la calculer pour chaque ligne : le prédicat n'est plus SARGable et l'index ne peut qu'être parcouru en entier. On écrit plutôt une plage sur la colonne nue : OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. C'est bien lent sur une grande table, les dates s'indexent parfaitement, et YEAR() est permis dans WHERE : il empêche seulement l'usage de l'index."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0005",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "SQL Server detects a deadlock between two transactions. What happens?",
+      "fr": "SQL Server détecte un interblocage entre deux transactions. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both are committed",
+        "fr": "Les deux sont validées"
+      },
+      {
+        "key": "B",
+        "en": "One transaction is chosen as victim and rolled back with error 1205; the application should retry",
+        "fr": "Une transaction est choisie comme victime et annulée avec l'erreur 1205 ; l'application doit réessayer"
+      },
+      {
+        "key": "C",
+        "en": "Both transactions wait forever",
+        "fr": "Les deux transactions attendent indéfiniment"
+      },
+      {
+        "key": "D",
+        "en": "The server restarts",
+        "fr": "Le serveur redémarre"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Consistent access order and short transactions reduce deadlocks; EF Core's EnableRetryOnFailure handles transient errors.",
+      "fr": "Un ordre d'accès cohérent et des transactions courtes réduisent les interblocages ; EnableRetryOnFailure d'EF Core gère les erreurs transitoires."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0006",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A stored procedure is fast for some parameters and very slow for others. What is a likely cause?",
+      "fr": "Une procédure stockée est rapide pour certains paramètres et très lente pour d'autres. Quelle est une cause probable ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Parameter sniffing: the cached plan was built for the first parameter values",
+        "fr": "Le parameter sniffing : le plan en cache a été construit pour les premières valeurs de paramètres"
+      },
+      {
+        "key": "B",
+        "en": "The connection pool is too small",
+        "fr": "Le pool de connexions est trop petit"
+      },
+      {
+        "key": "C",
+        "en": "Too many indexes",
+        "fr": "Trop d'index"
+      },
+      {
+        "key": "D",
+        "en": "The procedure is not compiled",
+        "fr": "La procédure n'est pas compilée"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Parameter sniffing: the plan is compiled and cached for the parameter values of the first call; when the data is skewed, the same plan is poor for other values. Remedies include OPTION (RECOMPILE), OPTIMIZE FOR, or splitting the query by case. A small connection pool slows every call alike, too many indexes slow writes rather than some reads, and stored procedures are compiled, which is the very cause here.",
+      "fr": "Le parameter sniffing : le plan est compilé et mis en cache pour les valeurs du premier appel ; quand les données sont déséquilibrées, ce même plan est mauvais pour d'autres valeurs. Remèdes : OPTION (RECOMPILE), OPTIMIZE FOR, ou découper la requête selon les cas. Un pool de connexions trop petit ralentit tous les appels de la même façon, trop d'index ralentissent les écritures plutôt que certaines lectures, et les procédures sont bien compilées : c'est même la cause ici."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0007",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does a LEFT JOIN return?",
+      "fr": "Que renvoie un LEFT JOIN ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "All rows of both tables",
+        "fr": "Toutes les lignes des deux tables"
+      },
+      {
+        "key": "B",
+        "en": "Only rows without a match",
+        "fr": "Uniquement les lignes sans correspondance"
+      },
+      {
+        "key": "C",
+        "en": "All rows of the left table, with NULLs where there is no match on the right",
+        "fr": "Toutes les lignes de la table de gauche, avec des NULL quand il n'y a pas de correspondance à droite"
+      },
+      {
+        "key": "D",
+        "en": "Only matching rows",
+        "fr": "Uniquement les lignes correspondantes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only matching rows is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
+      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui correspondent, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0008",
+    "version": 3,
+    "theme": "dotnet.sql",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An index exists on (LastName, FirstName). Which predicate can use an index seek?",
+      "fr": "Un index existe sur (LastName, FirstName). Quel prédicat peut utiliser un index seek ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "WHERE UPPER(LastName) = 'DUPONT'",
+        "fr": "WHERE UPPER(LastName) = 'DUPONT'"
+      },
+      {
+        "key": "B",
+        "en": "WHERE LastName = 'Dupont'",
+        "fr": "WHERE LastName = 'Dupont'"
+      },
+      {
+        "key": "C",
+        "en": "None of them",
+        "fr": "Aucun"
+      },
+      {
+        "key": "D",
+        "en": "WHERE FirstName = 'Marie'",
+        "fr": "WHERE FirstName = 'Marie'"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A composite index on (LastName, FirstName) is sorted by LastName first, so an equality on LastName can seek. FirstName alone is not the leading column: the index can only be scanned. UPPER(LastName) wraps the column in a function and is no longer SARGable. So one of the predicates can seek, not none.",
+      "fr": "Un index composite sur (LastName, FirstName) est trié d'abord par LastName : une égalité sur LastName permet un seek. FirstName seul n'est pas la colonne de tête : l'index ne peut qu'être parcouru en entier. UPPER(LastName) enveloppe la colonne dans une fonction et n'est plus SARGable. Un des prédicats permet donc un seek : la réponse n'est pas « aucun »."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0009",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Primary key versus unique constraint in SQL Server?",
+      "fr": "Clé primaire ou contrainte unique dans SQL Server ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A table can have several primary keys",
+        "fr": "Une table peut avoir plusieurs clés primaires"
+      },
+      {
+        "key": "B",
+        "en": "They are identical",
+        "fr": "Elles sont identiques"
+      },
+      {
+        "key": "C",
+        "en": "Unique constraints never create an index",
+        "fr": "Les contraintes uniques ne créent jamais d'index"
+      },
+      {
+        "key": "D",
+        "en": "One primary key per table, no NULL, clustered by default; several unique constraints, one NULL allowed",
+        "fr": "Une seule clé primaire par table, sans NULL, clustered par défaut ; plusieurs contraintes uniques, un NULL autorisé"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A table has one primary key, which allows no NULL and is clustered by default; it can have several unique constraints, each allowing one NULL in SQL Server and creating a nonclustered index by default. So a table cannot have several primary keys, the two are not identical, and a unique constraint is always enforced by an index.",
+      "fr": "Une table a une seule clé primaire, qui n'admet aucun NULL et est cluster par défaut ; elle peut avoir plusieurs contraintes d'unicité, qui admettent chacune un NULL dans SQL Server et créent un index non cluster par défaut. Une table ne peut donc pas avoir plusieurs clés primaires, les deux ne sont pas identiques, et une contrainte d'unicité s'appuie toujours sur un index."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0010",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "When would you choose denormalization?",
+      "fr": "Quand choisir la dénormalisation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Always, normalization is outdated",
+        "fr": "Toujours, la normalisation est dépassée"
+      },
+      {
+        "key": "B",
+        "en": "For read-heavy reporting, accepting redundancy and the cost of keeping copies in sync",
+        "fr": "Pour du reporting très sollicité en lecture, en acceptant la redondance et le coût de synchronisation"
+      },
+      {
+        "key": "C",
+        "en": "To reduce disk space",
+        "fr": "Pour réduire l'espace disque"
+      },
+      {
+        "key": "D",
+        "en": "To avoid using indexes",
+        "fr": "Pour éviter les index"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Normalize the transactional model; denormalize read models (CQRS, materialized views) where joins hurt.",
+      "fr": "Normaliser le modèle transactionnel ; dénormaliser les modèles de lecture (CQRS, vues matérialisées) là où les jointures pèsent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0011",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Which isolation level prevents non-repeatable reads but still allows phantom rows?",
+      "fr": "Quel niveau d'isolation empêche les lectures non répétables mais permet encore les lignes fantômes ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "READ COMMITTED",
+        "fr": "READ COMMITTED"
+      },
+      {
+        "key": "B",
+        "en": "SERIALIZABLE",
+        "fr": "SERIALIZABLE"
+      },
+      {
+        "key": "C",
+        "en": "REPEATABLE READ",
+        "fr": "REPEATABLE READ"
+      },
+      {
+        "key": "D",
+        "en": "READ UNCOMMITTED",
+        "fr": "READ UNCOMMITTED"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "REPEATABLE READ keeps shared locks on the rows read until the end of the transaction, so re-reading them gives the same values; but new rows matching the filter can still appear (phantoms). READ COMMITTED allows non-repeatable reads and READ UNCOMMITTED even dirty reads. SERIALIZABLE also blocks phantoms with range locks, so it goes further than asked.",
+      "fr": "REPEATABLE READ garde des verrous partagés sur les lignes lues jusqu'à la fin de la transaction : les relire donne les mêmes valeurs, mais de nouvelles lignes correspondant au filtre peuvent encore apparaître (les fantômes). READ COMMITTED permet les lectures non répétables, et READ UNCOMMITTED même les lectures sales. SERIALIZABLE bloque aussi les fantômes par des verrous de plage : il va plus loin que demandé."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0012",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "What is lock escalation in SQL Server?",
+      "fr": "Qu'est-ce que l'escalade de verrous dans SQL Server ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A deadlock victim is chosen",
+        "fr": "Une victime d'interblocage est choisie"
+      },
+      {
+        "key": "B",
+        "en": "A read lock becomes a write lock",
+        "fr": "Un verrou de lecture devient un verrou d'écriture"
+      },
+      {
+        "key": "C",
+        "en": "The isolation level is raised",
+        "fr": "Le niveau d'isolation est relevé"
+      },
+      {
+        "key": "D",
+        "en": "Many row or page locks are converted into a table lock (around 5,000 locks), which can block other sessions",
+        "fr": "Beaucoup de verrous de ligne ou de page sont convertis en verrou de table (environ 5 000 verrous), ce qui peut bloquer les autres sessions"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Lock escalation converts many row or page locks held by one statement, around 5,000, into a single table lock to save memory; that lock can block other sessions. Mitigate it by working in smaller batches or with better indexes so that fewer rows are touched. Choosing a deadlock victim, converting a read lock into a write lock, and raising the isolation level are other mechanisms.",
+      "fr": "L'escalade de verrous convertit de nombreux verrous de ligne ou de page tenus par une instruction, autour de 5 000, en un seul verrou de table pour économiser la mémoire ; ce verrou peut bloquer d'autres sessions. On l'atténue en travaillant par lots plus petits ou avec de meilleurs index, pour toucher moins de lignes. Le choix d'une victime d'interblocage, la conversion d'un verrou de lecture en verrou d'écriture et la hausse du niveau d'isolation sont d'autres mécanismes."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0013",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Partitioning versus sharding?",
+      "fr": "Partitionnement ou sharding ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Sharding is a type of index",
+        "fr": "Le sharding est un type d'index"
+      },
+      {
+        "key": "B",
+        "en": "Partitioning requires several servers",
+        "fr": "Le partitionnement exige plusieurs serveurs"
+      },
+      {
+        "key": "C",
+        "en": "They are synonyms",
+        "fr": "Ce sont des synonymes"
+      },
+      {
+        "key": "D",
+        "en": "Partitioning splits a table inside one database; sharding spreads data across several databases or servers",
+        "fr": "Le partitionnement découpe une table dans une base ; le sharding répartit les données sur plusieurs bases ou serveurs"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Sharding adds routing, cross-shard queries and rebalancing complexity: use it only when one server cannot cope.",
+      "fr": "Le sharding ajoute du routage, des requêtes inter-shards et du rééquilibrage : à réserver au cas où un serveur ne suffit plus."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0014",
+    "version": 2,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Main caveat of a read replica?",
+      "fr": "Principale réserve sur un réplica en lecture ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It doubles write performance",
+        "fr": "Il double les performances d'écriture"
+      },
+      {
+        "key": "B",
+        "en": "It replaces backups",
+        "fr": "Il remplace les sauvegardes"
+      },
+      {
+        "key": "C",
+        "en": "It cannot run SELECT queries",
+        "fr": "Il ne peut pas exécuter de SELECT"
+      },
+      {
+        "key": "D",
+        "en": "Replication lag: a read just after a write may return stale data",
+        "fr": "Le retard de réplication : une lecture juste après une écriture peut renvoyer une donnée périmée"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A read replica is updated asynchronously: a read just after a write may return stale data, so route the reads that must see your own writes to the primary. A replica offloads reads and does nothing for writes, which still go to the primary. It is not a backup, since a mistaken delete is replicated too, and it exists precisely to run SELECT queries.",
+      "fr": "Un réplica en lecture est mis à jour de façon asynchrone : une lecture juste après une écriture peut renvoyer une donnée périmée, donc les lectures qui doivent voir leurs propres écritures vont au primaire. Un réplica soulage les lectures et ne fait rien pour les écritures, qui vont toujours au primaire. Ce n'est pas une sauvegarde, puisqu'une suppression par erreur est répliquée elle aussi, et il sert justement à exécuter des SELECT."
+    },
+    "status": "published"
+  }
+]

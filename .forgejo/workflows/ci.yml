@@ -1,0 +1,77 @@
+# DotDojo — continuous integration on Forgejo Actions.
+#
+# The runner (Docker executor) gives a job container 0.8 CPU and 1 GB of memory, mounts only the CA bundle,
+# and no Docker socket. So this workflow runs everything that needs no Docker:
+#   build (warnings are errors, XML comments required), unit, architecture and component tests,
+#   the question validator, the documentation site, and a secret scan of the whole history.
+# The integration tests (Testcontainers SQL Server) and the image build need Docker: they run locally,
+# before each pull request (README, Tests and Déployer).
+
+name: ci
+
+# The CI checks what enters main: it runs on each push to main (a merged pull request), and by hand on any
+# branch (workflow_dispatch). A newer run on the same branch cancels the one in progress, so a merge replaces
+# the previous one instead of waiting for it.
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  # One build node: the job has 1 GB of memory.
+  MSBUILDNODECOUNT: "1"
+
+jobs:
+
+  build-test:
+    runs-on: docker
+    container:
+      image: mcr.microsoft.com/dotnet/sdk:10.0
+      options: >-
+        --volume /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    steps:
+      - name: Install Node (for checkout) and Python (for the validator)
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update -qq
+          apt-get install -y --no-install-recommends nodejs python3 >/dev/null
+          node --version && python3 --version && dotnet --version
+
+      - name: Checkout
+        uses: https://code.forgejo.org/actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate the questions
+        run: python3 tools/validate-questions.py
+
+      - name: Build
+        run: dotnet build DotDojo.slnx -c Release -m:1
+
+      - name: Test (without Docker)
+        run: >
+          dotnet test DotDojo.slnx -c Release --no-build
+          --filter "FullyQualifiedName!~IntegrationTests"
+
+      - name: Documentation site
+        run: |
+          dotnet tool restore
+          dotnet docfx docs/docfx.json --warningsAsErrors
+
+      - name: Secret scan of the whole history (gitleaks)
+        env:
+          GITLEAKS_VERSION: "8.21.2"
+          GITLEAKS_SHA256: "5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba"
+        run: |
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "/tmp/$archive" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$archive"
+          echo "$GITLEAKS_SHA256  /tmp/$archive" | sha256sum -c -
+          tar -xzf "/tmp/$archive" -C /tmp gitleaks
+          /tmp/gitleaks git . --no-banner --redact

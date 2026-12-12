@@ -1,0 +1,106 @@
+.top {
+    border-bottom: 3px solid var(--encre);
+    background: var(--blanc);
+}
+
+.top .wrap {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    height: 72px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--titre);
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--encre);
+    letter-spacing: 0.5px;
+}
+
+.logo:hover {
+    text-decoration: none;
+}
+
+.logo b {
+    color: var(--bleu);
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.nav ::deep a {
+    color: var(--encre);
+    padding-bottom: 4px;
+}
+
+.nav ::deep a.active {
+    color: var(--bleu);
+    border-bottom: 3px solid var(--bleu);
+}
+
+.lang {
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--gris);
+    border: 2px solid var(--encre);
+    border-radius: 20px;
+    padding: 2px 10px;
+}
+
+.lang .on {
+    color: var(--encre);
+    font-weight: 800;
+}
+
+.start {
+    padding: 8px 16px;
+}
+
+.foot {
+    border-top: 3px solid var(--encre);
+    padding: 24px 0;
+    font-size: 13px;
+    color: var(--gris);
+    margin-top: 40px;
+}
+
+.foot .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* On a phone the menu goes on its own line under the logo, and the start button gives way to it. */
+@media (max-width: 700px) {
+    .top .wrap {
+        flex-wrap: wrap;
+        height: auto;
+        gap: 8px 16px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .lang {
+        margin-left: auto;
+    }
+
+    .start {
+        display: none;
+    }
+
+    .nav {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        gap: 20px;
+    }
+}

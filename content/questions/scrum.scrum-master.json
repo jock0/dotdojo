@@ -1,0 +1,1587 @@
+[
+  {
+    "id": "scrum.scrum-master-0001",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the Scrum Master accountable for?",
+      "fr": "De quoi le Scrum Master est-il redevable ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Managing the Developers and their tasks",
+        "fr": "Le management des Developers et de leurs tâches"
+      },
+      {
+        "key": "B",
+        "en": "The value of the product",
+        "fr": "La valeur du produit"
+      },
+      {
+        "key": "C",
+        "en": "Establishing Scrum as defined in the Scrum Guide and the Scrum Team's effectiveness",
+        "fr": "La mise en place de Scrum tel que défini dans le Guide Scrum et l'efficacité de la Scrum Team"
+      },
+      {
+        "key": "D",
+        "en": "Delivering the Increment on time and on budget",
+        "fr": "La livraison de l'Increment dans les délais et le budget"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Scrum Master: accountable for establishing Scrum as defined in the Scrum Guide, and for the Scrum Team's effectiveness.",
+      "fr": "Scrum Master : redevable de la mise en place de Scrum tel que défini dans le Guide Scrum et de l'efficacité de la Scrum Team."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0002",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two are ways the Scrum Master serves the Product Owner?",
+      "fr": "Quelles sont deux façons dont le Scrum Master rend service au Product Owner ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Helping find techniques for effective Product Goal definition and Product Backlog management",
+        "fr": "L'aider à trouver des techniques pour définir efficacement l'Objectif de Produit et gérer le Product Backlog"
+      },
+      {
+        "key": "B",
+        "en": "Facilitating stakeholder collaboration as requested or needed",
+        "fr": "Faciliter la collaboration des parties prenantes, selon les demandes ou les besoins"
+      },
+      {
+        "key": "C",
+        "en": "Accepting the Increment on the Product Owner's behalf",
+        "fr": "Accepter l'Increment au nom du Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "Ordering the Product Backlog when the Product Owner is absent",
+        "fr": "Ordonner le Product Backlog en l'absence du Product Owner"
+      },
+      {
+        "key": "E",
+        "en": "Writing the Product Backlog items",
+        "fr": "Rédiger les éléments du Product Backlog"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "The Scrum Master serves the Product Owner by helping find techniques for effective Product Goal definition and Product Backlog management, and by facilitating stakeholder collaboration as requested or needed. The Product Owner stays accountable for the Product Backlog: the Scrum Master neither orders it in their absence nor writes its items. There is no formal acceptance of the Increment to perform on anyone's behalf.",
+      "fr": "Le Scrum Master sert le Product Owner en l'aidant à trouver des techniques pour définir efficacement l'Objectif de Produit et gérer le Product Backlog, et en facilitant la collaboration avec les parties prenantes à la demande ou selon les besoins. Le Product Owner reste redevable du Product Backlog : le Scrum Master ne l'ordonne pas en son absence et n'en rédige pas les éléments. Il n'y a pas d'acceptation formelle de l'Increment à faire à la place de quiconque."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0003",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The Developers are blocked by an impediment they cannot resolve themselves. What is the Scrum Master's service here?",
+      "fr": "Les Developers sont bloqués par un obstacle qu'ils ne peuvent pas lever eux-mêmes. Quel est le service rendu par le Scrum Master ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Reassigning the blocked work to another Developer",
+        "fr": "Réattribuer le travail bloqué à un autre Developer"
+      },
+      {
+        "key": "B",
+        "en": "Causing the removal of the impediment",
+        "fr": "Faire en sorte que l'obstacle soit levé"
+      },
+      {
+        "key": "C",
+        "en": "Recording it and raising it at the Sprint Retrospective",
+        "fr": "Le consigner et le soulever à la Sprint Retrospective"
+      },
+      {
+        "key": "D",
+        "en": "Asking the Product Owner to cancel the Sprint",
+        "fr": "Demander au Product Owner d'annuler le Sprint"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Scrum Master serves the Scrum Team by causing the removal of impediments to its progress, often by acting beyond the team when it cannot do it alone. Reassigning work would breach the Developers' self-management. Waiting for the Retrospective leaves the team blocked for days. Cancelling the Sprint is the Product Owner's decision, only when the Sprint Goal is obsolete.",
+      "fr": "Le Scrum Master sert la Scrum Team en faisant lever les obstacles à sa progression, souvent en agissant hors de l'équipe quand elle ne peut pas le faire seule. Réattribuer le travail porterait atteinte à l'autogestion des Developers. Attendre la Retrospective laisse l'équipe bloquée pendant des jours. Annuler le Sprint est une décision du Product Owner, seulement quand l'Objectif de Sprint est obsolète."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0004",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Master must attend every Daily Scrum to make sure it is run properly.",
+      "fr": "Le Scrum Master doit assister à chaque Daily Scrum pour s'assurer qu'il se déroule correctement."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Daily Scrum is an event for the Developers. The Scrum Master ensures it takes place and stays within the timebox, which does not require attending.",
+      "fr": "Le Daily Scrum est un événement pour les Developers. Le Scrum Master s'assure qu'il a lieu et respecte la timebox, ce qui n'impose pas d'y assister."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0005",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement best describes the Scrum Master?",
+      "fr": "Quelle affirmation décrit le mieux le Scrum Master ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The project manager of the Scrum Team",
+        "fr": "Le chef de projet de la Scrum Team"
+      },
+      {
+        "key": "B",
+        "en": "The person who reports the team's progress to management",
+        "fr": "La personne qui rapporte l'avancement de l'équipe au management"
+      },
+      {
+        "key": "C",
+        "en": "The technical lead who validates the Developers' design choices",
+        "fr": "Le référent technique qui valide les choix de conception des Developers"
+      },
+      {
+        "key": "D",
+        "en": "A true leader who serves the Scrum Team and the larger organization",
+        "fr": "Un véritable leader au service de la Scrum Team et de l'ensemble de l'organisation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Scrum Guide describes Scrum Masters as true leaders who serve the Scrum Team and the larger organization. They are not project managers: the team is self-managing. Reporting progress to management is not their role, since progress is made transparent through the artifacts and the Sprint Review. They do not validate design choices either: the Developers decide how to build the Increment.",
+      "fr": "Le Guide Scrum décrit le Scrum Master comme un véritable leader au service de la Scrum Team et de l'ensemble de l'organisation. Ce n'est pas un chef de projet : l'équipe est autogérée. Rendre compte de l'avancement au management n'est pas son rôle, puisque l'avancement est rendu transparent par les artefacts et la Sprint Review. Il ne valide pas non plus les choix de conception : ce sont les Developers qui décident comment construire l'Increment."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0006",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two are ways the Scrum Master serves the organization?",
+      "fr": "Quelles sont deux façons dont le Scrum Master rend service à l'organisation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Deciding which teams work on which product",
+        "fr": "Décider quelles équipes travaillent sur quel produit"
+      },
+      {
+        "key": "B",
+        "en": "Leading, training, and coaching the organization in its Scrum adoption",
+        "fr": "Accompagner, former et encadrer l'organisation dans son adoption de Scrum"
+      },
+      {
+        "key": "C",
+        "en": "Approving the budget of each Sprint",
+        "fr": "Approuver le budget de chaque Sprint"
+      },
+      {
+        "key": "D",
+        "en": "Removing barriers between stakeholders and Scrum Teams",
+        "fr": "Lever les obstacles entre les parties prenantes et les Scrum Teams"
+      },
+      {
+        "key": "E",
+        "en": "Reporting individual Developer performance to management",
+        "fr": "Rapporter la performance individuelle des Developers au management"
+      }
+    ],
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": {
+      "en": "The other two services are planning and advising Scrum implementations, and helping people understand and enact an empirical approach.",
+      "fr": "Les deux autres services : planifier et conseiller les implémentations de Scrum, et faciliter la compréhension de l'approche empirique."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0007",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Daily Scrum regularly lasts 30 minutes. What is the most appropriate action for the Scrum Master?",
+      "fr": "Le Daily Scrum dure régulièrement 30 minutes. Quelle est l'action la plus appropriée pour le Scrum Master ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Take over and run the Daily Scrum",
+        "fr": "Prendre la main et animer le Daily Scrum"
+      },
+      {
+        "key": "B",
+        "en": "Replace the Daily Scrum with a written status report",
+        "fr": "Remplacer le Daily Scrum par un rapport d'avancement écrit"
+      },
+      {
+        "key": "C",
+        "en": "Extend the timebox to 30 minutes for this team",
+        "fr": "Étendre la timebox à 30 minutes pour cette équipe"
+      },
+      {
+        "key": "D",
+        "en": "Coach the Developers so that they keep the event within its 15-minute timebox",
+        "fr": "Accompagner les Developers pour qu'ils tiennent l'événement dans sa timebox de 15 minutes"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Scrum Master ensures events are kept within the timebox and coaches the team in self-management; the Developers run their own Daily Scrum.",
+      "fr": "Le Scrum Master veille au respect des timebox et accompagne l'équipe vers l'autogestion ; les Developers mènent leur propre Daily Scrum."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0008",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Master focuses on the Scrum Team and does not need to care about people outside it.",
+      "fr": "Le Scrum Master se concentre sur la Scrum Team et n'a pas à se soucier des personnes extérieures."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Scrum Master serves the larger organization too: leading and coaching its Scrum adoption, helping stakeholders understand an empirical approach, removing barriers between stakeholders and Scrum Teams.",
+      "fr": "Le Scrum Master rend aussi service à l'organisation : accompagner son adoption de Scrum, aider les parties prenantes à comprendre l'approche empirique, lever les barrières entre parties prenantes et Scrum Teams."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0009",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the key difference between coaching and mentoring?",
+      "fr": "Quelle est la différence essentielle entre le coaching et le mentorat ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "There is no difference; the terms are interchangeable",
+        "fr": "Il n'y a pas de différence ; les termes sont interchangeables"
+      },
+      {
+        "key": "B",
+        "en": "A coach stays neutral and does not share their own experience or advice; a mentor actively shares experience, advice and opinions",
+        "fr": "Un coach reste neutre et ne partage ni son expérience ni ses conseils ; un mentor partage activement expérience, conseils et opinions"
+      },
+      {
+        "key": "C",
+        "en": "Coaching is for teams; mentoring is for managers only",
+        "fr": "Le coaching s'adresse aux équipes ; le mentorat aux seuls managers"
+      },
+      {
+        "key": "D",
+        "en": "Coaching is short-term; mentoring happens in a single session",
+        "fr": "Le coaching est de courte durée ; le mentorat tient en une séance"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Comparing facilitation, coaching, mentoring and teaching: facilitators and coaches are impartial process experts; teachers and mentors contribute their expertise.",
+      "fr": "Scrum.org, comparaison des quatre postures : facilitateurs et coachs sont des experts du processus, impartiaux ; enseignants et mentors apportent leur expertise."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0010",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A team member says: 'I'd like to learn from your experience as a Scrum Master.' Which stance fits best?",
+      "fr": "Un membre de l'équipe dit : « J'aimerais apprendre de ton expérience de Scrum Master. » Quelle posture convient le mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Mentoring",
+        "fr": "Le mentorat"
+      },
+      {
+        "key": "B",
+        "en": "Facilitation",
+        "fr": "La facilitation"
+      },
+      {
+        "key": "C",
+        "en": "Coaching",
+        "fr": "Le coaching"
+      },
+      {
+        "key": "D",
+        "en": "Teaching",
+        "fr": "L'enseignement"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The person asks to learn from the Scrum Master's own experience: that is mentoring, where guidance and advice are drawn from the mentor's experience. Facilitation helps a group reach its own outcome while staying neutral. Coaching helps people find their own answers through questions, without giving advice. Teaching transfers knowledge on a topic, not personal experience.",
+      "fr": "La personne demande à apprendre de l'expérience propre du Scrum Master : c'est du mentorat, où les conseils viennent de l'expérience du mentor. La facilitation aide un groupe à atteindre son propre résultat en restant neutre. Le coaching aide la personne à trouver ses propres réponses par des questions, sans donner de conseils. L'enseignement transmet des connaissances sur un sujet, pas une expérience personnelle."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0011",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team says: 'We need help creating a team working agreement.' Which stance fits best?",
+      "fr": "Une Scrum Team dit : « Nous avons besoin d'aide pour créer un accord d'équipe. » Quelle posture convient le mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Directing",
+        "fr": "La direction"
+      },
+      {
+        "key": "B",
+        "en": "Teaching",
+        "fr": "L'enseignement"
+      },
+      {
+        "key": "C",
+        "en": "Mentoring",
+        "fr": "Le mentorat"
+      },
+      {
+        "key": "D",
+        "en": "Facilitation",
+        "fr": "La facilitation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Facilitation is best used when the team needs a collaborative environment to build consensus; it is short-term and the facilitator stays neutral.",
+      "fr": "La facilitation convient lorsque l'équipe a besoin d'un cadre collaboratif pour construire un consensus ; elle est ponctuelle et le facilitateur reste neutre."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0012",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A new Product Owner says: 'I'd like to learn about the Definition of Done in Professional Scrum.' Which stance fits best?",
+      "fr": "Un nouveau Product Owner dit : « J'aimerais apprendre ce qu'est la Definition of Done en Professional Scrum. » Quelle posture convient le mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Coaching",
+        "fr": "Le coaching"
+      },
+      {
+        "key": "B",
+        "en": "Observing",
+        "fr": "L'observation"
+      },
+      {
+        "key": "C",
+        "en": "Teaching",
+        "fr": "L'enseignement"
+      },
+      {
+        "key": "D",
+        "en": "Facilitation",
+        "fr": "La facilitation"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Teaching is best used when the learner needs knowledge or a skill to be learned; the teacher is not neutral and imparts knowledge.",
+      "fr": "L'enseignement convient lorsque l'apprenant a besoin d'acquérir une connaissance ou une compétence ; l'enseignant n'est pas neutre et transmet un savoir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0013",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Developer says: 'I'd like to get better at figuring out what's most important, using my own judgment.' Which stance fits best?",
+      "fr": "Un Developer dit : « J'aimerais mieux identifier ce qui est le plus important, en m'appuyant sur mon propre jugement. » Quelle posture convient le mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Teaching",
+        "fr": "L'enseignement"
+      },
+      {
+        "key": "B",
+        "en": "Managing",
+        "fr": "Le management"
+      },
+      {
+        "key": "C",
+        "en": "Coaching",
+        "fr": "Le coaching"
+      },
+      {
+        "key": "D",
+        "en": "Mentoring",
+        "fr": "Le mentorat"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Coaching is best used when the coachee wants to draw on their own experience and capabilities to set and reach objectives.",
+      "fr": "Le coaching convient lorsque la personne veut s'appuyer sur sa propre expérience et ses capacités pour fixer et atteindre ses objectifs."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0014",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Master coaching a Developer realizes the person needs concrete advice and decides to share their own experience. What should the Scrum Master do?",
+      "fr": "Un Scrum Master en train de coacher un Developer réalise que la personne a besoin de conseils concrets et décide de partager sa propre expérience. Que doit-il faire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Make the switch from coaching to mentoring explicit so the person is not confused",
+        "fr": "Annoncer explicitement le passage du coaching au mentorat pour ne pas semer la confusion"
+      },
+      {
+        "key": "B",
+        "en": "Keep coaching: a Scrum Master must never give advice",
+        "fr": "Continuer à coacher : un Scrum Master ne doit jamais conseiller"
+      },
+      {
+        "key": "C",
+        "en": "Switch silently; the person will not notice",
+        "fr": "Changer sans le dire ; la personne ne s'en rendra pas compte"
+      },
+      {
+        "key": "D",
+        "en": "Stop the conversation and refer the person to a manager",
+        "fr": "Arrêter la conversation et renvoyer la personne vers un manager"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A Scrum Master should be explicit about the stance they take: when moving from coaching to mentoring, saying so lets the person know they now receive advice rather than questions. Switching silently creates confusion. 'Never give advice' confuses coaching with the whole role, since mentoring is a legitimate stance. Referring the person to a manager drops the support they asked for.",
+      "fr": "Un Scrum Master doit être explicite sur la posture qu'il adopte : en passant du coaching au mentorat, le dire permet à la personne de savoir qu'elle reçoit désormais des conseils plutôt que des questions. Changer en silence crée de la confusion. « Ne jamais donner de conseils » confond le coaching avec tout le rôle, alors que le mentorat est une posture légitime. Renvoyer la personne vers un responsable abandonne l'aide qu'elle demandait."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0015",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two stances require the person helping to remain neutral about the subject matter?",
+      "fr": "Quelles sont les deux postures qui exigent que la personne aidante reste neutre sur le fond ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Mentoring",
+        "fr": "Le mentorat"
+      },
+      {
+        "key": "B",
+        "en": "Teaching",
+        "fr": "L'enseignement"
+      },
+      {
+        "key": "C",
+        "en": "Coaching",
+        "fr": "Le coaching"
+      },
+      {
+        "key": "D",
+        "en": "Facilitation",
+        "fr": "La facilitation"
+      }
+    ],
+    "correct": [
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "Facilitators and coaches act as process experts and take no position on the content; teachers and mentors give their expertise.",
+      "fr": "Facilitateurs et coachs sont des experts du processus et ne prennent pas position sur le contenu ; enseignants et mentors apportent leur expertise."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0016",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are characteristics of a powerful coaching question?",
+      "fr": "Quelles sont trois caractéristiques d'une question puissante en coaching ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Leading toward the coach's preferred answer",
+        "fr": "Orientée vers la réponse préférée du coach"
+      },
+      {
+        "key": "B",
+        "en": "Open-ended",
+        "fr": "Ouverte"
+      },
+      {
+        "key": "C",
+        "en": "Answerable by yes or no",
+        "fr": "À laquelle on répond par oui ou non"
+      },
+      {
+        "key": "D",
+        "en": "Neutral",
+        "fr": "Neutre"
+      },
+      {
+        "key": "E",
+        "en": "Short",
+        "fr": "Courte"
+      }
+    ],
+    "correct": [
+      "B",
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Coaching skills: ask questions that are open-ended, neutral and short, so the coachee can gain new insight or reframe their perspective.",
+      "fr": "Scrum.org, compétences de coaching : poser des questions ouvertes, neutres et courtes, pour que la personne gagne une nouvelle perspective."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0017",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "According to Scrum.org, which three are facilitation principles?",
+      "fr": "Selon Scrum.org, quels sont trois principes de facilitation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Healthy",
+        "fr": "Sain"
+      },
+      {
+        "key": "B",
+        "en": "Directive",
+        "fr": "Directif"
+      },
+      {
+        "key": "C",
+        "en": "Purposeful",
+        "fr": "Orienté vers un but"
+      },
+      {
+        "key": "D",
+        "en": "Participatory",
+        "fr": "Participatif"
+      },
+      {
+        "key": "E",
+        "en": "Efficient",
+        "fr": "Efficient"
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum.org names five facilitation principles: participatory, healthy, transparent, process-oriented and purposeful; healthy, purposeful and participatory are three of them. A facilitator is not directive: they guide the process, not the content. Efficiency can be a result of good facilitation but is not one of the named principles.",
+      "fr": "Scrum.org nomme cinq principes de facilitation : participative, saine, transparente, orientée processus et porteuse de sens ; saine, porteuse de sens et participative en font partie. Un facilitateur n'est pas directif : il guide le processus, pas le contenu. L'efficacité peut découler d'une bonne facilitation, mais ne fait pas partie des principes nommés."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0018",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Only the Scrum Master may facilitate the Scrum events.",
+      "fr": "Seul le Scrum Master peut faciliter les événements Scrum."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Any person on the Scrum Team can facilitate the events; Scrum Masters often build facilitation skills, but Scrum Teams are most effective when they share these responsibilities.",
+      "fr": "N'importe quel membre de la Scrum Team peut faciliter les événements ; les Scrum Masters développent souvent cette compétence, mais les Scrum Teams sont plus efficaces en partageant ces responsabilités."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0019",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Why did the 2020 Scrum Guide drop the term 'servant-leader'?",
+      "fr": "Pourquoi le Guide Scrum 2020 a-t-il abandonné le terme « leader-serviteur » ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Because the term is trademarked",
+        "fr": "Parce que le terme est une marque déposée"
+      },
+      {
+        "key": "B",
+        "en": "Because servant leadership is no longer considered useful in Scrum",
+        "fr": "Parce que le leadership-serviteur n'est plus jugé utile dans Scrum"
+      },
+      {
+        "key": "C",
+        "en": "To give the Scrum Master formal authority over the Developers",
+        "fr": "Pour donner au Scrum Master une autorité formelle sur les Developers"
+      },
+      {
+        "key": "D",
+        "en": "To remove the misinterpretation that Scrum Masters are servants first and leaders second",
+        "fr": "Pour supprimer l'interprétation selon laquelle le Scrum Master est d'abord serviteur et ensuite leader"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Leadership styles: the idea remains valuable; the emphasis moved to leadership in general ('true leader who serves').",
+      "fr": "Scrum.org, styles de leadership : l'idée reste utile ; l'accent est mis sur le leadership en général (« véritable leader au service de »)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0020",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What distinguishes a leader from a manager, according to Scrum.org?",
+      "fr": "Qu'est-ce qui distingue un leader d'un manager, selon Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "People follow a leader because they believe in the vision and trust the person, not because of organizational authority",
+        "fr": "On suit un leader parce qu'on croit en sa vision et qu'on lui fait confiance, pas en raison d'une autorité hiérarchique"
+      },
+      {
+        "key": "B",
+        "en": "A leader has more authority than a manager",
+        "fr": "Un leader a plus d'autorité qu'un manager"
+      },
+      {
+        "key": "C",
+        "en": "A leader is always a manager, and vice versa",
+        "fr": "Un leader est toujours un manager, et réciproquement"
+      },
+      {
+        "key": "D",
+        "en": "Scrum defines the leader as the Scrum Master and the manager as the Product Owner",
+        "fr": "Scrum définit le leader comme le Scrum Master et le manager comme le Product Owner"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Some leaders are managers, but not all managers are leaders. Scrum has no manager construct; a Scrum Team can have many leaders.",
+      "fr": "Certains leaders sont managers, mais tous les managers ne sont pas leaders. Scrum ne connaît pas de construct de manager ; une Scrum Team peut avoir plusieurs leaders."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0021",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are traits of an agile leadership style?",
+      "fr": "Quels sont trois traits d'un style de leadership agile ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Directing the team toward the goal to avoid wasted experiments",
+        "fr": "Diriger l'équipe vers l'objectif pour éviter les expériences inutiles"
+      },
+      {
+        "key": "B",
+        "en": "Treating a disproved hypothesis as successful learning, not as failure",
+        "fr": "Considérer une hypothèse réfutée comme un apprentissage réussi, pas comme un échec"
+      },
+      {
+        "key": "C",
+        "en": "Focusing on value and customer outcomes rather than managing output and activities",
+        "fr": "Se concentrer sur la valeur et les résultats client plutôt que sur le pilotage des livrables et des activités"
+      },
+      {
+        "key": "D",
+        "en": "Acting with humility, recognizing that complex problems have no obvious solutions",
+        "fr": "Faire preuve d'humilité, en reconnaissant que les problèmes complexes n'ont pas de solution évidente"
+      },
+      {
+        "key": "E",
+        "en": "Rewarding individual accomplishments over team value",
+        "fr": "Récompenser les réussites individuelles plutôt que la valeur créée par l'équipe"
+      }
+    ],
+    "correct": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum.org, An agile leadership style: agile leaders use coaching, teaching, mentoring and facilitation; they do not command or direct.",
+      "fr": "Scrum.org, style de leadership agile : les leaders agiles coachent, enseignent, mentorent et facilitent ; ils ne commandent ni ne dirigent."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0022",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "Which statement about self-management reflects Scrum.org's position?",
+      "fr": "Quelle affirmation sur l'autogestion reflète la position de Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Self-managing teams may ignore rules that come from outside the team",
+        "fr": "Les équipes autogérées peuvent ignorer les règles venant de l'extérieur"
+      },
+      {
+        "key": "B",
+        "en": "Self-management on the Scrum Team does not mean the organization needs no managers; their role shifts from directing to supporting",
+        "fr": "L'autogestion de la Scrum Team ne signifie pas que l'organisation n'a plus besoin de managers ; leur rôle passe de diriger à soutenir"
+      },
+      {
+        "key": "C",
+        "en": "Self-managing teams must have every skill in-house and never ask for outside help",
+        "fr": "Les équipes autogérées doivent avoir toutes les compétences en interne et ne jamais demander d'aide"
+      },
+      {
+        "key": "D",
+        "en": "When a self-managing team struggles, it is always best to let it work things out alone",
+        "fr": "Quand une équipe autogérée est en difficulté, il vaut toujours mieux la laisser se débrouiller seule"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The other three statements are the myths the article debunks; ignoring growing dysfunction in the name of self-management is abandoning one's responsibilities.",
+      "fr": "Les trois autres affirmations sont les mythes que l'article démonte ; ignorer un dysfonctionnement croissant au nom de l'autogestion revient à abandonner ses responsabilités."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0023",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "For self-management to thrive, which three conditions does Scrum.org name?",
+      "fr": "Pour que l'autogestion prospère, quelles sont les trois conditions citées par Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Clear goals",
+        "fr": "Des objectifs clairs"
+      },
+      {
+        "key": "B",
+        "en": "Clear boundaries",
+        "fr": "Des limites claires"
+      },
+      {
+        "key": "C",
+        "en": "Individual bonuses",
+        "fr": "Des primes individuelles"
+      },
+      {
+        "key": "D",
+        "en": "A flat organization with no titles",
+        "fr": "Une organisation plate sans titres"
+      },
+      {
+        "key": "E",
+        "en": "Clear accountabilities",
+        "fr": "Des responsabilités claires"
+      }
+    ],
+    "correct": [
+      "A",
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "en": "Scrum provides goals (Product Goal, Sprint Goal), boundaries (transparent artifacts, events) and accountabilities (Developers, Product Owner, Scrum Master).",
+      "fr": "Scrum fournit des objectifs (Objectif de Produit, Objectif de Sprint), des limites (artefacts transparents, événements) et des responsabilités (Developers, Product Owner, Scrum Master)."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0024",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Should the Scrum Master remove every impediment the team encounters?",
+      "fr": "Le Scrum Master doit-il lever chaque obstacle que l'équipe rencontre ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes: removing impediments is the Scrum Master's sole accountability",
+        "fr": "Oui : lever les obstacles est la seule responsabilité du Scrum Master"
+      },
+      {
+        "key": "B",
+        "en": "No: impediments are the Product Owner's responsibility",
+        "fr": "Non : les obstacles relèvent du Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "Yes, but only those raised at the Daily Scrum",
+        "fr": "Oui, mais seulement ceux soulevés au Daily Scrum"
+      },
+      {
+        "key": "D",
+        "en": "No: most impediments are resolved by those who face them; the Scrum Master steps in when the team cannot resolve them itself",
+        "fr": "Non : la plupart des obstacles sont levés par ceux qui les rencontrent ; le Scrum Master intervient quand l'équipe ne peut pas les résoudre seule"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Navigating impediments: tackling everything personally causes over-reliance and inhibits self-management; the Scrum Master must not become a proxy for other departments.",
+      "fr": "Scrum.org, naviguer les obstacles : tout traiter soi-même crée une dépendance et freine l'autogestion ; le Scrum Master ne doit pas devenir un intermédiaire pour d'autres départements."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0025",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Developer is blocked on Tuesday morning. When should they raise the impediment?",
+      "fr": "Un Developer est bloqué mardi matin. Quand doit-il signaler l'obstacle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "At the next Daily Scrum",
+        "fr": "Au prochain Daily Scrum"
+      },
+      {
+        "key": "B",
+        "en": "At the Sprint Review, in front of the stakeholders",
+        "fr": "À la Sprint Review, devant les parties prenantes"
+      },
+      {
+        "key": "C",
+        "en": "Right away, without waiting for the Daily Scrum",
+        "fr": "Tout de suite, sans attendre le Daily Scrum"
+      },
+      {
+        "key": "D",
+        "en": "At the Sprint Retrospective",
+        "fr": "À la Sprint Retrospective"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Raise impediments as early as possible, at the latest at the Daily Scrum. The Retrospective suits recurring impediments.",
+      "fr": "Signaler les obstacles le plus tôt possible, au plus tard au Daily Scrum. La Retrospective convient aux obstacles récurrents."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0026",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are myths about the Scrum Master, according to Scrum.org?",
+      "fr": "Quels sont trois mythes sur le Scrum Master, selon Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Master is accountable for the Scrum Team's effectiveness",
+        "fr": "Le Scrum Master est redevable de l'efficacité de la Scrum Team"
+      },
+      {
+        "key": "B",
+        "en": "The Scrum Master must be technical",
+        "fr": "Le Scrum Master doit être technique"
+      },
+      {
+        "key": "C",
+        "en": "The Scrum Master is the 'Scrum police' who enforces the rules",
+        "fr": "Le Scrum Master est la « police Scrum » qui fait appliquer les règles"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Master is the team's admin who schedules meetings and takes minutes",
+        "fr": "Le Scrum Master est l'assistant de l'équipe qui planifie les réunions et prend les notes"
+      },
+      {
+        "key": "E",
+        "en": "The Scrum Master is a true leader who serves the team and the organization",
+        "fr": "Le Scrum Master est un véritable leader au service de l'équipe et de l'organisation"
+      }
+    ],
+    "correct": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "Other myths: team manager, cheerleader focused on happiness, project manager, removes all impediments, facilitates all events, certification proves effectiveness.",
+      "fr": "Autres mythes : manager de l'équipe, animateur centré sur le bonheur, chef de projet, lève tous les obstacles, facilite tous les événements, la certification prouve l'efficacité."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0027",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team delivers many features quickly, but customers do not use them and the team does not adapt to feedback. How does Scrum.org describe this team?",
+      "fr": "Une Scrum Team livre beaucoup de fonctionnalités rapidement, mais les clients ne les utilisent pas et l'équipe ne s'adapte pas aux retours. Comment Scrum.org qualifie-t-il cette équipe ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both efficient and effective",
+        "fr": "À la fois efficiente et efficace"
+      },
+      {
+        "key": "B",
+        "en": "Efficient but not effective",
+        "fr": "Efficiente mais pas efficace"
+      },
+      {
+        "key": "C",
+        "en": "Effective but not efficient",
+        "fr": "Efficace mais pas efficiente"
+      },
+      {
+        "key": "D",
+        "en": "Self-managing",
+        "fr": "Autogérée"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Efficiency measures how well something is done; effectiveness measures whether it achieves its goal, which for a Scrum Team is delivering value to customers.",
+      "fr": "L'efficience mesure la qualité d'exécution ; l'efficacité mesure l'atteinte du but, qui pour une Scrum Team est de livrer de la valeur aux clients."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0028",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In Scrum.org's framing, what characterizes a complex problem as opposed to a complicated one?",
+      "fr": "Dans la présentation de Scrum.org, qu'est-ce qui caractérise un problème complexe, par opposition à un problème compliqué ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "We know what we don't know and experts can analyze a solution",
+        "fr": "On sait ce qu'on ne sait pas et des experts peuvent analyser une solution"
+      },
+      {
+        "key": "B",
+        "en": "We don't know what we don't know; cause and effect can only be explained in hindsight",
+        "fr": "On ne sait pas ce qu'on ne sait pas ; les relations de cause à effet ne s'expliquent qu'a posteriori"
+      },
+      {
+        "key": "C",
+        "en": "The problem is large and requires many people",
+        "fr": "Le problème est vaste et requiert beaucoup de monde"
+      },
+      {
+        "key": "D",
+        "en": "Most things are known and well-established methods apply",
+        "fr": "Presque tout est connu et des méthodes éprouvées s'appliquent"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Simple: most things known. Complicated: known unknowns, solvable by expertise. Complex: unknown unknowns, solved by experimenting.",
+      "fr": "Simple : presque tout est connu. Compliqué : inconnues connues, résolu par l'expertise. Complexe : inconnues inconnues, résolu par l'expérimentation."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0029",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An experiment run by the Scrum Team disproves its hypothesis. How should an agile leader treat this?",
+      "fr": "Une expérience menée par la Scrum Team réfute son hypothèse. Comment un leader agile doit-il considérer cela ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As proof that the team should plan more before acting",
+        "fr": "Comme la preuve que l'équipe doit planifier davantage avant d'agir"
+      },
+      {
+        "key": "B",
+        "en": "As a successful learning process, not as a failure of the team or the person who proposed it",
+        "fr": "Comme un apprentissage réussi, pas comme un échec de l'équipe ou de la personne qui l'a proposée"
+      },
+      {
+        "key": "C",
+        "en": "As a reason to stop experimenting",
+        "fr": "Comme une raison d'arrêter d'expérimenter"
+      },
+      {
+        "key": "D",
+        "en": "As a failure to be noted in the team's performance review",
+        "fr": "Comme un échec à consigner dans l'évaluation de l'équipe"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Why is trust important for empiricism: without trust, members avoid risk and over-analyze instead of experimenting.",
+      "fr": "Scrum.org, pourquoi la confiance compte pour l'empirisme : sans confiance, les membres évitent le risque et sur-analysent au lieu d'expérimenter."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0030",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What is the difference between accountability and responsibility, as Scrum.org uses the terms?",
+      "fr": "Quelle est la différence entre accountability et responsibility, au sens de Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accountability may be delegated; responsibility cannot",
+        "fr": "L'accountability se délègue ; la responsibility non"
+      },
+      {
+        "key": "B",
+        "en": "Accountability applies to managers only",
+        "fr": "L'accountability ne concerne que les managers"
+      },
+      {
+        "key": "C",
+        "en": "Responsibility is the obligation to perform a task and may be delegated; accountability is ownership of the outcome and generally cannot be delegated",
+        "fr": "La responsabilité (responsibility) est l'obligation d'accomplir une tâche et peut être déléguée ; l'accountability est la propriété du résultat et ne se délègue généralement pas"
+      },
+      {
+        "key": "D",
+        "en": "They are synonyms",
+        "fr": "Ce sont des synonymes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Example: the Product Owner is accountable for Product Backlog management but may delegate the responsibility for doing some of the work.",
+      "fr": "Exemple : le Product Owner est redevable de la gestion du Product Backlog mais peut déléguer la responsabilité d'une partie du travail."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0031",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Why does the 2020 Scrum Guide use 'accountabilities' rather than 'roles'?",
+      "fr": "Pourquoi le Guide Scrum 2020 emploie-t-il « accountabilities » plutôt que « rôles » ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "To require that each accountability be a full-time position",
+        "fr": "Pour exiger que chaque accountability soit un poste à temps plein"
+      },
+      {
+        "key": "B",
+        "en": "To emphasize an ownership mindset and results, rather than an organizational construct such as a job title",
+        "fr": "Pour souligner un état d'esprit de propriété et les résultats, plutôt qu'un construct organisationnel comme un intitulé de poste"
+      },
+      {
+        "key": "C",
+        "en": "Because the word 'role' is reserved for the Product Owner",
+        "fr": "Parce que le mot « rôle » est réservé au Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "Because roles are forbidden in agile organizations",
+        "fr": "Parce que les rôles sont interdits dans les organisations agiles"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Using 'role' in casual conversation is fine; a Product Owner may have the job title Product Manager or Business Analyst.",
+      "fr": "Employer « rôle » dans la conversation courante est acceptable ; un Product Owner peut avoir pour titre Product Manager ou Business Analyst."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0032",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two are antipatterns of Scrum events, according to Scrum.org?",
+      "fr": "Quels sont deux anti-patterns des événements Scrum, selon Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Events turn into status meetings",
+        "fr": "Les événements deviennent des réunions d'avancement"
+      },
+      {
+        "key": "B",
+        "en": "Team members direct their comments to the Scrum Master, who drives the discussion",
+        "fr": "Les membres adressent leurs remarques au Scrum Master, qui mène la discussion"
+      },
+      {
+        "key": "C",
+        "en": "The team holds additional meetings to solve a specific problem",
+        "fr": "L'équipe tient des réunions supplémentaires pour résoudre un problème précis"
+      },
+      {
+        "key": "D",
+        "en": "The team ends an event early once its purpose is achieved",
+        "fr": "L'équipe termine un événement en avance une fois son objectif atteint"
+      }
+    ],
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": {
+      "en": "Ending early when the purpose is met and holding focused extra meetings are both recommended. Other antipatterns: eliminating events, waiting for the next event to act, the Scrum Master always facilitating.",
+      "fr": "Terminer tôt une fois l'objectif atteint et tenir des réunions ciblées sont recommandés. Autres anti-patterns : supprimer des événements, attendre le prochain événement pour agir, le Scrum Master qui facilite tout."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0033",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A programmer finishes all the code, hands it to a tester, who then hands the result to a stakeholder. What does Scrum.org call this way of working?",
+      "fr": "Un programmeur termine tout le code, le remet à un testeur, qui remet ensuite le résultat à une partie prenante. Comment Scrum.org qualifie-t-il cette façon de travailler ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Cross-functionality",
+        "fr": "De la pluridisciplinarité"
+      },
+      {
+        "key": "B",
+        "en": "Self-management",
+        "fr": "De l'autogestion"
+      },
+      {
+        "key": "C",
+        "en": "Collaboration",
+        "fr": "De la collaboration"
+      },
+      {
+        "key": "D",
+        "en": "Cooperation, not collaboration",
+        "fr": "De la coopération, pas de la collaboration"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Collaboration means working together interdependently toward a shared goal, for instance writing acceptance tests together, rather than handing work off.",
+      "fr": "La collaboration consiste à travailler ensemble, de façon interdépendante, vers un but commun, par exemple en écrivant ensemble les tests d'acceptation, plutôt qu'en se passant le travail."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0034",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "When joining a team, a Scrum Master builds a stakeholder map. How should it be treated?",
+      "fr": "En rejoignant une équipe, un Scrum Master établit une carte des parties prenantes. Comment la traiter ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As a lightweight, living artifact, reviewed regularly as relationships and the Product Goal change",
+        "fr": "Comme un artefact léger et vivant, revu régulièrement à mesure que les relations et l'Objectif de Produit évoluent"
+      },
+      {
+        "key": "B",
+        "en": "As a formal deliverable, approved by management and frozen",
+        "fr": "Comme un livrable formel, approuvé par la direction et figé"
+      },
+      {
+        "key": "C",
+        "en": "As a private document the team must not see",
+        "fr": "Comme un document privé que l'équipe ne doit pas voir"
+      },
+      {
+        "key": "D",
+        "en": "As a Scrum artifact with its own commitment",
+        "fr": "Comme un artefact Scrum doté de son propre engagement"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Scrum.org, Tips for joining a Scrum Team: do not over-invest in it; different stakeholders matter at different points of the product lifecycle.",
+      "fr": "Scrum.org, conseils pour rejoindre une Scrum Team : ne pas y investir trop ; les parties prenantes pertinentes varient selon le cycle de vie du produit."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0035",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two statements about Product Backlog refinement are correct?",
+      "fr": "Quelles sont deux affirmations correctes sur l'affinement du Product Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Good practice is for the Product Owner, the Developers and appropriate stakeholders to take part regularly",
+        "fr": "Une bonne pratique est que le Product Owner, les Developers et les parties prenantes concernées y participent régulièrement"
+      },
+      {
+        "key": "B",
+        "en": "Only the Product Owner attends",
+        "fr": "Seul le Product Owner y participe"
+      },
+      {
+        "key": "C",
+        "en": "It must happen exactly once per Sprint",
+        "fr": "Il doit avoir lieu exactement une fois par Sprint"
+      },
+      {
+        "key": "D",
+        "en": "It is not a prescribed Scrum event; the team decides how often it happens and who attends",
+        "fr": "Ce n'est pas un événement Scrum prescrit ; l'équipe décide de sa fréquence et de ses participants"
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "en": "Items start as vague ideas and are continually improved until they are ready to be pulled into a Sprint Backlog.",
+      "fr": "Les éléments naissent comme des idées vagues et sont continuellement améliorés jusqu'à être prêts à entrer dans un Sprint Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0036",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "junior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which three are mentoring principles named by Scrum.org?",
+      "fr": "Quels sont trois principes du mentorat cités par Scrum.org ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Connection: mutual trust and respect",
+        "fr": "Connexion : confiance et respect mutuels"
+      },
+      {
+        "key": "B",
+        "en": "Permanent: a mentoring relationship never ends",
+        "fr": "Permanent : une relation de mentorat ne se termine jamais"
+      },
+      {
+        "key": "C",
+        "en": "Neutral: the mentor never shares opinions",
+        "fr": "Neutre : le mentor ne partage jamais d'opinion"
+      },
+      {
+        "key": "D",
+        "en": "Limited: the relationship should have an understood end, ideally when goals are reached",
+        "fr": "Limité : la relation doit avoir une fin convenue, idéalement à l'atteinte des objectifs"
+      },
+      {
+        "key": "E",
+        "en": "Active: the mentor gives advice and feedback from their own experience",
+        "fr": "Actif : le mentor donne conseils et retours tirés de son expérience"
+      }
+    ],
+    "correct": [
+      "A",
+      "D",
+      "E"
+    ],
+    "explanation": {
+      "en": "The five principles: connection, intentional, active, clear, limited. Neutrality is a coaching principle, not a mentoring one.",
+      "fr": "Les cinq principes : connexion, intentionnel, actif, clair, limité. La neutralité est un principe de coaching, pas de mentorat."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0037",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "According to Scrum.org, how should teaching be designed?",
+      "fr": "Selon Scrum.org, comment concevoir un enseignement ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As a lecture, since professionals prefer it",
+        "fr": "Sous forme de cours magistral, car les professionnels le préfèrent"
+      },
+      {
+        "key": "B",
+        "en": "Around the learning outcomes the learners need to achieve, using varied methods and assessing the impact",
+        "fr": "Autour des résultats d'apprentissage à atteindre, avec des méthodes variées et une évaluation de l'impact"
+      },
+      {
+        "key": "C",
+        "en": "Without assessment, to keep it informal",
+        "fr": "Sans évaluation, pour rester informel"
+      },
+      {
+        "key": "D",
+        "en": "Around the teacher's preferred style",
+        "fr": "Autour du style préféré de l'enseignant"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Learners learn differently (lecture, self-study, hands-on, assignment-based, experiential); assessment gives feedback to learner and teacher alike.",
+      "fr": "Les apprenants apprennent différemment (cours, auto-formation, pratique, exercices, expérientiel) ; l'évaluation donne un retour à l'apprenant comme à l'enseignant."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0038",
+    "version": 2,
+    "theme": "scrum.scrum-master",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Team feels Scrum is 'meeting heavy' and wants to drop the Sprint Retrospective. What does Scrum.org suggest considering instead?",
+      "fr": "La Scrum Team trouve Scrum « trop chargé en réunions » et veut supprimer la Sprint Retrospective. Que suggère Scrum.org d'envisager à la place ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Merge the Retrospective into the Sprint Review",
+        "fr": "Fusionner la Retrospective avec la Sprint Review"
+      },
+      {
+        "key": "B",
+        "en": "Drop the event, since the team is self-managing",
+        "fr": "Supprimer l'événement, puisque l'équipe est autogérée"
+      },
+      {
+        "key": "C",
+        "en": "If events feel too frequent with limited value, consider lengthening the Sprint, with caution, since frequent inspection and adaptation is a basic tenet",
+        "fr": "Si les événements semblent trop fréquents pour peu de valeur, envisager d'allonger le Sprint, avec prudence, car l'inspection et l'adaptation fréquentes sont un principe de base"
+      },
+      {
+        "key": "D",
+        "en": "Replace it with a written survey",
+        "fr": "La remplacer par un questionnaire écrit"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Every Scrum event has a purpose. If events feel too frequent for the value they bring, Scrum.org suggests considering a longer Sprint, with caution, since frequent inspection and adaptation is a basic tenet. Merging the Retrospective into the Sprint Review mixes two purposes and two audiences. Self-management does not allow dropping events: Scrum exists only in its entirety. A written survey removes the conversation the event needs.",
+      "fr": "Chaque événement Scrum a une raison d'être. Si les événements semblent trop fréquents pour la valeur qu'ils apportent, Scrum.org suggère d'envisager un Sprint plus long, avec prudence, car l'inspection et l'adaptation fréquentes sont un principe de base. Fusionner la Retrospective dans la Sprint Review mélange deux objectifs et deux publics. L'autogestion ne permet pas de supprimer des événements : Scrum n'existe que dans sa totalité. Une enquête écrite supprime la conversation dont l'événement a besoin."
+    },
+    "status": "published"
+  }
+]

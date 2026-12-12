@@ -1,0 +1,12 @@
+{
+  "Questions": {
+    "Outbox": {
+      "IntervalInSeconds": 10,
+      "BatchSize": 50
+    },
+    "Inbox": {
+      "IntervalInSeconds": 10,
+      "BatchSize": 50
+    }
+  }
+}

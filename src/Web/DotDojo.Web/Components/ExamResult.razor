@@ -1,0 +1,65 @@
+@* The end of an exam: the score, then the correction of every question, folded, the misses first. *@
+<section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+    <div class="wrap section result-head">
+        <p class="pill">@UiText.Exam.In(Language) @theme.Label.In(Language)@(Exam.Level is null ? null : $" · {Exam.Level}")</p>
+        <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
+        <p class="message">@UiText.ResultMessage(Exam.CorrectCount ?? 0, Exam.QuestionCount).In(Language)</p>
+        <div class="next">
+            <a class="btn" href="@SiteLanguage.Href(Language, "examen")">@UiText.BackToExams.In(Language)</a>
+            <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+        </div>
+    </div>
+</section>
+
+<section class="wrap section">
+    <h2>@UiText.Corrections.In(Language)</h2>
+    <ol class="corrections">
+        @foreach (ExamQuestionView item in Exam.Questions.OrderBy(q => q.Correction?.IsCorrect == true))
+        {
+            bool right = item.Correction?.IsCorrect == true;
+            <li class="correction-item @(right ? "is-right" : "is-wrong")">
+                <details>
+                    <summary>
+                        <span class="mark" aria-hidden="true">@Mark(item)</span>
+                        <span class="visually-hidden">@Verdict(item).In(Language) :</span>
+                        <span>@item.Question.Statement.In(Language)</span>
+                    </summary>
+                    <QuestionCard Question="item.Question"
+                                  Language="@Language"
+                                  SelectedKeys="new HashSet<string>(item.SelectedKeys)"
+                                  CorrectKeys="item.Correction?.CorrectKeys ?? []" />
+                    @if (item.Correction is not null)
+                    {
+                        <Correction Answer="item.Correction" Language="@Language" />
+                    }
+                </details>
+            </li>
+        }
+    </ol>
+</section>
+
+@code {
+    private ThemeEntry theme = null!;
+
+    [Parameter, EditorRequired]
+    public ExamView Exam { get; set; } = null!;
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    protected override void OnParametersSet() => theme = ThemeCatalog.Get(Exam.ThemeCode);
+
+    private static string Mark(ExamQuestionView item) => (item.Correction?.IsCorrect == true, item.SelectedKeys.Count > 0) switch
+    {
+        (true, _) => "✔",
+        (false, true) => "✘",
+        _ => "—"
+    };
+
+    private static Text Verdict(ExamQuestionView item) => (item.Correction?.IsCorrect == true, item.SelectedKeys.Count > 0) switch
+    {
+        (true, _) => UiText.Correct,
+        (false, true) => UiText.ToReview,
+        _ => UiText.NoAnswer
+    };
+}

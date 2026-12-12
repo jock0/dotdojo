@@ -1,0 +1,180 @@
+using DotDojo.Web.Api;
+
+namespace DotDojo.Web.Tests.Abstractions;
+
+/// <summary>An in-memory kata of two questions; the right answer is B, then A and C.</summary>
+public sealed class FakeDojoApi : IDojoApi
+{
+    public static readonly Guid KataId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+
+    public static readonly Guid ReviewId = Guid.Parse("22222222-2222-2222-2222-222222222222");
+
+    public static readonly QuestionView OneAnswer = new(
+        "dotnet.efcore-0001",
+        "Medior",
+        HasSeveralAnswers: false,
+        new Text("What does AsNoTracking() do?", "Que fait AsNoTracking() ?"),
+        [new("A", new("Caches results", "Met en cache")), new("B", new("Skips the tracker", "Saute le suivi"))]);
+
+    public static readonly QuestionView SeveralAnswers = new(
+        "dotnet.efcore-0002",
+        "Senior",
+        HasSeveralAnswers: true,
+        new Text("Which two are true?", "Lesquelles sont vraies ?"),
+        [new("A", new("One", "Un")), new("B", new("Two", "Deux")), new("C", new("Three", "Trois"))]);
+
+    private static readonly Dictionary<string, string[]> CorrectKeys = new()
+    {
+        [OneAnswer.Id] = ["B"],
+        [SeveralAnswers.Id] = ["A", "C"]
+    };
+
+    private readonly List<QuestionView> order = [OneAnswer, SeveralAnswers];
+    private readonly List<KataAnswerView> answers = [];
+
+    public Guid? StartedForLearner { get; private set; }
+
+    public string? StartedAtLevel { get; private set; }
+
+    public Guid? ReviewedKata { get; private set; }
+
+    public static readonly Guid ExamId = Guid.Parse("33333333-3333-3333-3333-333333333333");
+
+    private readonly Dictionary<string, string[]> examAnswers = [];
+
+    private bool examFinished;
+
+    /// <summary>The seconds left that the next reading of the exam reports.</summary>
+    public int ExamRemainingSeconds { get; set; } = 1800;
+
+    public int ExamAnswersRecorded { get; private set; }
+
+    public (int QuestionCount, int DurationInMinutes)? StartedExam { get; private set; }
+
+    public Task<IReadOnlyList<ThemeInfo>> GetThemesAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<ThemeInfo>>(
+            [new ThemeInfo("dotnet.efcore", 2, new Dictionary<string, int> { ["Medior"] = 1, ["Senior"] = 1 })]);
+
+    public Task<ApiResult<Guid>> StartKataAsync(
+        string themeCode,
+        int questionCount,
+        Guid learnerId,
+        string? level = null,
+        CancellationToken cancellationToken = default)
+    {
+        StartedForLearner = learnerId;
+        StartedAtLevel = level;
+        return Task.FromResult(ApiResult<Guid>.Success(KataId));
+    }
+
+    public Task<ApiResult<KataView>> GetKataAsync(Guid kataId, CancellationToken cancellationToken = default)
+    {
+        QuestionView? next = order.FirstOrDefault(q => answers.All(a => a.QuestionId != q.Id));
+
+        return Task.FromResult(ApiResult<KataView>.Success(new KataView(
+            KataId,
+            "dotnet.efcore",
+            null,
+            2,
+            answers.Count,
+            answers.Count(a => a.IsCorrect),
+            next is null,
+            next,
+            [.. answers])));
+    }
+
+    public Task<ApiResult<AnswerView>> AnswerAsync(
+        Guid kataId,
+        string questionId,
+        IReadOnlyList<string> selectedKeys,
+        CancellationToken cancellationToken = default)
+    {
+        string[] correct = CorrectKeys[questionId];
+        bool isCorrect = selectedKeys.Order().SequenceEqual(correct);
+        QuestionView question = order.Single(q => q.Id == questionId);
+        answers.Add(new KataAnswerView(questionId, question.Statement, isCorrect));
+
+        return Task.FromResult(ApiResult<AnswerView>.Success(new AnswerView(
+            isCorrect,
+            correct,
+            new Text("Because.", "Parce que."),
+            answers.Count == 2,
+            answers.Count(a => a.IsCorrect),
+            2)));
+    }
+
+    public Task<ApiResult<bool>> SkipAsync(Guid kataId, string questionId, CancellationToken cancellationToken = default)
+    {
+        QuestionView skipped = order.Single(q => q.Id == questionId);
+        order.Remove(skipped);
+        order.Add(skipped);
+        return Task.FromResult(ApiResult<bool>.Success(true));
+    }
+
+    public Task<ApiResult<Guid>> StartReviewAsync(Guid kataId, CancellationToken cancellationToken = default)
+    {
+        ReviewedKata = kataId;
+        return Task.FromResult(ApiResult<Guid>.Success(ReviewId));
+    }
+
+    public Task<ApiResult<Guid>> StartExamAsync(
+        string themeCode,
+        Guid learnerId,
+        string? level,
+        int questionCount,
+        int durationInMinutes,
+        CancellationToken cancellationToken = default)
+    {
+        StartedForLearner = learnerId;
+        StartedExam = (questionCount, durationInMinutes);
+        return Task.FromResult(ApiResult<Guid>.Success(ExamId));
+    }
+
+    public Task<ApiResult<ExamView>> GetExamAsync(Guid examId, CancellationToken cancellationToken = default)
+    {
+        int correct = order.Count(q => examAnswers.TryGetValue(q.Id, out string[]? keys)
+            && keys.Order().SequenceEqual(CorrectKeys[q.Id]));
+
+        ExamQuestionView[] questions = [.. order.Select(q =>
+        {
+            string[] keys = examAnswers.GetValueOrDefault(q.Id, []);
+            AnswerView? correction = examFinished
+                ? new AnswerView(keys.Order().SequenceEqual(CorrectKeys[q.Id]), CorrectKeys[q.Id], new Text("Because.", "Parce que."), true, correct, 2)
+                : null;
+            return new ExamQuestionView(q, keys, correction);
+        })];
+
+        return Task.FromResult(ApiResult<ExamView>.Success(new ExamView(
+            ExamId,
+            "dotnet.efcore",
+            null,
+            examFinished ? 0 : ExamRemainingSeconds,
+            examFinished,
+            2,
+            examFinished ? correct : null,
+            questions)));
+    }
+
+    public Task<ApiResult<bool>> RecordExamAnswerAsync(
+        Guid examId,
+        string questionId,
+        IReadOnlyList<string> selectedKeys,
+        CancellationToken cancellationToken = default)
+    {
+        ExamAnswersRecorded++;
+        examAnswers[questionId] = [.. selectedKeys];
+        return Task.FromResult(ApiResult<bool>.Success(true));
+    }
+
+    public Task<ApiResult<bool>> FinishExamAsync(Guid examId, CancellationToken cancellationToken = default)
+    {
+        examFinished = true;
+        return Task.FromResult(ApiResult<bool>.Success(true));
+    }
+
+    public Task<ProgressView> GetProgressAsync(Guid learnerId, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new ProgressView(
+            1,
+            [new ThemeProgressView("dotnet.efcore", 2, 1, 50)],
+            [new ReviewView(SeveralAnswers.Id, "dotnet.efcore", DateTime.UnixEpoch, SeveralAnswers.Statement)]));
+}

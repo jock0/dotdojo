@@ -1,0 +1,55 @@
+.intro {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+.intro ::deep h1 {
+    font-size: 44px;
+}
+
+.intro ::deep p {
+    margin-top: 16px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    align-items: center;
+}
+
+.label {
+    font-weight: 700;
+}
+
+.level {
+    background: var(--encre);
+    color: var(--blanc);
+}
+
+.level i {
+    font-style: normal;
+    letter-spacing: 1px;
+}
+
+.themes {
+    list-style: none;
+}
+
+.theme {
+    padding: 0;
+    overflow: hidden;
+}
+
+.theme-head {
+    padding: 18px 20px;
+    border-bottom: 3px solid var(--encre);
+}
+
+.theme-foot {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

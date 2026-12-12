@@ -1,0 +1,89 @@
+@page "/progression"
+@page "/en/progression"
+@rendermode InteractiveServer
+@inject IDojoApi Api
+@inject BrowserStore Store
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @UiText.Progress.In(language)</PageTitle>
+
+<section class="bandeau">
+    <div class="wrap intro">
+        <h1 class="stair">@UiText.Progress.In(language)</h1>
+        @if (progress is { Themes.Count: > 0 })
+        {
+            <p>@UiText.KatasCompleted.In(language) : <strong>@progress.KatasCompleted</strong></p>
+        }
+    </div>
+</section>
+
+<section class="wrap section">
+    @if (progress is null)
+    {
+        <p class="muted" role="status">@UiText.Loading.In(language)</p>
+    }
+    else if (progress.Themes.Count == 0)
+    {
+        <p>@UiText.NoProgressYet.In(language)</p>
+        <p><a class="btn" href="@SiteLanguage.Href(language, "katas")">@UiText.StartAKata.In(language)</a></p>
+    }
+    else
+    {
+        <ul class="grid g2 themes">
+            @foreach (ThemeProgressView theme in progress.Themes)
+            {
+                ThemeEntry entry = ThemeCatalog.Get(theme.ThemeCode);
+                <li class="card theme @ThemeCatalog.CssClass(entry.Family)">
+                    <div class="theme-line">
+                        <h3>@entry.Label.In(language)</h3>
+                        <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
+                    </div>
+                    <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
+                    <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
+                        <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
+                        <span class="progress" aria-hidden="true"><span style="width: @(theme.ReadinessPercent)%"></span></span>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        <h2 class="review-title">@UiText.QuestionsToReview.In(language)</h2>
+        @if (progress.ToReview.Count == 0)
+        {
+            <p>@UiText.NothingToReview.In(language)</p>
+        }
+        else
+        {
+            <ul class="to-review">
+                @foreach (ReviewView item in progress.ToReview)
+                {
+                    ThemeEntry entry = ThemeCatalog.Get(item.ThemeCode);
+                    <li class="review">
+                        <span class="pill @ThemeCatalog.CssClass(entry.Family)">@entry.Label.In(language)</span>
+                        <span>@(item.Statement?.In(language) ?? item.QuestionId)</span>
+                    </li>
+                }
+            </ul>
+        }
+    }
+</section>
+
+@code {
+    private string language = Languages.French;
+    private ProgressView? progress;
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The learner id lives in the browser: it is only readable once the page is interactive.
+        if (!firstRender)
+        {
+            return;
+        }
+
+        Guid learnerId = await Store.GetOrCreateLearnerIdAsync();
+        progress = await Api.GetProgressAsync(learnerId);
+        StateHasChanged();
+    }
+}

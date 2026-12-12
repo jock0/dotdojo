@@ -1,0 +1,18 @@
+using DotDojo.Web.Browser;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace DotDojo.Web;
+
+/// <summary>Enregistre les services de l'interface ; l'hôte fournit l'implémentation de <c>IDojoApi</c>.</summary>
+public static class WebConfiguration
+{
+    /// <summary>Enregistre les services de l'interface et lit ses liens externes dans la configuration.</summary>
+    public static IServiceCollection AddDojoWeb(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddScoped<BrowserStore>();
+        services.Configure<SiteLinks>(configuration.GetSection(SiteLinks.Section));
+
+        return services;
+    }
+}

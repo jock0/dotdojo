@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "../src",
+          "files": [
+            "**/*.Domain.csproj",
+            "**/*.Application.csproj",
+            "**/*.IntegrationEvents.csproj",
+            "**/*.Presentation.csproj",
+            "Web/DotDojo.Web/DotDojo.Web.csproj"
+          ]
+        }
+      ],
+      "dest": "api",
+      "memberLayout": "samePage",
+      "enumSortOrder": "declaringOrder"
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.md",
+          "**/toc.yml",
+          "api/**.yml"
+        ],
+        "exclude": [
+          "_site/**",
+          "obj/**"
+        ]
+      }
+    ],
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "DotDojo",
+      "_appTitle": "DotDojo",
+      "_appLogoPath": "images/dotdojo.svg",
+      "_appFaviconPath": "images/dotdojo.svg",
+      "_appFooter": "DotDojo · code MIT, questions CC BY-SA 4.0 · M.A CONSULT SRL",
+      "_lang": "fr",
+      "_enableSearch": true,
+      "_disableContribution": true
+    }
+  }
+}

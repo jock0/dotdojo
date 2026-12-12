@@ -1,0 +1,133 @@
+/* Same look as variant B; scoped CSS keeps these rules to the widget, since a custom element has no shadow DOM. */
+.dd-card {
+    max-width: 380px;
+    font: 15px/1.45 Inter, system-ui, sans-serif;
+    color: #292721;
+    border: 3px solid #292721;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 6px 6px 0 #292721;
+    overflow: hidden;
+}
+
+.dd-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: #D9D8B8;
+    border-bottom: 3px solid #292721;
+}
+
+.dd-head strong {
+    font-weight: 900;
+}
+
+.dd-level {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: #292721;
+    border-radius: 20px;
+    padding: 2px 10px;
+    white-space: nowrap;
+}
+
+.dd-body {
+    padding: 14px 16px 16px;
+}
+
+.dd-statement {
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.dd-option {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border: 2px solid #292721;
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* Answered options stay readable: no browser grey on disabled buttons. */
+.dd-option:disabled {
+    color: inherit;
+    cursor: default;
+}
+
+.dd-option[aria-pressed="true"] {
+    background: #BCDBE7;
+}
+
+.dd-key {
+    flex: 0 0 24px;
+    height: 24px;
+    border: 2px solid #292721;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 13px;
+}
+
+.dd-right {
+    background: #B8E5DE !important;
+}
+
+.dd-right .dd-key {
+    background: #00A388;
+    color: #fff;
+}
+
+.dd-wrong {
+    background: #EBC2C9 !important;
+}
+
+.dd-wrong .dd-key {
+    background: #B8253D;
+    color: #fff;
+}
+
+.dd-mark {
+    display: block;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.dd-check {
+    padding: 8px 16px;
+    border: 3px solid #292721;
+    border-radius: 10px;
+    background: #117EAB;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.dd-verdict {
+    font-weight: 800;
+    margin: 10px 0 4px;
+}
+
+.dd-explanation {
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.dd-body a {
+    color: #117EAB;
+    font-weight: 700;
+    font-size: 13px;
+    text-decoration: none;
+}

@@ -1,0 +1,8 @@
+- name: Démarrer
+  href: demarrer.md
+- name: Déployer
+  href: deployer.md
+- name: Widget « question du jour »
+  href: widget.md
+- name: Contribuer
+  href: contribuer.md

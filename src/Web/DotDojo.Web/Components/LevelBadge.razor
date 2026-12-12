@@ -1,0 +1,17 @@
+@* Level of a question: an ink badge with its name and 1 to 4 dots, never a colour (docs/reference/interface.md). *@
+<span class="level-badge" title="@Level">
+    <span>@Level</span>
+    <span aria-hidden="true">@Dots(Level)</span>
+</span>
+
+@code {
+    [Parameter, EditorRequired]
+    public string Level { get; set; } = string.Empty;
+
+    /// <summary>Les points d'un niveau : pleins jusqu'au niveau, vides au-delà (<c>●●○○</c> pour Medior).</summary>
+    public static string Dots(string level)
+    {
+        int filled = UiText.LevelDots(level);
+        return new string('●', filled) + new string('○', 4 - filled);
+    }
+}

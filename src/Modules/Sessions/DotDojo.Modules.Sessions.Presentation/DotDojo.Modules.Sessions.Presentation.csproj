@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Presentation\DotDojo.Common.Presentation.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Sessions.Application\DotDojo.Modules.Sessions.Application.csproj" />
+    <!-- The only project of another module Sessions may reference (ADR 0002). -->
+    <ProjectReference Include="..\..\Questions\DotDojo.Modules.Questions.IntegrationEvents\DotDojo.Modules.Questions.IntegrationEvents.csproj" />
+  </ItemGroup>
+
+</Project>

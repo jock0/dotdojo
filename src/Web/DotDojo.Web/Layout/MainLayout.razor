@@ -1,0 +1,51 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+@inject IOptions<SiteLinks> Links
+
+<header class="top">
+    <div class="wrap">
+        <a class="logo" href="@SiteLanguage.Href(language, string.Empty)">
+            <img src="_content/DotDojo.Web/dotdojo-ceinture-noire.svg" alt="" width="44" height="44" />
+            <span>Dot<b>Dojo</b></span>
+        </a>
+        <nav class="nav" aria-label="@UiText.MainNavigation.In(language)">
+            <NavLink href="@SiteLanguage.Href(language, "katas")">@UiText.Katas.In(language)</NavLink>
+            <NavLink href="@SiteLanguage.Href(language, "examen")">@UiText.Exam.In(language)</NavLink>
+            <NavLink href="@SiteLanguage.Href(language, "progression")">@UiText.Progress.In(language)</NavLink>
+            <NavLink href="@SiteLanguage.Href(language, "a-propos")">@UiText.About.In(language)</NavLink>
+        </nav>
+        <a class="lang" href="@SiteLanguage.Switch(Navigation)" hreflang="@Other" title="@UiText.OtherLanguage.In(language)">
+            <span class="@(language == Languages.French ? "on" : null)">FR</span> · <span class="@(language == Languages.English ? "on" : null)">EN</span>
+        </a>
+        <a class="btn start" href="@SiteLanguage.Href(language, "katas")">@UiText.Start.In(language)</a>
+    </div>
+</header>
+
+<main>
+    @Body
+</main>
+
+<footer class="foot">
+    <div class="wrap">
+        <span>DotDojo · @UiText.AProject.In(language) <a href="@Links.Value.CompanyUrl">M.A CONSULT</a> · @UiText.Licenses.In(language)</span>
+        <span>
+            @if (!string.IsNullOrEmpty(Links.Value.SourceCodeUrl))
+            {
+                <a href="@Links.Value.SourceCodeUrl">@UiText.SourceCode.In(language)</a> @(" · ")
+            }
+            @if (!string.IsNullOrEmpty(Links.Value.DocumentationUrl))
+            {
+                <a href="@Links.Value.DocumentationUrl">@UiText.Documentation.In(language)</a> @(" · ")
+            }
+            <a href="@SiteLanguage.Href(language, "confidentialite")">@UiText.Privacy.In(language)</a>
+        </span>
+    </div>
+</footer>
+
+@code {
+    private string language = Languages.French;
+
+    private string Other => language == Languages.French ? Languages.English : Languages.French;
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+}

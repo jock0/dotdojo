@@ -1,0 +1,61 @@
+@page "/katas/new/{ThemeCode}"
+@page "/en/katas/new/{ThemeCode}"
+@rendermode InteractiveServer
+@inject IDojoApi Api
+@inject BrowserStore Store
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @ThemeCatalog.Get(ThemeCode).Label.In(language)</PageTitle>
+
+<section class="bandeau @ThemeCatalog.CssClass(ThemeCatalog.Get(ThemeCode).Family)">
+    <div class="wrap starting">
+        <h1>@UiText.Kata.In(language) @ThemeCatalog.Get(ThemeCode).Label.In(language)</h1>
+        @if (error is null)
+        {
+            <p role="status">@UiText.Preparing.In(language)</p>
+        }
+        else
+        {
+            <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+            <a class="btn sec" href="@SiteLanguage.Href(language, "katas")">@UiText.BackToKatas.In(language)</a>
+        }
+    </div>
+</section>
+
+@code {
+    private const int QuestionsPerKata = 10;
+
+    private string language = Languages.French;
+    private string? error;
+
+    [Parameter]
+    public string ThemeCode { get; set; } = string.Empty;
+
+    [SupplyParameterFromQuery(Name = "niveau")]
+    public string? Level { get; set; }
+
+    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // The browser storage is only reachable once the component is interactive.
+        if (!firstRender)
+        {
+            return;
+        }
+
+        Guid learnerId = await Store.GetOrCreateLearnerIdAsync();
+        string? level = UiText.Levels.Contains(Level) ? Level : null;
+
+        ApiResult<Guid> started = await Api.StartKataAsync(ThemeCode, QuestionsPerKata, learnerId, level);
+        if (started.IsSuccess)
+        {
+            // Replace this page in the history: going back must not start yet another kata.
+            Navigation.NavigateTo(SiteLanguage.Href(language, $"katas/{started.Value}"), replace: true);
+            return;
+        }
+
+        error = started.Error;
+        StateHasChanged();
+    }
+}

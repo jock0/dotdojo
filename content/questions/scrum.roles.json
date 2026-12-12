@@ -1,0 +1,1081 @@
+[
+  {
+    "id": "scrum.roles-0001",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the typical size of a Scrum Team?",
+      "fr": "Quelle est la taille habituelle d'une Scrum Team ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "7 people, plus or minus 2",
+        "fr": "7 personnes, plus ou moins 2"
+      },
+      {
+        "key": "B",
+        "en": "There is no guidance on size",
+        "fr": "Il n'y a aucune indication de taille"
+      },
+      {
+        "key": "C",
+        "en": "3 to 9 Developers, plus the Product Owner and Scrum Master",
+        "fr": "3 à 9 Developers, plus le Product Owner et le Scrum Master"
+      },
+      {
+        "key": "D",
+        "en": "10 or fewer people",
+        "fr": "Dix personnes au plus"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Scrum Team: small enough to remain nimble, large enough to complete significant work, typically 10 or fewer people. '3 to 9' is the 2017 wording.",
+      "fr": "Scrum Team : assez petite pour rester réactive, assez grande pour un travail significatif, habituellement dix personnes au plus. « 3 à 9 » est la formulation de 2017."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0002",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team may contain a testing sub-team as long as it reports to the Scrum Master.",
+      "fr": "Une Scrum Team peut contenir une sous-équipe de test à condition qu'elle rapporte au Scrum Master."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "False. Within a Scrum Team there are no sub-teams or hierarchies: testing is part of the work of the Developers, who are together accountable for a Done Increment. The Scrum Master is not a manager to whom anyone reports; they serve the team and help it become effective.",
+      "fr": "Faux. Au sein d'une Scrum Team, il n'y a ni sous-équipes ni hiérarchies : le test fait partie du travail des Developers, ensemble redevables d'un Increment terminé. Le Scrum Master n'est pas un responsable à qui l'on rend compte ; il sert l'équipe et l'aide à devenir efficace."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0003",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does it mean for a Scrum Team to be self-managing?",
+      "fr": "Que signifie, pour une Scrum Team, être autogérée ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They work without a Product Owner",
+        "fr": "Elle travaille sans Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "They set their own budget and deadlines",
+        "fr": "Elle fixe son propre budget et ses échéances"
+      },
+      {
+        "key": "C",
+        "en": "They internally decide who does what, when, and how",
+        "fr": "Elle décide en interne qui fait quoi, quand et comment"
+      },
+      {
+        "key": "D",
+        "en": "They choose which Scrum events to hold",
+        "fr": "Elle choisit quels événements Scrum tenir"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Self-managing means the Scrum Team decides internally who does what, when and how. It still has a Product Owner, who orders the Product Backlog. Budgets and deadlines are set by the organization and discussed with the Product Owner, not decided by the team alone. All Scrum events are required: the team cannot choose which ones to hold.",
+      "fr": "Autogérée signifie que la Scrum Team décide en interne qui fait quoi, quand et comment. Elle a toujours un Product Owner, qui ordonne le Product Backlog. Budgets et échéances sont fixés par l'organisation et discutés avec le Product Owner, pas décidés par l'équipe seule. Tous les événements Scrum sont obligatoires : l'équipe ne choisit pas lesquels tenir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0004",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does it mean for a Scrum Team to be cross-functional?",
+      "fr": "Que signifie, pour une Scrum Team, être pluridisciplinaire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The members together have all the skills necessary to create value each Sprint",
+        "fr": "Ses membres ont ensemble toutes les compétences nécessaires pour créer de la valeur à chaque Sprint"
+      },
+      {
+        "key": "B",
+        "en": "The team includes one specialist per technical layer",
+        "fr": "L'équipe compte un spécialiste par couche technique"
+      },
+      {
+        "key": "C",
+        "en": "The team works on several products at once",
+        "fr": "L'équipe travaille sur plusieurs produits à la fois"
+      },
+      {
+        "key": "D",
+        "en": "Every member can perform every task",
+        "fr": "Chaque membre peut réaliser toutes les tâches"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Cross-functional describes the team as a whole: its members together have all the skills needed to create value each Sprint. It does not mean that everyone can do every task, nor one specialist per technical layer, which would recreate hand-offs. A Scrum Team focuses on one product at a time, so working on several products has nothing to do with it.",
+      "fr": "Pluridisciplinaire décrit l'équipe dans son ensemble : ses membres ont ensemble toutes les compétences nécessaires pour créer de la valeur à chaque Sprint. Cela ne veut dire ni que chacun sait tout faire, ni un spécialiste par couche technique, ce qui recréerait des passages de relais. Une Scrum Team se concentre sur un produit à la fois : travailler sur plusieurs produits n'a rien à voir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0005",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team has grown to 18 people and communication is suffering. What does the Scrum Guide suggest?",
+      "fr": "Une Scrum Team est passée à 18 personnes et la communication en souffre. Que suggère le Guide Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Lengthen the Sprint to absorb the coordination overhead",
+        "fr": "Allonger le Sprint pour absorber le coût de coordination"
+      },
+      {
+        "key": "B",
+        "en": "Add a second Scrum Master and a second Product Owner",
+        "fr": "Ajouter un second Scrum Master et un second Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "Reorganize into multiple cohesive Scrum Teams, each focused on the same product",
+        "fr": "Se réorganiser en plusieurs Scrum Teams cohérentes, chacune axée sur le même produit"
+      },
+      {
+        "key": "D",
+        "en": "Split into a development team and a testing team",
+        "fr": "Se scinder en une équipe de développement et une équipe de test"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When a Scrum Team becomes too large, the Scrum Guide suggests reorganizing into several cohesive Scrum Teams focused on the same product; they share the same Product Goal, Product Backlog and Product Owner. Adding a second Product Owner would split the product's accountability. Splitting by specialty recreates sub-teams and hand-offs. A longer Sprint adds risk and does not fix communication.",
+      "fr": "Quand une Scrum Team devient trop grande, le Guide Scrum suggère de se réorganiser en plusieurs Scrum Teams cohérentes, centrées sur le même produit ; elles partagent le même Objectif de Produit, le même Product Backlog et le même Product Owner. Ajouter un second Product Owner diviserait la responsabilité du produit. Séparer par spécialité recrée des sous-équipes et des passages de relais. Un Sprint plus long ajoute du risque sans régler la communication."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0006",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Who is accountable for creating a valuable, useful Increment every Sprint?",
+      "fr": "Qui est redevable de la création d'un Increment utile et de valeur à chaque Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The entire Scrum Team",
+        "fr": "Toute la Scrum Team"
+      },
+      {
+        "key": "B",
+        "en": "The Development Team only",
+        "fr": "Uniquement la Development Team"
+      },
+      {
+        "key": "C",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      },
+      {
+        "key": "D",
+        "en": "The Product Owner",
+        "fr": "Le Product Owner"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. 'Only the Development Team creates the Increment' is the 2017 answer still found in older quizzes.",
+      "fr": "Toute la Scrum Team est responsable de la création d'un Increment utile et de valeur à chaque Sprint. « Seule la Development Team crée l'Increment » est la réponse 2017 encore présente dans les anciens quiz."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0007",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who is responsible for verification, maintenance and operation of the product?",
+      "fr": "Qui est responsable de la vérification, de la maintenance et de l'exploitation du produit ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Team",
+        "fr": "La Scrum Team"
+      },
+      {
+        "key": "B",
+        "en": "The Product Owner alone",
+        "fr": "Le Product Owner seul"
+      },
+      {
+        "key": "C",
+        "en": "A separate quality assurance team",
+        "fr": "Une équipe d'assurance qualité distincte"
+      },
+      {
+        "key": "D",
+        "en": "The operations department",
+        "fr": "Le département d'exploitation"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Scrum Team is responsible for all product-related activities: stakeholder collaboration, verification, maintenance, operation, experimentation, research and development.",
+      "fr": "La Scrum Team est responsable de toutes les activités liées au produit : collaboration des parties prenantes, vérification, maintenance, exploitation, expérimentation, recherche et développement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0008",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Master who actively works on items in the Sprint Backlog participates in the Daily Scrum as a Developer.",
+      "fr": "Un Scrum Master qui travaille activement sur des éléments du Sprint Backlog participe au Daily Scrum en tant que Developer."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Daily Scrum: if the Product Owner or Scrum Master are actively working on items in the Sprint Backlog, they participate as Developers.",
+      "fr": "Daily Scrum : si le Product Owner ou le Scrum Master travaillent activement sur des éléments du Sprint Backlog, ils participent en tant que Developers."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0009",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does a Scrum Team consist of?",
+      "fr": "De quoi se compose une Scrum Team ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One Scrum Master, one Product Owner, and Developers",
+        "fr": "Un Scrum Master, un Product Owner et des Developers"
+      },
+      {
+        "key": "B",
+        "en": "A Scrum Master, a Product Owner, a Development Team and testers",
+        "fr": "Un Scrum Master, un Product Owner, une équipe de développement et des testeurs"
+      },
+      {
+        "key": "C",
+        "en": "A project manager, a Product Owner and Developers",
+        "fr": "Un chef de projet, un Product Owner et des Developers"
+      },
+      {
+        "key": "D",
+        "en": "Developers and their line manager",
+        "fr": "Des Developers et leur responsable hiérarchique"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The 2020 Guide removed the 'Development Team' as a team within the team: one Scrum Team, three accountabilities.",
+      "fr": "Le Guide 2020 a supprimé la « Development Team » comme équipe dans l'équipe : une seule Scrum Team, trois responsabilités."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0010",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Five Scrum Teams work on the same product. How many Product Owners are there?",
+      "fr": "Cinq Scrum Teams travaillent sur le même produit. Combien y a-t-il de Product Owners ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "As many as the organization decides",
+        "fr": "Autant que l'organisation le décide"
+      },
+      {
+        "key": "B",
+        "en": "One chief Product Owner and five team Product Owners",
+        "fr": "Un Product Owner principal et cinq Product Owners d'équipe"
+      },
+      {
+        "key": "C",
+        "en": "One",
+        "fr": "Un"
+      },
+      {
+        "key": "D",
+        "en": "Five, one per team",
+        "fr": "Cinq, un par équipe"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Teams focused on the same product share the same Product Goal, Product Backlog and Product Owner.",
+      "fr": "Les équipes axées sur le même produit partagent le même Objectif de Produit, le même Product Backlog et le même Product Owner."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0011",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Three Scrum Teams build one product. How many Product Backlogs do they use?",
+      "fr": "Trois Scrum Teams construisent un même produit. Combien de Product Backlogs utilisent-elles ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One",
+        "fr": "Un"
+      },
+      {
+        "key": "B",
+        "en": "One per Sprint",
+        "fr": "Un par Sprint"
+      },
+      {
+        "key": "C",
+        "en": "One per team plus a master backlog",
+        "fr": "Un par équipe plus un backlog maître"
+      },
+      {
+        "key": "D",
+        "en": "Three, one per team",
+        "fr": "Trois, un par équipe"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "One product, one Product Backlog, ordered by one Product Owner, whatever the number of teams; each team has its own Sprint Backlog. One Product Backlog per team, or per team plus a master backlog, would split the product's ordering. There is never a Product Backlog per Sprint: it lives as long as the product.",
+      "fr": "Un produit, un Product Backlog, ordonné par un seul Product Owner, quel que soit le nombre d'équipes ; chaque équipe a son propre Sprint Backlog. Un Product Backlog par équipe, ou par équipe plus un backlog maître, diviserait l'ordonnancement du produit. Il n'y a jamais un Product Backlog par Sprint : il vit aussi longtemps que le produit."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0012",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Several Scrum Teams work together on one product. What applies to their Definition of Done?",
+      "fr": "Plusieurs Scrum Teams travaillent ensemble sur un produit. Qu'en est-il de leur Definition of Done ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each team defines its own, independently",
+        "fr": "Chaque équipe définit la sienne, indépendamment"
+      },
+      {
+        "key": "B",
+        "en": "The most senior team defines it for the others",
+        "fr": "L'équipe la plus expérimentée la définit pour les autres"
+      },
+      {
+        "key": "C",
+        "en": "They must mutually define and comply with the same Definition of Done",
+        "fr": "Elles doivent la définir ensemble et se conformer à la même Definition of Done"
+      },
+      {
+        "key": "D",
+        "en": "The Product Owner defines it for all teams",
+        "fr": "Le Product Owner la définit pour toutes les équipes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Definition of Done: multiple Scrum Teams working together on a product must mutually define and comply with the same Definition of Done.",
+      "fr": "Definition of Done : plusieurs Scrum Teams travaillant sur un même produit doivent la définir ensemble et s'y conformer."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0013",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Multiple Scrum Teams working on the same product must all start their Sprints on the same date.",
+      "fr": "Plusieurs Scrum Teams travaillant sur le même produit doivent toutes démarrer leurs Sprints à la même date."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Scrum Guide sets no such rule. What it requires is one Product Goal, one Product Backlog, one Product Owner and a shared Definition of Done.",
+      "fr": "Le Guide Scrum n'impose pas cette règle. Il exige un Objectif de Produit, un Product Backlog, un Product Owner et une Definition of Done partagée."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0014",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who is accountable for ordering the Product Backlog?",
+      "fr": "Qui est redevable de l'ordonnancement du Product Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      },
+      {
+        "key": "B",
+        "en": "The Developers",
+        "fr": "Les Developers"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner",
+        "fr": "Le Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "The stakeholders",
+        "fr": "Les parties prenantes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Product Owner is accountable for effective Product Backlog management, which includes ordering its items. They may involve others, but the order is theirs. The Scrum Master helps with techniques without deciding. The Developers size items and select work for the Sprint. Stakeholders influence the order by convincing the Product Owner.",
+      "fr": "Le Product Owner est redevable de la gestion efficace du Product Backlog, dont l'ordonnancement de ses éléments. Il peut y associer d'autres personnes, mais l'ordre lui revient. Le Scrum Master aide par des techniques sans décider. Les Developers dimensionnent les éléments et sélectionnent le travail du Sprint. Les parties prenantes influencent l'ordre en convainquant le Product Owner."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0015",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "The Product Owner may delegate the writing of Product Backlog items to the Developers and still remains accountable for the Product Backlog.",
+      "fr": "Le Product Owner peut déléguer la rédaction des éléments du Product Backlog aux Developers tout en restant redevable du Product Backlog."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "True. The Product Owner may do the Product Backlog work or delegate it, for example the writing of items to the Developers; whatever is delegated, the Product Owner remains accountable. Delegating the work does not delegate the accountability.",
+      "fr": "Vrai. Le Product Owner peut faire lui-même le travail sur le Product Backlog ou le déléguer, par exemple la rédaction des éléments aux Developers ; quoi qu'il délègue, il en reste redevable. Déléguer le travail ne délègue pas la responsabilité."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0016",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A stakeholder wants a new feature added to the Product Backlog. How can they achieve this?",
+      "fr": "Une partie prenante veut ajouter une fonctionnalité au Product Backlog. Comment peut-elle y parvenir ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "By asking the Developers during the Daily Scrum",
+        "fr": "En le demandant aux Developers pendant le Daily Scrum"
+      },
+      {
+        "key": "B",
+        "en": "By trying to convince the Product Owner",
+        "fr": "En essayant de convaincre le Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "By adding it directly, since the Product Backlog is transparent",
+        "fr": "En l'ajoutant directement, puisque le Product Backlog est transparent"
+      },
+      {
+        "key": "D",
+        "en": "By asking the Scrum Master to add it",
+        "fr": "En demandant au Scrum Master de l'ajouter"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Anyone who wants to change the Product Backlog does so by convincing the Product Owner, who is accountable for its content and order. A stakeholder does not add items directly: transparency means seeing the backlog, not editing it. The Daily Scrum is the Developers' planning event, not an intake channel. The Scrum Master does not add items on someone's behalf.",
+      "fr": "Quiconque veut modifier le Product Backlog doit convaincre le Product Owner, redevable de son contenu et de son ordre. Une partie prenante n'ajoute pas d'éléments elle-même : la transparence permet de voir le backlog, pas de le modifier. Le Daily Scrum est l'événement de planification des Developers, pas un guichet de demandes. Le Scrum Master n'ajoute pas d'éléments à la place de quelqu'un."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0017",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A company wants a steering committee of four directors to act as Product Owner. What does the Scrum Guide say?",
+      "fr": "Une entreprise veut qu'un comité de pilotage de quatre directeurs joue le rôle de Product Owner. Que dit le Guide Scrum ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Owner is one person, not a committee",
+        "fr": "Le Product Owner est une personne et non un comité"
+      },
+      {
+        "key": "B",
+        "en": "The Scrum Master chooses between a person and a committee",
+        "fr": "Le Scrum Master choisit entre une personne et un comité"
+      },
+      {
+        "key": "C",
+        "en": "A committee is allowed for products with many stakeholders",
+        "fr": "Un comité est admis pour les produits ayant de nombreuses parties prenantes"
+      },
+      {
+        "key": "D",
+        "en": "A committee is allowed if it decides unanimously",
+        "fr": "Un comité est admis s'il décide à l'unanimité"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Product Owner is one person and may represent the needs of many stakeholders in the Product Backlog.",
+      "fr": "Le Product Owner est une personne ; il peut représenter les besoins de nombreuses parties prenantes dans le Product Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0018",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who has the authority to cancel a Sprint?",
+      "fr": "Qui a le pouvoir d'annuler un Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Only the Product Owner",
+        "fr": "Seul le Product Owner"
+      },
+      {
+        "key": "B",
+        "en": "The stakeholders",
+        "fr": "Les parties prenantes"
+      },
+      {
+        "key": "C",
+        "en": "The Developers, by majority",
+        "fr": "Les Developers, à la majorité"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Only the Product Owner has the authority to cancel a Sprint, and only when its Sprint Goal becomes obsolete. Stakeholders can influence that decision through the Product Owner. The Developers, even by a majority, and the Scrum Master have no such authority.",
+      "fr": "Seul le Product Owner a le pouvoir d'annuler un Sprint, et seulement quand l'Objectif de Sprint devient obsolète. Les parties prenantes peuvent influencer cette décision en passant par le Product Owner. Ni les Developers, même à la majorité, ni le Scrum Master n'ont ce pouvoir."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0019",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the Product Owner accountable for?",
+      "fr": "De quoi le Product Owner est-il redevable ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Maximizing the value of the product resulting from the work of the Scrum Team",
+        "fr": "Maximiser la valeur du produit résultant du travail de la Scrum Team"
+      },
+      {
+        "key": "B",
+        "en": "Ensuring Scrum is understood and enacted",
+        "fr": "S'assurer que Scrum est compris et appliqué"
+      },
+      {
+        "key": "C",
+        "en": "Maximizing the velocity of the Developers",
+        "fr": "Maximiser la vélocité des Developers"
+      },
+      {
+        "key": "D",
+        "en": "Assigning work to the Developers",
+        "fr": "Attribuer le travail aux Developers"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Product Owner is accountable for maximizing the value of the product resulting from the work of the Scrum Team, and for effective Product Backlog management. Making sure Scrum is understood and enacted is the Scrum Master's accountability. Velocity is not a goal in Scrum. Assigning work to the Developers would break their self-management.",
+      "fr": "Le Product Owner est redevable de maximiser la valeur du produit issu du travail de la Scrum Team, et de la gestion efficace du Product Backlog. Veiller à ce que Scrum soit compris et appliqué est la responsabilité du Scrum Master. La vélocité n'est pas un objectif en Scrum. Attribuer le travail aux Developers casserait leur autogestion."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0020",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two activities are part of Product Backlog management, for which the Product Owner is accountable?",
+      "fr": "Quelles sont deux activités de gestion du Product Backlog dont le Product Owner est redevable ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Deciding how many items the Developers take into a Sprint",
+        "fr": "Décider du nombre d'éléments que les Developers prennent dans un Sprint"
+      },
+      {
+        "key": "B",
+        "en": "Developing and explicitly communicating the Product Goal",
+        "fr": "Formuler et communiquer explicitement l'Objectif de Produit"
+      },
+      {
+        "key": "C",
+        "en": "Ensuring that the Product Backlog is transparent, visible and understood",
+        "fr": "S'assurer que le Product Backlog est transparent, visible et compris"
+      },
+      {
+        "key": "D",
+        "en": "Sizing the Product Backlog items",
+        "fr": "Dimensionner les éléments du Product Backlog"
+      },
+      {
+        "key": "E",
+        "en": "Creating the plan for delivering the selected items",
+        "fr": "Créer le plan de livraison des éléments sélectionnés"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "Sizing belongs to the Developers who will do the work; the Developers also select the items and own the plan.",
+      "fr": "Le dimensionnement revient aux Developers qui feront le travail ; ils sélectionnent aussi les éléments et possèdent le plan."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0021",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "During a Sprint, a senior manager asks a Developer to work on something urgent that is not in the Sprint Backlog. What should the Developer do?",
+      "fr": "Pendant un Sprint, un cadre dirigeant demande à un Developer de traiter une urgence qui n'est pas dans le Sprint Backlog. Que doit faire le Developer ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add it to the Sprint Backlog and start immediately",
+        "fr": "L'ajouter au Sprint Backlog et commencer immédiatement"
+      },
+      {
+        "key": "B",
+        "en": "Refuse, because the Sprint Backlog is frozen",
+        "fr": "Refuser, car le Sprint Backlog est figé"
+      },
+      {
+        "key": "C",
+        "en": "Inform the Product Owner so they can work with the manager",
+        "fr": "Informer le Product Owner afin qu'il traite la demande avec le manager"
+      },
+      {
+        "key": "D",
+        "en": "Ask the Scrum Master to decide the priority",
+        "fr": "Demander au Scrum Master de fixer la priorité"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Product Backlog is the single source of work for the Scrum Team and the Product Owner orders it. Scope may be renegotiated with the Product Owner.",
+      "fr": "Le Product Backlog est l'unique source de travail de la Scrum Team et le Product Owner l'ordonne. Le périmètre peut être renégocié avec le Product Owner."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0022",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "multiple",
+    "statement": {
+      "en": "Which two are the Developers always accountable for?",
+      "fr": "De quoi les Developers sont-ils toujours redevables ? Choisissez deux réponses."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Maximizing the value of the product",
+        "fr": "Maximiser la valeur du produit"
+      },
+      {
+        "key": "B",
+        "en": "Creating a plan for the Sprint, the Sprint Backlog",
+        "fr": "Créer un plan de Sprint, le Sprint Backlog"
+      },
+      {
+        "key": "C",
+        "en": "Instilling quality by adhering to a Definition of Done",
+        "fr": "Inculquer la qualité en adhérant à une Definition of Done"
+      },
+      {
+        "key": "D",
+        "en": "Ensuring that Scrum events take place",
+        "fr": "S'assurer que les événements Scrum ont lieu"
+      },
+      {
+        "key": "E",
+        "en": "Ordering the Product Backlog items",
+        "fr": "Ordonner les éléments du Product Backlog"
+      }
+    ],
+    "correct": [
+      "B",
+      "C"
+    ],
+    "explanation": {
+      "en": "The other two: adapting their plan each day toward the Sprint Goal, and holding each other accountable as professionals.",
+      "fr": "Les deux autres : adapter leur plan chaque jour vers l'Objectif de Sprint et se tenir mutuellement responsables en tant que professionnels."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0023",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who is responsible for sizing the Product Backlog items?",
+      "fr": "Qui est responsable du dimensionnement des éléments du Product Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Owner and the stakeholders together",
+        "fr": "Le Product Owner et les parties prenantes ensemble"
+      },
+      {
+        "key": "B",
+        "en": "The Developers who will be doing the work",
+        "fr": "Les Developers qui effectueront le travail"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner",
+        "fr": "Le Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Product Owner may influence the Developers by helping them understand and select trade-offs, but sizing is theirs.",
+      "fr": "Le Product Owner peut influencer les Developers en les aidant à comprendre et à trouver des compromis, mais le dimensionnement leur revient."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0024",
+    "version": 2,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who owns the Sprint Backlog?",
+      "fr": "À qui appartient le Sprint Backlog ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Master",
+        "fr": "Au Scrum Master"
+      },
+      {
+        "key": "B",
+        "en": "The Developers",
+        "fr": "Aux Developers"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner",
+        "fr": "Au Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Team and the stakeholders",
+        "fr": "À la Scrum Team et aux parties prenantes"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Sprint Backlog is a plan by and for the Developers: they own it and update it throughout the Sprint. The Product Owner owns the Product Backlog and helps define the Sprint Goal, but does not own the Sprint plan. The Scrum Master does not own any artifact. Stakeholders are outside the Scrum Team and own none of its artifacts.",
+      "fr": "Le Sprint Backlog est un plan élaboré par et pour les Developers : il leur appartient et ils le mettent à jour tout au long du Sprint. Le Product Owner possède le Product Backlog et contribue à l'Objectif de Sprint, mais pas au plan du Sprint. Le Scrum Master ne possède aucun artefact. Les parties prenantes sont hors de la Scrum Team et ne possèdent aucun de ses artefacts."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0025",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Who decides how to turn the selected Product Backlog items into Increments of value?",
+      "fr": "Qui décide de la façon de transformer les éléments sélectionnés du Product Backlog en Increments de valeur ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Developers, at their sole discretion",
+        "fr": "Les Developers, à leur seule discrétion"
+      },
+      {
+        "key": "B",
+        "en": "The organization's architecture board",
+        "fr": "Le comité d'architecture de l'organisation"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner",
+        "fr": "Le Product Owner"
+      },
+      {
+        "key": "D",
+        "en": "The Scrum Master",
+        "fr": "Le Scrum Master"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Sprint Planning, Topic Three: no one else tells the Developers how to turn Product Backlog items into Increments of value.",
+      "fr": "Sprint Planning, thème 3 : personne d'autre ne dit aux Developers comment transformer les éléments du Product Backlog en Increments de valeur."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0026",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "During Sprint Planning, who selects the Product Backlog items to include in the Sprint?",
+      "fr": "Pendant le Sprint Planning, qui sélectionne les éléments du Product Backlog à inclure dans le Sprint ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Scrum Master, based on past velocity",
+        "fr": "Le Scrum Master, d'après la vélocité passée"
+      },
+      {
+        "key": "B",
+        "en": "The stakeholders present at Sprint Planning",
+        "fr": "Les parties prenantes présentes au Sprint Planning"
+      },
+      {
+        "key": "C",
+        "en": "The Product Owner, who then informs the Developers",
+        "fr": "Le Product Owner, qui en informe ensuite les Developers"
+      },
+      {
+        "key": "D",
+        "en": "The Developers, through discussion with the Product Owner",
+        "fr": "Les Developers, en discutant avec le Product Owner"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Sprint Planning, Topic Two: through discussion with the Product Owner, the Developers select items from the Product Backlog.",
+      "fr": "Sprint Planning, thème 2 : en discutant avec le Product Owner, les Developers sélectionnent les éléments du Product Backlog."
+    },
+    "status": "published"
+  },
+  {
+    "id": "scrum.roles-0027",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A tester and a business analyst are part of a Scrum Team and contribute to the Increment each Sprint. What does Scrum call them?",
+      "fr": "Un testeur et un analyste métier font partie d'une Scrum Team et contribuent à l'Increment à chaque Sprint. Comment Scrum les nomme-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Developers",
+        "fr": "Developers"
+      },
+      {
+        "key": "B",
+        "en": "Supporting team members",
+        "fr": "Membres de support de l'équipe"
+      },
+      {
+        "key": "C",
+        "en": "Quality owners",
+        "fr": "Responsables qualité"
+      },
+      {
+        "key": "D",
+        "en": "Stakeholders",
+        "fr": "Parties prenantes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Developers are the people in the Scrum Team committed to creating any aspect of a usable Increment each Sprint, whatever their specialty.",
+      "fr": "Les Developers sont les membres de la Scrum Team qui s'engagent à créer tout aspect d'un Increment utilisable à chaque Sprint, quelle que soit leur spécialité."
+    },
+    "status": "published"
+  }
+]

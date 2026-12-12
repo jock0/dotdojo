@@ -1,0 +1,36 @@
+# Widget « question du jour »
+
+La question du jour s'affiche sur n'importe quel site autorisé, en deux lignes :
+
+```html
+<script src="https://<dotdojo>/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+<dotdojo-question-du-jour lang="fr"></dotdojo-question-du-jour>
+```
+
+C'est un web component natif de 6 Ko. Tous les visiteurs voient la même question ce jour-là. La correction se fait
+sur la page hôte, avec un lien vers un kata du thème.
+
+```mermaid
+sequenceDiagram
+    participant H as Page hôte
+    participant D as DotDojo
+    H->>D: dotdojo-question-du-jour.js
+    H->>D: GET /api/widget/question-of-the-day?lang=fr
+    D-->>H: question, options, correction, explication
+    H->>H: l'apprenant répond, la correction s'affiche
+```
+
+## Côté DotDojo
+
+- L'origine du site doit figurer dans `Widget:AllowedOrigins` ([Configuration](../reference/configuration.md)).
+- La réponse est en cache une heure ; 60 appels par minute et par adresse.
+
+## Côté site hôte
+
+- CSP : ajouter l'origine de DotDojo à `script-src`, `connect-src` et `img-src`.
+- Intégrité (SRI) : `integrity="sha384-…"` fige le script, mais le widget ne reçoit alors plus ses corrections.
+- Le script n'insère les textes reçus que par `textContent`. Son style vit dans un Shadow DOM et ne touche pas la
+  page.
+
+Une variante Blazor WebAssembly existe (`src/Widget`, servie sous `/widget/a`). Elle sert de démonstration : elle
+pèse 350 fois plus. Les mesures sont dans l'[ADR 0008](../adr/0008-widget-web-component-natif.md).

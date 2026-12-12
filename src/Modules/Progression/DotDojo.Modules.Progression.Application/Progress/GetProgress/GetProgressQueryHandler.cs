@@ -1,0 +1,74 @@
+using System.Data.Common;
+using Dapper;
+using DotDojo.Common.Application.Data;
+using DotDojo.Common.Application.Messaging;
+using DotDojo.Common.Domain;
+
+namespace DotDojo.Modules.Progression.Application.Progress.GetProgress;
+
+/// <summary>
+/// Read side in SQL with Dapper (ADR 0006): window functions compute the readiness and the questions to
+/// review directly from the answer log, in one round trip.
+/// </summary>
+internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionFactory)
+    : IQueryHandler<GetProgressQuery, ProgressResponse>
+{
+    /// <summary>Nombre de dernières réponses d'un thème qui font le score de préparation.</summary>
+    internal const int ReadinessWindow = 20;
+
+    public async Task<Result<ProgressResponse>> Handle(GetProgressQuery request, CancellationToken cancellationToken)
+    {
+        const string sql =
+            $"""
+             WITH ranked AS (
+                 SELECT theme_code,
+                        is_correct,
+                        ROW_NUMBER() OVER (PARTITION BY theme_code ORDER BY answered_on_utc DESC) AS recency
+                 FROM progression.learner_answers
+                 WHERE learner_id = @LearnerId
+             )
+             SELECT theme_code AS {nameof(ThemeProgressResponse.ThemeCode)},
+                    COUNT(*) AS {nameof(ThemeProgressResponse.Answered)},
+                    SUM(CASE WHEN is_correct = 1 THEN 1 ELSE 0 END) AS {nameof(ThemeProgressResponse.Correct)},
+                    SUM(CASE WHEN recency <= @Window AND is_correct = 1 THEN 1 ELSE 0 END) * 100
+                        / SUM(CASE WHEN recency <= @Window THEN 1 ELSE 0 END) AS {nameof(ThemeProgressResponse.ReadinessPercent)}
+             FROM ranked
+             GROUP BY theme_code
+             ORDER BY theme_code;
+
+             WITH latest AS (
+                 SELECT question_id,
+                        theme_code,
+                        is_correct,
+                        answered_on_utc,
+                        ROW_NUMBER() OVER (PARTITION BY question_id ORDER BY answered_on_utc DESC) AS recency
+                 FROM progression.learner_answers
+                 WHERE learner_id = @LearnerId
+             )
+             SELECT question_id AS {nameof(QuestionToReviewResponse.QuestionId)},
+                    theme_code AS {nameof(QuestionToReviewResponse.ThemeCode)},
+                    answered_on_utc AS {nameof(QuestionToReviewResponse.LastAnsweredOnUtc)}
+             FROM latest
+             WHERE recency = 1 AND is_correct = 0
+             ORDER BY answered_on_utc DESC;
+
+             SELECT COUNT(*)
+             FROM progression.completed_katas
+             WHERE learner_id = @LearnerId;
+             """;
+
+        await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
+
+        await using SqlMapper.GridReader results = await connection.QueryMultipleAsync(
+            new CommandDefinition(
+                sql,
+                new { request.LearnerId, Window = ReadinessWindow },
+                cancellationToken: cancellationToken));
+
+        ThemeProgressResponse[] themes = [.. await results.ReadAsync<ThemeProgressResponse>()];
+        QuestionToReviewResponse[] toReview = [.. await results.ReadAsync<QuestionToReviewResponse>()];
+        int katasCompleted = await results.ReadSingleAsync<int>();
+
+        return new ProgressResponse(request.LearnerId, katasCompleted, themes, toReview);
+    }
+}

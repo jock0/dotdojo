@@ -1,0 +1,228 @@
+/*
+ * DotDojo, shared styles: colour tokens and building blocks (docs/reference/interface.md); each page keeps its own
+ * layout in its .razor.css file.
+ * Font: Inter (SIL Open Font License, fonts/OFL.txt), served by the site.
+ */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 800; font-display: swap; src: url("fonts/inter-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 900; font-display: swap; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); }
+
+:root {
+    --bleu: #117EAB;
+    --bleu-c: #BCDBE7;
+    --vert: #00A388;
+    --vert-c: #B8E5DE;
+    --jaune: #DFA600;
+    --jaune-c: #F6E6B8;
+    --rose: #E4827F;
+    --rose-c: #F7DCDB;
+    --brun: #787200;
+    --brun-c: #D9D8B8;
+    --rouge: #B8253D;
+    --rouge-c: #EBC2C9;
+    --creme: #F4F1DE;
+    --encre: #292721;
+    --gris: #6B7280;
+    --blanc: #FFFFFF;
+    --titre: "Inter", "Arial Black", Impact, sans-serif;
+    --texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--texte);
+    color: var(--encre);
+    background: var(--blanc);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--bleu);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 3px solid var(--bleu);
+    outline-offset: 3px;
+}
+
+/* FocusOnNavigate puts the focus on the title for screen readers; no frame is needed around it. */
+h1:focus {
+    outline: none;
+}
+
+code {
+    font-family: var(--mono);
+}
+
+h1, h2, h3 {
+    font-family: var(--titre);
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+.wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.bandeau {
+    border-bottom: 3px solid var(--encre);
+    background: var(--creme);
+}
+
+/* Stair titles: yellow then blue offset shadows. */
+.stair {
+    font-size: 56px;
+    text-shadow: 3px 3px 0 var(--jaune), 6px 6px 0 var(--bleu);
+}
+
+/* Buttons: one primary button per screen. */
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 800;
+    border: 3px solid var(--encre);
+    border-radius: 12px;
+    padding: 12px 24px;
+    box-shadow: 4px 4px 0 var(--encre);
+    background: var(--bleu);
+    color: var(--blanc);
+    cursor: pointer;
+    text-align: left;
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn.sec {
+    background: var(--blanc);
+    color: var(--encre);
+    box-shadow: none;
+}
+
+.btn.small {
+    padding: 6px 14px;
+    box-shadow: 3px 3px 0 var(--encre);
+}
+
+.btn:disabled {
+    background: var(--gris);
+    cursor: not-allowed;
+}
+
+/* Pills: themes are tinted, levels are ink with 1 to 4 dots. */
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    border: 2px solid var(--encre);
+    border-radius: 20px;
+    padding: 2px 12px;
+    background: var(--blanc);
+    color: var(--encre);
+    white-space: nowrap;
+}
+
+a.pill:hover {
+    text-decoration: none;
+}
+
+.pill.on {
+    outline: 3px solid var(--bleu);
+    outline-offset: 2px;
+}
+
+.card {
+    border: 3px solid var(--encre);
+    border-radius: 16px;
+    background: var(--blanc);
+    padding: 20px;
+    box-shadow: 6px 6px 0 var(--encre);
+}
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.g2 { grid-template-columns: repeat(2, 1fr); }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g5 { grid-template-columns: repeat(5, 1fr); }
+
+.muted { color: var(--gris); }
+.small { font-size: 13px; }
+
+.progress {
+    height: 14px;
+    border: 2px solid var(--encre);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--blanc);
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: var(--bleu);
+}
+
+.error {
+    color: var(--rouge);
+    font-weight: 700;
+}
+
+/* Theme families (after .card and .pill so that the tint wins). */
+.family-language { background: var(--bleu-c); }
+.family-data { background: var(--vert-c); }
+.family-architecture { background: var(--jaune-c); }
+.family-practices { background: var(--rose-c); }
+.family-scrum { background: var(--brun-c); }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .stair { font-size: 40px; }
+    .g2, .g3, .g5 { grid-template-columns: 1fr; }
+    .wrap { padding-left: 16px; padding-right: 16px; }
+}

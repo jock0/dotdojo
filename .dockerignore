@@ -1,0 +1,16 @@
+# Only what the image needs: sources, the question bank and the build files.
+**/bin/
+**/obj/
+**/TestResults/
+.git/
+.vs/
+.vscode/
+.idea/
+.containers/
+.env
+*.env
+**/appsettings.Production.json
+docs/
+design/
+test/
+tools/

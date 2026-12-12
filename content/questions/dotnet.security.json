@@ -1,0 +1,484 @@
+[
+  {
+    "id": "dotnet.security-0001",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What is the right defence against SQL injection in .NET?",
+      "fr": "Quelle est la bonne défense contre l'injection SQL en .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Hiding error messages",
+        "fr": "Masquer les messages d'erreur"
+      },
+      {
+        "key": "B",
+        "en": "Parameterized queries (SqlParameter, Dapper parameters, EF Core)",
+        "fr": "Des requêtes paramétrées (SqlParameter, paramètres Dapper, EF Core)"
+      },
+      {
+        "key": "C",
+        "en": "Using stored procedures with concatenated dynamic SQL",
+        "fr": "Des procédures stockées avec du SQL dynamique concaténé"
+      },
+      {
+        "key": "D",
+        "en": "Escaping quotes by hand",
+        "fr": "Échapper les apostrophes à la main"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Parameterized queries (SqlParameter, Dapper parameters, EF Core) send values apart from the SQL text, so input can never change the query. Hiding error messages only makes an attack harder to see. A stored procedure that concatenates dynamic SQL is just as injectable. Escaping quotes by hand is fragile and misses edge cases.",
+      "fr": "Les requêtes paramétrées (SqlParameter, paramètres Dapper, EF Core) envoient les valeurs à part du texte SQL : une saisie ne peut jamais modifier la requête. Masquer les messages d'erreur rend seulement l'attaque moins visible. Une procédure stockée qui concatène du SQL dynamique reste tout aussi injectable. Échapper les apostrophes à la main est fragile et rate des cas limites."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0002",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What must an API check on an incoming JWT bearer token?",
+      "fr": "Que doit vérifier une API sur un jeton JWT bearer entrant ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Signature, issuer, audience and expiry",
+        "fr": "La signature, l'émetteur, l'audience et l'expiration"
+      },
+      {
+        "key": "B",
+        "en": "Nothing, HTTPS is enough",
+        "fr": "Rien, HTTPS suffit"
+      },
+      {
+        "key": "C",
+        "en": "Only that it is well-formed JSON",
+        "fr": "Seulement qu'il est du JSON bien formé"
+      },
+      {
+        "key": "D",
+        "en": "Only the expiry",
+        "fr": "Seulement l'expiration"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "An API must check the token's signature, its issuer, its audience and its expiry; AddJwtBearer does it once configured. HTTPS protects the transport but says nothing about who issued the token. A well-formed token can be forged, and checking only the expiry accepts any signer. A JWT is signed, not encrypted by default: anyone can read its claims, so never put secrets in it.",
+      "fr": "Une API doit vérifier la signature du jeton, son émetteur, son audience et son expiration ; AddJwtBearer le fait une fois configuré. HTTPS protège le transport mais ne dit rien de qui a émis le jeton. Un jeton bien formé peut être forgé, et ne vérifier que l'expiration accepte n'importe quel signataire. Un JWT est signé, pas chiffré par défaut : n'importe qui peut lire ses claims, donc on n'y met jamais de secret."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0003",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Configuring CORS protects an API from requests made by scripts on a server or with curl.",
+      "fr": "Configurer CORS protège une API des requêtes faites par des scripts côté serveur ou avec curl."
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "True",
+        "fr": "Vrai"
+      },
+      {
+        "key": "B",
+        "en": "False",
+        "fr": "Faux"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "False. CORS is enforced by browsers only: it tells a browser whether a page from another origin may read the response. A script on a server or curl ignores it completely. CORS is not an authentication or authorization mechanism; the API must still authenticate and authorize every request.",
+      "fr": "Faux. CORS n'est appliqué que par les navigateurs : il indique à un navigateur si une page d'une autre origine peut lire la réponse. Un script sur un serveur ou curl l'ignorent complètement. CORS n'est ni un mécanisme d'authentification ni d'autorisation ; l'API doit toujours authentifier et autoriser chaque requête."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0004",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A user can read /api/dossiers/124 although dossier 124 belongs to someone else. Which OWASP risk is this?",
+      "fr": "Un utilisateur peut lire /api/dossiers/124 alors que le dossier 124 appartient à quelqu'un d'autre. De quel risque OWASP s'agit-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Broken access control (insecure direct object reference)",
+        "fr": "Contrôle d'accès défaillant (référence directe non sécurisée à un objet)"
+      },
+      {
+        "key": "B",
+        "en": "Security misconfiguration of TLS",
+        "fr": "Une mauvaise configuration TLS"
+      },
+      {
+        "key": "C",
+        "en": "Insecure deserialization",
+        "fr": "Désérialisation non sûre"
+      },
+      {
+        "key": "D",
+        "en": "Cross-site scripting",
+        "fr": "Cross-site scripting"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Check ownership on the server for every resource (resource-based authorization), not only that the user is logged in.",
+      "fr": "Vérifier côté serveur l'appartenance de chaque ressource (autorisation par ressource), pas seulement que l'utilisateur est connecté."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0005",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "OAuth 2.0 versus OpenID Connect?",
+      "fr": "OAuth 2.0 ou OpenID Connect ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "OpenID Connect replaces HTTPS",
+        "fr": "OpenID Connect remplace HTTPS"
+      },
+      {
+        "key": "B",
+        "en": "OAuth 2.0 is for delegated authorization (access tokens); OpenID Connect adds authentication with an ID token",
+        "fr": "OAuth 2.0 sert à l'autorisation déléguée (access tokens) ; OpenID Connect ajoute l'authentification avec un ID token"
+      },
+      {
+        "key": "C",
+        "en": "OAuth 2.0 is for authentication only",
+        "fr": "OAuth 2.0 sert uniquement à l'authentification"
+      },
+      {
+        "key": "D",
+        "en": "They are the same protocol",
+        "fr": "C'est le même protocole"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "OAuth 2.0 is about delegated authorization: a client obtains an access token to call an API on behalf of a user. OpenID Connect builds on it and adds authentication, with an ID token that tells who the user is. So they are not the same protocol, OAuth 2.0 alone does not authenticate, and neither replaces HTTPS, which both require. Use the authorization code flow with PKCE for web and mobile clients.",
+      "fr": "OAuth 2.0 porte sur l'autorisation déléguée : un client obtient un jeton d'accès pour appeler une API au nom d'un utilisateur. OpenID Connect s'appuie dessus et ajoute l'authentification, avec un ID token qui dit qui est l'utilisateur. Ce ne sont donc pas le même protocole, OAuth 2.0 seul n'authentifie pas, et aucun ne remplace HTTPS, que les deux exigent. Pour les clients web et mobiles, on utilise le flux authorization code avec PKCE."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0006",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Which application is exposed to CSRF?",
+      "fr": "Quelle application est exposée au CSRF ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A console application",
+        "fr": "Une application console"
+      },
+      {
+        "key": "B",
+        "en": "A service called only by other servers",
+        "fr": "Un service appelé seulement par d'autres serveurs"
+      },
+      {
+        "key": "C",
+        "en": "An API that requires a bearer token in the Authorization header",
+        "fr": "Une API qui exige un bearer token dans l'en-tête Authorization"
+      },
+      {
+        "key": "D",
+        "en": "One that authenticates with cookies the browser sends automatically",
+        "fr": "Une application qui s'authentifie par des cookies envoyés automatiquement par le navigateur"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "CSRF abuses credentials the browser sends automatically: an application authenticated by cookies is exposed, since a malicious page can make the browser send a request with those cookies. Defences are antiforgery tokens (built into Razor forms and Blazor) and SameSite cookies. A bearer token in the Authorization header is not added automatically, and a console application or a server-to-server service has no browser to abuse.",
+      "fr": "Le CSRF détourne des identifiants que le navigateur envoie automatiquement : une application authentifiée par cookies est exposée, car une page malveillante peut faire envoyer au navigateur une requête avec ces cookies. Les défenses sont les jetons antiforgery (intégrés aux formulaires Razor et à Blazor) et les cookies SameSite. Un bearer token dans l'en-tête Authorization n'est pas ajouté automatiquement, et une application console ou un service entre serveurs n'a pas de navigateur à détourner."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0007",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "What status code does ASP.NET Core rate limiting (AddRateLimiter, .NET 7+) return when the limit is exceeded?",
+      "fr": "Que renvoie le rate limiting d'ASP.NET Core (AddRateLimiter, .NET 7+) quand la limite est dépassée ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Always 500 Internal Server Error",
+        "fr": "Toujours 500 Internal Server Error"
+      },
+      {
+        "key": "B",
+        "en": "Nothing, it queues requests forever",
+        "fr": "Rien, il met les requêtes en file indéfiniment"
+      },
+      {
+        "key": "C",
+        "en": "401 Unauthorized",
+        "fr": "401 Unauthorized"
+      },
+      {
+        "key": "D",
+        "en": "503 by default; set RejectionStatusCode = 429 to return Too Many Requests",
+        "fr": "503 par défaut ; régler RejectionStatusCode = 429 pour renvoyer Too Many Requests"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Algorithms: fixed window, sliding window, token bucket, concurrency. 429 is the semantically correct code for clients.",
+      "fr": "Algorithmes : fenêtre fixe, fenêtre glissante, token bucket, concurrence. 429 est le code sémantiquement correct pour les clients."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0008",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "How do you make a payment POST safe to retry?",
+      "fr": "Comment rendre un POST de paiement sûr à réessayer ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Disable retries on the client",
+        "fr": "Désactiver les retries côté client"
+      },
+      {
+        "key": "B",
+        "en": "Add a CAPTCHA",
+        "fr": "Ajouter un CAPTCHA"
+      },
+      {
+        "key": "C",
+        "en": "The client sends an Idempotency-Key; the server stores the key with the result and returns the same result for a repeat",
+        "fr": "Le client envoie une Idempotency-Key ; le serveur stocke la clé avec le résultat et renvoie le même résultat en cas de répétition"
+      },
+      {
+        "key": "D",
+        "en": "Use PUT for everything",
+        "fr": "Utiliser PUT pour tout"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The client sends an Idempotency-Key with the payment; the server stores the key with the result, behind a unique constraint so that two concurrent attempts cannot both succeed, and returns the same result for a repeat. Disabling retries leaves the client unsure whether the payment went through. A CAPTCHA proves a human is present, not that a request is new. PUT is idempotent only when the client chooses the resource id, which a payment rarely allows.",
+      "fr": "Le client envoie une Idempotency-Key avec le paiement ; le serveur stocke la clé avec le résultat, derrière une contrainte d'unicité pour que deux tentatives simultanées ne réussissent pas toutes les deux, et renvoie le même résultat en cas de répétition. Désactiver les nouvelles tentatives laisse le client dans le doute sur le paiement. Un CAPTCHA prouve la présence d'un humain, pas la nouveauté d'une requête. PUT n'est idempotent que si le client choisit l'identifiant de la ressource, ce qu'un paiement permet rarement."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0009",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does HSTS (UseHsts) do?",
+      "fr": "Que fait HSTS (UseHsts) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Blocks SQL injection",
+        "fr": "Bloque l'injection SQL"
+      },
+      {
+        "key": "B",
+        "en": "Replaces the TLS certificate",
+        "fr": "Remplace le certificat TLS"
+      },
+      {
+        "key": "C",
+        "en": "Tells browsers to use only HTTPS for the site for a given period",
+        "fr": "Indique aux navigateurs de n'utiliser que HTTPS pour le site pendant une période donnée"
+      },
+      {
+        "key": "D",
+        "en": "Encrypts the database",
+        "fr": "Chiffre la base de données"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "HSTS, enabled by UseHsts, tells browsers to use only HTTPS for the site during a given period, even if a link says http. Combine it with UseHttpsRedirection, and avoid it in development since browsers cache it. It does nothing against SQL injection, does not replace the TLS certificate it relies on, and does not encrypt the database.",
+      "fr": "HSTS, activé par UseHsts, indique aux navigateurs de n'utiliser que HTTPS pour le site pendant une durée donnée, même si un lien pointe en http. On le combine avec UseHttpsRedirection, et on l'évite en développement, car les navigateurs le mémorisent. Il ne fait rien contre l'injection SQL, ne remplace pas le certificat TLS sur lequel il s'appuie, et ne chiffre pas la base de données."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0010",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Why validate input on the server even when the front-end already validates it?",
+      "fr": "Pourquoi valider les entrées côté serveur alors que le front-end les valide déjà ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is only needed for GET requests",
+        "fr": "C'est seulement nécessaire pour les GET"
+      },
+      {
+        "key": "B",
+        "en": "Anyone can call the API directly and bypass the front-end",
+        "fr": "N'importe qui peut appeler l'API directement et contourner le front-end"
+      },
+      {
+        "key": "C",
+        "en": "Server validation is faster",
+        "fr": "La validation serveur est plus rapide"
+      },
+      {
+        "key": "D",
+        "en": "Browsers often disable JavaScript validation",
+        "fr": "Les navigateurs désactivent souvent la validation JavaScript"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Client validation is for user experience; server validation is for security and data integrity.",
+      "fr": "La validation côté client sert l'expérience utilisateur ; la validation côté serveur sert la sécurité et l'intégrité des données."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0011",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Role-based versus policy-based authorization in ASP.NET Core?",
+      "fr": "Autorisation par rôles ou par policies dans ASP.NET Core ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Roles are checked on the client, policies on the server",
+        "fr": "Les rôles sont vérifiés côté client, les policies côté serveur"
+      },
+      {
+        "key": "B",
+        "en": "They are the same mechanism with different names",
+        "fr": "C'est le même mécanisme sous deux noms"
+      },
+      {
+        "key": "C",
+        "en": "[Authorize(Roles = \"Admin\")] checks role claims only; a policy combines requirements (claims, custom handlers, resource checks) and is the recommended, more flexible model",
+        "fr": "[Authorize(Roles = \"Admin\")] ne vérifie que des claims de rôle ; une policy combine des exigences (claims, handlers personnalisés, contrôles sur la ressource) et c'est le modèle recommandé, plus souple"
+      },
+      {
+        "key": "D",
+        "en": "Policies only work with cookies",
+        "fr": "Les policies ne fonctionnent qu'avec des cookies"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Claims are facts about the user carried in the identity or token (email, department, role). Authentication says who you are; authorization decides what you may do.",
+      "fr": "Les claims sont des informations sur l'utilisateur portées par l'identité ou le jeton (e-mail, service, rôle). L'authentification dit qui on est ; l'autorisation décide ce qu'on peut faire."
+    },
+    "status": "published"
+  },
+  {
+    "id": "dotnet.security-0012",
+    "version": 2,
+    "theme": "dotnet.security",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An API secures its endpoints with a custom [HasPermission(\"users:read\")] attribute, without registering one policy per permission at startup. What makes this work?",
+      "fr": "Une API protège ses endpoints avec un attribut personnalisé [HasPermission(\"users:read\")], sans enregistrer une policy par permission au démarrage. Qu'est-ce qui rend cela possible ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "[HasPermission] is a built-in ASP.NET Core attribute",
+        "fr": "[HasPermission] est un attribut natif d'ASP.NET Core"
+      },
+      {
+        "key": "B",
+        "en": "A custom IAuthorizationPolicyProvider builds a policy with a PermissionRequirement on demand from the policy name; a handler checks the permission claims added by an IClaimsTransformation",
+        "fr": "Un IAuthorizationPolicyProvider personnalisé construit à la demande une policy avec un PermissionRequirement à partir du nom ; un handler vérifie les claims de permission ajoutés par un IClaimsTransformation"
+      },
+      {
+        "key": "C",
+        "en": "Roles are renamed to permissions in the JWT",
+        "fr": "Les rôles sont renommés en permissions dans le JWT"
+      },
+      {
+        "key": "D",
+        "en": "The identity provider (for example Keycloak) evaluates the permission and rejects the request before ASP.NET Core",
+        "fr": "Le fournisseur d'identité (par exemple Keycloak) évalue la permission et rejette la requête avant ASP.NET Core"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The identity provider only authenticates (JWT); the permissions live in the application database and are added to the principal by claims transformation. The dynamic policy provider avoids a list of policies registered at startup that drifts from the code. ASP.NET Core has no such attribute built in, and renaming roles would still need one policy each.",
+      "fr": "Le fournisseur d'identité ne fait qu'authentifier (JWT) ; les permissions vivent dans la base de l'application et sont ajoutées au principal par la transformation de claims. Le policy provider dynamique évite une liste de policies enregistrée au démarrage qui diverge du code. ASP.NET Core n'a pas d'attribut de ce genre en natif, et renommer les rôles demanderait toujours une policy chacun."
+    },
+    "status": "published"
+  }
+]
