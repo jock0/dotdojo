@@ -18,7 +18,8 @@ n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif
 | `PUT` | `/api/exams/{id}/answers/{questionId}` | Enregistre, remplace ou efface (liste vide) une réponse ; refusé après l'heure de fin |
 | `POST` | `/api/exams/{id}/finish` | Termine l'examen |
 | `GET` | `/api/questions/summaries?ids=…` | Énoncé, thème et niveau de questions données |
-| `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant |
+| `POST` | `/api/grade-exams` | Démarre l'examen de grade d'une ceinture : `learnerId`, `grade` (`Yellow` à `Black`). Il se joue ensuite par `/api/exams/{id}` ; `grade` et, à la fin, `passed` y figurent, et `remainingSeconds` est nul sans chrono ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)) |
+| `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant : ceinture, maîtrise par famille et par thème, état des cinq grades, questions à revoir |
 | `GET` | `/api/widget/question-of-the-day?lang=fr` | La question du jour et sa correction (CORS limité) |
 | `GET` | `/health` | Répond si la base répond |
 

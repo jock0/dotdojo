@@ -1,5 +1,8 @@
 # ADR 0010 — Ceintures : la part des points du thème maîtrisés
 
+**Remplacé par l'[ADR 0011](0011-ceinture-globale-par-examen-de-grade.md)** : une ceinture globale, gagnée par un
+examen de grade ; le calcul en points ci-dessous devient la maîtrise.
+
 ## Contexte
 
 La page d'accueil promettait « Gagne ta ceinture : blanche, jaune, verte… jusqu'à la noire, thème par thème ». Le kit

@@ -16,5 +16,7 @@
   href: 0008-widget-web-component-natif.md
 - name: "0009 — RabbitMQ, le transport choisi par un paramètre"
   href: 0009-rabbitmq-bascule-par-parametre.md
-- name: "0010 — Ceintures : la part des points maîtrisés"
+- name: "0010 — Ceintures par thème (remplacé)"
   href: 0010-ceintures-par-points-maitrises.md
+- name: "0011 — Une ceinture globale, gagnée par un examen de grade"
+  href: 0011-ceinture-globale-par-examen-de-grade.md
