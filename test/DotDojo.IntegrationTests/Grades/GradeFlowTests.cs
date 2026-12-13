@@ -17,8 +17,7 @@ namespace DotDojo.IntegrationTests.Grades;
 /// </summary>
 public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
 {
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly int QuestionsInBank = PublishedQuestionsInBank;
 
     [Fact]
     public async Task Yellow_Passed_Should_GiveTheBelt_AndOpenGreen()
@@ -94,6 +93,23 @@ public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseI
         await LoadBankAsync();
 
         (await StartResponseAsync(Guid.NewGuid(), grade)).Should().Be((status, error));
+    }
+
+    [Fact]
+    public async Task DraftQuestions_Should_StayOutOfTheDrawnBank()
+    {
+        // New questions enter in draft and wait for review (ADR 0011): imported, never drawn.
+        await LoadBankAsync();
+        string[] drafts =
+        [
+            .. Directory.GetFiles(ContentFolder, "*.json")
+                .SelectMany(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray())
+                .Where(q => q!["status"]!.GetValue<string>() == "draft")
+                .Select(q => q!["id"]!.GetValue<string>())
+        ];
+
+        SessionsDb.ChangeTracker.Clear();
+        (await SessionsDb.Set<SessionQuestion>().CountAsync(q => drafts.Contains(q.Id))).Should().Be(0);
     }
 
     [Fact]

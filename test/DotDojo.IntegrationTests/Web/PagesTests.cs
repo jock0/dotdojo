@@ -11,11 +11,9 @@ namespace DotDojo.IntegrationTests.Web;
 /// <summary>The user interface served by the API host: pages in both languages, static assets, themes listed.</summary>
 public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
 {
-    private static readonly JsonArray EfCoreFile =
-        JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, "dotnet.efcore.json")))!.AsArray();
+    private static readonly JsonArray EfCoreFile = PublishedQuestions("dotnet.efcore");
 
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly int QuestionsInBank = PublishedQuestionsInBank;
 
     [Fact]
     public async Task Home_Should_ShowTheHook_AndTheFamilies()

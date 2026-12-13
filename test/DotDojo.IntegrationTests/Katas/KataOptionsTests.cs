@@ -16,11 +16,9 @@ public sealed class KataOptionsTests(IntegrationTestWebAppFactory factory) : Bas
 {
     private const string Theme = "dotnet.efcore";
 
-    private static readonly JsonArray EfCoreFile =
-        JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, $"{Theme}.json")))!.AsArray();
+    private static readonly JsonArray EfCoreFile = PublishedQuestions(Theme);
 
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly int QuestionsInBank = PublishedQuestionsInBank;
 
     [Fact]
     public async Task Themes_Should_CountTheQuestionsOfEachLevel()

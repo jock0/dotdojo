@@ -18,8 +18,7 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
 {
     private const string Theme = "dotnet.efcore";
 
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly int QuestionsInBank = PublishedQuestionsInBank;
 
     [Fact]
     public async Task Progress_Should_FollowTheAnswersOfALearner()
@@ -118,8 +117,7 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
         progress["belt"]!.GetValue<string>().Should().Be("White", "katas have no effect on the belt (ADR 0011)");
     }
 
-    private static readonly JsonArray EfCoreFile =
-        JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, $"{Theme}.json")))!.AsArray();
+    private static readonly JsonArray EfCoreFile = PublishedQuestions(Theme);
 
     private static readonly Dictionary<string, int> LevelPoints = new(StringComparer.Ordinal)
     {

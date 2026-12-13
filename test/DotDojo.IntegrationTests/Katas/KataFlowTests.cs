@@ -19,8 +19,7 @@ public sealed class KataFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
 {
     private const string Theme = "dotnet.efcore";
 
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly int QuestionsInBank = PublishedQuestionsInBank;
 
     [Fact]
     public async Task Import_Should_FillTheSessionsCopy()

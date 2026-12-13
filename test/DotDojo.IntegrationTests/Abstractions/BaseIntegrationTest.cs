@@ -1,3 +1,4 @@
+using System.Text.Json.Nodes;
 using DotDojo.Modules.Questions.Infrastructure.Database;
 using FluentAssertions;
 using DotDojo.Modules.Sessions.Infrastructure.Database;
@@ -53,6 +54,19 @@ public abstract class BaseIntegrationTest : IAsyncLifetime
 
     /// <summary>content/questions of the repository: the tests run on the real bank.</summary>
     protected static string ContentFolder { get; } = Path.Combine(FindRepositoryRoot(), "content", "questions");
+
+    /// <summary>
+    /// The total of the published questions of the bank: what Sessions and Progression receive after an import. Draft
+    /// questions are imported but never published, so they never reach the other modules.
+    /// </summary>
+    protected static int PublishedQuestionsInBank { get; } = Directory.GetFiles(ContentFolder, "*.json")
+        .Sum(file => PublishedQuestions(Path.GetFileNameWithoutExtension(file)).Count);
+
+    /// <summary>The published questions of one theme file, in file order.</summary>
+    protected static JsonArray PublishedQuestions(string themeCode) =>
+        new([.. JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, $"{themeCode}.json")))!.AsArray()
+            .Where(q => q!["status"]!.GetValue<string>() == "published")
+            .Select(q => q!.DeepClone())]);
 
     public async Task InitializeAsync()
     {
