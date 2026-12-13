@@ -135,7 +135,7 @@ l'indépendance de l'interface.
 | Écriture | EF Core 10, un `DbContext` par module |
 | Lecture de la progression | Dapper |
 | Commandes et requêtes | MediatR |
-| Bus d'intégration | MassTransit v8, transport en mémoire |
+| Bus d'intégration | MassTransit v8 : RabbitMQ en production, en mémoire en développement ([ADR 0009](adr/0009-rabbitmq-bascule-par-parametre.md)) |
 | Jobs | Quartz |
 | Base | SQL Server 2022 Express |
 | Tests | xUnit, bUnit, NetArchTest, Testcontainers |

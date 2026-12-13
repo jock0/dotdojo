@@ -14,3 +14,5 @@
   href: 0007-pas-de-comptes-au-mvp.md
 - name: "0008 — Widget : le web component natif"
   href: 0008-widget-web-component-natif.md
+- name: "0009 — RabbitMQ, le transport choisi par un paramètre"
+  href: 0009-rabbitmq-bascule-par-parametre.md
