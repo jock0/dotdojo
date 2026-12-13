@@ -5,6 +5,7 @@ using DotDojo.Common.Application.EventBus;
 using DotDojo.Common.Infrastructure.Caching;
 using DotDojo.Common.Infrastructure.Clock;
 using DotDojo.Common.Infrastructure.Data;
+using DotDojo.Common.Infrastructure.EventBus;
 using DotDojo.Common.Infrastructure.Outbox;
 using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,8 +19,12 @@ public static class InfrastructureConfiguration
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         Action<IRegistrationConfigurator>[] moduleConfigureConsumers,
-        string databaseConnectionString)
+        string databaseConnectionString,
+        MessagingOptions messaging)
     {
+        ArgumentNullException.ThrowIfNull(messaging);
+        messaging.Validate();
+
         services.TryAddSingleton<IDateTimeProvider, DateTimeProvider>();
 
         services.TryAddSingleton<IEventBus, EventBus.EventBus>();
@@ -52,11 +57,34 @@ public static class InfrastructureConfiguration
 
             configure.SetKebabCaseEndpointNameFormatter();
 
-            // In-memory transport for the MVP; RabbitMQ replaces it in V1 without touching the modules (ADR 0003).
-            configure.UsingInMemory((context, cfg) =>
+            // The transport is a setting: the modules publish and consume the same way on both (ADR 0003, ADR 0009).
+            if (messaging.Transport == MessagingTransport.RabbitMQ)
             {
-                cfg.ConfigureEndpoints(context);
-            });
+                RabbitMqOptions rabbit = messaging.RabbitMQ;
+
+                configure.UsingRabbitMq((context, cfg) =>
+                {
+                    cfg.Host(rabbit.Host, rabbit.Port, rabbit.VirtualHost, host =>
+                    {
+                        host.Username(rabbit.Username);
+                        host.Password(rabbit.Password);
+
+                        if (rabbit.UseTls)
+                        {
+                            host.UseSsl(ssl => ssl.ServerName = rabbit.Host);
+                        }
+                    });
+
+                    cfg.ConfigureEndpoints(context);
+                });
+            }
+            else
+            {
+                configure.UsingInMemory((context, cfg) =>
+                {
+                    cfg.ConfigureEndpoints(context);
+                });
+            }
         });
 
         return services;

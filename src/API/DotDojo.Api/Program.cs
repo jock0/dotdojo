@@ -5,6 +5,7 @@ using DotDojo.Api.Web;
 using DotDojo.Common.Application;
 using DotDojo.Common.Infrastructure;
 using DotDojo.Common.Infrastructure.Configuration;
+using DotDojo.Common.Infrastructure.EventBus;
 using DotDojo.Common.Presentation.Endpoints;
 using DotDojo.Modules.Progression.Infrastructure;
 using DotDojo.Modules.Questions.Infrastructure;
@@ -35,9 +36,13 @@ builder.Services.AddApplication(moduleApplicationAssemblies);
 
 string databaseConnectionString = builder.Configuration.GetConnectionStringOrThrow("Database");
 
+MessagingOptions messaging =
+    builder.Configuration.GetSection(MessagingOptions.SectionName).Get<MessagingOptions>() ?? new MessagingOptions();
+
 builder.Services.AddInfrastructure(
     [SessionsModule.ConfigureConsumers, ProgressionModule.ConfigureConsumers],
-    databaseConnectionString);
+    databaseConnectionString,
+    messaging);
 
 builder.Services.AddHealthChecks()
     .AddSqlServer(databaseConnectionString);
