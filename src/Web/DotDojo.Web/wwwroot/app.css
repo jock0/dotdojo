@@ -21,6 +21,12 @@
     --brun-c: #D9D8B8;
     --rouge: #B8253D;
     --rouge-c: #EBC2C9;
+    /* Families of themes: no belt colour (white, yellow, green, blue, brown, black; ADR 0011). */
+    --fam-langage: #E2D9F3;
+    --fam-donnees: #F3D4E4;
+    --fam-architecture: #FBDCC4;
+    --fam-pratiques: #DFE3E8;
+    --fam-scrum: #F6D3CC;
     --creme: #F4F1DE;
     --encre: #292721;
     --gris: #6B7280;
@@ -216,11 +222,16 @@ a.pill:hover {
 }
 
 /* Theme families (after .card and .pill so that the tint wins). */
-.family-language { background: var(--bleu-c); }
-.family-data { background: var(--vert-c); }
-.family-architecture { background: var(--jaune-c); }
-.family-practices { background: var(--rose-c); }
-.family-scrum { background: var(--brun-c); }
+.family-language { background: var(--fam-langage); }
+.family-data { background: var(--fam-donnees); }
+.family-architecture { background: var(--fam-architecture); }
+.family-practices { background: var(--fam-pratiques); }
+.family-scrum { background: var(--fam-scrum); }
+
+/* Grade exams mix every family: a neutral banner, the belt image in front. */
+.grade-exam { background: var(--creme); }
+.grade-exam .exam-head img { flex: none; }
+.grade-sensei { display: block; margin: 0 auto 12px; }
 
 .visually-hidden {
     position: absolute;
