@@ -9,18 +9,24 @@ namespace DotDojo.Modules.Sessions.Application.Exams.GetExam;
 /// </summary>
 public sealed record GetExamQuery(Guid SessionId) : IQuery<ExamResponse>;
 
-/// <summary>Un examen vu de l'écran : le temps restant, les questions et, à la fin seulement, le score.</summary>
+/// <summary>
+/// Un examen vu de l'écran : le temps restant (nul pour un examen de grade sans chrono), les questions et, à la fin
+/// seulement, le score. Pour un examen de grade, <paramref name="Grade"/> nomme la ceinture visée et
+/// <paramref name="Passed"/> dit, à la fin, s'il est réussi (ADR 0011).
+/// </summary>
 public sealed record ExamResponse(
     Guid SessionId,
     string ThemeCode,
     string? Level,
-    DateTime EndsAtUtc,
-    int RemainingSeconds,
+    DateTime? EndsAtUtc,
+    int? RemainingSeconds,
     bool IsCompleted,
     int QuestionCount,
     int AnsweredCount,
     int? CorrectCount,
-    IReadOnlyList<ExamQuestionResponse> Questions);
+    IReadOnlyList<ExamQuestionResponse> Questions,
+    string? Grade,
+    bool? Passed);
 
 /// <summary>Une question d'examen, avec la réponse choisie ; la correction est nulle tant que l'examen court.</summary>
 public sealed record ExamQuestionResponse(

@@ -8,12 +8,19 @@
 <PageTitle>DotDojo — @UiText.Progress.In(language)</PageTitle>
 
 <section class="bandeau">
-    <div class="wrap intro">
-        <h1 class="stair">@UiText.Progress.In(language)</h1>
-        @if (progress is { Themes.Count: > 0 })
-        {
-            <p>@UiText.KatasCompleted.In(language) : <strong>@progress.KatasCompleted</strong></p>
-        }
+    <div class="wrap intro belt-intro">
+        <img class="belt-sensei" src="_content/DotDojo.Web/@UiText.BeltImage(progress?.Belt)" alt="" width="120" height="120" />
+        <div>
+            <h1 class="stair">@UiText.Progress.In(language)</h1>
+            @if (progress is not null)
+            {
+                <p>@UiText.YourBelt.In(language) : <strong class="belt-name">@UiText.BeltName(progress.Belt).In(language)</strong></p>
+                @if (progress.Themes.Count > 0)
+                {
+                    <p>@UiText.KatasCompleted.In(language) : <strong>@progress.KatasCompleted</strong></p>
+                }
+            }
+        </div>
     </div>
 </section>
 
@@ -22,55 +29,124 @@
     {
         <p class="muted" role="status">@UiText.Loading.In(language)</p>
     }
-    else if (progress.Themes.Count == 0)
-    {
-        <p>@UiText.NoProgressYet.In(language)</p>
-        <p><a class="btn" href="@SiteLanguage.Href(language, "katas")">@UiText.StartAKata.In(language)</a></p>
-    }
     else
     {
-        <ul class="grid g2 themes">
-            @foreach (ThemeProgressView theme in progress.Themes)
+        <h2>@UiText.Grades.In(language)</h2>
+        @if (Next is { } next)
+        {
+            <div class="card grade-next">
+                <h3>@UiText.GradeExamTitle(next.Grade).In(language)</h3>
+                @if (next.RetakeAvailableOnUtc is { } retake)
+                {
+                    <p class="retake">@UiText.RetakeIn(HoursUntil(retake)).In(language)</p>
+                }
+                else if (next.Ready)
+                {
+                    <button type="button" class="btn start-grade" disabled="@starting" @onclick="() => StartGradeAsync(next.Grade)">
+                        @UiText.GradeExamTitle(next.Grade).In(language)
+                    </button>
+                }
+                else
+                {
+                    <div class="readiness" title="@UiText.MasteryHelp.In(language)">
+                        <span class="readiness-label unlock">@UiText.StillToUnlock(next.PassPercent - next.ReadinessPercent, next.Grade).In(language)</span>
+                        <progress class="progress" max="@next.PassPercent" value="@next.ReadinessPercent"></progress>
+                    </div>
+                    @if (next.PriorityThemes.Count > 0)
+                    {
+                        <p class="small">@UiText.WorkOnFirst.In(language) :</p>
+                        <ul class="priority">
+                            @foreach (string code in next.PriorityThemes)
+                            {
+                                ThemeEntry entry = ThemeCatalog.Get(code);
+                                <li><a class="pill @ThemeCatalog.CssClass(entry.Family)" href="@SiteLanguage.Href(language, $"katas/new/{code}")">@entry.Label.In(language)</a></li>
+                            }
+                        </ul>
+                    }
+                }
+                @if (error is not null)
+                {
+                    <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+                }
+            </div>
+        }
+        else if (progress.Belt == "Black")
+        {
+            <p>@UiText.AllGradesPassed.In(language)</p>
+        }
+
+        <ol class="grades">
+            @foreach (GradeView grade in progress.Grades ?? [])
             {
-                ThemeEntry entry = ThemeCatalog.Get(theme.ThemeCode);
-                <li class="card theme @ThemeCatalog.CssClass(entry.Family)">
-                    <div class="theme-line">
-                        <h3>@entry.Label.In(language)</h3>
-                        <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
-                    </div>
-                    <div class="belt" title="@UiText.BeltHelp.In(language)">
-                        <img src="_content/DotDojo.Web/@UiText.BeltImage(theme.Belt)" alt="" width="56" height="56" />
-                        <div>
-                            <strong class="belt-name">@UiText.BeltName(theme.Belt).In(language)</strong>
-                            <span class="small">@theme.MasteredPercent % @UiText.Mastered.In(language)</span>
-                        </div>
-                    </div>
-                    <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
-                    <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
-                        <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
-                        <progress class="progress" max="100" value="@theme.ReadinessPercent" aria-hidden="true"></progress>
-                    </div>
+                <li class="grade @grade.State.ToLowerInvariant()">
+                    <img src="_content/DotDojo.Web/@UiText.BeltImage(grade.Grade)" alt="" width="40" height="40" />
+                    <span>@UiText.BeltName(grade.Grade).In(language)</span>
+                    <span class="pill">@StateLabel(grade.State).In(language)</span>
+                </li>
+            }
+        </ol>
+
+        <h2>@UiText.MasteryByFamily.In(language)</h2>
+        <ul class="families" title="@UiText.MasteryHelp.In(language)">
+            @foreach (FamilyMasteryView family in progress.Families ?? [])
+            {
+                ThemeFamily parsed = Enum.Parse<ThemeFamily>(family.Family);
+                <li class="family @ThemeCatalog.CssClass(parsed)">
+                    <span>@UiText.FamilyName(parsed).In(language)</span>
+                    <progress class="progress" max="100" value="@family.MasteredPercent" aria-hidden="true"></progress>
+                    <strong>@family.MasteredPercent %</strong>
                 </li>
             }
         </ul>
 
-        <h2 class="review-title">@UiText.QuestionsToReview.In(language)</h2>
-        @if (progress.ToReview.Count == 0)
+        @if (progress.Themes.Count == 0)
         {
-            <p>@UiText.NothingToReview.In(language)</p>
+            <p>@UiText.NoProgressYet.In(language)</p>
+            <p><a class="btn" href="@SiteLanguage.Href(language, "katas")">@UiText.StartAKata.In(language)</a></p>
         }
         else
         {
-            <ul class="to-review">
-                @foreach (ReviewView item in progress.ToReview)
+            <h2>@UiText.Themes.In(language)</h2>
+            <ul class="grid g2 themes">
+                @foreach (ThemeProgressView theme in progress.Themes)
                 {
-                    ThemeEntry entry = ThemeCatalog.Get(item.ThemeCode);
-                    <li class="review">
-                        <span class="pill @ThemeCatalog.CssClass(entry.Family)">@entry.Label.In(language)</span>
-                        <span>@(item.Statement?.In(language) ?? item.QuestionId)</span>
+                    ThemeEntry entry = ThemeCatalog.Get(theme.ThemeCode);
+                    <li class="card theme @ThemeCatalog.CssClass(entry.Family)">
+                        <div class="theme-line">
+                            <h3>@entry.Label.In(language)</h3>
+                            <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
+                        </div>
+                        <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
+                        <div class="readiness" title="@UiText.MasteryHelp.In(language)">
+                            <span class="readiness-label mastery">@UiText.Mastery.In(language) : @theme.MasteredPercent %</span>
+                            <progress class="progress" max="100" value="@theme.MasteredPercent" aria-hidden="true"></progress>
+                        </div>
+                        <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
+                            <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
+                            <progress class="progress" max="100" value="@theme.ReadinessPercent" aria-hidden="true"></progress>
+                        </div>
                     </li>
                 }
             </ul>
+
+            <h2 class="review-title">@UiText.QuestionsToReview.In(language)</h2>
+            @if (progress.ToReview.Count == 0)
+            {
+                <p>@UiText.NothingToReview.In(language)</p>
+            }
+            else
+            {
+                <ul class="to-review">
+                    @foreach (ReviewView item in progress.ToReview)
+                    {
+                        ThemeEntry entry = ThemeCatalog.Get(item.ThemeCode);
+                        <li class="review">
+                            <span class="pill @ThemeCatalog.CssClass(entry.Family)">@entry.Label.In(language)</span>
+                            <span>@(item.Statement?.In(language) ?? item.QuestionId)</span>
+                        </li>
+                    }
+                </ul>
+            }
         }
     }
 </section>
@@ -78,6 +154,11 @@
 @code {
     private string language = Languages.French;
     private ProgressView? progress;
+    private Guid learnerId;
+    private bool starting;
+    private string? error;
+
+    private GradeView? Next => progress?.Grades?.FirstOrDefault(g => g.State == "Next");
 
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 
@@ -89,8 +170,34 @@
             return;
         }
 
-        Guid learnerId = await Store.GetOrCreateLearnerIdAsync();
+        learnerId = await Store.GetOrCreateLearnerIdAsync();
         progress = await Api.GetProgressAsync(learnerId);
+        // The sensei of the header wears the belt of the visitor (sensei.js reads it).
+        await Store.SaveBeltAsync(progress.Belt);
         StateHasChanged();
     }
+
+    private async Task StartGradeAsync(string grade)
+    {
+        starting = true;
+        ApiResult<Guid> started = await Api.StartGradeExamAsync(learnerId, grade);
+        if (started.IsSuccess)
+        {
+            Navigation.NavigateTo(SiteLanguage.Href(language, $"examen/{started.Value}"));
+            return;
+        }
+
+        error = started.Error;
+        starting = false;
+    }
+
+    private static int HoursUntil(DateTime utc) => (int)Math.Ceiling(Math.Max(0, (utc - DateTime.UtcNow).TotalHours));
+
+    private static Text StateLabel(string state) => state switch
+    {
+        "Earned" => UiText.Earned,
+        "Soon" => UiText.Soon,
+        "Next" => UiText.NextGrade,
+        _ => UiText.Locked
+    };
 }

@@ -24,16 +24,102 @@
     margin-bottom: 8px;
 }
 
-.belt {
+.belt-intro {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+    gap: 24px;
 }
 
-.belt > div {
+.belt-sensei {
+    flex: none;
+}
+
+h2 {
+    margin-top: 40px;
+    margin-bottom: 16px;
+}
+
+h2:first-child {
+    margin-top: 0;
+}
+
+.grade-next {
+    max-width: 640px;
+}
+
+.grade-next h3 {
+    margin-bottom: 12px;
+}
+
+.priority {
+    list-style: none;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.grades {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.grade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 2px solid var(--encre);
+    border-radius: 10px;
+    background: var(--blanc);
+}
+
+.grade.later,
+.grade.soon {
+    opacity: 0.55;
+}
+
+.grade.next {
+    border-width: 3px;
+}
+
+.families {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    max-width: 640px;
+    margin-bottom: 24px;
+}
+
+.family {
+    display: grid;
+    grid-template-columns: 200px 1fr 56px;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+.family strong {
+    text-align: right;
+}
+
+@media (max-width: 640px) {
+    .belt-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .family {
+        grid-template-columns: 1fr 48px;
+    }
+
+    .family .progress {
+        grid-column: 1 / -1;
+    }
 }
 
 .readiness {

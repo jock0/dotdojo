@@ -16,8 +16,6 @@ internal sealed class ProgressionQuestionConfiguration : IEntityTypeConfiguratio
 
         builder.Property(q => q.ThemeCode).HasMaxLength(64);
 
-        builder.Ignore(q => q.IsAdvanced);
-
         // The belt read of GetProgressQueryHandler: the active questions of a theme, with their points.
         builder.HasIndex(q => new { q.ThemeCode, q.IsActive });
     }

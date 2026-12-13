@@ -25,11 +25,13 @@ internal sealed class GetExamQueryHandler(
         var byId = questions.ToDictionary(q => q.Id, StringComparer.Ordinal);
         var answers = exam.Answers.ToDictionary(a => a.QuestionId, StringComparer.Ordinal);
 
-        // The screen counts down from the server's figure, so a wrong clock in the browser changes nothing.
-        DateTime endsAt = exam.EndsAtUtc!.Value;
-        int remaining = exam.IsCompleted
-            ? 0
-            : (int)Math.Max(0, Math.Ceiling((endsAt - dateTimeProvider.UtcNow).TotalSeconds));
+        // The screen counts down from the server's figure, so a wrong clock in the browser changes nothing. A grade exam
+        // without a clock has no end and no countdown.
+        int? remaining = null;
+        if (exam.EndsAtUtc is { } endsAt)
+        {
+            remaining = exam.IsCompleted ? 0 : (int)Math.Max(0, Math.Ceiling((endsAt - dateTimeProvider.UtcNow).TotalSeconds));
+        }
 
         ExamQuestionResponse[] items = [.. exam.QuestionIds
             .Where(byId.ContainsKey)
@@ -39,13 +41,15 @@ internal sealed class GetExamQueryHandler(
             exam.Id,
             exam.ThemeCode,
             exam.Level,
-            endsAt,
+            exam.EndsAtUtc,
             remaining,
             exam.IsCompleted,
             exam.QuestionIds.Count,
             exam.Answers.Count,
             exam.IsCompleted ? exam.CorrectCount : null,
-            items);
+            items,
+            exam.Grade?.ToString(),
+            exam.Passed);
     }
 
     private static ExamQuestionResponse ToResponse(SessionQuestion question, SessionAnswer? answer, bool showCorrection) =>

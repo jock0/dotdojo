@@ -5,8 +5,9 @@
             <p class="pill">@UiText.Kata.In(Language) @theme.Label.In(Language)@(Kata.Level is null ? null : $" · {Kata.Level}")</p>
             <h1 class="stair score">@Kata.CorrectCount / @Kata.QuestionCount</h1>
             <p class="message">@UiText.ResultMessage(Kata.CorrectCount, Kata.QuestionCount).In(Language)</p>
+            <p class="kata-mastery" title="@UiText.MasteryHelp.In(Language)">@UiText.Mastery.In(Language) : <strong>@Mastery %</strong></p>
         </div>
-        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-jaune.svg" alt="" width="220" height="220" />
+        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="220" height="220" data-sensei />
     </div>
 </section>
 
@@ -58,6 +59,16 @@
     private NavigationManager Navigation { get; set; } = null!;
 
     private int Missed => Kata.Answers.Count(a => !a.IsCorrect);
+
+    // The mastery of the kata (ADR 0011): the points of the right answers over the points of the kata, junior 1 to expert 4.
+    private int Mastery
+    {
+        get
+        {
+            int total = Kata.Answers.Sum(a => UiText.LevelDots(a.Level));
+            return total == 0 ? 0 : Kata.Answers.Where(a => a.IsCorrect).Sum(a => UiText.LevelDots(a.Level)) * 100 / total;
+        }
+    }
 
     // LinkedIn shares the home page of the site: a kata of someone else means nothing to the reader.
     private string ShareUrl =>

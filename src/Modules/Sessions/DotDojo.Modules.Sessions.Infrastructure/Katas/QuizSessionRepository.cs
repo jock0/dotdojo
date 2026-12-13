@@ -19,6 +19,13 @@ internal sealed class QuizSessionRepository(SessionsDbContext context) : IQuizSe
             .Take(max)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<QuizSession>> GetCompletedGradeExamsAsync(
+        Guid learnerId,
+        CancellationToken cancellationToken = default) =>
+        await context.Sessions
+            .Where(s => s.LearnerId == learnerId && s.Grade != null && s.CompletedOnUtc != null)
+            .ToListAsync(cancellationToken);
+
     public void Insert(QuizSession session)
     {
         context.Sessions.Add(session);

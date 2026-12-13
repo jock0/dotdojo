@@ -45,6 +45,12 @@ public interface IDojoApi
         int durationInMinutes,
         CancellationToken cancellationToken = default);
 
+    /// <summary>Démarre l'examen de grade d'une ceinture (Yellow à Black) ; renvoie son identifiant ou le code d'erreur.</summary>
+    Task<ApiResult<Guid>> StartGradeExamAsync(
+        Guid learnerId,
+        string grade,
+        CancellationToken cancellationToken = default);
+
     /// <summary>L'examen, ses questions, le temps restant et, une fois terminé, la correction.</summary>
     Task<ApiResult<ExamView>> GetExamAsync(Guid examId, CancellationToken cancellationToken = default);
 

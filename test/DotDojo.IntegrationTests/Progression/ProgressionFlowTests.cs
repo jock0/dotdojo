@@ -96,7 +96,7 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
     }
 
     [Fact]
-    public async Task Belt_Should_FollowThePointsMastered()
+    public async Task Mastery_Should_FollowThePointsMastered()
     {
         await LoadBankAsync();
         var learnerId = Guid.NewGuid();
@@ -115,7 +115,7 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
         JsonNode theme = progress["themes"]!.AsArray().Single()!;
 
         theme["masteredPercent"]!.GetValue<int>().Should().Be(expected);
-        theme["belt"]!.GetValue<string>().Should().Be(expected >= 20 ? "Yellow" : "White");
+        progress["belt"]!.GetValue<string>().Should().Be("White", "katas have no effect on the belt (ADR 0011)");
     }
 
     private static readonly JsonArray EfCoreFile =

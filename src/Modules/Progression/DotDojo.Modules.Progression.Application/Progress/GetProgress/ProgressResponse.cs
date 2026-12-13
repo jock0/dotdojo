@@ -1,24 +1,45 @@
 namespace DotDojo.Modules.Progression.Application.Progress.GetProgress;
 
-/// <summary>La progression d'un apprenant, telle que la page Progression l'affiche.</summary>
+/// <summary>
+/// La progression d'un apprenant, telle que la page Progression l'affiche : sa ceinture, sa maîtrise par famille et par
+/// thème, l'état des cinq grades (ADR 0011) et les questions à revoir. <paramref name="Belt"/> vaut White, Yellow,
+/// Green, Blue, Brown ou Black.
+/// </summary>
 public sealed record ProgressResponse(
     Guid LearnerId,
     int KatasCompleted,
+    string Belt,
+    IReadOnlyList<FamilyMasteryResponse> Families,
     IReadOnlyList<ThemeProgressResponse> Themes,
+    IReadOnlyList<GradeResponse> Grades,
     IReadOnlyList<QuestionToReviewResponse> ToReview);
 
 /// <summary>
-/// Le bilan d'un thème : toutes les réponses comptent dans le score, seules les 20 dernières dans la préparation ;
-/// la ceinture suit la part des points du thème maîtrisés (ADR 0010). <paramref name="Belt"/> vaut White, Yellow,
-/// Green, Blue, Brown ou Black.
+/// Le bilan d'un thème : toutes les réponses comptent dans le score, seules les 20 dernières dans la préparation ; la
+/// maîtrise est la part des points du thème dont la dernière réponse est juste.
 /// </summary>
 public sealed record ThemeProgressResponse(
     string ThemeCode,
     int Answered,
     int Correct,
     int ReadinessPercent,
-    int MasteredPercent,
-    string Belt);
+    int MasteredPercent);
+
+/// <summary>La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum), sur tous les niveaux.</summary>
+public sealed record FamilyMasteryResponse(string Family, int MasteredPercent);
+
+/// <summary>
+/// Un grade pour cet apprenant. <paramref name="State"/> vaut Earned (acquis), Next (le prochain, ouvert), Later (ouvert,
+/// après le prochain) ou Soon (pas encore ouvert). Préparation, repassage et thèmes prioritaires ne concernent que Next.
+/// </summary>
+public sealed record GradeResponse(
+    string Grade,
+    string State,
+    int PassPercent,
+    int ReadinessPercent,
+    bool Ready,
+    DateTime? RetakeAvailableOnUtc,
+    IReadOnlyList<string> PriorityThemes);
 
 /// <summary>Une question dont la dernière réponse était fausse.</summary>
 public sealed record QuestionToReviewResponse(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc);

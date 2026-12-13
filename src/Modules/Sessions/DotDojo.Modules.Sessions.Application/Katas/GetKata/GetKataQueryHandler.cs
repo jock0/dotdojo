@@ -36,6 +36,7 @@ internal sealed class GetKataQueryHandler(
             [.. session.Answers.Select(a => a.QuestionId)],
             cancellationToken);
         var statements = answered.ToDictionary(q => q.Id, q => q.Statement, StringComparer.Ordinal);
+        var levels = answered.ToDictionary(q => q.Id, q => q.Level, StringComparer.Ordinal);
 
         // Retired questions stay in the local copy; the id only stands in for a statement the copy lacks.
         KataAnswerResponse[] answers = [.. session.Answers.Select(a => new KataAnswerResponse(
@@ -43,7 +44,8 @@ internal sealed class GetKataQueryHandler(
             statements.TryGetValue(a.QuestionId, out Text? statement)
                 ? ToResponse(statement)
                 : new TextResponse(a.QuestionId, a.QuestionId),
-            a.IsCorrect))];
+            a.IsCorrect,
+            levels.GetValueOrDefault(a.QuestionId, string.Empty)))];
 
         return new KataResponse(
             session.Id,

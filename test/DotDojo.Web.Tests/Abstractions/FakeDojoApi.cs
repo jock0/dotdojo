@@ -92,7 +92,7 @@ public sealed class FakeDojoApi : IDojoApi
         string[] correct = CorrectKeys[questionId];
         bool isCorrect = selectedKeys.Order().SequenceEqual(correct);
         QuestionView question = order.Single(q => q.Id == questionId);
-        answers.Add(new KataAnswerView(questionId, question.Statement, isCorrect));
+        answers.Add(new KataAnswerView(questionId, question.Statement, isCorrect, question.Level));
 
         return Task.FromResult(ApiResult<AnswerView>.Success(new AnswerView(
             isCorrect,
@@ -172,9 +172,33 @@ public sealed class FakeDojoApi : IDojoApi
         return Task.FromResult(ApiResult<bool>.Success(true));
     }
 
+    /// <summary>The next grade as the Progress page receives it: ready or not, with a retake time or none.</summary>
+    public GradeView NextGrade { get; set; } =
+        new("Green", "Next", 75, 60, false, null, ["dotnet.efcore", "scrum.events"]);
+
+    public string? StartedGrade { get; private set; }
+
+    public Task<ApiResult<Guid>> StartGradeExamAsync(
+        Guid learnerId,
+        string grade,
+        CancellationToken cancellationToken = default)
+    {
+        StartedGrade = grade;
+        return Task.FromResult(ApiResult<Guid>.Success(ExamId));
+    }
+
     public Task<ProgressView> GetProgressAsync(Guid learnerId, CancellationToken cancellationToken = default) =>
         Task.FromResult(new ProgressView(
             1,
-            [new ThemeProgressView("dotnet.efcore", 2, 1, 50, 45, "Green")],
-            [new ReviewView(SeveralAnswers.Id, "dotnet.efcore", DateTime.UnixEpoch, SeveralAnswers.Statement)]));
+            [new ThemeProgressView("dotnet.efcore", 2, 1, 50, 45)],
+            [new ReviewView(SeveralAnswers.Id, "dotnet.efcore", DateTime.UnixEpoch, SeveralAnswers.Statement)],
+            "Yellow",
+            [new FamilyMasteryView("Language", 30), new FamilyMasteryView("Data", 45)],
+            [
+                new GradeView("Yellow", "Earned", 70, 100, true, null, []),
+                NextGrade,
+                new GradeView("Blue", "Later", 75, 0, false, null, []),
+                new GradeView("Brown", "Soon", 80, 0, false, null, []),
+                new GradeView("Black", "Soon", 85, 0, false, null, [])
+            ]));
 }

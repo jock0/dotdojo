@@ -1,3 +1,4 @@
+using DotDojo.Modules.Sessions.Domain.Grades;
 using DotDojo.Modules.Sessions.Domain.Questions;
 using DotDojo.Modules.Sessions.Infrastructure.Database;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,14 @@ internal sealed class SessionQuestionRepository(SessionsDbContext context) : ISe
         await context.Questions
             .Where(q => q.ThemeCode == themeCode && q.IsActive && (level == null || q.Level == level))
             .Select(q => q.Id)
+            .ToListAsync(cancellationToken);
+
+    public async Task<IReadOnlyList<DrawnQuestion>> GetActiveByLevelAsync(
+        string level,
+        CancellationToken cancellationToken = default) =>
+        await context.Questions
+            .Where(q => q.IsActive && q.Level == level)
+            .Select(q => new DrawnQuestion(q.Id, q.ThemeCode))
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<ThemeLevelCount>> GetActiveCountsAsync(

@@ -1,3 +1,5 @@
+using DotDojo.Modules.Sessions.Domain.Grades;
+
 namespace DotDojo.Modules.Sessions.Domain.Questions;
 
 /// <summary>La copie locale des questions, où l'on tire celles d'un kata.</summary>
@@ -15,6 +17,11 @@ public interface ISessionQuestionRepository
     Task<IReadOnlyList<string>> GetActiveIdsAsync(
         string themeCode,
         string? level = null,
+        CancellationToken cancellationToken = default);
+
+    /// <summary>Les questions actives d'un niveau, tous thèmes confondus, avec leur thème : le vivier d'un examen de grade.</summary>
+    Task<IReadOnlyList<DrawnQuestion>> GetActiveByLevelAsync(
+        string level,
         CancellationToken cancellationToken = default);
 
     /// <summary>Le nombre de questions actives par thème et par niveau.</summary>

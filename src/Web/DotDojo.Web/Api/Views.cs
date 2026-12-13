@@ -44,8 +44,8 @@ public sealed record KataView(
     QuestionView? NextQuestion,
     IReadOnlyList<KataAnswerView> Answers);
 
-/// <summary>Une réponse du kata dans la liste du bilan : l'énoncé de la question, juste ou à revoir.</summary>
-public sealed record KataAnswerView(string QuestionId, Text Statement, bool IsCorrect);
+/// <summary>Une réponse du kata dans la liste du bilan : l'énoncé et le niveau de la question, juste ou à revoir.</summary>
+public sealed record KataAnswerView(string QuestionId, Text Statement, bool IsCorrect, string Level = "");
 
 /// <summary>Une question telle qu'on la montre avant la réponse : jamais ses bonnes réponses.</summary>
 public sealed record QuestionView(
@@ -68,39 +68,59 @@ public sealed record AnswerView(
     int QuestionCount);
 
 /// <summary>
-/// Un examen tel que l'écran l'affiche : le temps restant selon le serveur, les questions avec la réponse choisie, et
-/// le score une fois terminé.
+/// Un examen tel que l'écran l'affiche : le temps restant selon le serveur (nul sans chrono), les questions avec la
+/// réponse choisie, et le score une fois terminé. Pour un examen de grade, la ceinture visée et, à la fin, la réussite.
 /// </summary>
 public sealed record ExamView(
     Guid Id,
     string ThemeCode,
     string? Level,
-    int RemainingSeconds,
+    int? RemainingSeconds,
     bool IsCompleted,
     int QuestionCount,
     int? CorrectCount,
-    IReadOnlyList<ExamQuestionView> Questions);
+    IReadOnlyList<ExamQuestionView> Questions,
+    string? Grade = null,
+    bool? Passed = null);
 
 /// <summary>Une question d'examen : la question, la réponse choisie, et la correction une fois l'examen terminé.</summary>
 public sealed record ExamQuestionView(QuestionView Question, IReadOnlyList<string> SelectedKeys, AnswerView? Correction);
 
-/// <summary>La progression affichée par la page Progression.</summary>
+/// <summary>
+/// La progression affichée par la page Progression : la ceinture (White à Black), la maîtrise par famille et par thème,
+/// les cinq grades (ADR 0011) et les questions à revoir.
+/// </summary>
 public sealed record ProgressView(
     int KatasCompleted,
     IReadOnlyList<ThemeProgressView> Themes,
-    IReadOnlyList<ReviewView> ToReview);
+    IReadOnlyList<ReviewView> ToReview,
+    string Belt = "White",
+    IReadOnlyList<FamilyMasteryView>? Families = null,
+    IReadOnlyList<GradeView>? Grades = null);
 
-/// <summary>
-/// Le bilan d'un thème sur la page Progression : préparation, part des points maîtrisés et ceinture (White, Yellow,
-/// Green, Blue, Brown ou Black ; ADR 0010).
-/// </summary>
+/// <summary>Le bilan d'un thème sur la page Progression : préparation et maîtrise (part des points maîtrisés).</summary>
 public sealed record ThemeProgressView(
     string ThemeCode,
     int Answered,
     int Correct,
     int ReadinessPercent,
-    int MasteredPercent,
-    string Belt);
+    int MasteredPercent);
+
+/// <summary>La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum).</summary>
+public sealed record FamilyMasteryView(string Family, int MasteredPercent);
+
+/// <summary>
+/// Un grade : State vaut Earned, Next, Later ou Soon. Pour Next, la préparation, le seuil, le repassage possible et les
+/// thèmes à travailler en priorité.
+/// </summary>
+public sealed record GradeView(
+    string Grade,
+    string State,
+    int PassPercent,
+    int ReadinessPercent,
+    bool Ready,
+    DateTime? RetakeAvailableOnUtc,
+    IReadOnlyList<string> PriorityThemes);
 
 /// <summary>Une question à revoir sur la page Progression, avec son énoncé quand il est connu.</summary>
 public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc, Text? Statement);

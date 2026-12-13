@@ -28,6 +28,9 @@ internal sealed class QuizSessionConfiguration : IEntityTypeConfiguration<QuizSe
             nameof(SessionAnswer),
             answers => answers.ToJson("answers"));
 
+        builder.Property(s => s.Grade).HasConversion<string>().HasMaxLength(16);
+        builder.Ignore(s => s.QuestionThemes);
+        builder.PrimitiveCollection<List<string>>("_questionThemes").HasColumnName("question_themes");
         builder.Ignore(s => s.IsCompleted);
         builder.Ignore(s => s.CorrectCount);
         builder.Ignore(s => s.NextQuestionId);

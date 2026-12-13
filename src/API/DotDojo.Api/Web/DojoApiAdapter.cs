@@ -1,5 +1,7 @@
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
 using DotDojo.Modules.Progression.Application.Progress.GetProgress;
+using DotDojo.Modules.Sessions.Application.Grades.StartGradeExam;
 using DotDojo.Modules.Sessions.Application.Exams.FinishExam;
 using DotDojo.Modules.Sessions.Application.Exams.GetExam;
 using DotDojo.Modules.Sessions.Application.Exams.RecordExamAnswer;
@@ -75,7 +77,7 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             kata.CorrectCount,
             kata.IsCompleted,
             next,
-            [.. kata.Answers.Select(a => new KataAnswerView(a.QuestionId, ToText(a.Statement), a.IsCorrect))]));
+            [.. kata.Answers.Select(a => new KataAnswerView(a.QuestionId, ToText(a.Statement), a.IsCorrect, a.Level))]));
     }
 
     public async Task<ApiResult<AnswerView>> AnswerAsync(
@@ -124,13 +126,25 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
         return new ProgressView(
             progress.KatasCompleted,
             [.. progress.Themes.Select(t => new ThemeProgressView(
-                t.ThemeCode, t.Answered, t.Correct, t.ReadinessPercent, t.MasteredPercent, t.Belt))],
+                t.ThemeCode, t.Answered, t.Correct, t.ReadinessPercent, t.MasteredPercent))],
             [.. progress.ToReview.Select(r => new ReviewView(
                 r.QuestionId,
                 r.ThemeCode,
                 r.LastAnsweredOnUtc,
-                statements.GetValueOrDefault(r.QuestionId)))]);
+                statements.GetValueOrDefault(r.QuestionId)))],
+            progress.Belt,
+            [.. progress.Families.Select(f => new FamilyMasteryView(f.Family, f.MasteredPercent))],
+            [.. progress.Grades.Select(g => new GradeView(
+                g.Grade, g.State, g.PassPercent, g.ReadinessPercent, g.Ready, g.RetakeAvailableOnUtc, g.PriorityThemes))]);
     }
+
+    public async Task<ApiResult<Guid>> StartGradeExamAsync(
+        Guid learnerId,
+        string grade,
+        CancellationToken cancellationToken = default) =>
+        Enum.TryParse(grade, ignoreCase: true, out Grade parsed) && Enum.IsDefined(parsed)
+            ? ToApiResult(await sender.Send(new StartGradeExamCommand(learnerId, parsed), cancellationToken))
+            : ApiResult<Guid>.Failure("Grades.Unknown");
 
     public async Task<ApiResult<Guid>> StartExamAsync(
         string themeCode,
@@ -170,7 +184,9 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                 q.SelectedKeys,
                 q.Correction is { } c
                     ? new AnswerView(c.IsCorrect, c.CorrectKeys, ToText(c.Explanation), true, exam.CorrectCount ?? 0, exam.QuestionCount)
-                    : null))]));
+                    : null))],
+            exam.Grade,
+            exam.Passed));
     }
 
     public async Task<ApiResult<bool>> RecordExamAnswerAsync(

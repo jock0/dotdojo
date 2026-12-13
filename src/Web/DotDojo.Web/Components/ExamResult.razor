@@ -1,15 +1,32 @@
 @* The end of an exam: the score, then the correction of every question, folded, the misses first. *@
-<section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
-    <div class="wrap section result-head">
-        <p class="pill">@UiText.Exam.In(Language) @theme.Label.In(Language)@(Exam.Level is null ? null : $" · {Exam.Level}")</p>
-        <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
-        <p class="message">@UiText.ResultMessage(Exam.CorrectCount ?? 0, Exam.QuestionCount).In(Language)</p>
-        <div class="next">
-            <a class="btn" href="@SiteLanguage.Href(Language, "examen")">@UiText.BackToExams.In(Language)</a>
-            <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+@if (Exam.Grade is { } grade)
+{
+    <section class="bandeau grade-exam">
+        <div class="wrap section result-head">
+            <img class="grade-sensei" src="_content/DotDojo.Web/@UiText.BeltImage(Exam.Passed == true ? grade : null)" alt="" width="160" height="160" />
+            <p class="pill">@UiText.GradeExamTitle(grade).In(Language)</p>
+            <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
+            <p class="message">@UiText.GradeOutcome(grade, Exam.Passed == true).In(Language)</p>
+            <div class="next">
+                <a class="btn" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+}
+else
+{
+    <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+        <div class="wrap section result-head">
+            <p class="pill">@UiText.Exam.In(Language) @theme.Label.In(Language)@(Exam.Level is null ? null : $" · {Exam.Level}")</p>
+            <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
+            <p class="message">@UiText.ResultMessage(Exam.CorrectCount ?? 0, Exam.QuestionCount).In(Language)</p>
+            <div class="next">
+                <a class="btn" href="@SiteLanguage.Href(Language, "examen")">@UiText.BackToExams.In(Language)</a>
+                <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+            </div>
+        </div>
+    </section>
+}
 
 <section class="wrap section">
     <h2>@UiText.Corrections.In(Language)</h2>

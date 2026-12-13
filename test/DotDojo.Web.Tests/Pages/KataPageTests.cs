@@ -50,6 +50,7 @@ public sealed class KataPageTests : BunitContext
 
         page.Find("button.next").Click();
         page.WaitForAssertion(() => page.Find(".score").TextContent.Should().Contain("1 / 2"));
+        page.Find(".kata-mastery").TextContent.Should().Be("Maîtrise : 40 %", "medior right (2 points) of medior + senior (5)");
         page.FindAll(".answer").Should().HaveCount(2);
         page.Find(".answer.is-wrong").TextContent.Should().Contain("Lesquelles sont vraies ?");
     }

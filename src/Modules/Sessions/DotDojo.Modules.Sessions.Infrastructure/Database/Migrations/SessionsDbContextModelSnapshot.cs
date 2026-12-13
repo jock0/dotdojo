@@ -143,6 +143,11 @@ namespace DotDojo.Modules.Sessions.Infrastructure.Database.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("ends_at_utc");
 
+                    b.Property<string>("Grade")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
+                        .HasColumnName("grade");
+
                     b.Property<Guid?>("LearnerId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("learner_id");
@@ -157,6 +162,10 @@ namespace DotDojo.Modules.Sessions.Infrastructure.Database.Migrations
                         .HasMaxLength(16)
                         .HasColumnType("nvarchar(16)")
                         .HasColumnName("mode");
+
+                    b.Property<bool?>("Passed")
+                        .HasColumnType("bit")
+                        .HasColumnName("passed");
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -178,6 +187,11 @@ namespace DotDojo.Modules.Sessions.Infrastructure.Database.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("question_ids");
+
+                    b.PrimitiveCollection<string>("_questionThemes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("question_themes");
 
                     b.ComplexCollection(typeof(List<Dictionary<string, object>>), "_answers", "SessionAnswer", b1 =>
                         {

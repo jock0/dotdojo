@@ -175,6 +175,48 @@ namespace DotDojo.Modules.Progression.Infrastructure.Database.Migrations
                     b.ToTable("learner_answers", "progression");
                 });
 
+            modelBuilder.Entity("DotDojo.Modules.Progression.Domain.Grades.GradeResult", b =>
+                {
+                    b.Property<Guid>("SessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("session_id");
+
+                    b.Property<DateTime>("CompletedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("completed_on_utc");
+
+                    b.Property<int>("Correct")
+                        .HasColumnType("int")
+                        .HasColumnName("correct");
+
+                    b.Property<string>("Grade")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
+                        .HasColumnName("grade");
+
+                    b.Property<Guid>("LearnerId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("learner_id");
+
+                    b.Property<bool>("Passed")
+                        .HasColumnType("bit")
+                        .HasColumnName("passed");
+
+                    b.Property<int>("Total")
+                        .HasColumnType("int")
+                        .HasColumnName("total");
+
+                    b.HasKey("SessionId")
+                        .HasName("pk_grade_results");
+
+                    b.HasIndex("LearnerId")
+                        .HasDatabaseName("ix_grade_results_learner_id");
+
+                    b.ToTable("grade_results", "progression");
+                });
+
             modelBuilder.Entity("DotDojo.Modules.Progression.Domain.Katas.CompletedKata", b =>
                 {
                     b.Property<Guid>("SessionId")

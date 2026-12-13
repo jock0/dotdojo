@@ -2,6 +2,8 @@ using DotDojo.Common.Infrastructure.Inbox;
 using DotDojo.Common.Infrastructure.Outbox;
 using DotDojo.Modules.Progression.Application.Abstractions.Data;
 using DotDojo.Modules.Progression.Domain.Answers;
+using DotDojo.Modules.Progression.Domain.Grades;
+using DotDojo.Modules.Progression.Infrastructure.Grades;
 using DotDojo.Modules.Progression.Domain.Katas;
 using DotDojo.Modules.Progression.Domain.Questions;
 using DotDojo.Modules.Progression.Infrastructure.Answers;
@@ -21,6 +23,8 @@ public sealed class ProgressionDbContext(DbContextOptions<ProgressionDbContext> 
 
     internal DbSet<ProgressionQuestion> Questions { get; set; }
 
+    internal DbSet<GradeResult> GradeResults { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schemas.Progression);
@@ -32,5 +36,6 @@ public sealed class ProgressionDbContext(DbContextOptions<ProgressionDbContext> 
         modelBuilder.ApplyConfiguration(new LearnerAnswerConfiguration());
         modelBuilder.ApplyConfiguration(new CompletedKataConfiguration());
         modelBuilder.ApplyConfiguration(new ProgressionQuestionConfiguration());
+        modelBuilder.ApplyConfiguration(new GradeResultConfiguration());
     }
 }

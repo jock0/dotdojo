@@ -26,19 +26,36 @@ else if (exam.IsCompleted)
 }
 else
 {
-    ThemeEntry theme = ThemeCatalog.Get(exam.ThemeCode);
     ExamQuestionView current = exam.Questions[index];
-    <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
-        <div class="wrap exam-head">
-            <h1>@UiText.Exam.In(language) — @theme.Label.In(language)</h1>
-            @if (exam.Level is not null)
-            {
-                <LevelBadge Level="@exam.Level" />
-            }
-            <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
-            <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
-        </div>
-    </section>
+    @if (exam.Grade is { } grade)
+    {
+        <section class="bandeau grade-exam">
+            <div class="wrap exam-head">
+                <img src="_content/DotDojo.Web/@UiText.BeltImage(grade)" alt="" width="48" height="48" />
+                <h1>@UiText.GradeExamTitle(grade).In(language)</h1>
+                <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
+                @if (remaining is not null)
+                {
+                    <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
+                }
+            </div>
+        </section>
+    }
+    else
+    {
+        ThemeEntry theme = ThemeCatalog.Get(exam.ThemeCode);
+        <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
+            <div class="wrap exam-head">
+                <h1>@UiText.Exam.In(language) — @theme.Label.In(language)</h1>
+                @if (exam.Level is not null)
+                {
+                    <LevelBadge Level="@exam.Level" />
+                }
+                <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
+                <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
+            </div>
+        </section>
+    }
 
     <section class="wrap section exam-body">
         <div class="exam-main">
@@ -95,7 +112,10 @@ else
                     <button type="button" class="btn sec finish" disabled="@finishing" @onclick="AskFinishAsync">@UiText.FinishExam.In(language)</button>
                 }
             </div>
-            <p class="small muted note">@UiText.TimerNote.In(language)</p>
+            @if (remaining is not null)
+            {
+                <p class="small muted note">@UiText.TimerNote.In(language)</p>
+            }
         </aside>
     </section>
 }
@@ -107,7 +127,8 @@ else
     private string language = Languages.French;
     private ExamView? exam;
     private int index;
-    private int remaining;
+    // Null for a grade exam without a clock.
+    private int? remaining;
     private string? error;
     private bool confirming;
     private bool finishing;
@@ -115,7 +136,7 @@ else
     [Parameter]
     public Guid ExamId { get; set; }
 
-    private string Clock => $"{remaining / 60:00}:{remaining % 60:00}";
+    private string Clock => $"{remaining.GetValueOrDefault() / 60:00}:{remaining.GetValueOrDefault() % 60:00}";
 
     private int Unanswered => exam!.Questions.Count(q => SelectedFor(q.Question.Id).Count == 0);
 
@@ -130,7 +151,7 @@ else
         }
 
         await LoadAsync();
-        if (exam is { IsCompleted: false })
+        if (exam is { IsCompleted: false } && remaining is not null)
         {
             _ = RunClockAsync(stop.Token);
         }
@@ -187,7 +208,7 @@ else
 
     private async Task TickAsync()
     {
-        remaining = Math.Max(0, remaining - 1);
+        remaining = Math.Max(0, remaining.GetValueOrDefault() - 1);
         if (remaining == 0)
         {
             await FinishAsync();

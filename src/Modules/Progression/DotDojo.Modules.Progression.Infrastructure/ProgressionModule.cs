@@ -5,10 +5,12 @@ using DotDojo.Common.Infrastructure.Outbox;
 using DotDojo.Common.Presentation.Endpoints;
 using DotDojo.Modules.Progression.Application.Abstractions.Data;
 using DotDojo.Modules.Progression.Domain.Answers;
+using DotDojo.Modules.Progression.Domain.Grades;
 using DotDojo.Modules.Progression.Domain.Katas;
 using DotDojo.Modules.Progression.Domain.Questions;
 using DotDojo.Modules.Progression.Infrastructure.Answers;
 using DotDojo.Modules.Progression.Infrastructure.Database;
+using DotDojo.Modules.Progression.Infrastructure.Grades;
 using DotDojo.Modules.Progression.Infrastructure.Katas;
 using DotDojo.Modules.Progression.Infrastructure.Questions;
 using DotDojo.Modules.Questions.IntegrationEvents;
@@ -42,6 +44,7 @@ public static class ProgressionModule
     {
         registrationConfigurator.AddConsumer<IntegrationEventConsumer<ProgressionMessaging, QuestionAnsweredIntegrationEvent>>();
         registrationConfigurator.AddConsumer<IntegrationEventConsumer<ProgressionMessaging, QuizCompletedIntegrationEvent>>();
+        registrationConfigurator.AddConsumer<IntegrationEventConsumer<ProgressionMessaging, GradeExamCompletedIntegrationEvent>>();
 
         // Sessions consumes the same two events: one process, so MassTransit puts both consumers on the same endpoint
         // and each of them receives every message (ProgressionFlowTests.Bank_Should_ReachSessionsAndProgression).
@@ -67,5 +70,6 @@ public static class ProgressionModule
         services.AddScoped<ILearnerAnswerRepository, LearnerAnswerRepository>();
         services.AddScoped<ICompletedKataRepository, CompletedKataRepository>();
         services.AddScoped<IProgressionQuestionRepository, ProgressionQuestionRepository>();
+        services.AddScoped<IGradeResultRepository, GradeResultRepository>();
     }
 }

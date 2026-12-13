@@ -23,8 +23,11 @@ public sealed record KataQuestionResponse(
     TextResponse Statement,
     IReadOnlyList<OptionResponse> Options);
 
-/// <summary>Une réponse donnée dans le kata, avec l'énoncé de sa question, pour la liste du bilan.</summary>
-public sealed record KataAnswerResponse(string QuestionId, TextResponse Statement, bool IsCorrect);
+/// <summary>
+/// Une réponse donnée dans le kata, avec l'énoncé et le niveau de sa question, pour la liste du bilan et la maîtrise
+/// du kata.
+/// </summary>
+public sealed record KataAnswerResponse(string QuestionId, TextResponse Statement, bool IsCorrect, string Level);
 
 /// <summary>Une réponse possible, avec sa lettre et son texte.</summary>
 public sealed record OptionResponse(string Key, TextResponse Text);

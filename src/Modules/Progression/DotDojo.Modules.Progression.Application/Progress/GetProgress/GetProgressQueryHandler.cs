@@ -1,24 +1,23 @@
 using System.Data.Common;
 using Dapper;
+using DotDojo.Common.Application.Clock;
 using DotDojo.Common.Application.Data;
 using DotDojo.Common.Application.Messaging;
 using DotDojo.Common.Domain;
-using DotDojo.Modules.Progression.Domain.Belts;
+using DotDojo.Common.Domain.Grades;
+using DotDojo.Modules.Progression.Domain.Grades;
 
 namespace DotDojo.Modules.Progression.Application.Progress.GetProgress;
 
 /// <summary>
-/// Read side in SQL with Dapper (ADR 0006): window functions compute the readiness and the questions to
-/// review directly from the answer log, in one round trip.
+/// Read side in SQL with Dapper (ADR 0006): window functions compute the readiness, the mastery and the questions to
+/// review directly from the answer log, in one round trip. Belt and grades come from GradeBoard (ADR 0011).
 /// </summary>
-internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionFactory)
+internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionFactory, IDateTimeProvider dateTimeProvider)
     : IQueryHandler<GetProgressQuery, ProgressResponse>
 {
     /// <summary>Nombre de dernières réponses d'un thème qui font le score de préparation.</summary>
     internal const int ReadinessWindow = 20;
-
-    // Senior (3) and expert (4): one of them mastered is required for the black belt.
-    private const int AdvancedPoints = 3;
 
     public async Task<Result<ProgressResponse>> Handle(GetProgressQuery request, CancellationToken cancellationToken)
     {
@@ -47,16 +46,14 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
                  FROM progression.learner_answers
                  WHERE learner_id = @LearnerId
              )
-             SELECT q.theme_code AS {nameof(BeltRow.ThemeCode)},
-                    SUM(q.points) AS {nameof(BeltRow.TotalPoints)},
-                    SUM(CASE WHEN l.is_correct = 1 THEN q.points ELSE 0 END) AS {nameof(BeltRow.MasteredPoints)},
-                    MAX(CASE WHEN l.is_correct = 1 AND q.points >= @AdvancedPoints THEN 1 ELSE 0 END)
-                        AS {nameof(BeltRow.AdvancedMastered)}
+             SELECT q.theme_code AS {nameof(ThemeLevelMastery.ThemeCode)},
+                    q.points AS {nameof(ThemeLevelMastery.Points)},
+                    COUNT(*) AS {nameof(ThemeLevelMastery.Questions)},
+                    SUM(CASE WHEN l.is_correct = 1 THEN q.points ELSE 0 END) AS {nameof(ThemeLevelMastery.MasteredPoints)}
              FROM progression.questions q
              LEFT JOIN latest l ON l.question_id = q.question_id AND l.recency = 1
              WHERE q.is_active = 1
-               AND q.theme_code IN (SELECT theme_code FROM progression.learner_answers WHERE learner_id = @LearnerId)
-             GROUP BY q.theme_code;
+             GROUP BY q.theme_code, q.points;
 
              WITH latest AS (
                  SELECT question_id,
@@ -77,41 +74,86 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
              SELECT COUNT(*)
              FROM progression.completed_katas
              WHERE learner_id = @LearnerId;
+
+             SELECT session_id AS {nameof(GradeRow.SessionId)},
+                    grade AS {nameof(GradeRow.Grade)},
+                    passed AS {nameof(GradeRow.Passed)},
+                    correct AS {nameof(GradeRow.Correct)},
+                    total AS {nameof(GradeRow.Total)},
+                    completed_on_utc AS {nameof(GradeRow.CompletedOnUtc)}
+             FROM progression.grade_results
+             WHERE learner_id = @LearnerId;
              """;
 
         await using DbConnection connection = await dbConnectionFactory.OpenConnectionAsync();
-
         await using SqlMapper.GridReader results = await connection.QueryMultipleAsync(
             new CommandDefinition(
                 sql,
-                new { request.LearnerId, Window = ReadinessWindow, AdvancedPoints },
+                new { request.LearnerId, Window = ReadinessWindow },
                 cancellationToken: cancellationToken));
 
-        ThemeRow[] rows = [.. await results.ReadAsync<ThemeRow>()];
-        var belts = (await results.ReadAsync<BeltRow>()).ToDictionary(b => b.ThemeCode);
-        ThemeProgressResponse[] themes = [.. rows.Select(row => WithBelt(row, belts.GetValueOrDefault(row.ThemeCode)))];
+        ThemeRow[] themeRows = [.. await results.ReadAsync<ThemeRow>()];
+        ThemeLevelMastery[] mastery = [.. await results.ReadAsync<ThemeLevelMastery>()];
         QuestionToReviewResponse[] toReview = [.. await results.ReadAsync<QuestionToReviewResponse>()];
         int katasCompleted = await results.ReadSingleAsync<int>();
+        GradeResult[] grades =
+        [
+            .. (await results.ReadAsync<GradeRow>()).Select(g => GradeResult.Record(
+                g.SessionId,
+                request.LearnerId,
+                Enum.Parse<Grade>(g.Grade),
+                g.Passed,
+                g.Correct,
+                g.Total,
+                g.CompletedOnUtc))
+        ];
 
-        return new ProgressResponse(request.LearnerId, katasCompleted, themes, toReview);
-    }
+        ThemeProgressResponse[] themes =
+        [
+            .. themeRows.Select(row => new ThemeProgressResponse(
+                row.ThemeCode,
+                row.Answered,
+                row.Correct,
+                row.ReadinessPercent,
+                GradeBoard.Percent(
+                    mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.MasteredPoints),
+                    mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.TotalPoints))))
+        ];
 
-    // A theme whose questions have not reached Progression yet has no points: white belt, 0 %.
-    private static ThemeProgressResponse WithBelt(ThemeRow row, BeltRow? belt)
-    {
-        int total = belt?.TotalPoints ?? 0;
-        int mastered = belt?.MasteredPoints ?? 0;
+        FamilyMasteryResponse[] families =
+        [
+            .. GradeBoard.FamilyMastery(mastery).Select(f => new FamilyMasteryResponse(f.Key.ToString(), f.Value))
+        ];
 
-        return new ThemeProgressResponse(
-            row.ThemeCode,
-            row.Answered,
-            row.Correct,
-            row.ReadinessPercent,
-            BeltRule.MasteredPercent(mastered, total),
-            BeltRule.For(mastered, total, belt?.AdvancedMastered == 1).ToString());
+        GradeResponse[] outlook =
+        [
+            .. GradeBoard.Outlook(mastery, grades, dateTimeProvider.UtcNow).Select(g => new GradeResponse(
+                g.Grade.ToString(),
+                g.State.ToString(),
+                g.PassPercent,
+                g.ReadinessPercent,
+                g.Ready,
+                g.RetakeAvailableOnUtc,
+                g.PriorityThemes))
+        ];
+
+        return new ProgressResponse(
+            request.LearnerId,
+            katasCompleted,
+            GradeBoard.Belt(grades).ToString(),
+            families,
+            themes,
+            outlook,
+            toReview);
     }
 
     private sealed record ThemeRow(string ThemeCode, int Answered, int Correct, int ReadinessPercent);
 
-    private sealed record BeltRow(string ThemeCode, int TotalPoints, int MasteredPoints, int AdvancedMastered);
+    private sealed record GradeRow(
+        Guid SessionId,
+        string Grade,
+        bool Passed,
+        int Correct,
+        int Total,
+        DateTime CompletedOnUtc);
 }

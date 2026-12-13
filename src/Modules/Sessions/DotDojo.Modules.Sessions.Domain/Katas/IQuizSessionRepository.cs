@@ -14,6 +14,11 @@ public interface IQuizSessionRepository
         int max,
         CancellationToken cancellationToken = default);
 
+    /// <summary>Les examens de grade terminés d'un apprenant : sa ceinture et ses échecs récents s'en déduisent.</summary>
+    Task<IReadOnlyList<QuizSession>> GetCompletedGradeExamsAsync(
+        Guid learnerId,
+        CancellationToken cancellationToken = default);
+
     /// <summary>Ajoute une session.</summary>
     void Insert(QuizSession session);
 }

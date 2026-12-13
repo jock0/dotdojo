@@ -1,21 +1,14 @@
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
 
 namespace DotDojo.Modules.Progression.Domain.Questions;
 
 /// <summary>
-/// La copie locale d'une question de la banque, réduite à ce que les ceintures demandent : son thème, ses points et
-/// si elle est encore proposée (ADR 0010).
+/// La copie locale d'une question de la banque, réduite à ce que la maîtrise et les grades demandent : son thème, ses
+/// points et si elle est encore proposée (ADR 0011).
 /// </summary>
 public sealed class ProgressionQuestion : Entity
 {
-    private static readonly Dictionary<string, int> PointsByLevel = new(StringComparer.OrdinalIgnoreCase)
-    {
-        ["Junior"] = 1,
-        ["Medior"] = 2,
-        ["Senior"] = 3,
-        ["Expert"] = 4
-    };
-
     private ProgressionQuestion()
     {
     }
@@ -32,11 +25,8 @@ public sealed class ProgressionQuestion : Entity
     /// <summary>Les points du niveau : junior 1, medior 2, senior 3, expert 4 (docs/question-format.md).</summary>
     public int Points { get; private set; }
 
-    /// <summary>Faux une fois la question retirée de la banque : elle ne compte plus dans les ceintures.</summary>
+    /// <summary>Faux une fois la question retirée de la banque : elle ne compte plus dans la maîtrise.</summary>
     public bool IsActive { get; private set; }
-
-    /// <summary>Vrai pour une question de niveau senior ou expert, exigée pour la ceinture noire.</summary>
-    public bool IsAdvanced => Points >= PointsByLevel["Senior"];
 
     /// <summary>Une question publiée par la banque.</summary>
     public static ProgressionQuestion Create(string questionId, int version, string themeCode, string level) =>
@@ -78,7 +68,7 @@ public sealed class ProgressionQuestion : Entity
     }
 
     private static int PointsOf(string level) =>
-        PointsByLevel.TryGetValue(level, out int points)
+        QuestionLevels.Points(level) is var points and > 0
             ? points
             : throw new ArgumentOutOfRangeException(nameof(level), level, "Unknown question level");
 }

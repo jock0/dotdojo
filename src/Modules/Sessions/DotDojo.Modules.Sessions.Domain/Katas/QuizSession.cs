@@ -1,4 +1,6 @@
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
+using DotDojo.Modules.Sessions.Domain.Grades;
 using DotDojo.Modules.Sessions.Domain.Questions;
 
 namespace DotDojo.Modules.Sessions.Domain.Katas;
@@ -14,7 +16,11 @@ public sealed class QuizSession : Entity
     /// <summary>Le plus grand nombre de questions d'une session.</summary>
     public const int MaxQuestions = 50;
 
+    /// <summary>Le code de thème d'un examen de grade, qui mélange les familles.</summary>
+    public const string GradeThemeCode = "grade";
+
     private List<string> _questionIds = [];
+    private List<string> _questionThemes = [];
     private readonly List<SessionAnswer> _answers = [];
 
     private QuizSession()
@@ -57,6 +63,15 @@ public sealed class QuizSession : Entity
     /// </summary>
     public DateTime? EndsAtUtc { get; private set; }
 
+    /// <summary>En examen de grade, la ceinture visée (ADR 0011) ; nul pour un kata ou un examen de thème.</summary>
+    public Grade? Grade { get; private set; }
+
+    /// <summary>En examen de grade, le thème de chaque question tirée, dans l'ordre des questions.</summary>
+    public IReadOnlyList<string> QuestionThemes => _questionThemes;
+
+    /// <summary>En examen de grade terminé, vrai s'il est réussi ; nul avant la fin et hors examen de grade.</summary>
+    public bool? Passed { get; private set; }
+
     /// <summary>Vrai une fois la session terminée.</summary>
     public bool IsCompleted => CompletedOnUtc is not null;
 
@@ -87,6 +102,41 @@ public sealed class QuizSession : Entity
         Guid? learnerId = null,
         string? level = null) =>
         Start(SessionMode.Exam, themeCode, questionIds, startedOnUtc, startedOnUtc + duration, learnerId, level);
+
+    /// <summary>
+    /// Démarre un examen de grade sur les questions tirées dans toutes les familles. Seule la grille chronométrée (la
+    /// noire) fixe une heure de fin ; les autres n'en ont pas.
+    /// </summary>
+    public static Result<QuizSession> StartGradeExam(
+        GradeExam exam,
+        IReadOnlyList<DrawnQuestion> questions,
+        DateTime startedOnUtc,
+        Guid learnerId)
+    {
+        ArgumentNullException.ThrowIfNull(exam);
+        ArgumentNullException.ThrowIfNull(questions);
+
+        DateTime? endsAtUtc = exam.SecondsPerQuestion is { } seconds
+            ? startedOnUtc + TimeSpan.FromSeconds(seconds * questions.Count)
+            : null;
+
+        Result<QuizSession> started = Start(
+            SessionMode.Exam,
+            GradeThemeCode,
+            [.. questions.Select(q => q.Id)],
+            startedOnUtc,
+            endsAtUtc,
+            learnerId,
+            null);
+
+        if (started.IsSuccess)
+        {
+            started.Value.Grade = exam.Grade;
+            started.Value._questionThemes = [.. questions.Select(q => q.ThemeCode)];
+        }
+
+        return started;
+    }
 
     /// <summary>Vrai pour un examen dont l'heure de fin est passée sans qu'il ait été terminé.</summary>
     public bool IsExpiredAt(DateTime nowUtc) => Mode == SessionMode.Exam && !IsCompleted && nowUtc > EndsAtUtc;
@@ -277,7 +327,22 @@ public sealed class QuizSession : Entity
             Raise(new QuestionAnsweredDomainEvent(Id, LearnerId, answer.QuestionId, answer.ThemeCode, answer.IsCorrect));
         }
 
-        Raise(new QuizCompletedDomainEvent(Id));
+        if (Grade is { } grade)
+        {
+            // Every question drawn counts, in its family; an unanswered one is a miss.
+            GradedAnswer[] graded =
+            [
+                .. _questionIds.Select((id, i) => new GradedAnswer(
+                    ThemeFamilies.Of(_questionThemes[i]),
+                    _answers.Any(a => a.QuestionId == id && a.IsCorrect)))
+            ];
+            Passed = GradeExams.For(grade)!.IsPassed(graded);
+            Raise(new GradeExamCompletedDomainEvent(Id));
+        }
+        else
+        {
+            Raise(new QuizCompletedDomainEvent(Id));
+        }
 
         return Result.Success();
     }

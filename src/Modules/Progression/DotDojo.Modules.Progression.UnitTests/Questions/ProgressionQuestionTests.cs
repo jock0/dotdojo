@@ -6,16 +6,15 @@ namespace DotDojo.Modules.Progression.UnitTests.Questions;
 public class ProgressionQuestionTests
 {
     [Theory]
-    [InlineData("Junior", 1, false)]
-    [InlineData("Medior", 2, false)]
-    [InlineData("Senior", 3, true)]
-    [InlineData("Expert", 4, true)]
-    public void Create_Should_GiveThePointsOfTheLevel(string level, int points, bool advanced)
+    [InlineData("Junior", 1)]
+    [InlineData("Medior", 2)]
+    [InlineData("Senior", 3)]
+    [InlineData("Expert", 4)]
+    public void Create_Should_GiveThePointsOfTheLevel(string level, int points)
     {
         var question = ProgressionQuestion.Create("dotnet.efcore-0001", 1, "dotnet.efcore", level);
 
         question.Points.Should().Be(points);
-        question.IsAdvanced.Should().Be(advanced);
         question.IsActive.Should().BeTrue();
     }
 

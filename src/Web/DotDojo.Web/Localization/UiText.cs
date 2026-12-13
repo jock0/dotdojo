@@ -53,23 +53,23 @@ internal static class UiText
 
     public static readonly Text HowItWorks = new("How it works", "Comment ça marche");
 
-    public static readonly Text StepTheme = new("1. Choose a theme", "1. Choisis un thème");
+    public static readonly Text StepTrain = new("1. Train", "1. Entraîne-toi");
 
-    public static readonly Text StepThemeText = new(
-        "EF Core, async, Scrum… and a level, from Junior to Expert.",
-        "EF Core, async, Scrum… et un niveau, de Junior à Expert.");
+    public static readonly Text StepTrainText = new(
+        "Katas of ten questions, theme by theme, each answer corrected and explained. Your mastery grows with them.",
+        "Des katas de dix questions, thème par thème, chaque réponse corrigée et expliquée. Ta maîtrise grandit avec eux.");
 
-    public static readonly Text StepKata = new("2. Do your kata", "2. Fais ton kata");
+    public static readonly Text StepGrade = new("2. Take your grade", "2. Passe ton grade");
 
-    public static readonly Text StepKataText = new(
-        "Ten short questions. Every answer is corrected and explained.",
-        "Dix questions courtes. Chaque réponse est corrigée et expliquée.");
+    public static readonly Text StepGradeText = new(
+        "When your mastery is high enough, the grade exam opens: every family, at the levels of the belt.",
+        "Quand ta maîtrise est suffisante, l'examen de grade s'ouvre : toutes les familles, aux niveaux de la ceinture.");
 
-    public static readonly Text StepBelt = new("3. Earn your belt", "3. Gagne ta ceinture");
+    public static readonly Text StepBlack = new("3. Climb to black", "3. Monte jusqu'à la noire");
 
-    public static readonly Text StepBeltText = new(
-        "White, yellow, green… up to black, theme by theme.",
-        "Blanche, jaune, verte… jusqu'à la noire, thème par thème.");
+    public static readonly Text StepBlackText = new(
+        "White, yellow, green, blue, brown, black: one belt for you, earned exam after exam.",
+        "Blanche, jaune, verte, bleue, marron, noire : une ceinture pour toi, gagnée examen après examen.");
 
     public static readonly Text EmptyBank = new(
         "The question bank is empty: import it with import-questions (see the README).",
@@ -209,25 +209,74 @@ internal static class UiText
         "Success rate over your 20 latest answers of the theme.",
         "Taux de réussite sur tes 20 dernières réponses du thème.");
 
-    public static readonly Text Mastered = new("of the theme's points mastered", "des points du thème maîtrisés");
+    public static readonly Text Mastery = new("Mastery", "Maîtrise");
 
-    public static readonly Text BeltHelp = new(
-        "A question counts its points (junior 1 to expert 4) when your latest answer to it is right. Black belt: 90 %, with a senior or expert question mastered.",
-        "Une question compte ses points (junior 1 à expert 4) quand ta dernière réponse est juste. Ceinture noire : 90 %, dont une question senior ou expert.");
+    public static readonly Text MasteryHelp = new(
+        "A question counts its points (junior 1 to expert 4) when your latest answer to it is right.",
+        "Une question compte ses points (junior 1 à expert 4) quand ta dernière réponse est juste.");
 
-    /// <summary>Le nom d'une ceinture (White, Yellow, Green, Blue, Brown, Black), avec le mot « ceinture ».</summary>
-    public static Text BeltName(string belt) => belt switch
+    public static readonly Text MasteryByFamily = new("Mastery by family", "Maîtrise par famille");
+
+    public static readonly Text Themes = new("Themes", "Thèmes");
+
+    public static readonly Text YourBelt = new("Your belt", "Ta ceinture");
+
+    public static readonly Text Grades = new("Grades", "Grades");
+
+    public static readonly Text Soon = new("soon", "bientôt");
+
+    public static readonly Text Earned = new("earned", "acquise");
+
+    public static readonly Text Locked = new("locked", "verrouillée");
+
+    public static readonly Text NextGrade = new("next", "prochaine");
+
+    public static readonly Text WorkOnFirst = new("Work on first", "À travailler en priorité");
+
+    public static readonly Text AllGradesPassed = new(
+        "Black belt: every grade passed.",
+        "Ceinture noire : tous les grades sont passés.");
+
+    /// <summary>La couleur d'une ceinture, seule (« jaune »), pour l'insérer dans une phrase.</summary>
+    public static Text BeltColor(string belt) => belt switch
     {
-        "Yellow" => new("Yellow belt", "Ceinture jaune"),
-        "Green" => new("Green belt", "Ceinture verte"),
-        "Blue" => new("Blue belt", "Ceinture bleue"),
-        "Brown" => new("Brown belt", "Ceinture marron"),
-        "Black" => new("Black belt", "Ceinture noire"),
-        _ => new("White belt", "Ceinture blanche")
+        "Yellow" => new("yellow", "jaune"),
+        "Green" => new("green", "verte"),
+        "Blue" => new("blue", "bleue"),
+        "Brown" => new("brown", "marron"),
+        "Black" => new("black", "noire"),
+        _ => new("white", "blanche")
     };
 
-    /// <summary>Le fichier de l'illustration d'une ceinture, dans wwwroot.</summary>
-    public static string BeltImage(string belt) => belt switch
+    /// <summary>Le nom d'une ceinture (White, Yellow, Green, Blue, Brown, Black), avec le mot « ceinture ».</summary>
+    public static Text BeltName(string belt)
+    {
+        Text color = BeltColor(belt);
+        return new($"{char.ToUpperInvariant(color.En[0])}{color.En[1..]} belt", $"Ceinture {color.Fr}");
+    }
+
+    /// <summary>Le titre et le bouton d'un examen de grade : « Passage de grade : ceinture jaune ».</summary>
+    public static Text GradeExamTitle(string grade) =>
+        new($"Grade exam: {BeltColor(grade).En} belt", $"Passage de grade : ceinture {BeltColor(grade).Fr}");
+
+    /// <summary>La barre de préparation sous le seuil : « encore 12 % pour débloquer ta ceinture jaune ».</summary>
+    public static Text StillToUnlock(int percent, string grade) =>
+        new($"{percent} % to go to unlock your {BeltColor(grade).En} belt",
+            $"encore {percent} % pour débloquer ta ceinture {BeltColor(grade).Fr}");
+
+    /// <summary>Le délai avant de repasser un examen raté, en heures entières (arrondi au-dessus).</summary>
+    public static Text RetakeIn(int hours) =>
+        new($"You can take this exam again in {hours} h.", $"Tu pourras repasser cet examen dans {hours} h.");
+
+    /// <summary>Le message de fin d'un examen de grade.</summary>
+    public static Text GradeOutcome(string grade, bool passed) => passed
+        ? new($"Well done: you earn the {BeltColor(grade).En} belt!", $"Bravo : tu obtiens la ceinture {BeltColor(grade).Fr} !")
+        : new(
+            "Not this time. Train on the themes to work on first, then take it again in 24 h.",
+            "Pas cette fois. Entraîne-toi sur les thèmes à travailler en priorité, puis repasse-le dans 24 h.");
+
+    /// <summary>Le fichier de l'illustration d'une ceinture, dans wwwroot ; la blanche par défaut.</summary>
+    public static string BeltImage(string? belt) => belt switch
     {
         "Yellow" => "dotdojo-ceinture-jaune.svg",
         "Green" => "dotdojo-ceinture-verte.svg",
@@ -305,6 +354,12 @@ internal static class UiText
             "Une autre réponse a croisé la tienne : recharge la page."),
         "Katas.NothingToReview" => new("Nothing left to review in this kata.", "Plus rien à revoir dans ce kata."),
         "Katas.Expired" => new("Time is up: the exam is closed.", "Le temps est écoulé : l'examen est clos."),
+        "Grades.RetakeTooSoon" => new(
+            "A failed grade exam can be taken again after 24 hours.",
+            "Un examen de grade raté se repasse après 24 heures."),
+        "Grades.AlreadyEarned" => new("You already have this belt.", "Tu as déjà cette ceinture."),
+        "Grades.NotNext" => new("Belts are earned in order.", "Les ceintures se passent dans l'ordre."),
+        "Grades.NotOpen" => new("This grade exam opens soon.", "Cet examen de grade ouvre bientôt."),
         _ => new("Something went wrong. Try again in a moment.", "Un souci est survenu. Réessaie dans un instant.")
     };
 
