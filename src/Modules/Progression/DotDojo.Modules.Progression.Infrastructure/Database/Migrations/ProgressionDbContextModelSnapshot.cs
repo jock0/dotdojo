@@ -216,6 +216,40 @@ namespace DotDojo.Modules.Progression.Infrastructure.Database.Migrations
 
                     b.ToTable("completed_katas", "progression");
                 });
+
+            modelBuilder.Entity("DotDojo.Modules.Progression.Domain.Questions.ProgressionQuestion", b =>
+                {
+                    b.Property<string>("QuestionId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("question_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<int>("Points")
+                        .HasColumnType("int")
+                        .HasColumnName("points");
+
+                    b.Property<string>("ThemeCode")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("theme_code");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("int")
+                        .HasColumnName("version");
+
+                    b.HasKey("QuestionId")
+                        .HasName("pk_questions");
+
+                    b.HasIndex("ThemeCode", "IsActive")
+                        .HasDatabaseName("ix_questions_theme_code_is_active");
+
+                    b.ToTable("questions", "progression");
+                });
 #pragma warning restore 612, 618
         }
     }

@@ -16,6 +16,7 @@
     <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Infrastructure/DotDojo.Modules.Progression.Infrastructure.csproj" />
     <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.IntegrationEvents/DotDojo.Modules.Progression.IntegrationEvents.csproj" />
     <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Presentation/DotDojo.Modules.Progression.Presentation.csproj" />
+    <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.UnitTests/DotDojo.Modules.Progression.UnitTests.csproj" />
   </Folder>
   <Folder Name="/Modules/Questions/">
     <Project Path="src/Modules/Questions/DotDojo.Modules.Questions.Application/DotDojo.Modules.Questions.Application.csproj" />

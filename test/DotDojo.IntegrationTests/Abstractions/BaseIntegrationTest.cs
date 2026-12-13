@@ -23,6 +23,7 @@ public abstract class BaseIntegrationTest : IAsyncLifetime
         ["sessions.outbox_completed"] = "SELECT COUNT(*) AS [Value] FROM sessions.outbox_messages WHERE type = 'QuizCompletedDomainEvent'",
         ["questions.outbox_pending"] = "SELECT COUNT(*) AS [Value] FROM questions.outbox_messages WHERE processed_on_utc IS NULL",
         ["progression.answers"] = "SELECT COUNT(*) AS [Value] FROM progression.learner_answers",
+        ["progression.questions"] = "SELECT COUNT(*) AS [Value] FROM progression.questions",
         ["progression.katas"] = "SELECT COUNT(*) AS [Value] FROM progression.completed_katas",
         ["progression.inbox_pending"] = "SELECT COUNT(*) AS [Value] FROM progression.inbox_messages WHERE processed_on_utc IS NULL",
         ["progression.inbox_failed"] = "SELECT COUNT(*) AS [Value] FROM progression.inbox_messages WHERE error IS NOT NULL"
@@ -60,6 +61,7 @@ public abstract class BaseIntegrationTest : IAsyncLifetime
             DELETE FROM progression.inbox_messages;
             DELETE FROM progression.learner_answers;
             DELETE FROM progression.completed_katas;
+            DELETE FROM progression.questions;
             DELETE FROM sessions.inbox_message_consumers;
             DELETE FROM sessions.inbox_messages;
             DELETE FROM sessions.outbox_message_consumers;

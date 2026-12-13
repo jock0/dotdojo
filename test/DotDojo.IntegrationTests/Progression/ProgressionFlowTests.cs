@@ -85,11 +85,56 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
         progress["katasCompleted"]!.GetValue<int>().Should().Be(0);
     }
 
+    [Fact]
+    public async Task Bank_Should_ReachSessionsAndProgression()
+    {
+        // Two modules consume QuestionPublished: each needs its own queue, or they would share the messages.
+        await LoadBankAsync();
+
+        (await CountAsync("sessions.questions")).Should().Be(QuestionsInBank);
+        (await CountAsync("progression.questions")).Should().Be(QuestionsInBank);
+    }
+
+    [Fact]
+    public async Task Belt_Should_FollowThePointsMastered()
+    {
+        await LoadBankAsync();
+        var learnerId = Guid.NewGuid();
+
+        (string Id, bool Correct)[] answers = await PlayKataAsync(learnerId, 3, answerWrongAt: 2);
+        await ShouldReachAsync("progression.answers", 3);
+
+        // Points of the theme from the bank file itself: junior 1, medior 2, senior 3, expert 4.
+        var points = EfCoreFile.ToDictionary(
+            q => q!["id"]!.GetValue<string>(),
+            q => LevelPoints[q!["level"]!.GetValue<string>()]);
+        int mastered = answers.Where(a => a.Correct).Sum(a => points[a.Id]);
+        int expected = mastered * 100 / points.Values.Sum();
+
+        JsonNode progress = (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/progress"))!;
+        JsonNode theme = progress["themes"]!.AsArray().Single()!;
+
+        theme["masteredPercent"]!.GetValue<int>().Should().Be(expected);
+        theme["belt"]!.GetValue<string>().Should().Be(expected >= 20 ? "Yellow" : "White");
+    }
+
+    private static readonly JsonArray EfCoreFile =
+        JsonNode.Parse(File.ReadAllText(Path.Combine(ContentFolder, $"{Theme}.json")))!.AsArray();
+
+    private static readonly Dictionary<string, int> LevelPoints = new(StringComparer.Ordinal)
+    {
+        ["junior"] = 1,
+        ["medior"] = 2,
+        ["senior"] = 3,
+        ["expert"] = 4
+    };
+
     private async Task LoadBankAsync()
     {
         Result<ImportQuestionsReport> import = await Sender.Send(new ImportQuestionsCommand(ContentFolder));
         import.IsSuccess.Should().BeTrue();
         (await WaitForCountAsync("sessions.questions", QuestionsInBank)).Should().Be(QuestionsInBank);
+        (await WaitForCountAsync("progression.questions", QuestionsInBank)).Should().Be(QuestionsInBank);
     }
 
     /// <summary>

@@ -4,6 +4,7 @@
     <ProjectReference Include="..\..\..\Common\DotDojo.Common.Presentation\DotDojo.Common.Presentation.csproj" />
     <ProjectReference Include="..\DotDojo.Modules.Progression.Application\DotDojo.Modules.Progression.Application.csproj" />
     <!-- The only project of another module Progression may reference (ADR 0002). -->
+    <ProjectReference Include="..\..\Questions\DotDojo.Modules.Questions.IntegrationEvents\DotDojo.Modules.Questions.IntegrationEvents.csproj" />
     <ProjectReference Include="..\..\Sessions\DotDojo.Modules.Sessions.IntegrationEvents\DotDojo.Modules.Sessions.IntegrationEvents.csproj" />
   </ItemGroup>
 

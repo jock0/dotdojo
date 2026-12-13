@@ -90,8 +90,17 @@ public sealed record ProgressView(
     IReadOnlyList<ThemeProgressView> Themes,
     IReadOnlyList<ReviewView> ToReview);
 
-/// <summary>Le bilan d'un thème sur la page Progression, avec son pourcentage de préparation.</summary>
-public sealed record ThemeProgressView(string ThemeCode, int Answered, int Correct, int ReadinessPercent);
+/// <summary>
+/// Le bilan d'un thème sur la page Progression : préparation, part des points maîtrisés et ceinture (White, Yellow,
+/// Green, Blue, Brown ou Black ; ADR 0010).
+/// </summary>
+public sealed record ThemeProgressView(
+    string ThemeCode,
+    int Answered,
+    int Correct,
+    int ReadinessPercent,
+    int MasteredPercent,
+    string Belt);
 
 /// <summary>Une question à revoir sur la page Progression, avec son énoncé quand il est connu.</summary>
 public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc, Text? Statement);

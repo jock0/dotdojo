@@ -123,7 +123,8 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
 
         return new ProgressView(
             progress.KatasCompleted,
-            [.. progress.Themes.Select(t => new ThemeProgressView(t.ThemeCode, t.Answered, t.Correct, t.ReadinessPercent))],
+            [.. progress.Themes.Select(t => new ThemeProgressView(
+                t.ThemeCode, t.Answered, t.Correct, t.ReadinessPercent, t.MasteredPercent, t.Belt))],
             [.. progress.ToReview.Select(r => new ReviewView(
                 r.QuestionId,
                 r.ThemeCode,

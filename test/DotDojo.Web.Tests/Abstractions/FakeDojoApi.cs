@@ -175,6 +175,6 @@ public sealed class FakeDojoApi : IDojoApi
     public Task<ProgressView> GetProgressAsync(Guid learnerId, CancellationToken cancellationToken = default) =>
         Task.FromResult(new ProgressView(
             1,
-            [new ThemeProgressView("dotnet.efcore", 2, 1, 50)],
+            [new ThemeProgressView("dotnet.efcore", 2, 1, 50, 45, "Green")],
             [new ReviewView(SeveralAnswers.Id, "dotnet.efcore", DateTime.UnixEpoch, SeveralAnswers.Statement)]));
 }
