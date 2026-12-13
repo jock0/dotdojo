@@ -24,6 +24,18 @@
     margin-bottom: 8px;
 }
 
+.belt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.belt > div {
+    display: flex;
+    flex-direction: column;
+}
+
 .readiness {
     display: grid;
     grid-template-columns: auto 1fr;

@@ -38,6 +38,13 @@
                         <h3>@entry.Label.In(language)</h3>
                         <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
                     </div>
+                    <div class="belt" title="@UiText.BeltHelp.In(language)">
+                        <img src="_content/DotDojo.Web/@UiText.BeltImage(theme.Belt)" alt="" width="56" height="56" />
+                        <div>
+                            <strong class="belt-name">@UiText.BeltName(theme.Belt).In(language)</strong>
+                            <span class="small">@theme.MasteredPercent % @UiText.Mastered.In(language)</span>
+                        </div>
+                    </div>
                     <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
                     <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
                         <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>

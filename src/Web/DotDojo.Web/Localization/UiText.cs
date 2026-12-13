@@ -71,8 +71,6 @@ internal static class UiText
         "White, yellow, green… up to black, theme by theme.",
         "Blanche, jaune, verte… jusqu'à la noire, thème par thème.");
 
-    public static readonly Text Soon = new("soon", "bientôt");
-
     public static readonly Text EmptyBank = new(
         "The question bank is empty: import it with import-questions (see the README).",
         "La banque de questions est vide : importe-la avec import-questions (voir le README).");
@@ -210,6 +208,34 @@ internal static class UiText
     public static readonly Text ReadinessHelp = new(
         "Success rate over your 20 latest answers of the theme.",
         "Taux de réussite sur tes 20 dernières réponses du thème.");
+
+    public static readonly Text Mastered = new("of the theme's points mastered", "des points du thème maîtrisés");
+
+    public static readonly Text BeltHelp = new(
+        "A question counts its points (junior 1 to expert 4) when your latest answer to it is right. Black belt: 90 %, with a senior or expert question mastered.",
+        "Une question compte ses points (junior 1 à expert 4) quand ta dernière réponse est juste. Ceinture noire : 90 %, dont une question senior ou expert.");
+
+    /// <summary>Le nom d'une ceinture (White, Yellow, Green, Blue, Brown, Black), avec le mot « ceinture ».</summary>
+    public static Text BeltName(string belt) => belt switch
+    {
+        "Yellow" => new("Yellow belt", "Ceinture jaune"),
+        "Green" => new("Green belt", "Ceinture verte"),
+        "Blue" => new("Blue belt", "Ceinture bleue"),
+        "Brown" => new("Brown belt", "Ceinture marron"),
+        "Black" => new("Black belt", "Ceinture noire"),
+        _ => new("White belt", "Ceinture blanche")
+    };
+
+    /// <summary>Le fichier de l'illustration d'une ceinture, dans wwwroot.</summary>
+    public static string BeltImage(string belt) => belt switch
+    {
+        "Yellow" => "dotdojo-ceinture-jaune.svg",
+        "Green" => "dotdojo-ceinture-verte.svg",
+        "Blue" => "dotdojo-ceinture-bleue.svg",
+        "Brown" => "dotdojo-ceinture-marron.svg",
+        "Black" => "dotdojo-ceinture-noire.svg",
+        _ => "dotdojo-ceinture-blanche.svg"
+    };
 
     public static readonly Text QuestionsToReview = new("Questions to review", "Questions à revoir");
 
