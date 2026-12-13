@@ -10,8 +10,14 @@ namespace DotDojo.Modules.Questions.IntegrationTests.ImportQuestions;
 
 public sealed class ImportQuestionsTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
 {
-    private static readonly int QuestionsInBank = Directory.GetFiles(ContentFolder, "*.json")
-        .Sum(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray().Count);
+    private static readonly JsonNode[] Bank =
+        [.. Directory.GetFiles(ContentFolder, "*.json").SelectMany(file => JsonNode.Parse(File.ReadAllText(file))!.AsArray())!];
+
+    // Every question is imported, drafts included.
+    private static readonly int QuestionsInBank = Bank.Length;
+
+    // Only the published ones raise QuestionPublished: drafts wait for review.
+    private static readonly int PublishedInBank = Bank.Count(q => q["status"]!.GetValue<string>() == "published");
 
     [Fact]
     public async Task Import_Should_LoadTheWholeBank()
@@ -85,9 +91,9 @@ public sealed class ImportQuestionsTests(IntegrationTestWebAppFactory factory) :
     {
         await Sender.Send(new ImportQuestionsCommand(ContentFolder));
 
-        (await CountAsync("outbox_messages")).Should().Be(QuestionsInBank, "each published question raises one event");
+        (await CountAsync("outbox_messages")).Should().Be(PublishedInBank, "each published question raises one event");
 
-        int pending = QuestionsInBank;
+        int pending = PublishedInBank;
         DateTime deadline = DateTime.UtcNow.AddSeconds(60);
         while (pending > 0 && DateTime.UtcNow < deadline)
         {
@@ -97,7 +103,7 @@ public sealed class ImportQuestionsTests(IntegrationTestWebAppFactory factory) :
 
         pending.Should().Be(0, "the outbox job processes the batch within a minute");
         (await CountAsync("outbox_messages_failed")).Should().Be(0);
-        (await CountAsync("outbox_message_consumers")).Should().Be(QuestionsInBank, "each event is handled exactly once");
+        (await CountAsync("outbox_message_consumers")).Should().Be(PublishedInBank, "each event is handled exactly once");
     }
 
     private static string CopyContent()

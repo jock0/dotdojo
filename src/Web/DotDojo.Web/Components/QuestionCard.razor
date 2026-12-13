@@ -7,7 +7,8 @@
 
     <fieldset class="options" disabled="@IsLocked">
         <legend class="visually-hidden">@Question.Statement.In(Language)</legend>
-        @foreach (OptionView option in Question.Options)
+        @* The server sends the options shuffled; the letter shown is the position, the key stays the answer. *@
+        @foreach ((OptionView option, int position) in Question.Options.Select((o, i) => (o, i)))
         {
             bool selected = SelectedKeys.Contains(option.Key);
             <label class="option @OptionClass(option.Key, selected)">
@@ -17,7 +18,7 @@
                        value="@option.Key"
                        checked="@selected"
                        @onchange="() => OnToggle.InvokeAsync(option.Key)" />
-                <span class="option-key" aria-hidden="true">@option.Key</span>
+                <span class="option-key" aria-hidden="true">@((char)('A' + position))</span>
                 <span class="option-text">
                     @option.Text.In(Language)
                     @if (CorrectKeys is not null && CorrectKeys.Contains(option.Key))

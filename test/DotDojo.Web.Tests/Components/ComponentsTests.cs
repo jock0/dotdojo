@@ -19,6 +19,21 @@ public sealed class ComponentsTests : BunitContext
     }
 
     [Fact]
+    public void QuestionCard_Should_LetterTheOptionsByPosition_AndAnswerWithTheirKeys()
+    {
+        // Shuffled by the server: key C comes first. It is shown as A, and still answers as C.
+        QuestionView shuffled = FakeDojoApi.OneAnswer with
+        {
+            Options = [new("C", new("Third", "Troisième")), new("A", new("First", "Première"))]
+        };
+
+        IRenderedComponent<QuestionCard> card = Render<QuestionCard>(p => p.Add(c => c.Question, shuffled));
+
+        card.FindAll(".option-key").Select(k => k.TextContent).Should().Equal("A", "B");
+        card.FindAll("input").Select(i => i.GetAttribute("value")).Should().Equal("C", "A");
+    }
+
+    [Fact]
     public void Correction_Should_SayTheVerdictInWords_NotOnlyWithColour()
     {
         var wrong = new AnswerView(false, ["B"], new Text("Because.", "Parce que."), false, 0, 2);

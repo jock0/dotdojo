@@ -17,11 +17,11 @@
         </header>
         <div class="dd-body">
             <p class="dd-statement">@question.Statement</p>
-            @foreach (Option option in question.Options)
+            @foreach ((Option option, int position) in question.Options.Select((o, i) => (o, i)))
             {
                 <button type="button" class="dd-option @OptionClass(option.Key)" aria-pressed="@chosen.Contains(option.Key).ToString().ToLowerInvariant()"
                         disabled="@answered" @onclick="() => Choose(option.Key)">
-                    <span class="dd-key">@option.Key</span>
+                    <span class="dd-key">@((char)('A' + position))</span>
                     <span>
                         @option.Text
                         @if (answered && question.CorrectKeys.Contains(option.Key))

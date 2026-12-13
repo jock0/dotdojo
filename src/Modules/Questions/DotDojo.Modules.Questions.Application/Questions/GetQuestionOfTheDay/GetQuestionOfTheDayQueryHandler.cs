@@ -31,7 +31,12 @@ internal sealed class GetQuestionOfTheDayQueryHandler(IQuestionRepository questi
             question.Level.ToString(),
             question.Type == QuestionType.MultipleAnswers,
             ToText(question.Statement),
-            [.. question.Options.Select(o => new QuestionOfTheDayOption(o.Key, ToText(o.Text)))],
+            // Shuffled, the same for every visitor of the day (and the output cache).
+            [.. OptionOrder.Shuffle(
+                    question.Options,
+                    o => o.Key,
+                    $"{request.Day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}:{question.Id}")
+                .Select(o => new QuestionOfTheDayOption(o.Key, ToText(o.Text)))],
             question.CorrectKeys,
             ToText(question.Explanation));
     }

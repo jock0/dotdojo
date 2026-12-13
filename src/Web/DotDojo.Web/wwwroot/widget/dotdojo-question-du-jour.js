@@ -61,12 +61,13 @@
       body.append(el("p", "statement", question.statement));
 
       const chosen = new Set();
-      const buttons = question.options.map(option => {
+      // The options arrive shuffled; the letter shown is the position, the key stays the answer.
+      const buttons = question.options.map((option, position) => {
         const button = el("button", "option");
         button.type = "button";
         button.setAttribute("aria-pressed", "false");
         const text = el("span", null, option.text);
-        button.append(el("span", "key", option.key), text);
+        button.append(el("span", "key", String.fromCharCode(65 + position)), text);
         button.addEventListener("click", () => {
           if (!question.hasSeveralAnswers) {
             chosen.clear();

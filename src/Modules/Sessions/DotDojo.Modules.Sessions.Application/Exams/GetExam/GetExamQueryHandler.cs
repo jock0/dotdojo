@@ -35,7 +35,7 @@ internal sealed class GetExamQueryHandler(
 
         ExamQuestionResponse[] items = [.. exam.QuestionIds
             .Where(byId.ContainsKey)
-            .Select(id => ToResponse(byId[id], answers.GetValueOrDefault(id), exam.IsCompleted))];
+            .Select(id => ToResponse(byId[id], answers.GetValueOrDefault(id), exam.IsCompleted, $"{exam.Id}:{id}"))];
 
         return new ExamResponse(
             exam.Id,
@@ -52,13 +52,19 @@ internal sealed class GetExamQueryHandler(
             exam.Passed);
     }
 
-    private static ExamQuestionResponse ToResponse(SessionQuestion question, SessionAnswer? answer, bool showCorrection) =>
+    // The options are shuffled per exam and question, the same on every reading of the exam.
+    private static ExamQuestionResponse ToResponse(
+        SessionQuestion question,
+        SessionAnswer? answer,
+        bool showCorrection,
+        string optionSeed) =>
         new(
             question.Id,
             question.Level,
             question.HasSeveralAnswers,
             ToResponse(question.Statement),
-            [.. question.Options.Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))],
+            [.. OptionOrder.Shuffle(question.Options, o => o.Key, optionSeed)
+                .Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))],
             answer?.SelectedKeys ?? [],
             showCorrection
                 ? new ExamCorrectionResponse(answer?.IsCorrect ?? false, question.CorrectKeys, ToResponse(question.Explanation))

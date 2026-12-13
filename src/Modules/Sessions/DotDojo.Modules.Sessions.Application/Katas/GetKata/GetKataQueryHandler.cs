@@ -29,7 +29,8 @@ internal sealed class GetKataQueryHandler(
                 question.Level,
                 question.HasSeveralAnswers,
                 ToResponse(question.Statement),
-                [.. question.Options.Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))]);
+                [.. OptionOrder.Shuffle(question.Options, o => o.Key, $"{session.Id}:{question.Id}")
+                    .Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))]);
         }
 
         IReadOnlyList<SessionQuestion> answered = await questionRepository.GetManyAsync(
