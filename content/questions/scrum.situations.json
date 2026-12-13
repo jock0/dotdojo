@@ -1680,5 +1680,77 @@
       "fr": "Une timebox est une durée maximale. Rien dans le Guide n'impose de minimum : une fois l'objectif atteint, l'événement peut se terminer."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.situations-0042",
+    "version": 1,
+    "theme": "scrum.situations",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Halfway through the Sprint, a merger makes the Sprint Goal pointless. The CEO tells the Scrum Master to cancel the Sprint at once. The Product Owner is on leave until tomorrow. Who can cancel the Sprint?",
+      "fr": "À mi-Sprint, une fusion rend le Sprint Goal sans objet. Le CEO demande au Scrum Master d'annuler le Sprint sur-le-champ. Le Product Owner est en congé jusqu'à demain. Qui peut annuler le Sprint ?"
+    },
+    "options": [
+      { "key": "A", "en": "The Scrum Master, since the CEO has the authority and the Product Owner is not available today.", "fr": "Le Scrum Master, puisque le CEO a l'autorité et que le Product Owner n'est pas disponible aujourd'hui." },
+      { "key": "B", "en": "The Developers, by a majority vote, because they own the Sprint Backlog and the plan of the Sprint.", "fr": "Les Developers, par un vote à la majorité, car ils possèdent le Sprint Backlog et le plan du Sprint." },
+      { "key": "C", "en": "Only the Product Owner, who can decide it tomorrow, since the Sprint Goal has become obsolete.", "fr": "Seul le Product Owner, qui pourra le décider demain, puisque le Sprint Goal est devenu obsolète." },
+      { "key": "D", "en": "The CEO directly, because a decision taken at company level overrides the accountabilities of Scrum.", "fr": "Le CEO directement, car une décision prise au niveau de l'entreprise prime sur les responsabilités de Scrum." }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "A Sprint could be cancelled if the Sprint Goal becomes obsolete, and only the Product Owner has the authority to cancel it. The CEO can ask for it, and the Scrum Master can help the Product Owner decide quickly, but neither of them, nor a vote of the Developers, can cancel the Sprint in the Product Owner's place.",
+      "fr": "Un Sprint peut être annulé si le Sprint Goal devient obsolète, et seul le Product Owner a l'autorité de l'annuler. Le CEO peut le demander, et le Scrum Master peut aider le Product Owner à décider vite, mais ni l'un ni l'autre, ni un vote des Developers, ne peut annuler le Sprint à la place du Product Owner."
+    },
+    "source": { "title": "Scrum Guide 2020 — The Sprint", "url": "https://scrumguides.org/scrum-guide.html#the-sprint" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.situations-0043",
+    "version": 1,
+    "theme": "scrum.situations",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "On day four, the Developers find that one item of the Sprint Backlog hides twice the expected work. Finishing everything planned would put the Sprint Goal at risk. What should happen?",
+      "fr": "Au quatrième jour, les Developers découvrent qu'un élément du Sprint Backlog cache deux fois le travail prévu. Tout terminer mettrait le Sprint Goal en danger. Que doit-il se passer ?"
+    },
+    "options": [
+      { "key": "A", "en": "The Scrum Master extends the Sprint by a few days, so that the whole forecast can still be delivered.", "fr": "Le Scrum Master prolonge le Sprint de quelques jours, pour que toute la prévision soit encore livrée." },
+      { "key": "B", "en": "The Developers and the Product Owner renegotiate the scope of the Sprint Backlog, keeping the Sprint Goal.", "fr": "Les Developers et le Product Owner renégocient le périmètre du Sprint Backlog, sans toucher au Sprint Goal." },
+      { "key": "C", "en": "The Developers lower the Definition of Done for that item only, so that the Sprint still ends on time.", "fr": "Les Developers allègent la Definition of Done pour cet élément seulement, pour finir le Sprint à temps." },
+      { "key": "D", "en": "The Product Owner rewrites the Sprint Goal to match what the Developers can still finish in time.", "fr": "Le Product Owner réécrit le Sprint Goal pour qu'il colle à ce que les Developers peuvent encore finir." }
+    ],
+    "correct": ["B"],
+    "explanation": {
+      "en": "If the work turns out to be different than expected, the Developers collaborate with the Product Owner to negotiate the scope of the Sprint Backlog within the Sprint, without affecting the Sprint Goal. The Sprint has a fixed length, quality does not decrease during the Sprint, and the Sprint Goal stays the commitment of the Sprint; if it became obsolete, only the Product Owner could cancel the Sprint.",
+      "fr": "Si le travail se révèle différent de ce qui était prévu, les Developers collaborent avec le Product Owner pour négocier le périmètre du Sprint Backlog pendant le Sprint, sans toucher au Sprint Goal. Le Sprint a une durée fixe, la qualité ne baisse pas pendant le Sprint, et le Sprint Goal reste l'engagement du Sprint ; s'il devenait obsolète, seul le Product Owner pourrait annuler le Sprint."
+    },
+    "source": { "title": "Scrum Guide 2020 — Commitment: Sprint Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-sprint-goal" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.situations-0044",
+    "version": 1,
+    "theme": "scrum.situations",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "At the end of the Sprint, an item is coded and tested, but its performance check, required by the Definition of Done, has not run. The stakeholders would like to see it at the Sprint Review. What happens to the item?",
+      "fr": "En fin de Sprint, un élément est codé et testé, mais son contrôle de performance, exigé par la Definition of Done, n'a pas tourné. Les parties prenantes voudraient le voir en Sprint Review. Que devient l'élément ?"
+    },
+    "options": [
+      { "key": "A", "en": "It is shown at the Sprint Review as almost done, and its remaining check moves to the next Sprint.", "fr": "Il est montré en Sprint Review comme presque fini, et le contrôle restant passe au Sprint suivant." },
+      { "key": "B", "en": "It is released anyway, since only one check is missing, and the gap is noted in the Increment.", "fr": "Il est livré malgré tout, puisqu'il ne manque qu'un contrôle, et l'écart est noté dans l'Increment." },
+      { "key": "C", "en": "It is split: the finished part counts in the Increment, and a new item for the check joins the backlog.", "fr": "Il est découpé : la partie finie compte dans l'Increment, un nouvel élément pour le contrôle part au backlog." },
+      { "key": "D", "en": "It is neither released nor presented at the Sprint Review: it returns to the Product Backlog.", "fr": "Il n'est ni livré ni présenté en Sprint Review : il retourne au Product Backlog pour être réexaminé." }
+    ],
+    "correct": ["D"],
+    "explanation": {
+      "en": "Work cannot be considered part of an Increment unless it meets the Definition of Done. An item that does not meet it cannot be released or even presented at the Sprint Review: it returns to the Product Backlog for future consideration. Showing it as almost done, releasing it with a noted gap or counting part of it in the Increment would all hide its real state.",
+      "fr": "Un travail ne fait partie d'un Increment que s'il satisfait la Definition of Done. Un élément qui ne la satisfait pas ne peut être ni livré ni même présenté en Sprint Review : il retourne au Product Backlog pour être réexaminé. Le montrer comme presque fini, le livrer avec un écart noté ou en compter une partie dans l'Increment masquerait son état réel."
+    },
+    "source": { "title": "Scrum Guide 2020 — Commitment: Definition of Done", "url": "https://scrumguides.org/scrum-guide.html#commitment-definition-of-done" },
+    "status": "draft"
   }
 ]

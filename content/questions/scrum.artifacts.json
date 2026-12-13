@@ -718,5 +718,53 @@
       "fr": "La Definition of Done est une description formelle de l'état de l'Increment lorsqu'il satisfait les mesures de qualité requises pour le produit."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.artifacts-0019",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Three Scrum Teams build one product. The team in charge of the reporting module wants a lighter Definition of Done for its items, since its code is never deployed on its own. The organization has no Definition of Done of its own. What does the Scrum Guide require?",
+      "fr": "Trois Scrum Teams construisent un même produit. L'équipe du module de rapports veut une Definition of Done allégée pour ses éléments, car son code n'est jamais déployé seul. L'organisation n'a pas de Definition of Done à elle. Qu'exige le Scrum Guide ?"
+    },
+    "options": [
+      { "key": "A", "en": "Each team may keep its own Definition of Done, as long as every one of them is written down and visible.", "fr": "Chaque équipe peut garder sa propre Definition of Done, du moment que chacune est écrite et visible." },
+      { "key": "B", "en": "The Product Owner sets the Definition of Done of the product, and each team adapts it to its own module.", "fr": "Le Product Owner fixe la Definition of Done du produit, et chaque équipe l'adapte à son propre module." },
+      { "key": "C", "en": "The teams agree together on one Definition of Done for the product, and all three of them comply with it.", "fr": "Les équipes s'accordent ensemble sur une seule Definition of Done du produit, et toutes les trois la respectent." },
+      { "key": "D", "en": "The Scrum Masters write one Definition of Done for all teams, and the Developers sign it at Sprint Planning.", "fr": "Les Scrum Masters rédigent une Definition of Done commune, que les Developers signent au Sprint Planning." }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "When several Scrum Teams work on the same product, they must mutually define and comply with the same Definition of Done: one product, one quality bar for its Increment. Without an organizational standard, the Scrum Team creates a Definition of Done appropriate for the product; it is not handed down by the Product Owner or written by the Scrum Masters. Separate Definitions of Done, even visible ones, would let one module enter the integrated Increment below the bar the other teams apply.",
+      "fr": "Quand plusieurs Scrum Teams travaillent sur le même produit, elles doivent définir ensemble la même Definition of Done et la respecter : un produit, une seule exigence de qualité pour son Increment. Sans norme de l'organisation, c'est la Scrum Team qui crée une Definition of Done adaptée au produit ; elle n'est ni imposée par le Product Owner ni rédigée par les Scrum Masters. Des Definitions of Done séparées, même visibles, laisseraient un module entrer dans l'Increment intégré sous l'exigence que les autres équipes appliquent."
+    },
+    "source": { "title": "Scrum Guide 2020 — Commitment: Definition of Done", "url": "https://scrumguides.org/scrum-guide.html#commitment-definition-of-done" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.artifacts-0020",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "The Product Owner wants to pursue two Product Goals in parallel this quarter: one for the retail market, one for wholesale. The Product Backlog would hold the items of both. What does the Scrum Guide say?",
+      "fr": "Le Product Owner veut poursuivre deux Product Goals en parallèle ce trimestre : l'un pour le commerce de détail, l'autre pour le commerce de gros. Le Product Backlog contiendrait les éléments des deux. Que dit le Scrum Guide ?"
+    },
+    "options": [
+      { "key": "A", "en": "Allowed if each Sprint Goal names the Product Goal it serves, so that the Sprint Review inspects both.", "fr": "Permis si chaque Sprint Goal nomme le Product Goal qu'il sert, pour que la Sprint Review inspecte les deux." },
+      { "key": "B", "en": "Allowed if each goal gets its own Product Backlog, ordered by the Product Owner and refined apart.", "fr": "Permis si chaque objectif a son propre Product Backlog, ordonné par le Product Owner et affiné à part." },
+      { "key": "C", "en": "Only once the stakeholders have approved it, at a Sprint Review held before the second goal starts.", "fr": "Seulement avec l'accord des parties prenantes, donné en Sprint Review avant le début du second objectif." },
+      { "key": "D", "en": "Not allowed: the team must fulfil or abandon one Product Goal before it takes on the next one.", "fr": "Non : l'équipe doit atteindre ou abandonner un Product Goal avant de passer au suivant." }
+    ],
+    "correct": ["D"],
+    "explanation": {
+      "en": "The Product Goal is the long-term objective of the Scrum Team, and the Guide asks the team to fulfil or abandon one objective before taking on the next. A product has one Product Backlog, and the Product Goal is in it. Two markets can be served by a broader goal that covers both, not by two goals at once. Naming the goal in each Sprint Goal, a second backlog or the approval of the stakeholders does not change that rule.",
+      "fr": "Le Product Goal est l'objectif à long terme de la Scrum Team, et le Guide demande d'atteindre ou d'abandonner un objectif avant de passer au suivant. Un produit a un seul Product Backlog, et le Product Goal s'y trouve. Deux marchés peuvent être servis par un objectif plus large qui couvre les deux, pas par deux objectifs à la fois. Nommer l'objectif dans chaque Sprint Goal, ouvrir un second backlog ou obtenir l'accord des parties prenantes ne change pas cette règle."
+    },
+    "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
+    "status": "draft"
   }
 ]

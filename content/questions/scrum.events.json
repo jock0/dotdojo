@@ -1114,5 +1114,53 @@
       "fr": "Les Developers planifient le travail nécessaire ; souvent en décomposant les éléments en tâches d'un jour ou moins, mais le Guide n'exige pas que tout le Sprint soit décomposé."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.events-0030",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "In the middle of the Sprint, an item meets the Definition of Done and a customer is waiting for it. A stakeholder says it must wait for the Sprint Review, where it will be inspected first. What is the right answer?",
+      "fr": "Au milieu du Sprint, un élément satisfait la Definition of Done et un client l'attend. Une partie prenante dit qu'il doit attendre la Sprint Review, où il sera d'abord inspecté. Quelle est la bonne réponse ?"
+    },
+    "options": [
+      { "key": "A", "en": "It must wait: the Sprint Review is where an Increment is accepted, before it can be released.", "fr": "Il doit attendre : la Sprint Review est le moment où un Increment est accepté, avant sa livraison." },
+      { "key": "B", "en": "It can be delivered now: the Sprint Review is no gate to releasing value, and it inspects the outcome.", "fr": "Il peut être livré maintenant : la Sprint Review ne conditionne pas la livraison, elle en inspecte le résultat." },
+      { "key": "C", "en": "It can be delivered now, but only once the Product Owner and the Scrum Master have both approved it.", "fr": "Il peut être livré maintenant, mais seulement après l'accord du Product Owner et du Scrum Master." },
+      { "key": "D", "en": "It can only be delivered at the end of the Sprint, once the Increment of the whole Sprint is complete.", "fr": "Il ne peut être livré qu'à la fin du Sprint, une fois l'Increment de tout le Sprint terminé." }
+    ],
+    "correct": ["B"],
+    "explanation": {
+      "en": "An Increment may be delivered to stakeholders before the end of the Sprint, and the Guide says the Sprint Review should never be considered a gate to releasing value. Multiple Increments may be created within a Sprint; their sum is presented at the Sprint Review, which inspects the outcome of the Sprint, including what was already delivered. No joint approval by the Product Owner and the Scrum Master is required.",
+      "fr": "Un Increment peut être livré aux parties prenantes avant la fin du Sprint, et le Guide dit que la Sprint Review ne doit jamais être vue comme un passage obligé pour livrer de la valeur. Plusieurs Increments peuvent être créés dans un Sprint ; leur somme est présentée à la Sprint Review, qui inspecte le résultat du Sprint, y compris ce qui a déjà été livré. Aucun accord commun du Product Owner et du Scrum Master n'est exigé."
+    },
+    "source": { "title": "Scrum Guide 2020 — Increment", "url": "https://scrumguides.org/scrum-guide.html#increment" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.events-0031",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "At the Sprint Retrospective, the team picks its most useful improvement. A new Scrum Master insists that, under the current Scrum Guide, at least one improvement must be put in the next Sprint Backlog. Is that right?",
+      "fr": "À la Sprint Retrospective, l'équipe choisit son amélioration la plus utile. Un nouveau Scrum Master affirme que, selon le Scrum Guide actuel, au moins une amélioration doit entrer dans le Sprint Backlog suivant. Est-ce exact ?"
+    },
+    "options": [
+      { "key": "A", "en": "Yes: every Retrospective must place at least one improvement in the Sprint Backlog of the next Sprint.", "fr": "Oui : chaque Retrospective doit placer au moins une amélioration dans le Sprint Backlog suivant." },
+      { "key": "B", "en": "Yes, but only when the improvement concerns the Definition of Done, which binds the next Sprint.", "fr": "Oui, mais seulement si l'amélioration porte sur la Definition of Done, qui lie le Sprint suivant." },
+      { "key": "C", "en": "No: improvements go to the Product Backlog, where the Product Owner orders them with other items.", "fr": "Non : les améliorations vont au Product Backlog, où le Product Owner les ordonne avec le reste." },
+      { "key": "D", "en": "No: that rule was dropped in 2020; the improvements may be added to the next Sprint Backlog.", "fr": "Non : cette règle a disparu en 2020 ; les améliorations peuvent entrer dans le Sprint Backlog suivant." }
+    ],
+    "correct": ["D"],
+    "explanation": {
+      "en": "The 2017 Guide required the Sprint Backlog to include at least one high-priority improvement from the previous Retrospective. The 2020 Guide dropped that requirement: the most impactful improvements are addressed as soon as possible and may even be added to the Sprint Backlog for the next Sprint. Nothing sends them to the Product Backlog by rule, and nothing limits them to the Definition of Done.",
+      "fr": "Le Guide de 2017 exigeait qu'au moins une amélioration prioritaire issue de la Retrospective précédente figure dans le Sprint Backlog. Le Guide de 2020 a retiré cette exigence : les améliorations les plus utiles sont traitées au plus tôt et peuvent même être ajoutées au Sprint Backlog du Sprint suivant. Rien ne les envoie d'office au Product Backlog, et rien ne les limite à la Definition of Done."
+    },
+    "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
+    "status": "draft"
   }
 ]

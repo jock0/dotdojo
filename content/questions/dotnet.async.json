@@ -1034,5 +1034,29 @@
       "fr": "Les opérations du dictionnaire sont thread-safe, mais la fabrique s'exécute hors du verrou. GetOrAdd(key, k => new Lazy<T>(() => Create(k))).Value garantit une seule création."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.async-0027",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A reader returns a ValueTask<int> backed by a pooled IValueTaskSource. A caller stores the result of ReadAsync in a variable, awaits it, then awaits the same variable a second time. What can happen on the second await?",
+      "fr": "Un lecteur renvoie un ValueTask<int> adossé à un IValueTaskSource mis en pool. Un appelant range le résultat de ReadAsync dans une variable, l'attend avec await, puis attend une seconde fois la même variable. Que peut-il se passer au second await ?"
+    },
+    "options": [
+      { "key": "A", "en": "It returns the same value as the first one: a ValueTask keeps its result once it has completed.", "fr": "Il renvoie la même valeur que le premier : un ValueTask garde son résultat une fois terminé." },
+      { "key": "B", "en": "It always throws InvalidOperationException, which the runtime raises on any second await.", "fr": "Il lève toujours InvalidOperationException, que le runtime déclenche à tout second await." },
+      { "key": "C", "en": "Anything: the source may already serve another read, so the outcome is undefined.", "fr": "N'importe quoi : la source sert peut-être déjà une autre lecture, le résultat est indéfini." },
+      { "key": "D", "en": "It starts the read on the stream again, so a second block of bytes is read into the buffer.", "fr": "Il relance la lecture sur le flux : un second bloc d'octets est lu dans le tampon." }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "A ValueTask is meant to be consumed once. The documentation lists awaiting the same instance multiple times among the operations that should never be performed: with a pooled IValueTaskSource, the object may already have been reused for another operation, so the second await can return the result of another read or throw; the outcome is undefined. A ValueTask built from a result or a Task may seem to work, which hides the bug. When the value is needed twice, keep the int, or convert the ValueTask once with AsTask() or Preserve(). No exception is guaranteed, and awaiting never starts the read again.",
+      "fr": "Un ValueTask se consomme une seule fois. La documentation range l'attente multiple de la même instance parmi les opérations à ne jamais faire : avec un IValueTaskSource mis en pool, l'objet a peut-être déjà été réutilisé pour une autre opération, et le second await peut renvoyer le résultat d'une autre lecture ou lever une exception ; le résultat est indéfini. Un ValueTask construit à partir d'un résultat ou d'un Task peut sembler marcher, ce qui cache le défaut. Quand la valeur sert deux fois, garder l'int, ou convertir le ValueTask une seule fois avec AsTask() ou Preserve(). Aucune exception n'est garantie, et await ne relance jamais la lecture."
+    },
+    "source": { "title": "Microsoft Learn — ValueTask Struct: remarks", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask" },
+    "status": "draft"
   }
 ]

@@ -1077,5 +1077,29 @@
       "fr": "Les Developers sont les membres de la Scrum Team qui s'engagent à créer tout aspect d'un Increment utilisable à chaque Sprint, quelle que soit leur spécialité."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.roles-0028",
+    "version": 1,
+    "theme": "scrum.roles",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "The Scrum Master also writes the code of two items of the Sprint Backlog. Before the Daily Scrum, the team asks in what capacity the Scrum Master should take part in it. What does the Scrum Guide say?",
+      "fr": "Le Scrum Master écrit aussi le code de deux éléments du Sprint Backlog. Avant le Daily Scrum, l'équipe demande à quel titre le Scrum Master doit y prendre part. Que dit le Scrum Guide ?"
+    },
+    "options": [
+      { "key": "A", "en": "As a Developer: whoever is working on Sprint Backlog items takes part in the Daily Scrum as a Developer.", "fr": "Comme Developer : qui travaille sur des éléments du Sprint Backlog prend part au Daily Scrum comme Developer." },
+      { "key": "B", "en": "As the facilitator only: a Scrum Master never reports on items and keeps the event to fifteen minutes.", "fr": "Comme facilitateur seulement : un Scrum Master ne parle jamais d'éléments et tient l'événement en quinze minutes." },
+      { "key": "C", "en": "Not at all: the Daily Scrum is for the Developers, so other accountabilities stay out even when they code.", "fr": "Pas du tout : le Daily Scrum est réservé aux Developers, les autres responsabilités restent dehors même si elles codent." },
+      { "key": "D", "en": "As an observer: the Scrum Master listens, then reports the impediments to the Product Owner afterwards.", "fr": "Comme observateur : le Scrum Master écoute, puis rapporte les obstacles au Product Owner après l'événement." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "The Daily Scrum is an event for the Developers. The Guide adds that when the Product Owner or the Scrum Master are actively working on items in the Sprint Backlog, they participate as Developers. The Scrum Master does not have to facilitate it (the Developers run it), is not kept out of it, and is not an observer who reports to the Product Owner.",
+      "fr": "Le Daily Scrum est un événement des Developers. Le Guide ajoute que lorsque le Product Owner ou le Scrum Master travaillent activement sur des éléments du Sprint Backlog, ils y participent comme Developers. Le Scrum Master n'a pas à l'animer (les Developers le mènent), n'en est pas exclu, et n'est pas un observateur qui rend compte au Product Owner."
+    },
+    "source": { "title": "Scrum Guide 2020 — Daily Scrum", "url": "https://scrumguides.org/scrum-guide.html#daily-scrum" },
+    "status": "draft"
   }
 ]

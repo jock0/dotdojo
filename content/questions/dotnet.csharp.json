@@ -892,5 +892,29 @@
       "fr": "Les unions modélisent explicitement un résultat « un parmi N » (les bibliothèques Result/OneOf le faisaient avant le support natif, introduit avec C# 15 / .NET 11). Intérêt : pattern matching exhaustif, donc ajouter un cas casse la compilation là où il n'est pas traité. Vérifier la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.csharp-0023",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A mutable struct Meter has an int field _reads, a method Touch() that increments it, and a member declared public readonly int Read() that calls Touch() and then returns _reads. A new Meter is created, Read() is called once, then the result of a second call to Read() is printed. What is printed?",
+      "fr": "Une structure mutable Meter a un champ int _reads, une méthode Touch() qui l'incrémente, et un membre déclaré public readonly int Read() qui appelle Touch() puis renvoie _reads. On crée un Meter, on appelle Read() une fois, puis on affiche le résultat d'un second appel à Read(). Qu'est-ce qui s'affiche ?"
+    },
+    "options": [
+      { "key": "A", "en": "0: the readonly member calls Touch on a hidden copy of the struct, so the original field never changes.", "fr": "0 : le membre readonly appelle Touch sur une copie cachée de la structure, le champ d'origine ne change pas." },
+      { "key": "B", "en": "2: each call to Read increments the field once, because Touch writes through the this reference.", "fr": "2 : chaque appel à Read incrémente le champ une fois, car Touch écrit à travers la référence this." },
+      { "key": "C", "en": "Nothing: the compiler rejects the call, since a readonly member may never call a non-readonly one.", "fr": "Rien : le compilateur refuse l'appel, car un membre readonly ne peut jamais appeler un membre non readonly." },
+      { "key": "D", "en": "1: the first call is dropped because its result is unused, so only the second call increments.", "fr": "1 : le premier appel est supprimé car son résultat n'est pas utilisé, seul le second incrémente." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "A readonly member cannot modify the instance, but it may call a non-readonly member: the compiler then creates a copy of the struct and calls the member on that copy, with a warning. Touch increments the field of the copy; Read then returns the original field, still 0, and meter is never modified. The call compiles, and an unused result does not remove a call. Fix: drop readonly from Read if it is meant to modify, or keep Read free of side effects.",
+      "fr": "Un membre readonly ne peut pas modifier l'instance, mais il peut appeler un membre non readonly : le compilateur crée alors une copie de la structure et appelle le membre sur cette copie, avec un avertissement. Touch incrémente le champ de la copie ; Read renvoie ensuite le champ d'origine, toujours à 0, et meter n'est jamais modifié. L'appel compile, et un résultat inutilisé ne supprime pas un appel. Correction : retirer readonly de Read s'il doit modifier, ou garder Read sans effet de bord."
+    },
+    "source": { "title": "Microsoft Learn — Structure types: readonly instance members", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#readonly-instance-members" },
+    "status": "draft"
   }
 ]
