@@ -819,5 +819,53 @@
       "fr": "Tout ce qui est enregistré après app.Run ne s'exécute jamais. MapWhen crée une branche selon un prédicat ; UseWhen crée une branche qui rejoint ensuite le pipeline principal."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0021",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An endpoint starts _ = Task.Run(() => audit.WriteAsync(httpContext.User, httpContext.Request.Path)) without awaiting it, then returns 202. Under load, some audit lines carry another user's path, and a few throw ObjectDisposedException. Why?",
+      "fr": "Un endpoint lance _ = Task.Run(() => audit.WriteAsync(httpContext.User, httpContext.Request.Path)) sans l'attendre, puis renvoie 202. Sous charge, certaines lignes d'audit portent le chemin d'un autre utilisateur, et quelques-unes lèvent ObjectDisposedException. Pourquoi ?"
+    },
+    "options": [
+      { "key": "A", "en": "HttpContext is only valid during its own request: once the response is sent, the server reuses or disposes it. The values must be copied before the background work starts.", "fr": "HttpContext n'est valable que pendant sa propre requête : une fois la réponse envoyée, le serveur le réutilise ou le libère. Il faut copier les valeurs avant de lancer le travail en arrière-plan." },
+      { "key": "B", "en": "HttpContext is thread-static: Task.Run sees the HttpContext of whatever request last ran on its thread.", "fr": "HttpContext est lié au thread : Task.Run voit le HttpContext de la dernière requête passée sur son thread." },
+      { "key": "C", "en": "The authentication middleware disposes the ClaimsPrincipal at the end of the request.", "fr": "Le middleware d'authentification libère le ClaimsPrincipal à la fin de la requête." },
+      { "key": "D", "en": "Task.Run has no synchronization context, so property reads return default values.", "fr": "Task.Run n'a pas de contexte de synchronisation : les lectures de propriétés renvoient des valeurs par défaut." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "HttpContext belongs to one request and is not thread-safe; after the response, ASP.NET Core recycles the objects behind it, so a late reader sees another request's data or a disposed object. Copy what the background work needs (user id, path) into local variables, or hand it to a queue, before returning. HttpContext is not thread-static (IHttpContextAccessor flows through the async context), the ClaimsPrincipal is not disposed by authentication, and the lack of a synchronization context does not turn reads into default values.",
+      "fr": "HttpContext appartient à une seule requête et n'est pas thread-safe ; après la réponse, ASP.NET Core recycle les objets qui le portent : un lecteur tardif voit les données d'une autre requête ou un objet libéré. Il faut copier ce dont le travail en arrière-plan a besoin (identifiant de l'utilisateur, chemin) dans des variables locales, ou le confier à une file, avant de répondre. HttpContext n'est pas lié au thread (IHttpContextAccessor suit le contexte asynchrone), l'authentification ne libère pas le ClaimsPrincipal, et l'absence de contexte de synchronisation ne transforme pas les lectures en valeurs par défaut."
+    },
+    "source": { "title": "Microsoft Learn — Access HttpContext in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0022",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An API calls an external service through one shared HttpClient, with client.GetAsync(url).Result in each request. At 20 requests per second all is well; at 200, latency climbs to several seconds while CPU stays near 10 % and the external service answers in 50 ms. What is the most likely cause?",
+      "fr": "Une API appelle un service externe par un HttpClient partagé, avec client.GetAsync(url).Result dans chaque requête. À 20 requêtes par seconde, tout va bien ; à 200, la latence monte à plusieurs secondes alors que le CPU reste vers 10 % et que le service externe répond en 50 ms. Quelle est la cause la plus probable ?"
+    },
+    "options": [
+      { "key": "A", "en": "Thread pool starvation: each request blocks a thread on .Result, the pool adds threads slowly, and the continuations that would complete the calls wait in the queue.", "fr": "La famine du pool de threads : chaque requête bloque un thread sur .Result, le pool ajoute des threads lentement, et les continuations qui termineraient les appels attendent dans la file." },
+      { "key": "B", "en": "Socket exhaustion: HttpClient opens a new port for every call.", "fr": "L'épuisement des sockets : HttpClient ouvre un nouveau port à chaque appel." },
+      { "key": "C", "en": "Kestrel accepts 100 concurrent connections by default and queues the rest.", "fr": "Kestrel accepte 100 connexions simultanées par défaut et met les autres en file." },
+      { "key": "D", "en": "The garbage collector runs in workstation mode, which pauses all threads.", "fr": "Le ramasse-miettes tourne en mode station de travail, qui met tous les threads en pause." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "Low CPU with rising latency is the signature of threads waiting, not working. Sync-over-async holds a thread for the whole external call; once all pool threads are blocked, new work and the very continuations that would unblock them wait for the pool to grow, which it does slowly. Fix: await the call all the way up. A single shared HttpClient reuses its connections, so sockets are not exhausted; Kestrel has no concurrent connection limit by default; and ASP.NET Core uses server garbage collection by default.",
+      "fr": "Un CPU bas avec une latence qui monte, c'est la signature de threads qui attendent, pas qui travaillent. Le synchrone sur de l'asynchrone garde un thread pendant tout l'appel externe ; une fois tous les threads du pool bloqués, le travail nouveau et les continuations mêmes qui les débloqueraient attendent que le pool grandisse, ce qu'il fait lentement. Correction : await de bout en bout. Un HttpClient partagé réutilise ses connexions, donc pas d'épuisement des sockets ; Kestrel n'a pas de limite de connexions simultanées par défaut ; et ASP.NET Core utilise le ramasse-miettes serveur par défaut."
+    },
+    "source": { "title": "Microsoft Learn — ASP.NET Core best practices: avoid blocking calls", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices#avoid-blocking-calls" },
+    "status": "draft"
   }
 ]

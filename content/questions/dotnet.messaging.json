@@ -697,5 +697,53 @@
       "fr": "La déduplication de messages (le même message livré deux fois) et l'idempotence métier (la même intention envoyée deux fois) sont deux problèmes différents. Un consommateur fiable traite les deux."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.messaging-0018",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A handler saves an order with SaveChanges, then publishes OrderPlaced to the broker. In production, a few orders never reach the shipping service, and once, shipping received an order that the database did not contain. Which design removes both failures?",
+      "fr": "Un handler enregistre une commande avec SaveChanges, puis publie OrderPlaced sur le courtier. En production, quelques commandes n'arrivent jamais au service d'expédition, et une fois, l'expédition a reçu une commande absente de la base. Quelle conception supprime les deux pannes ?"
+    },
+    "options": [
+      { "key": "A", "en": "A transactional outbox: the event is written in the same transaction as the order, then a relay publishes it and marks it sent; consumers deduplicate, because delivery becomes at-least-once.", "fr": "Une outbox transactionnelle : l'événement est écrit dans la même transaction que la commande, puis un relais le publie et le marque envoyé ; les consommateurs dédoublonnent, car la livraison devient « au moins une fois »." },
+      { "key": "B", "en": "Publish the event before SaveChanges, so that the broker is never behind the database.", "fr": "Publier l'événement avant SaveChanges, pour que le courtier ne soit jamais en retard sur la base." },
+      { "key": "C", "en": "Wrap SaveChanges and the publish in one TransactionScope.", "fr": "Englober SaveChanges et la publication dans un même TransactionScope." },
+      { "key": "D", "en": "Retry the publish three times with an increasing delay.", "fr": "Relancer la publication trois fois avec un délai croissant." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "Two separate writes, database then broker, cannot be atomic: a crash between them loses the event, and the opposite order sends an event for an order that may roll back, which is the phantom order seen here. The outbox makes the event part of the database transaction; the relay publishes it afterwards, possibly twice, so consumers deduplicate on the message id. Publishing before SaveChanges creates the phantom order; a message broker such as RabbitMQ does not enlist in a TransactionScope; and retries do nothing for a process that crashed after the commit.",
+      "fr": "Deux écritures séparées, la base puis le courtier, ne peuvent pas être atomiques : un arrêt entre les deux perd l'événement, et l'ordre inverse envoie un événement pour une commande qui peut être annulée, la commande fantôme vue ici. L'outbox fait entrer l'événement dans la transaction de la base ; le relais le publie ensuite, parfois deux fois, et les consommateurs dédoublonnent sur l'identifiant du message. Publier avant SaveChanges crée la commande fantôme ; un courtier comme RabbitMQ ne s'enrôle pas dans un TransactionScope ; et relancer ne sert à rien à un processus arrêté après la validation."
+    },
+    "source": { "title": "Microsoft Learn — Transactional Outbox pattern", "url": "https://learn.microsoft.com/azure/architecture/databases/guide/transactional-outbox-cosmos" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.messaging-0019",
+    "version": 1,
+    "theme": "dotnet.messaging",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "To absorb the load, a queue of AccountUpdated events now has four consumer instances instead of one. Soon, some accounts show an older balance than their last event. What happened, and what keeps the speed-up?",
+      "fr": "Pour absorber la charge, une file d'événements AccountUpdated passe d'un consommateur à quatre instances. Rapidement, certains comptes affichent un solde plus ancien que leur dernier événement. Que s'est-il passé, et qu'est-ce qui garde le gain de débit ?"
+    },
+    "options": [
+      { "key": "A", "en": "Competing consumers process messages in parallel, so two events of one account can finish out of order. Partition by account (sessions, or a key that always routes an account to the same consumer): each account stays ordered while different accounts run in parallel.", "fr": "Des consommateurs concurrents traitent les messages en parallèle : deux événements d'un même compte peuvent se terminer dans le désordre. Partitionner par compte (sessions, ou clé qui envoie toujours un compte au même consommateur) : chaque compte reste ordonné et les comptes différents avancent en parallèle." },
+      { "key": "B", "en": "The broker reorders messages as soon as several consumers are connected; go back to a single consumer.", "fr": "Le courtier réordonne les messages dès que plusieurs consommateurs sont connectés ; il faut revenir à un seul consommateur." },
+      { "key": "C", "en": "The prefetch count must be set to 0 so that messages arrive in order.", "fr": "Le nombre de messages préchargés doit être mis à 0 pour que les messages arrivent dans l'ordre." },
+      { "key": "D", "en": "Use a fanout exchange so that every consumer receives every event.", "fr": "Utiliser un échange fanout pour que chaque consommateur reçoive chaque événement." }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "The queue still delivers in order, but four consumers handle consecutive messages at the same time: the second event of an account can be applied before the first. Partitioning by account gives one ordered stream per account and keeps parallelism across accounts. A single consumer restores order but gives up the speed-up; a prefetch of 0 does not stop parallel processing; and a fanout exchange would apply every event four times.",
+      "fr": "La file livre toujours dans l'ordre, mais quatre consommateurs traitent des messages consécutifs en même temps : le second événement d'un compte peut être appliqué avant le premier. Partitionner par compte donne un flux ordonné par compte et garde le parallélisme entre comptes. Un seul consommateur rétablit l'ordre mais perd le gain ; un préchargement à 0 n'empêche pas le traitement parallèle ; et un échange fanout appliquerait chaque événement quatre fois."
+    },
+    "source": { "title": "Microsoft Learn — Competing Consumers pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/competing-consumers" },
+    "status": "draft"
   }
 ]
