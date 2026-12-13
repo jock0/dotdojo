@@ -135,7 +135,14 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             progress.Belt,
             [.. progress.Families.Select(f => new FamilyMasteryView(f.Family, f.MasteredPercent))],
             [.. progress.Grades.Select(g => new GradeView(
-                g.Grade, g.State, g.PassPercent, g.ReadinessPercent, g.Ready, g.RetakeAvailableOnUtc, g.PriorityThemes))]);
+                g.Grade,
+                g.State,
+                g.PassPercent,
+                g.ReadinessPercent,
+                g.Ready,
+                g.RetakeAvailableOnUtc,
+                g.PriorityThemes,
+                g.FamiliesNeedingAnswers))]);
     }
 
     public async Task<ApiResult<Guid>> StartGradeExamAsync(

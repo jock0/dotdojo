@@ -174,7 +174,7 @@ public sealed class FakeDojoApi : IDojoApi
 
     /// <summary>The next grade as the Progress page receives it: ready or not, with a retake time or none.</summary>
     public GradeView NextGrade { get; set; } =
-        new("Green", "Next", 75, 60, false, null, ["dotnet.efcore", "scrum.events"]);
+        new("Green", "Next", 75, 60, false, null, ["dotnet.efcore", "scrum.events"], ["Practices", "Scrum"]);
 
     public string? StartedGrade { get; private set; }
 

@@ -233,6 +233,14 @@ internal static class UiText
 
     public static readonly Text WorkOnFirst = new("Work on first", "À travailler en priorité");
 
+    public static readonly Text GradeReadinessHelp = new(
+        "Success rate of your 20 latest answers in each family, at the levels of the exam, weighted like the exam.",
+        "Taux de réussite de tes 20 dernières réponses de chaque famille, aux niveaux de l'examen, pondéré comme l'examen.");
+
+    public static readonly Text AnswerAFewKatas = new(
+        "Answer a few katas of this family",
+        "Réponds à quelques katas de cette famille");
+
     public static readonly Text AllGradesPassed = new(
         "Black belt: every grade passed.",
         "Ceinture noire : tous les grades sont passés.");

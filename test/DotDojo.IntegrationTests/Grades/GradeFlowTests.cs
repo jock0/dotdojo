@@ -51,6 +51,8 @@ public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseI
         await ShouldReachAsync("progression.grades", 1);
         JsonNode progress = (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/progress"))!;
         progress["belt"]!.GetValue<string>().Should().Be("Yellow");
+        (await BeltAsync(learnerId)).Should().Be("Yellow", "the sensei of every page reads the belt earned");
+        (await BeltAsync(Guid.NewGuid())).Should().Be("White");
         var states = progress["grades"]!.AsArray()
             .ToDictionary(g => g!["grade"]!.GetValue<string>(), g => g!["state"]!.GetValue<string>());
         states["Yellow"].Should().Be("Earned");
@@ -76,6 +78,7 @@ public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseI
         await ShouldReachAsync("progression.grades", 1);
         JsonNode progress = (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/progress"))!;
         progress["belt"]!.GetValue<string>().Should().Be("White");
+        (await BeltAsync(learnerId)).Should().Be("White", "a failed exam gives no belt");
         JsonNode yellow = progress["grades"]!.AsArray().Single(g => g!["grade"]!.GetValue<string>() == "Yellow")!;
         yellow["state"]!.GetValue<string>().Should().Be("Next");
         yellow["retakeAvailableOnUtc"]!.GetValue<DateTime>().Should().BeAfter(DateTime.UtcNow.AddHours(23));
@@ -100,6 +103,9 @@ public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseI
 
         response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
     }
+
+    private async Task<string> BeltAsync(Guid learnerId) =>
+        (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/belt"))!["belt"]!.GetValue<string>();
 
     private async Task<Uri> StartAsync(Guid learnerId, string grade)
     {

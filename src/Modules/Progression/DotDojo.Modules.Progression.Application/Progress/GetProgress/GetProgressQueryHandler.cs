@@ -75,6 +75,14 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
              FROM progression.completed_katas
              WHERE learner_id = @LearnerId;
 
+             SELECT a.theme_code AS {nameof(RecentAnswer.ThemeCode)},
+                    q.points AS {nameof(RecentAnswer.Points)},
+                    a.is_correct AS {nameof(RecentAnswer.IsCorrect)},
+                    a.answered_on_utc AS {nameof(RecentAnswer.AnsweredOnUtc)}
+             FROM progression.learner_answers a
+             JOIN progression.questions q ON q.question_id = a.question_id
+             WHERE a.learner_id = @LearnerId;
+
              SELECT session_id AS {nameof(GradeRow.SessionId)},
                     grade AS {nameof(GradeRow.Grade)},
                     passed AS {nameof(GradeRow.Passed)},
@@ -96,6 +104,7 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
         ThemeLevelMastery[] mastery = [.. await results.ReadAsync<ThemeLevelMastery>()];
         QuestionToReviewResponse[] toReview = [.. await results.ReadAsync<QuestionToReviewResponse>()];
         int katasCompleted = await results.ReadSingleAsync<int>();
+        RecentAnswer[] answers = [.. await results.ReadAsync<RecentAnswer>()];
         GradeResult[] grades =
         [
             .. (await results.ReadAsync<GradeRow>()).Select(g => GradeResult.Record(
@@ -127,14 +136,15 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
 
         GradeResponse[] outlook =
         [
-            .. GradeBoard.Outlook(mastery, grades, dateTimeProvider.UtcNow).Select(g => new GradeResponse(
+            .. GradeBoard.Outlook(mastery, answers, grades, dateTimeProvider.UtcNow).Select(g => new GradeResponse(
                 g.Grade.ToString(),
                 g.State.ToString(),
                 g.PassPercent,
                 g.ReadinessPercent,
                 g.Ready,
                 g.RetakeAvailableOnUtc,
-                g.PriorityThemes))
+                g.PriorityThemes,
+                [.. g.FamiliesNeedingAnswers.Select(f => f.ToString())]))
         ];
 
         return new ProgressResponse(

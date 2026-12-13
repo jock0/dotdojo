@@ -110,8 +110,9 @@ public sealed record ThemeProgressView(
 public sealed record FamilyMasteryView(string Family, int MasteredPercent);
 
 /// <summary>
-/// Un grade : State vaut Earned, Next, Later ou Soon. Pour Next, la préparation, le seuil, le repassage possible et les
-/// thèmes à travailler en priorité.
+/// Un grade : State vaut Earned, Next, Later ou Soon. Pour Next, la préparation (taux de réussite récent par famille,
+/// pondéré), le seuil, le repassage possible, les thèmes à travailler en priorité et les familles qui ont moins de
+/// 5 réponses aux niveaux de l'examen.
 /// </summary>
 public sealed record GradeView(
     string Grade,
@@ -120,7 +121,8 @@ public sealed record GradeView(
     int ReadinessPercent,
     bool Ready,
     DateTime? RetakeAvailableOnUtc,
-    IReadOnlyList<string> PriorityThemes);
+    IReadOnlyList<string> PriorityThemes,
+    IReadOnlyList<string>? FamiliesNeedingAnswers = null);
 
 /// <summary>Une question à revoir sur la page Progression, avec son énoncé quand il est connu.</summary>
 public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc, Text? Statement);

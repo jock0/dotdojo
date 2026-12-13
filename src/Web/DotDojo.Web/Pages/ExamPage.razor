@@ -3,6 +3,7 @@
 @rendermode InteractiveServer
 @implements IAsyncDisposable
 @inject IDojoApi Api
+@inject BrowserStore Store
 @inject NavigationManager Navigation
 
 <PageTitle>DotDojo — @UiText.Exam.In(language)</PageTitle>
@@ -297,6 +298,12 @@ else
 
         await LoadAsync();
         finishing = false;
+
+        // A grade exam passed changes the belt: the sensei of the header wears it at once.
+        if (exam?.Passed == true)
+        {
+            await Store.RefreshSenseiAsync();
+        }
     }
 
     private string NumberClass(int i, string id)

@@ -3,22 +3,18 @@ using Microsoft.JSInterop;
 namespace DotDojo.Web.Browser;
 
 /// <summary>
-/// Ce que DotDojo garde dans le navigateur (localStorage) : l'identifiant anonyme de l'ADR 0007 et la ceinture, rien
-/// qui identifie une personne ; la langue, elle, se lit dans l'adresse.
+/// Ce que DotDojo garde dans le navigateur (localStorage) : l'identifiant anonyme de l'ADR 0007 et la dernière
+/// ceinture vue (pour le sensei), rien qui identifie une personne ; la langue, elle, se lit dans l'adresse.
 /// </summary>
 internal sealed class BrowserStore(IJSRuntime js)
 {
     private const string LearnerKey = "dotdojo.learnerId";
 
-    // Read by wwwroot/sensei.js, which dresses the sensei of every page in the visitor's belt (ADR 0011).
-    private const string BeltKey = "dotdojo.belt";
-
-    /// <summary>Retient la ceinture de l'apprenant pour le sensei des pages, et l'applique à celui de la page en cours.</summary>
-    public async Task SaveBeltAsync(string belt)
-    {
-        await js.InvokeVoidAsync("localStorage.setItem", BeltKey, belt);
-        await js.InvokeVoidAsync("dotdojoSensei.apply");
-    }
+    /// <summary>
+    /// Fait relire la ceinture par le sensei de la page (wwwroot/sensei.js) : après un examen de grade, sans attendre
+    /// la page suivante.
+    /// </summary>
+    public async Task RefreshSenseiAsync() => await js.InvokeVoidAsync("dotdojoSensei.refresh");
 
     /// <summary>L'identifiant de l'apprenant de ce navigateur, tiré au hasard à la première visite.</summary>
     public async Task<Guid> GetOrCreateLearnerIdAsync()

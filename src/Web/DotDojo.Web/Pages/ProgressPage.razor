@@ -48,10 +48,14 @@
                 }
                 else
                 {
-                    <div class="readiness" title="@UiText.MasteryHelp.In(language)">
+                    <div class="readiness" title="@UiText.GradeReadinessHelp.In(language)">
                         <span class="readiness-label unlock">@UiText.StillToUnlock(next.PassPercent - next.ReadinessPercent, next.Grade).In(language)</span>
                         <progress class="progress" max="@next.PassPercent" value="@next.ReadinessPercent"></progress>
                     </div>
+                    @if (next.FamiliesNeedingAnswers is { Count: > 0 } families)
+                    {
+                        <p class="small needs-answers">@UiText.AnswerAFewKatas.In(language) : @FamilyNames(families)</p>
+                    }
                     @if (next.PriorityThemes.Count > 0)
                     {
                         <p class="small">@UiText.WorkOnFirst.In(language) :</p>
@@ -172,8 +176,6 @@
 
         learnerId = await Store.GetOrCreateLearnerIdAsync();
         progress = await Api.GetProgressAsync(learnerId);
-        // The sensei of the header wears the belt of the visitor (sensei.js reads it).
-        await Store.SaveBeltAsync(progress.Belt);
         StateHasChanged();
     }
 
@@ -190,6 +192,9 @@
         error = started.Error;
         starting = false;
     }
+
+    private string FamilyNames(IEnumerable<string> families) =>
+        string.Join(", ", families.Select(f => UiText.FamilyName(Enum.Parse<ThemeFamily>(f)).In(language)));
 
     private static int HoursUntil(DateTime utc) => (int)Math.Ceiling(Math.Max(0, (utc - DateTime.UtcNow).TotalHours));
 

@@ -1,5 +1,6 @@
-// The sensei of the header and of the home page wears the visitor's belt (ADR 0011). The belt is kept in the browser
-// with the anonymous learner id (ADR 0007), written by the Progress page; a file, not an inline script (CSP).
+// The sensei of the header and of the home page wears the visitor's belt (ADR 0011), earned in grade exams and kept by
+// the server. Every page shows the last belt seen at once, then reads it again from api/learners/{id}/belt. A visitor
+// without a learner id (ADR 0007) wears white; none is created here. A file, not an inline script (CSP).
 (() => {
     const files = {
         White: "dotdojo-ceinture-blanche.svg",
@@ -10,30 +11,48 @@
         Black: "dotdojo-ceinture-noire.svg"
     };
 
-    function belt() {
+    function read(key) {
         try {
-            return localStorage.getItem("dotdojo.belt") || "White";
+            return localStorage.getItem(key);
         } catch {
-            return "White";
+            return null;
         }
     }
 
-    function apply() {
-        const file = files[belt()] || files.White;
+    function apply(belt) {
+        const file = files[belt] || files.White;
         for (const image of document.querySelectorAll("img[data-sensei]")) {
             image.src = `_content/DotDojo.Web/${file}`;
         }
     }
 
-    window.dotdojoSensei = { apply };
+    async function refresh() {
+        apply(read("dotdojo.belt"));
+        const learnerId = read("dotdojo.learnerId");
+        if (!learnerId) {
+            return;
+        }
+
+        try {
+            const response = await fetch(`api/learners/${encodeURIComponent(learnerId)}/belt`);
+            if (response.ok) {
+                const { belt } = await response.json();
+                localStorage.setItem("dotdojo.belt", belt);
+                apply(belt);
+            }
+        } catch {
+            // Offline or blocked: the last belt seen stays on.
+        }
+    }
+
+    window.dotdojoSensei = { refresh };
 
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", apply);
+        document.addEventListener("DOMContentLoaded", refresh);
     } else {
-        apply();
+        refresh();
     }
 
     // Blazor's enhanced navigation swaps the page without reloading the scripts.
-    document.addEventListener("enhancedload", apply);
-    window.addEventListener("load", () => window.Blazor?.addEventListener?.("enhancedload", apply));
+    window.addEventListener("load", () => window.Blazor?.addEventListener?.("enhancedload", refresh));
 })();

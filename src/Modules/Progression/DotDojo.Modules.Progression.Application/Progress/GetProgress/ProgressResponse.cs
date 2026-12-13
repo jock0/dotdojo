@@ -30,7 +30,8 @@ public sealed record FamilyMasteryResponse(string Family, int MasteredPercent);
 
 /// <summary>
 /// Un grade pour cet apprenant. <paramref name="State"/> vaut Earned (acquis), Next (le prochain, ouvert), Later (ouvert,
-/// après le prochain) ou Soon (pas encore ouvert). Préparation, repassage et thèmes prioritaires ne concernent que Next.
+/// après le prochain) ou Soon (pas encore ouvert). Préparation (taux de réussite récent par famille, pondéré), repassage,
+/// thèmes prioritaires et familles sans assez de réponses (moins de 5) ne concernent que Next.
 /// </summary>
 public sealed record GradeResponse(
     string Grade,
@@ -39,7 +40,8 @@ public sealed record GradeResponse(
     int ReadinessPercent,
     bool Ready,
     DateTime? RetakeAvailableOnUtc,
-    IReadOnlyList<string> PriorityThemes);
+    IReadOnlyList<string> PriorityThemes,
+    IReadOnlyList<string> FamiliesNeedingAnswers);
 
 /// <summary>Une question dont la dernière réponse était fausse.</summary>
 public sealed record QuestionToReviewResponse(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc);

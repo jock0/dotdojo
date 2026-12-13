@@ -22,13 +22,12 @@ public sealed class ProgressPageTests : BunitContext
     }
 
     [Fact]
-    public void Belt_Should_BeShown_AndKeptForTheSensei()
+    public void Belt_Should_BeShown()
     {
         IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
 
         page.WaitForAssertion(() => page.Find(".belt-intro .belt-name").TextContent.Should().Be("Ceinture jaune"));
         page.Find(".belt-sensei").GetAttribute("src").Should().EndWith("dotdojo-ceinture-jaune.svg");
-        JSInterop.VerifyInvoke("localStorage.setItem").Arguments.Should().Equal("dotdojo.belt", "Yellow");
     }
 
     [Fact]
@@ -40,6 +39,8 @@ public sealed class ProgressPageTests : BunitContext
             .Should().Be("encore 15 % pour débloquer ta ceinture verte"));
         page.FindAll(".start-grade").Should().BeEmpty("the button appears only at the threshold");
         page.FindAll(".grade-next .priority li").Should().HaveCount(2);
+        page.Find(".grade-next .needs-answers").TextContent.Trim()
+            .Should().Be("Réponds à quelques katas de cette famille : Pratiques, Scrum");
     }
 
     [Fact]
