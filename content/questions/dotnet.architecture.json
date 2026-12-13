@@ -1115,7 +1115,7 @@
   },
   {
     "id": "dotnet.architecture-0028",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1135,6 +1135,6 @@
       "fr": "Un dépassement de délai ne dit rien de l'état du serveur : le paiement a pu être fait et seule la réponse s'être perdue. Relancer une opération non idempotente la répète donc. Avec une clé d'idempotence, le serveur reconnaît la répétition et renvoie le résultat enregistré. Des délais plus courts rendent seulement la réponse perdue plus rare, un disjoncteur arrête les relances pendant une panne sans reconnaître une répétition, et une erreur 500 peut aussi suivre un paiement passé, tandis que renoncer aux délais dépassés abandonne la résilience que les relances apportaient."
     },
     "source": { "title": "Microsoft Learn — Retry pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/retry" },
-    "status": "draft"
+    "status": "published"
   }
 ]

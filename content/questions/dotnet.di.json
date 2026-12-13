@@ -401,7 +401,7 @@
   },
   {
     "id": "dotnet.di-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "expert",
     "type": "single",
@@ -421,11 +421,11 @@
       "fr": "Un singleton est construit depuis le conteneur racine : le DbContext scoped qu'il reçoit est créé une fois et gardé, toutes les requêtes partagent le même contexte. DbContext n'est pas thread-safe : les opérations concurrentes se heurtent, et son suivi des modifications garde des entités anciennes. En Development, l'hôte active deux contrôles : ValidateOnBuild construit chaque enregistrement à la création du fournisseur, d'où le refus de démarrer, et ValidateScopes lève une exception dès qu'un service scoped est résolu depuis le fournisseur racine. Hors Development, les deux sont coupés : la panne n'apparaît que sous charge. La durée scoped n'est pas ignorée en Production, le singleton n'est pas recréé par requête, et le pool n'y est pour rien. Correction : injecter IDbContextFactory ou IServiceScopeFactory et utiliser un contexte de courte durée par opération."
     },
     "source": { "title": "Microsoft Learn — .NET Generic Host: scope validation and dependency validation in Development", "url": "https://learn.microsoft.com/dotnet/core/extensions/generic-host" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.di-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "expert",
     "type": "single",
@@ -445,6 +445,6 @@
       "fr": "Le conteneur libère les services jetables qu'il crée quand leur scope est libéré : il les garde donc en mémoire jusque-là. Résolus depuis le fournisseur racine, cela n'arrive qu'à l'arrêt : chaque ReportBuilder reste référencé. Correction : créer un scope par exécution avec IServiceScopeFactory.CreateScope, résoudre dedans et libérer le scope. Les transient sont libérés par le conteneur, pas par eux-mêmes ; il n'y a pas de cache statique par type ; et le ramasse-miettes récupère un objet jetable comme un autre dès que plus rien ne le référence."
     },
     "source": { "title": "Microsoft Learn — Dependency injection guidelines: disposable transient services captured by container", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection-guidelines#disposable-transient-services-captured-by-container" },
-    "status": "draft"
+    "status": "published"
   }
 ]

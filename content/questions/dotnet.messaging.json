@@ -700,7 +700,7 @@
   },
   {
     "id": "dotnet.messaging-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "expert",
     "type": "single",
@@ -720,11 +720,11 @@
       "fr": "Une base et un courtier ne s'écrivent pas de façon atomique. Publier avant la validation envoie des événements pour des commandes qui peuvent encore être annulées, la commande fantôme vue ici ; publier après la validation perd l'événement dès que le courtier est en panne ou que le processus s'arrête à ce moment. L'outbox écrit l'événement dans la même transaction que la commande ; un relais le publie ensuite et le marque envoyé, parfois deux fois, et les consommateurs dédoublonnent sur l'identifiant du message. Publier après la validation échange seulement la commande fantôme contre des événements perdus, un courtier comme RabbitMQ ne s'enrôle pas dans un TransactionScope, et les relances perdent encore l'événement quand elles s'épuisent ou que le processus s'arrête."
     },
     "source": { "title": "Microsoft Learn — Transactional Outbox pattern", "url": "https://learn.microsoft.com/azure/architecture/databases/guide/transactional-outbox-cosmos" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.messaging-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "expert",
     "type": "single",
@@ -734,16 +734,16 @@
     },
     "options": [
       { "key": "A", "en": "The broker reorders messages as soon as several consumers are connected: go back to a single consumer.", "fr": "Le courtier réordonne les messages dès que plusieurs consommateurs sont connectés : revenir à un seul consommateur." },
-      { "key": "B", "en": "Set the prefetch count to 0, so that each consumer takes one message at a time, in queue order.", "fr": "Mettre le préchargement à 0, pour que chaque consommateur prenne un message à la fois, dans l'ordre de la file." },
+      { "key": "B", "en": "Set the prefetch count to 1, so that each consumer takes only one message at a time from the queue.", "fr": "Mettre le préchargement à 1, pour que chaque consommateur ne prenne qu'un message à la fois dans la file." },
       { "key": "C", "en": "Consumers run in parallel, so one account's events can finish out of order: partition the queue by account.", "fr": "Les consommateurs travaillent en parallèle : les événements d'un compte finissent dans le désordre ; partitionner par compte." },
       { "key": "D", "en": "Bind a fanout exchange, so that every consumer receives every event and applies all of them.", "fr": "Lier un échange fanout, pour que chaque consommateur reçoive chaque événement et les applique tous." }
     ],
     "correct": ["C"],
     "explanation": {
-      "en": "The queue still delivers in order, but four consumers handle consecutive messages at the same time: the second event of an account can be applied before the first. Partitioning by account gives one ordered stream per account and keeps parallelism across accounts. A single consumer restores order but gives up the speed-up; a prefetch of 0 does not stop parallel processing; and a fanout exchange would apply every event four times.",
-      "fr": "La file livre toujours dans l'ordre, mais quatre consommateurs traitent des messages consécutifs en même temps : le second événement d'un compte peut être appliqué avant le premier. Partitionner par compte donne un flux ordonné par compte et garde le parallélisme entre comptes. Un seul consommateur rétablit l'ordre mais perd le gain ; un préchargement à 0 n'empêche pas le traitement parallèle ; et un échange fanout appliquerait chaque événement quatre fois."
+      "en": "The queue still delivers in order, but four consumers handle consecutive messages at the same time: the second event of an account can be applied before the first. Partitioning by account gives one ordered stream per account and keeps parallelism across accounts. A single consumer restores order but gives up the speed-up. A prefetch of 1 gives each consumer one message at a time, but the four consumers still work in parallel, so two events of one account can still finish out of order (and in RabbitMQ a prefetch of 0 means no limit at all). A fanout exchange would apply every event four times.",
+      "fr": "La file livre toujours dans l'ordre, mais quatre consommateurs traitent des messages consécutifs en même temps : le second événement d'un compte peut être appliqué avant le premier. Partitionner par compte donne un flux ordonné par compte et garde le parallélisme entre comptes. Un seul consommateur rétablit l'ordre mais perd le gain. Un préchargement à 1 donne un message à la fois à chaque consommateur, mais les quatre consommateurs travaillent toujours en parallèle : deux événements d'un même compte peuvent encore finir dans le désordre (et dans RabbitMQ, un préchargement à 0 veut dire sans limite). Un échange fanout appliquerait chaque événement quatre fois."
     },
     "source": { "title": "Microsoft Learn — Competing Consumers pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/competing-consumers" },
-    "status": "draft"
+    "status": "published"
   }
 ]

@@ -822,7 +822,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -842,11 +842,11 @@
       "fr": "HttpContext appartient à une seule requête et n'est pas thread-safe ; après la réponse, ASP.NET Core recycle les objets qui le portent : un lecteur tardif voit les données d'une autre requête ou un objet libéré. Il faut copier ce dont le travail en arrière-plan a besoin (identifiant de l'utilisateur, chemin) dans des variables locales, ou le confier à une file, avant de répondre. HttpContext n'est pas lié au thread (IHttpContextAccessor suit le contexte asynchrone), l'authentification ne libère pas le ClaimsPrincipal, et l'absence de contexte de synchronisation ne transforme pas les lectures en valeurs par défaut."
     },
     "source": { "title": "Microsoft Learn — Access HttpContext in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/use-http-context" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.aspnetcore-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -866,6 +866,6 @@
       "fr": "Un CPU bas avec une latence qui monte, c'est la signature de threads qui attendent, pas qui travaillent. Le synchrone sur de l'asynchrone garde un thread pendant tout l'appel externe ; une fois tous les threads du pool bloqués, le travail nouveau et les continuations mêmes qui les débloqueraient attendent que le pool grandisse, ce qu'il fait lentement. Correction : await de bout en bout. Un HttpClient partagé réutilise ses connexions, donc pas d'épuisement des sockets ; Kestrel n'a pas de limite de connexions simultanées par défaut ; et ASP.NET Core utilise le ramasse-miettes serveur par défaut."
     },
     "source": { "title": "Microsoft Learn — ASP.NET Core best practices: avoid blocking calls", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices#avoid-blocking-calls" },
-    "status": "draft"
+    "status": "published"
   }
 ]

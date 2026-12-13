@@ -483,7 +483,7 @@
   },
   {
     "id": "dotnet.security-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -503,11 +503,11 @@
       "fr": "L'émetteur dit qui a signé le jeton ; l'audience dit pour quelle API il a été émis. Sans contrôle de l'audience, tout jeton du même fournisseur est valide chez Payments, y compris ceux obtenus par une application cliente sans rapport : qui en détient un peut appeler Payments sans que l'accès lui ait jamais été accordé. La durée de vie et la signature sont vérifiées à part (ValidateLifetime, les clés de signature) et ne dépendent pas de l'audience ; et l'audience est justement ce qui empêche un jeton destiné à une API d'en ouvrir une autre."
     },
     "source": { "title": "Microsoft Learn — Configure JWT bearer authentication in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0014",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -527,6 +527,6 @@
       "fr": "Les cookies d'authentification et les jetons antiforgery sont chiffrés avec le trousseau Data Protection. Par défaut, chaque instance garde ses clés en local ; en conteneur, elles disparaissent au redémarrage, et deux répliques ne les partagent jamais : un jeton protégé par une réplique ne peut être lu ni par l'autre, ni par la version suivante. Garder les clés à un endroit commun (volume partagé, base, stockage blob), les protéger au repos et fixer un même nom d'application corrige les deux symptômes. Les jetons antiforgery n'expirent pas au bout de 20 minutes, les cookies ne sont pas liés à l'IP du client, et les cookies vivent dans le navigateur, pas dans des fichiers que le conteneur devrait écrire."
     },
     "source": { "title": "Microsoft Learn — Configure ASP.NET Core Data Protection", "url": "https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview" },
-    "status": "draft"
+    "status": "published"
   }
 ]

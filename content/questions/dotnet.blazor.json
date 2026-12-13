@@ -155,7 +155,7 @@
   },
   {
     "id": "dotnet.blazor-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.blazor",
     "level": "expert",
     "type": "single",
@@ -175,6 +175,6 @@
       "fr": "En Interactive Server, l'état de l'interface est un circuit gardé dans la mémoire du serveur et joint par une connexion SignalR. Quand le répartiteur envoie cette connexion, ou une requête de transport de secours, vers une autre instance, le circuit n'y est pas et l'utilisateur retombe sur un état vide : il faut des sessions collantes (Azure SignalR Service garde l'affinité pour toi). Depuis .NET 10, une application peut aussi activer la persistance de l'état du circuit : les propriétés marquées [PersistentState] sont sauvées quand un circuit est perdu et restaurées dans un nouveau. Cela garde ce que l'utilisateur a saisi, mais ne remplace pas l'affinité : un circuit vivant n'est joignable que sur son instance. La compression ne choisit pas où va une connexion, le cache de sortie s'applique aux réponses HTTP et pas à un circuit SignalR, et sans prérendu le circuit reste tout autant lié à une instance."
     },
     "source": { "title": "Microsoft Learn — Host and deploy ASP.NET Core server-side Blazor apps", "url": "https://learn.microsoft.com/aspnet/core/blazor/host-and-deploy/server" },
-    "status": "draft"
+    "status": "published"
   }
 ]
