@@ -186,7 +186,11 @@ a.pill:hover {
 .muted { color: var(--gris); }
 .small { font-size: 13px; }
 
+/* A <progress> element, not a width in a style attribute: the CSP has no 'unsafe-inline' for styles. */
 .progress {
+    appearance: none;
+    display: block;
+    width: 100%;
     height: 14px;
     border: 2px solid var(--encre);
     border-radius: 10px;
@@ -194,9 +198,15 @@ a.pill:hover {
     background: var(--blanc);
 }
 
-.progress span {
-    display: block;
-    height: 100%;
+.progress::-webkit-progress-bar {
+    background: var(--blanc);
+}
+
+.progress::-webkit-progress-value {
+    background: var(--bleu);
+}
+
+.progress::-moz-progress-bar {
     background: var(--bleu);
 }
 

@@ -33,9 +33,7 @@ else if (question is not null)
                 <LevelBadge Level="@question.Level" />
                 <span class="position">@UiText.Question.In(language) @Position / @kata.QuestionCount</span>
             </div>
-            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="@kata.QuestionCount" aria-valuenow="@Done">
-                <span style="width: @(Done * 100 / kata.QuestionCount)%"></span>
-            </div>
+            <progress class="progress" max="@kata.QuestionCount" value="@Done"></progress>
         </div>
     </section>
 

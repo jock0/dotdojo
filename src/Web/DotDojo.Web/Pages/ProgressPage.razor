@@ -41,7 +41,7 @@
                     <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
                     <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
                         <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
-                        <span class="progress" aria-hidden="true"><span style="width: @(theme.ReadinessPercent)%"></span></span>
+                        <progress class="progress" max="100" value="@theme.ReadinessPercent" aria-hidden="true"></progress>
                     </div>
                 </li>
             }
