@@ -17,6 +17,13 @@ LEVELS = {"junior", "medior", "senior", "expert"}
 TYPES = {"single", "multiple"}
 STATUSES = {"draft", "published", "retired"}
 KEYS = "ABCDEF"
+# Options of comparable length: the right answer must not stand out by being the longest or the most detailed.
+# At most 25 % longer than the longest wrong option, and the longest option at most twice the shortest, in each
+# language. The questions published before the rule are listed in option-length-baseline.txt, to be rewritten; a
+# listed question that now passes must leave the list, so that it only shrinks.
+RIGHT_RATIO = 1.25
+SPREAD_RATIO = 2.0
+BASELINE = REPO / "tools" / "option-length-baseline.txt"
 # The order of the options can change: an explanation names the options it refutes, never their position.
 POSITION_RE = re.compile(
     r"\b(first|second|third|fourth|fifth|last) option|\b(première|deuxième|troisième|quatrième|cinquième|dernière) option",
@@ -93,12 +100,40 @@ def check(q, file_theme, themes):
     return errors
 
 
+def length_errors(q):
+    """The options of one question, compared by length in each language (an empty French text is skipped)."""
+    errors = []
+    options = q.get("options") or []
+    correct = set(q.get("correct") or [])
+    for lang in ("en", "fr"):
+        lengths = {o.get("key"): len(o.get(lang) or "") for o in options}
+        if not lengths or not all(lengths.values()):
+            continue
+        right = [v for k, v in lengths.items() if k in correct]
+        wrong = [v for k, v in lengths.items() if k not in correct]
+        if right and wrong and max(right) > RIGHT_RATIO * max(wrong):
+            errors.append(f"{lang}: the right answer is {max(right) / max(wrong):.2f} times the longest wrong one "
+                          f"(at most {RIGHT_RATIO}): rewrite the options to a comparable length")
+        if max(lengths.values()) > SPREAD_RATIO * min(lengths.values()):
+            errors.append(f"{lang}: the longest option is {max(lengths.values()) / min(lengths.values()):.2f} times "
+                          f"the shortest (at most {SPREAD_RATIO})")
+    return errors
+
+
+def load_baseline():
+    if not BASELINE.exists():
+        return set()
+    lines = BASELINE.read_text(encoding="utf-8").splitlines()
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", nargs="?", type=Path, default=REPO / "content" / "questions")
     args = parser.parse_args()
     folder = args.folder
     themes = load_themes(REPO / "docs" / "question-format.md")
+    baseline = load_baseline()
     seen = {}
     failures = 0
     total = 0
@@ -117,6 +152,12 @@ def main():
             total += 1
             label = q.get("id", f"#{i}") if isinstance(q, dict) else f"#{i}"
             errors = check(q, path.stem, themes) if isinstance(q, dict) else ["not an object"]
+            if isinstance(q, dict):
+                lengths = length_errors(q)
+                if label not in baseline:
+                    errors += lengths
+                elif not lengths:
+                    errors.append("options now of comparable length: remove it from tools/option-length-baseline.txt")
             if label in seen:
                 errors.append(f"duplicate id, also in {seen[label]}")
             seen[label] = path.name

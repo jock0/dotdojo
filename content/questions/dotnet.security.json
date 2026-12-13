@@ -485,22 +485,22 @@
     "id": "dotnet.security-0013",
     "version": 1,
     "theme": "dotnet.security",
-    "level": "expert",
+    "level": "senior",
     "type": "single",
     "statement": {
       "en": "Two APIs, Orders and Payments, trust the same identity provider. Payments validates JWTs with ValidateAudience = false. What risk does this create?",
       "fr": "Deux API, Orders et Payments, font confiance au même fournisseur d'identité. Payments valide les JWT avec ValidateAudience = false. Quel risque cela crée-t-il ?"
     },
     "options": [
-      { "key": "A", "en": "A token issued for Orders, or for any other application of that provider, is accepted by Payments: whoever holds one can call Payments without ever having been granted access to it.", "fr": "Un jeton émis pour Orders, ou pour toute autre application de ce fournisseur, est accepté par Payments : qui en détient un peut appeler Payments sans que l'accès lui ait jamais été accordé." },
-      { "key": "B", "en": "Tokens without an expiry date are accepted.", "fr": "Les jetons sans date d'expiration sont acceptés." },
-      { "key": "C", "en": "Tokens signed with an unknown key are accepted.", "fr": "Les jetons signés par une clé inconnue sont acceptés." },
-      { "key": "D", "en": "None: the audience is informational once the issuer is validated.", "fr": "Aucun : l'audience n'est qu'informative une fois l'émetteur validé." }
+      { "key": "A", "en": "Tokens without an expiry date are accepted, because the lifetime check relies on the audience.", "fr": "Les jetons sans date d'expiration passent, car le contrôle de durée de vie s'appuie sur l'audience." },
+      { "key": "B", "en": "Tokens signed with an unknown key are accepted, because the signature check needs an audience.", "fr": "Les jetons signés par une clé inconnue passent, car le contrôle de signature a besoin de l'audience." },
+      { "key": "C", "en": "None: once the issuer has been validated, the audience is only informational for an API.", "fr": "Aucun : une fois l'émetteur validé, l'audience n'est qu'une information pour une API." },
+      { "key": "D", "en": "A token issued for Orders, or for any other app of that provider, is accepted by Payments.", "fr": "Un jeton émis pour Orders, ou pour toute autre application de ce fournisseur, passe chez Payments." }
     ],
-    "correct": ["A"],
+    "correct": ["D"],
     "explanation": {
-      "en": "The issuer says who signed the token; the audience says which API it was issued for. Without the audience check, every token from the same provider is valid at Payments, including tokens obtained by an unrelated client application. The lifetime is checked by ValidateLifetime and the signature by the signing keys, which this setting does not touch; and the audience is precisely what keeps a token meant for one API out of another.",
-      "fr": "L'émetteur dit qui a signé le jeton ; l'audience dit pour quelle API il a été émis. Sans contrôle de l'audience, tout jeton du même fournisseur est valide chez Payments, y compris ceux obtenus par une application cliente sans rapport. La durée de vie est vérifiée par ValidateLifetime et la signature par les clés de signature, que ce réglage ne touche pas ; et l'audience est justement ce qui empêche un jeton destiné à une API d'en ouvrir une autre."
+      "en": "The issuer says who signed the token; the audience says which API it was issued for. Without the audience check, every token from the same provider is valid at Payments, including tokens obtained by an unrelated client application: whoever holds one can call Payments without ever having been granted access to it. The lifetime and the signature are checked on their own (ValidateLifetime, the signing keys) and do not depend on the audience; and the audience is precisely what keeps a token meant for one API out of another.",
+      "fr": "L'émetteur dit qui a signé le jeton ; l'audience dit pour quelle API il a été émis. Sans contrôle de l'audience, tout jeton du même fournisseur est valide chez Payments, y compris ceux obtenus par une application cliente sans rapport : qui en détient un peut appeler Payments sans que l'accès lui ait jamais été accordé. La durée de vie et la signature sont vérifiées à part (ValidateLifetime, les clés de signature) et ne dépendent pas de l'audience ; et l'audience est justement ce qui empêche un jeton destiné à une API d'en ouvrir une autre."
     },
     "source": { "title": "Microsoft Learn — Configure JWT bearer authentication in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/security/authentication/configure-jwt-bearer-authentication" },
     "status": "draft"
@@ -509,22 +509,22 @@
     "id": "dotnet.security-0014",
     "version": 1,
     "theme": "dotnet.security",
-    "level": "expert",
+    "level": "senior",
     "type": "single",
     "statement": {
       "en": "An ASP.NET Core app runs in containers, two replicas behind a load balancer. After each deployment users are logged out, and even without a deployment some form posts fail antiforgery validation. Why?",
       "fr": "Une application ASP.NET Core tourne en conteneurs, deux répliques derrière un répartiteur de charge. Après chaque déploiement, les utilisateurs sont déconnectés, et même sans déploiement certains envois de formulaire échouent à la validation antiforgery. Pourquoi ?"
     },
     "options": [
-      { "key": "A", "en": "Each replica generates its own Data Protection key ring inside its container, lost at every restart: a cookie or antiforgery token protected by one replica cannot be read by the other, nor by the next version. The keys must be persisted to shared storage and protected at rest.", "fr": "Chaque réplique génère son propre trousseau de clés Data Protection dans son conteneur, perdu à chaque redémarrage : un cookie ou un jeton antiforgery protégé par une réplique ne peut être lu ni par l'autre, ni par la version suivante. Les clés doivent être gardées dans un stockage partagé et protégées au repos." },
-      { "key": "B", "en": "Antiforgery tokens expire after 20 minutes by default.", "fr": "Les jetons antiforgery expirent par défaut au bout de 20 minutes." },
+      { "key": "A", "en": "Antiforgery tokens expire after 20 minutes by default, and each deployment resets all of them.", "fr": "Les jetons antiforgery expirent par défaut au bout de 20 minutes, et chaque déploiement les réinitialise." },
+      { "key": "B", "en": "Each replica keeps its own Data Protection keys inside its container, lost at restart and never shared.", "fr": "Chaque réplique garde ses propres clés Data Protection dans son conteneur, perdues au redémarrage et jamais partagées." },
       { "key": "C", "en": "Authentication cookies are bound to the client IP address, which changes behind the load balancer.", "fr": "Les cookies d'authentification sont liés à l'adresse IP du client, qui change derrière le répartiteur." },
-      { "key": "D", "en": "Containers cannot set cookies unless the HTTPS certificate is mounted in each of them.", "fr": "Les conteneurs ne peuvent pas poser de cookies sans le certificat HTTPS monté dans chacun d'eux." }
+      { "key": "D", "en": "A read-only container cannot store its session cookies, so each replica issues fresh ones.", "fr": "Un conteneur en lecture seule ne peut pas stocker ses cookies de session : chaque réplique en émet de nouveaux." }
     ],
-    "correct": ["A"],
+    "correct": ["B"],
     "explanation": {
-      "en": "Authentication cookies and antiforgery tokens are encrypted with the Data Protection key ring. By default each instance keeps its keys locally; in a container they vanish at restart, and two replicas never share them. Persisting the keys (a shared volume, a database, blob storage) and setting one application name makes every replica and every version read each other's tokens. Antiforgery tokens have no 20-minute expiry, cookies are not bound to the client IP, and setting a cookie does not depend on a certificate inside the container.",
-      "fr": "Les cookies d'authentification et les jetons antiforgery sont chiffrés avec le trousseau Data Protection. Par défaut, chaque instance garde ses clés en local ; en conteneur, elles disparaissent au redémarrage, et deux répliques ne les partagent jamais. Garder les clés à un endroit commun (volume partagé, base, stockage blob) et fixer un même nom d'application permet à chaque réplique et à chaque version de lire les jetons des autres. Les jetons antiforgery n'expirent pas au bout de 20 minutes, les cookies ne sont pas liés à l'IP du client, et poser un cookie ne dépend pas d'un certificat dans le conteneur."
+      "en": "Authentication cookies and antiforgery tokens are encrypted with the Data Protection key ring. By default each instance keeps its keys locally; in a container they vanish at restart, and two replicas never share them, so a token protected by one replica cannot be read by the other nor by the next version. Persisting the keys (a shared volume, a database, blob storage), protecting them at rest and setting one application name fixes both symptoms. Antiforgery tokens have no 20-minute expiry, cookies are not bound to the client IP, and cookies live in the browser, not in files the container would have to write.",
+      "fr": "Les cookies d'authentification et les jetons antiforgery sont chiffrés avec le trousseau Data Protection. Par défaut, chaque instance garde ses clés en local ; en conteneur, elles disparaissent au redémarrage, et deux répliques ne les partagent jamais : un jeton protégé par une réplique ne peut être lu ni par l'autre, ni par la version suivante. Garder les clés à un endroit commun (volume partagé, base, stockage blob), les protéger au repos et fixer un même nom d'application corrige les deux symptômes. Les jetons antiforgery n'expirent pas au bout de 20 minutes, les cookies ne sont pas liés à l'IP du client, et les cookies vivent dans le navigateur, pas dans des fichiers que le conteneur devrait écrire."
     },
     "source": { "title": "Microsoft Learn — Configure ASP.NET Core Data Protection", "url": "https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview" },
     "status": "draft"
