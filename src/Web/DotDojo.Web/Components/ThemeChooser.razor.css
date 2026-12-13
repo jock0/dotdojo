@@ -1,6 +1,12 @@
+.bandeau {
+    position: relative;
+    overflow: hidden;
+}
+
 .intro {
+    position: relative;
     padding-top: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 32px;
 }
 
 .intro ::deep h1 {
@@ -21,6 +27,7 @@
 
 .label {
     font-weight: 700;
+    min-width: 72px;
 }
 
 .level {
@@ -37,14 +44,32 @@
     list-style: none;
 }
 
+/* Cards: 2 px border, a sharp shadow, the head tinted by family. */
 .theme {
     padding: 0;
     overflow: hidden;
+    border-width: 2px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--encre);
 }
 
 .theme-head {
-    padding: 18px 20px;
-    border-bottom: 3px solid var(--encre);
+    padding: 10px 12px 12px;
+    border-bottom: 2px solid var(--encre);
+}
+
+.theme-head h3 {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.slug {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.85;
+    overflow-wrap: anywhere;
 }
 
 .theme-foot {
@@ -52,4 +77,88 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+}
+
+/* Katas: a grid that fits from one column of 200 px upwards, every card the height of its row. */
+.mastery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.mastery-grid > li {
+    display: flex;
+    min-width: 0;
+}
+
+.mastery-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    color: var(--encre);
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.mastery-card:hover {
+    text-decoration: none;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--encre);
+}
+
+.mastery-card:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Two lines of title and the code, whatever the title: every head has the same height. */
+.mastery-card .theme-head {
+    height: 72px;
+    overflow: hidden;
+}
+
+.mastery-card .theme-head h3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.theme-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px 12px;
+    font-size: 12px;
+}
+
+.mastery-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.mastery-card .theme-foot {
+    margin-top: auto;
+    padding: 9px 0 0;
+    gap: 8px;
+    border-top: 1px solid var(--puce);
+    white-space: nowrap;
+}
+
+.go {
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.mastery-card:hover .go,
+.mastery-card:focus-visible .go {
+    color: var(--accent);
+}
+
+@media (max-width: 700px) {
+    .intro ::deep h1 {
+        font-size: 40px;
+    }
 }

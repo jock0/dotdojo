@@ -1,0 +1,145 @@
+/* 形 (kata, "form") behind the title: a watermark in the accent colour, too faint to read, decorative only. */
+.watermark {
+    position: absolute;
+    left: 34%;
+    top: -40px;
+    font-family: var(--titre);
+    font-size: 240px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.08;
+    pointer-events: none;
+    user-select: none;
+}
+
+.katas-head {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Title and grade card side by side on a desktop, one under the other when there is no room. */
+.katas-title {
+    flex: 1 1 420px;
+    max-width: 600px;
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.katas-title .eyebrow {
+    margin-top: 0;
+}
+
+.title-line {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+}
+
+.title-line h1 {
+    font-size: 56px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* The stamp beside the title, tilted like the one of the correction. */
+.kata-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 3px solid var(--accent);
+    border-radius: 8px;
+    color: var(--accent);
+    font-family: var(--titre);
+    font-size: 30px;
+    font-weight: 900;
+    transform: rotate(-4deg);
+}
+
+.katas-title > p:last-child {
+    color: var(--gris);
+    line-height: 1.55;
+}
+
+/* The grade card: the only place of the mascot on this page, in the belt of the visitor. */
+.grade-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px 12px 12px;
+    border-width: 2px;
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--encre);
+}
+
+.grade-card img {
+    flex: none;
+}
+
+.grade-info {
+    width: 230px;
+}
+
+.next-grade {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* The readiness bar in the colour of the next belt (the belt-… class of the card). */
+.grade-card .progress::-webkit-progress-value {
+    background: var(--ceinture);
+}
+
+.grade-card .progress::-moz-progress-bar {
+    background: var(--ceinture);
+}
+
+.grade-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+@media (max-width: 700px) {
+    .title-line h1 {
+        font-size: 44px;
+    }
+
+    .watermark {
+        left: 50%;
+        font-size: 180px;
+    }
+
+    .grade-card {
+        width: 100%;
+    }
+
+    .grade-card img {
+        width: 80px;
+        height: 80px;
+    }
+
+    .grade-info {
+        min-width: 0;
+        flex: 1;
+    }
+}

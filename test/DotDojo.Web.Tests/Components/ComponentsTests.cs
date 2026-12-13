@@ -1,6 +1,8 @@
 using Bunit;
 using DotDojo.Web.Api;
+using DotDojo.Web.Catalog;
 using DotDojo.Web.Components;
+using DotDojo.Web.Localization;
 using DotDojo.Web.Tests.Abstractions;
 using FluentAssertions;
 
@@ -99,5 +101,61 @@ public sealed class ComponentsTests : BunitContext
         IRenderedComponent<Stamp> stamp = Render<Stamp>(p => p.Add(c => c.IsCorrect, isCorrect));
 
         stamp.Find(".stamp").TextContent.Trim().Should().Be(word);
+    }
+
+    [Theory]
+    [InlineData("Black", "belt-black")]
+    [InlineData("Yellow", "belt-yellow")]
+    public void BeltIcon_Should_TakeTheColourOfItsGrade_FromTheStylesheet(string grade, string cssClass)
+    {
+        IRenderedComponent<BeltIcon> icon = Render<BeltIcon>(p => p.Add(c => c.Grade, grade));
+
+        icon.Find("svg").ClassList.Should().Contain(cssClass);
+        icon.Find("svg").GetAttribute("aria-hidden").Should().Be("true");
+        icon.Markup.Should().NotContain("style=", "the CSP has no 'unsafe-inline' for styles");
+    }
+
+    [Theory]
+    [InlineData(0, 1, "0 juste sur 1 réponse", "0 right out of 1 answer")]
+    [InlineData(1, 1, "1 juste sur 1 réponse", "1 right out of 1 answer")]
+    [InlineData(3, 5, "3 justes sur 5 réponses", "3 right out of 5 answers")]
+    public void RightAnswers_Should_AgreeInNumber(int correct, int answered, string french, string english)
+    {
+        Text text = UiText.RightAnswers(correct, answered);
+
+        text.Fr.Should().Be(french);
+        text.En.Should().Be(english);
+    }
+
+    [Theory]
+    [InlineData(1, 14, "1 question maîtrisée sur 14")]
+    [InlineData(5, 14, "5 questions maîtrisées sur 14")]
+    public void MasteredQuestions_Should_AgreeInNumber(int mastered, int questions, string french)
+    {
+        UiText.MasteredQuestions(mastered, questions).Fr.Should().Be(french);
+    }
+
+    [Fact]
+    public void ThemeCatalog_Should_GiveEachCodeOneCard_UnderItsOwnLabel()
+    {
+        // A theme listed twice, or a label paired with another theme's code, shows a wrong card on the Katas page.
+        string[] codes = [.. Directory.GetFiles(ContentFolder(), "*.json").Select(Path.GetFileNameWithoutExtension).OfType<string>()];
+
+        codes.Should().OnlyHaveUniqueItems();
+        codes.Select(c => ThemeCatalog.Get(c).Code).Should().Equal(codes);
+        codes.Select(c => ThemeCatalog.Get(c).Label.Fr).Should().OnlyHaveUniqueItems();
+        ThemeCatalog.Get("dotnet.messaging").Label.Fr.Should().Be("Messagerie");
+        ThemeCatalog.Get("dotnet.security").Label.Fr.Should().Be("Sécurité des API");
+    }
+
+    private static string ContentFolder()
+    {
+        DirectoryInfo? folder = new(AppContext.BaseDirectory);
+        while (folder is not null && !Directory.Exists(Path.Combine(folder.FullName, "content", "questions")))
+        {
+            folder = folder.Parent;
+        }
+
+        return Path.Combine(folder!.FullName, "content", "questions");
     }
 }

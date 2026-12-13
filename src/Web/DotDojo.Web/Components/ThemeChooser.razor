@@ -39,19 +39,49 @@
     }
     else
     {
-        <ul class="grid g3 themes">
+        <ul class="themes @(ShowMastery ? "mastery-grid" : "grid g3")">
             @foreach ((ThemeEntry entry, int count) in shown)
             {
-                <li class="card theme">
-                    <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
-                        <h3>@entry.Label.In(Language)</h3>
-                        <span class="small muted">@entry.Code</span>
-                    </div>
-                    <div class="theme-foot">
-                        <span class="small">@UiText.QuestionCount(count).In(Language)</span>
-                        <a class="btn small" href="@SiteLanguage.Href(Language, StartHref(entry.Code))">@ButtonLabel.In(Language)</a>
-                    </div>
-                </li>
+                @if (ShowMastery)
+                {
+                    @* The whole card is the link. Mastery 0 and "Start" until wwwroot/katas.js reads the learner's. *@
+                    <li>
+                        <a class="card theme mastery-card" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
+                           aria-label="@UiText.BeginKata(entry.Label).In(Language)"
+                           data-theme-code="@entry.Code"
+                           data-continue="@UiText.Continue.In(Language)"
+                           data-continue-label="@UiText.ContinueKata(entry.Label).In(Language)">
+                            <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
+                                <h3>@entry.Label.In(Language)</h3>
+                                <span class="slug">@entry.Code</span>
+                            </div>
+                            <div class="theme-body">
+                                <p class="mastery-line">
+                                    <span class="muted">@UiText.Mastery.In(Language)</span>
+                                    <strong data-mastery>0 %</strong>
+                                </p>
+                                <progress class="progress thin" max="100" value="0" aria-hidden="true" data-mastery-bar></progress>
+                                <p class="theme-foot">
+                                    <span class="muted">@UiText.QuestionCount(count).In(Language)</span>
+                                    <span class="go"><span data-action>@UiText.Begin.In(Language)</span> <span aria-hidden="true">→</span></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                }
+                else
+                {
+                    <li class="card theme">
+                        <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
+                            <h3>@entry.Label.In(Language)</h3>
+                            <span class="slug">@entry.Code</span>
+                        </div>
+                        <div class="theme-foot">
+                            <span class="small">@UiText.QuestionCount(count).In(Language)</span>
+                            <a class="btn small" href="@SiteLanguage.Href(Language, StartHref(entry.Code))">@ButtonLabel.In(Language)</a>
+                        </div>
+                    </li>
+                }
             }
         </ul>
     }
@@ -80,6 +110,12 @@
 
     [Parameter, EditorRequired]
     public Text ButtonLabel { get; set; } = null!;
+
+    /// <summary>
+    /// Katas: whole cards as links, with the learner's mastery of each theme. Otherwise (exam), a button per card.
+    /// </summary>
+    [Parameter]
+    public bool ShowMastery { get; set; }
 
     /// <summary>The level asked by the address, if any; an unknown one means all levels.</summary>
     [Parameter]

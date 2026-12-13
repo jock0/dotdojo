@@ -9,8 +9,14 @@ using FluentAssertions;
 namespace DotDojo.IntegrationTests.Web;
 
 /// <summary>The user interface served by the API host: pages in both languages, static assets, themes listed.</summary>
-public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
+public sealed class PagesTests : BaseIntegrationTest
 {
+    // The theme choice is checked on its redirect and its cookie: a client that follows neither.
+    private readonly IntegrationTestWebAppFactory factory;
+
+    public PagesTests(IntegrationTestWebAppFactory factory)
+        : base(factory) => this.factory = factory;
+
     private static readonly JsonArray EfCoreFile = PublishedQuestions("dotnet.efcore");
 
     private static readonly int QuestionsInBank = PublishedQuestionsInBank;
@@ -61,6 +67,61 @@ public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseInteg
     }
 
     [Fact]
+    public async Task Katas_Should_MakeEachCardOneLink_ToStartItsKata()
+    {
+        await LoadBankAsync();
+
+        string html = await PageAsync("/katas");
+
+        html.Should().Contain("href=\"katas/new/dotnet.efcore\"").And.Contain("aria-label=\"Débuter le kata EF Core\"");
+        html.Should().Contain("data-theme-code=\"dotnet.messaging\"").And.Contain("aria-label=\"Débuter le kata Messagerie\"");
+        html.Should().NotContain(" pts", "the points of mastery are no longer shown on the cards");
+        System.Text.RegularExpressions.Regex.Matches(html, "data-theme-code=\"dotnet.efcore\"").Should().HaveCount(1, "one card per theme");
+        html.Should().Contain("data-grade-card").And.Contain("pas encore assez de réponses");
+    }
+
+    [Fact]
+    public async Task ThemeChoice_Should_KeepTheThemeInACookie_AndComeBackToThePage()
+    {
+        HttpClient client = factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+
+        HttpResponseMessage chosen = await client.GetAsync("/theme/dracula?retour=%2Fen%2Fkatas%3Fniveau%3DSenior");
+
+        chosen.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        chosen.Headers.Location!.OriginalString.Should().Be("/en/katas?niveau=Senior");
+        string cookie = chosen.Headers.GetValues("Set-Cookie").Single();
+        cookie.Should().StartWith("dotdojo.theme=dracula;").And.Contain("httponly").And.Contain("samesite=lax");
+
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/katas");
+        request.Headers.Add("Cookie", "dotdojo.theme=dracula");
+        string html = await (await client.SendAsync(request)).Content.ReadAsStringAsync();
+        html.Should().Contain("data-theme=\"dracula\"");
+        html.Should().Contain("aria-current=\"true\">Dracula</a>");
+    }
+
+    [Theory]
+    [InlineData("/theme/dracula?retour=%2F%2Fevil.example", "/")]
+    [InlineData("/theme/dracula?retour=https%3A%2F%2Fevil.example", "/")]
+    [InlineData("/theme/unknown?retour=%2Fkatas", "/katas")]
+    public async Task ThemeChoice_Should_StayOnTheSite_AndFallBackToDojo(string path, string location)
+    {
+        HttpClient client = factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+
+        HttpResponseMessage chosen = await client.GetAsync(path);
+
+        chosen.Headers.Location!.OriginalString.Should().Be(location);
+        chosen.Headers.GetValues("Set-Cookie").Single().Should().StartWith(path.Contains("unknown") ? "dotdojo.theme=dojo;" : "dotdojo.theme=dracula;");
+    }
+
+    [Fact]
+    public async Task Pages_Should_UseTheDefaultTheme_WithoutACookie()
+    {
+        string html = await PageAsync("/");
+
+        html.Should().Contain("data-theme=\"dojo\"");
+    }
+
+    [Fact]
     public async Task ThemesApi_Should_CountTheActiveQuestionsOfEachTheme()
     {
         await LoadBankAsync();
@@ -75,7 +136,8 @@ public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseInteg
     [Theory]
     [InlineData("/a-propos", "Un dojo ouvert à tous.")]
     [InlineData("/en/a-propos", "A dojo open to all.")]
-    [InlineData("/confidentialite", "ni traceur, ni cookie")]
+    [InlineData("/confidentialite", "ni publicité, ni traceur")]
+    [InlineData("/confidentialite", "Un seul cookie, posé quand tu choisis un thème de couleurs")]
     [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]
     [InlineData("/en/question-du-jour", "<dotdojo-question-du-jour lang=\"en\">")]
     [InlineData("/examen", "Un examen = jusqu'à 20 questions sur un thème, 90 secondes chacune, corrigé à la fin.")]

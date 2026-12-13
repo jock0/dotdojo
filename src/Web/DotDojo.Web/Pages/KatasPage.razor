@@ -1,14 +1,45 @@
 @page "/katas"
 @page "/en/katas"
-@* Static server rendering: the filters are plain links (?niveau=Senior&famille=data), no script needed. *@
+@* Static server rendering: the filters are plain links (?niveau=Senior&famille=data), no script needed. The mastery
+   of each theme and the grade card need the learner id of the browser: wwwroot/katas.js fills them in. *@
 @inject NavigationManager Navigation
 
 <PageTitle>DotDojo — @UiText.Katas.In(language)</PageTitle>
 
-<ThemeChooser Language="@language" Level="@Level" Family="@Family" PagePath="katas" StartPath="katas/new" ButtonLabel="UiText.Kata">
+<ThemeChooser Language="@language" Level="@Level" Family="@Family" PagePath="katas" StartPath="katas/new" ButtonLabel="UiText.Kata" ShowMastery="true">
     <Header>
-        <h1 class="stair">@UiText.Katas.In(language)</h1>
-        <p>@UiText.KatasIntro.In(language)</p>
+        <span class="watermark" aria-hidden="true">形</span>
+        <div class="katas-head">
+            <div class="katas-title">
+                <p class="eyebrow">@UiText.KatasEyebrow.In(language)</p>
+                <div class="title-line">
+                    <h1>@UiText.Katas.In(language)</h1>
+                    <span class="kata-stamp" aria-hidden="true">形</span>
+                </div>
+                <p>@UiText.KatasIntro.In(language)</p>
+            </div>
+            <div class="card grade-card belt-yellow" data-grade-card
+                 data-not-enough="@UiText.NotEnoughAnswers.In(language)"
+                 data-soon="@UiText.Soon.In(language)"
+                 data-all-passed="@UiText.AllGradesPassed.In(language)"
+                 data-readiness="@UiText.ReadinessTemplate.In(language)"
+                 data-threshold="@UiText.ThresholdTemplate.In(language)"
+                 data-belt-names="@BeltNames">
+                <img src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="110" height="110" data-sensei />
+                <div class="grade-info">
+                    <p class="next-grade">
+                        <span data-grade-label>@UiText.NextGradeLabel.In(language) :</span>
+                        <BeltIcon Grade="Yellow" Size="30" />
+                        <span class="visually-hidden" data-grade-name>@UiText.BeltName("Yellow").In(language).ToLowerInvariant()</span>
+                    </p>
+                    <progress class="progress" max="100" value="0" aria-hidden="true" data-grade-bar></progress>
+                    <p class="small muted grade-line">
+                        <span data-grade-readiness>@UiText.NotEnoughAnswers.In(language)</span>
+                        <span data-grade-threshold></span>
+                    </p>
+                </div>
+            </div>
+        </div>
     </Header>
 </ThemeChooser>
 
@@ -20,6 +51,11 @@
 
     [SupplyParameterFromQuery(Name = "famille")]
     public string? Family { get; set; }
+
+    // "ceinture jaune" for screen readers, per grade, for the script to pick from.
+    private string BeltNames => System.Text.Json.JsonSerializer.Serialize(
+        new[] { "White", "Yellow", "Green", "Blue", "Brown", "Black" }
+            .ToDictionary(g => g, g => UiText.BeltName(g).In(language).ToLowerInvariant()));
 
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 }
