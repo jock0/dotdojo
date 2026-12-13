@@ -27,7 +27,8 @@ sequenceDiagram
 
 ## Côté site hôte
 
-- CSP : ajouter l'origine de DotDojo à `script-src`, `connect-src` et `img-src`.
+- CSP : ajouter l'origine de DotDojo à `script-src`, `connect-src`, `img-src` et `style-src`. Le style du widget est
+  un fichier servi par DotDojo, jamais une balise `<style>` : `'unsafe-inline'` n'est pas nécessaire.
 - Intégrité (SRI) : `integrity="sha384-…"` fige le script, mais le widget ne reçoit alors plus ses corrections.
 - Le script n'insère les textes reçus que par `textContent`. Son style vit dans un Shadow DOM et ne touche pas la
   page.

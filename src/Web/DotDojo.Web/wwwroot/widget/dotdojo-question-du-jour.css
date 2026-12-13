@@ -1,0 +1,25 @@
+/*
+ * DotDojo — question of the day widget, styles of its shadow root.
+ * A stylesheet file rather than an inline <style>: a host page with a strict Content-Security-Policy only has to
+ * allow this origin in style-src, never 'unsafe-inline'.
+ */
+:host { display: block; max-width: 380px; font: 15px/1.45 Inter, system-ui, sans-serif; color: #292721; }
+.card { border: 3px solid #292721; border-radius: 16px; background: #fff; box-shadow: 6px 6px 0 #292721; overflow: hidden; }
+header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #D9D8B8; border-bottom: 3px solid #292721; }
+header img { width: 28px; height: 28px; }
+header strong { font-weight: 900; }
+.level { margin-left: auto; font-size: 12px; font-weight: 700; color: #fff; background: #292721; border-radius: 20px; padding: 2px 10px; white-space: nowrap; }
+.body { padding: 14px 16px 16px; }
+.statement { font-weight: 800; margin: 0 0 12px; }
+button.option { display: flex; gap: 10px; align-items: flex-start; width: 100%; margin: 0 0 8px; padding: 8px 10px;
+  border: 2px solid #292721; border-radius: 10px; background: #fff; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+button.option[aria-pressed="true"] { background: #BCDBE7; }
+.key { flex: 0 0 24px; height: 24px; border: 2px solid #292721; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 13px; }
+.right { background: #B8E5DE !important; } .right .key { background: #00A388; color: #fff; }
+.wrong { background: #EBC2C9 !important; } .wrong .key { background: #B8253D; color: #fff; }
+.mark { display: block; font-weight: 800; font-size: 13px; }
+.check { padding: 8px 16px; border: 3px solid #292721; border-radius: 10px; background: #117EAB; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.verdict { font-weight: 800; margin: 10px 0 4px; }
+.explanation { font-size: 13px; margin: 0 0 10px; }
+a { color: #117EAB; font-weight: 700; font-size: 13px; text-decoration: none; }
+button:disabled { cursor: default; color: inherit; }

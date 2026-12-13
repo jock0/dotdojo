@@ -35,7 +35,9 @@ Le poids de A vient surtout du runtime .NET (954 Ko compressés), pas du composa
 
 ## Conséquences
 
-- Le site hôte ajoute l'origine de DotDojo à `script-src`, `connect-src` et `img-src` dans sa CSP. La variante A
-  demanderait aussi `'wasm-unsafe-eval'`.
+- Le site hôte ajoute l'origine de DotDojo à `script-src`, `connect-src`, `img-src` et `style-src` dans sa CSP. Le
+  style est un fichier, pas une balise `<style>` : une CSP stricte refuse le style en ligne d'un Shadow DOM, et
+  n'aurait sinon que `'unsafe-inline'` ou une empreinte à suivre. La variante A demanderait aussi
+  `'wasm-unsafe-eval'`.
 - Le script n'insère les textes reçus que par `textContent`, et son style vit dans un Shadow DOM.
 - `tools/measure-widget.py` se relance après chaque changement du widget.

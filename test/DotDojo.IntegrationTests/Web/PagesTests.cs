@@ -109,6 +109,8 @@ public sealed class PagesTests(IntegrationTestWebAppFactory factory) : BaseInteg
     [InlineData("/_content/DotDojo.Web/app.css")]
     [InlineData("/_content/DotDojo.Web/dotdojo-ceinture-noire.svg")]
     [InlineData("/_content/DotDojo.Web/fonts/inter-latin-900-normal.woff2")]
+    [InlineData("/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js")]
+    [InlineData("/_content/DotDojo.Web/widget/dotdojo-question-du-jour.css")]
     public async Task StaticAssets_Should_BeServed(string path)
     {
         HttpResponseMessage response = await Client.GetAsync(path);
