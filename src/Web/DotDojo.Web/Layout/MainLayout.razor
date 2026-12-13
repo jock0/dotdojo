@@ -1,12 +1,12 @@
 @inherits LayoutComponentBase
+@using Microsoft.AspNetCore.Http
 @inject NavigationManager Navigation
 @inject IOptions<SiteLinks> Links
 
 <header class="top">
     <div class="wrap">
         <a class="logo" href="@SiteLanguage.Href(language, string.Empty)">
-            <img src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="44" height="44" data-sensei />
-
+            <BeltIcon Grade="Black" Size="40" />
             <span>Dot<b>Dojo</b></span>
         </a>
         <nav class="nav" aria-label="@UiText.MainNavigation.In(language)">
@@ -18,6 +18,13 @@
         <a class="lang" href="@SiteLanguage.Switch(Navigation)" hreflang="@Other" title="@UiText.OtherLanguage.In(language)">
             <span class="@(language == Languages.French ? "on" : null)">FR</span> · <span class="@(language == Languages.English ? "on" : null)">EN</span>
         </a>
+        @* Plain links, followed with a full load: the server sets the cookie, then the page comes back in its colours. *@
+        <nav class="colour-themes" aria-label="@UiText.ColourTheme.In(language)">
+            @foreach (ColourTheme theme in SiteTheme.All)
+            {
+                <a href="@ThemeHref(theme)" data-enhance-nav="false" class="@(theme.Name == colourTheme ? "on" : null)" aria-current="@(theme.Name == colourTheme ? "true" : null)">@theme.Label.In(language)</a>
+            }
+        </nav>
         <a class="btn start" href="@SiteLanguage.Href(language, "katas")">@UiText.Start.In(language)</a>
     </div>
 </header>
@@ -45,8 +52,20 @@
 
 @code {
     private string language = Languages.French;
+    private string colourTheme = SiteTheme.Default;
 
     private string Other => language == Languages.French ? Languages.English : Languages.French;
 
-    protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
+    // Rendered on the server for every page, interactive ones included: the request carries the cookie.
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        language = SiteLanguage.Of(Navigation);
+        colourTheme = SiteTheme.Of(HttpContext?.Request.Cookies[SiteTheme.CookieName]);
+    }
+
+    private string ThemeHref(ColourTheme theme) =>
+        $"theme/{theme.Name}?retour={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}";
 }

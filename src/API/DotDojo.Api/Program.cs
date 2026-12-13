@@ -12,6 +12,7 @@ using DotDojo.Modules.Questions.Infrastructure;
 using DotDojo.Modules.Sessions.Infrastructure;
 using DotDojo.Web;
 using DotDojo.Web.Api;
+using DotDojo.Web.Browser;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
@@ -101,6 +102,9 @@ app.MapStaticAssets();
 
 // The HTTP API lives under /api; the pages of the user interface take the other paths.
 app.MapEndpoints(app.MapGroup("api"));
+
+// The colour theme chosen in the header, kept in a cookie (no script: the CSP).
+app.MapThemeChoice();
 
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

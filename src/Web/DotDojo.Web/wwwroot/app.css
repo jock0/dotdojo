@@ -8,32 +8,114 @@
 @font-face { font-family: "Inter"; font-weight: 800; font-display: swap; src: url("fonts/inter-latin-800-normal.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 900; font-display: swap; src: url("fonts/inter-latin-900-normal.woff2") format("woff2"); }
 
+/*
+ * Colour themes: Dojo (white, the default), Gruvbox light, Gruvbox dark, Dracula. The server sets data-theme on <html>
+ * from the dotdojo.theme cookie (Browser/SiteTheme.cs). Every rule reads these variables, so a theme is only a set of
+ * values: --blanc is the paper of cards, --encre the ink of text and borders, --fond the page under its dots.
+ */
 :root {
+    --fond: #F8FAFC;
+    --point: #D5DBE3;
+    --puce: #EEF2F6;
+    --accent: #E11D48;
+    --cta: #E0661B;
     --bleu: #117EAB;
     --bleu-c: #BCDBE7;
     --vert: #00A388;
     --vert-c: #B8E5DE;
     --jaune: #DFA600;
     --jaune-c: #F6E6B8;
-    --rose: #E4827F;
-    --rose-c: #F7DCDB;
-    --brun: #787200;
-    --brun-c: #D9D8B8;
     --rouge: #B8253D;
     --rouge-c: #EBC2C9;
     /* Families of themes: no belt colour (white, yellow, green, blue, brown, black; ADR 0011). */
-    --fam-langage: #E2D9F3;
-    --fam-donnees: #F3D4E4;
-    --fam-architecture: #FBDCC4;
-    --fam-pratiques: #DFE3E8;
-    --fam-scrum: #F6D3CC;
+    --fam-langage: #C2619A;
+    --fam-donnees: #5E9E5E;
+    --fam-architecture: #DB6A1F;
+    --fam-pratiques: #D0302A;
+    --fam-scrum: #3E8A97;
+    --sur-famille: #FFFFFF;
     --creme: #F4F1DE;
-    --encre: #292721;
-    --gris: #6B7280;
+    --encre: #0F172A;
+    --gris: #64748B;
     --blanc: #FFFFFF;
     --titre: "Inter", "Arial Black", Impact, sans-serif;
     --texte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+}
+
+:root[data-theme="gruvbox-light"] {
+    --fond: #FBF1C7;
+    --point: #E6D7AC;
+    --puce: #EBDBB2;
+    --accent: #9D0006;
+    --cta: #AF3A03;
+    --bleu: #076678;
+    --bleu-c: #D7E0C8;
+    --vert: #79740E;
+    --vert-c: #E5E1B0;
+    --jaune: #B57614;
+    --jaune-c: #F2DFA9;
+    --rouge: #9D0006;
+    --rouge-c: #F2D0C4;
+    --fam-langage: #8F3F71;
+    --fam-donnees: #79740E;
+    --fam-architecture: #AF3A03;
+    --fam-pratiques: #9D0006;
+    --fam-scrum: #427B58;
+    --creme: #F2E5BC;
+    --encre: #3C3836;
+    --gris: #7C6F64;
+    --blanc: #F9F5D7;
+}
+
+:root[data-theme="gruvbox-dark"] {
+    --fond: #282828;
+    --point: #3C3836;
+    --puce: #504945;
+    --accent: #FB4934;
+    --cta: #D65D0E;
+    --bleu: #83A598;
+    --bleu-c: #2B3A38;
+    --vert: #B8BB26;
+    --vert-c: #3A3B1A;
+    --jaune: #FABD2F;
+    --jaune-c: #4A3F1C;
+    --rouge: #FB4934;
+    --rouge-c: #4A2422;
+    --fam-langage: #B16286;
+    --fam-donnees: #98971A;
+    --fam-architecture: #D65D0E;
+    --fam-pratiques: #CC241D;
+    --fam-scrum: #689D6A;
+    --creme: #32302F;
+    --encre: #EBDBB2;
+    --gris: #A89984;
+    --blanc: #32302F;
+}
+
+:root[data-theme="dracula"] {
+    --fond: #282A36;
+    --point: #363948;
+    --puce: #44475A;
+    --accent: #FF79C6;
+    --cta: #BD93F9;
+    --bleu: #8BE9FD;
+    --bleu-c: #2A3E4A;
+    --vert: #50FA7B;
+    --vert-c: #24402C;
+    --jaune: #F1FA8C;
+    --jaune-c: #45462C;
+    --rouge: #FF5555;
+    --rouge-c: #4A2530;
+    --fam-langage: #C561A8;
+    --fam-donnees: #3FA65A;
+    --fam-architecture: #E08A3C;
+    --fam-pratiques: #E04848;
+    --fam-scrum: #3BA7BF;
+    --creme: #303341;
+    --encre: #F8F8F2;
+    --gris: #A4ABCF;
+    --blanc: #303341;
 }
 
 *,
@@ -44,10 +126,13 @@
     padding: 0;
 }
 
+/* A dotted page, like squared paper, in every theme. */
 body {
     font-family: var(--texte);
     color: var(--encre);
-    background: var(--blanc);
+    background-color: var(--fond);
+    background-image: radial-gradient(var(--point) 1.2px, transparent 1.2px);
+    background-size: 18px 18px;
     font-size: 16px;
     line-height: 1.5;
 }
@@ -102,9 +187,9 @@ h3 {
     padding-bottom: 56px;
 }
 
+/* The head of a page sits on the dots of the page. */
 .bandeau {
     border-bottom: 3px solid var(--encre);
-    background: var(--creme);
 }
 
 /* Stair titles: yellow then blue offset shadows. */
@@ -216,17 +301,50 @@ a.pill:hover {
     background: var(--bleu);
 }
 
+/* The thin bar of a theme card: the mastery, in the ink of the theme. */
+.progress.thin {
+    height: 6px;
+    border-width: 1px;
+    border-radius: 3px;
+    background: var(--puce);
+}
+
+.progress.thin::-webkit-progress-bar {
+    background: var(--puce);
+}
+
+.progress.thin::-webkit-progress-value {
+    background: var(--encre);
+}
+
+.progress.thin::-moz-progress-bar {
+    background: var(--encre);
+}
+
+/* Belt icons (Components/BeltIcon.razor): the belt in its grade colour, outlined in the ink of the theme. */
+.belt-icon { flex: none; }
+.belt-icon .belt-outline { stroke: var(--encre); }
+.belt-icon .belt-band { stroke: var(--ceinture); }
+.belt-icon .belt-part { fill: var(--ceinture); stroke: var(--encre); }
+.belt-icon .belt-fold { stroke: var(--encre); opacity: 0.55; }
+.belt-white { --ceinture: #FFFFFF; }
+.belt-yellow { --ceinture: #FACC15; }
+.belt-green { --ceinture: #16A34A; }
+.belt-blue { --ceinture: #2563EB; }
+.belt-brown { --ceinture: #7C4A1E; }
+.belt-black { --ceinture: #111111; }
+
 .error {
     color: var(--rouge);
     font-weight: 700;
 }
 
-/* Theme families (after .card and .pill so that the tint wins). */
-.family-language { background: var(--fam-langage); }
-.family-data { background: var(--fam-donnees); }
-.family-architecture { background: var(--fam-architecture); }
-.family-practices { background: var(--fam-pratiques); }
-.family-scrum { background: var(--fam-scrum); }
+/* Theme families (after .card and .pill so that the tint wins): strong tints, white writing. */
+.family-language { background: var(--fam-langage); color: var(--sur-famille); }
+.family-data { background: var(--fam-donnees); color: var(--sur-famille); }
+.family-architecture { background: var(--fam-architecture); color: var(--sur-famille); }
+.family-practices { background: var(--fam-pratiques); color: var(--sur-famille); }
+.family-scrum { background: var(--fam-scrum); color: var(--sur-famille); }
 
 /* Grade exams mix every family: a neutral banner, the belt image in front. */
 .grade-exam { background: var(--creme); }
