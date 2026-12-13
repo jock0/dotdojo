@@ -7,7 +7,8 @@ namespace DotDojo.Modules.Progression.Domain.Grades;
 /// <param name="Points">Les points du niveau (junior 1 à expert 4).</param>
 /// <param name="Questions">Le nombre de questions actives.</param>
 /// <param name="MasteredPoints">Les points des questions dont la dernière réponse de l'apprenant est juste.</param>
-public sealed record ThemeLevelMastery(string ThemeCode, int Points, int Questions, int MasteredPoints)
+/// <param name="MasteredQuestions">Le nombre de ces questions.</param>
+public sealed record ThemeLevelMastery(string ThemeCode, int Points, int Questions, int MasteredPoints, int MasteredQuestions = 0)
 {
     /// <summary>Les points de toutes ces questions.</summary>
     public int TotalPoints => Points * Questions;

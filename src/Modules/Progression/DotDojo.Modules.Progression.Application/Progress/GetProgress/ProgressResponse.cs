@@ -16,17 +16,23 @@ public sealed record ProgressResponse(
 
 /// <summary>
 /// Le bilan d'un thème : toutes les réponses comptent dans le score, seules les 20 dernières dans la préparation ; la
-/// maîtrise est la part des points du thème dont la dernière réponse est juste.
+/// maîtrise est la part des points du thème dont la dernière réponse est juste, et aussi le nombre de ces questions
+/// sur celles du thème.
 /// </summary>
 public sealed record ThemeProgressResponse(
     string ThemeCode,
     int Answered,
     int Correct,
     int ReadinessPercent,
-    int MasteredPercent);
+    int MasteredPercent,
+    int MasteredQuestions,
+    int Questions);
 
-/// <summary>La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum), sur tous les niveaux.</summary>
-public sealed record FamilyMasteryResponse(string Family, int MasteredPercent);
+/// <summary>
+/// La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum), sur tous les niveaux : en points, et en
+/// questions maîtrisées sur celles de la famille.
+/// </summary>
+public sealed record FamilyMasteryResponse(string Family, int MasteredPercent, int MasteredQuestions, int Questions);
 
 /// <summary>
 /// Un grade pour cet apprenant. <paramref name="State"/> vaut Earned (acquis), Next (le prochain, ouvert), Later (ouvert,

@@ -114,6 +114,10 @@ public sealed class ProgressionFlowTests(IntegrationTestWebAppFactory factory) :
         JsonNode theme = progress["themes"]!.AsArray().Single()!;
 
         theme["masteredPercent"]!.GetValue<int>().Should().Be(expected);
+        theme["masteredQuestions"]!.GetValue<int>().Should().Be(answers.Count(a => a.Correct), "N questions mastered out of M");
+        theme["questions"]!.GetValue<int>().Should().Be(EfCoreFile.Count);
+        JsonNode data = progress["families"]!.AsArray().Single(f => f!["family"]!.GetValue<string>() == "Data")!;
+        data["masteredQuestions"]!.GetValue<int>().Should().Be(answers.Count(a => a.Correct));
         progress["belt"]!.GetValue<string>().Should().Be("White", "katas have no effect on the belt (ADR 0011)");
     }
 

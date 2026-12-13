@@ -97,8 +97,8 @@
                 ThemeFamily parsed = Enum.Parse<ThemeFamily>(family.Family);
                 <li class="family @ThemeCatalog.CssClass(parsed)">
                     <span>@UiText.FamilyName(parsed).In(language)</span>
-                    <progress class="progress" max="100" value="@family.MasteredPercent" aria-hidden="true"></progress>
-                    <strong>@family.MasteredPercent %</strong>
+                    <progress class="progress" max="@Math.Max(1, family.Questions)" value="@family.MasteredQuestions" aria-hidden="true"></progress>
+                    <strong class="mastered-count">@UiText.MasteredQuestions(family.MasteredQuestions, family.Questions).In(language)</strong>
                 </li>
             }
         </ul>
@@ -120,14 +120,21 @@
                             <h3>@entry.Label.In(language)</h3>
                             <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
                         </div>
-                        <p class="small">@theme.Correct @UiText.RightOutOf.In(language) @theme.Answered @UiText.Answered.In(language)</p>
+                        <p class="small">@UiText.RightAnswers(theme.Correct, theme.Answered).In(language)</p>
                         <div class="readiness" title="@UiText.MasteryHelp.In(language)">
-                            <span class="readiness-label mastery">@UiText.Mastery.In(language) : @theme.MasteredPercent %</span>
-                            <progress class="progress" max="100" value="@theme.MasteredPercent" aria-hidden="true"></progress>
+                            <span class="readiness-label mastery">@UiText.Mastery.In(language) : @UiText.MasteredQuestions(theme.MasteredQuestions, theme.Questions).In(language)</span>
+                            <progress class="progress" max="@Math.Max(1, theme.Questions)" value="@theme.MasteredQuestions" aria-hidden="true"></progress>
                         </div>
                         <div class="readiness" title="@UiText.ReadinessHelp.In(language)">
-                            <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
-                            <progress class="progress" max="100" value="@theme.ReadinessPercent" aria-hidden="true"></progress>
+                            @if (theme.Answered >= UiText.ReadinessMinimumAnswers)
+                            {
+                                <span class="readiness-label">@UiText.Readiness.In(language) : @theme.ReadinessPercent %</span>
+                                <progress class="progress" max="100" value="@theme.ReadinessPercent" aria-hidden="true"></progress>
+                            }
+                            else
+                            {
+                                <span class="readiness-label not-enough">@UiText.Readiness.In(language) : @UiText.NotEnoughAnswers.In(language)</span>
+                            }
                         </div>
                     </li>
                 }

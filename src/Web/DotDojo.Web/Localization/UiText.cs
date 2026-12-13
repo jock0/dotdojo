@@ -89,9 +89,33 @@ internal static class UiText
         "Deux lignes dans ta page, quelques kilo-octets, aucun cookie. Ton site doit figurer parmi les origines autorisées : demande-le.");
 
     // Katas.
+    public static readonly Text KatasEyebrow = new("I learn · free training", "J'apprends · entraînement libre");
+
     public static readonly Text KatasIntro = new(
-        "A kata = ten questions on one theme. Choose your level, then your theme.",
-        "Un kata = dix questions sur un thème. Choisis ton niveau, puis ton thème.");
+        "A kata = ten questions on one theme. Choose your level, then your theme. Katas raise your mastery; your belt is earned at the exam.",
+        "Un kata = dix questions sur un thème. Choisis ton niveau, puis ton thème. Les katas font monter ta maîtrise ; ta ceinture se gagne à l'examen.");
+
+    public static readonly Text NextGradeLabel = new("Next grade", "Prochain grade");
+
+    public static readonly Text NotEnoughAnswers = new("not enough answers yet", "pas encore assez de réponses");
+
+    /// <summary>« Préparation : {0} % », complété dans le navigateur (wwwroot/katas.js).</summary>
+    public static readonly Text ReadinessTemplate = new("Readiness: {0} %", "Préparation : {0} %");
+
+    /// <summary>« seuil {0} % », complété dans le navigateur (wwwroot/katas.js).</summary>
+    public static readonly Text ThresholdTemplate = new("pass mark {0} %", "seuil {0} %");
+
+    public static readonly Text Begin = new("Start", "Débuter");
+
+    public static readonly Text Continue = new("Continue", "Continuer");
+
+    /// <summary>Le nom accessible d'une carte de thème : « Débuter le kata EF Core ».</summary>
+    public static Text BeginKata(Text theme) => new($"Start the {theme.En} kata", $"Débuter le kata {theme.Fr}");
+
+    /// <summary>Le même, quand le thème est entamé : « Continuer le kata EF Core ».</summary>
+    public static Text ContinueKata(Text theme) => new($"Continue the {theme.En} kata", $"Continuer le kata {theme.Fr}");
+
+    public static readonly Text ColourTheme = new("Colour theme", "Thème de couleurs");
 
     public static readonly Text Level = new("Level", "Niveau");
 
@@ -199,9 +223,21 @@ internal static class UiText
         : new($"{count} questions have no answer yet.", $"{count} questions n'ont pas encore de réponse.");
 
     // Progress.
-    public static readonly Text Answered = new("answers", "réponses");
 
-    public static readonly Text RightOutOf = new("right out of", "justes sur");
+    /// <summary>« 1 juste sur 1 réponse », « 3 justes sur 5 réponses ».</summary>
+    public static Text RightAnswers(int correct, int answered) => new(
+        $"{correct} right out of {answered} {(answered == 1 ? "answer" : "answers")}",
+        $"{correct} {(correct <= 1 ? "juste" : "justes")} sur {answered} {(answered <= 1 ? "réponse" : "réponses")}");
+
+    /// <summary>« 1 question maîtrisée sur 14 », « 5 questions maîtrisées sur 14 ».</summary>
+    public static Text MasteredQuestions(int mastered, int questions) => new(
+        $"{mastered} of {questions} {(questions == 1 ? "question" : "questions")} mastered",
+        mastered <= 1
+            ? $"{mastered} question maîtrisée sur {questions}"
+            : $"{mastered} questions maîtrisées sur {questions}");
+
+    /// <summary>Les réponses qu'il faut à un thème avant que sa préparation ait un sens, comme pour une famille.</summary>
+    public const int ReadinessMinimumAnswers = 5;
 
     public static readonly Text Readiness = new("Readiness", "Préparation");
 
@@ -255,6 +291,9 @@ internal static class UiText
         "Black" => new("black", "noire"),
         _ => new("white", "blanche")
     };
+
+    /// <summary>La classe CSS qui donne sa couleur à une icône de ceinture : <c>belt-yellow</c>.</summary>
+    public static string BeltClass(string? belt) => $"belt-{BeltColor(belt ?? "White").En}";
 
     /// <summary>Le nom d'une ceinture (White, Yellow, Green, Blue, Brown, Black), avec le mot « ceinture ».</summary>
     public static Text BeltName(string belt)
@@ -337,8 +376,12 @@ internal static class UiText
     public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");
 
     public static readonly Text PrivacyNoAccount = new(
-        "DotDojo asks for no account, no e-mail address and no name. There is no advertising, no tracker and no cookie.",
-        "DotDojo ne demande ni compte, ni adresse mail, ni nom. Il n'y a ni publicité, ni traceur, ni cookie.");
+        "DotDojo asks for no account, no e-mail address and no name. There is no advertising and no tracker.",
+        "DotDojo ne demande ni compte, ni adresse mail, ni nom. Il n'y a ni publicité, ni traceur.");
+
+    public static readonly Text PrivacyCookie = new(
+        "One cookie only, set when you choose a colour theme in the header: dotdojo.theme keeps that choice for a year, and nothing else.",
+        "Un seul cookie, posé quand tu choisis un thème de couleurs dans l'en-tête : dotdojo.theme retient ce choix pendant un an, rien d'autre.");
 
     public static readonly Text PrivacyLearnerId = new(
         "To keep your progress, your browser draws a random identifier on your first kata and keeps it in its local storage. Your answers are recorded on the server under this identifier only, which says nothing about you.",

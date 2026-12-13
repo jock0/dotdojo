@@ -98,16 +98,21 @@ public sealed record ProgressView(
     IReadOnlyList<FamilyMasteryView>? Families = null,
     IReadOnlyList<GradeView>? Grades = null);
 
-/// <summary>Le bilan d'un thème sur la page Progression : préparation et maîtrise (part des points maîtrisés).</summary>
+/// <summary>
+/// Le bilan d'un thème sur la page Progression : préparation, et maîtrise (part des points maîtrisés, et questions
+/// maîtrisées sur celles du thème).
+/// </summary>
 public sealed record ThemeProgressView(
     string ThemeCode,
     int Answered,
     int Correct,
     int ReadinessPercent,
-    int MasteredPercent);
+    int MasteredPercent,
+    int MasteredQuestions = 0,
+    int Questions = 0);
 
-/// <summary>La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum).</summary>
-public sealed record FamilyMasteryView(string Family, int MasteredPercent);
+/// <summary>La maîtrise d'une famille (Language, Data, Architecture, Practices, Scrum), en points et en questions.</summary>
+public sealed record FamilyMasteryView(string Family, int MasteredPercent, int MasteredQuestions = 0, int Questions = 0);
 
 /// <summary>
 /// Un grade : State vaut Earned, Next, Later ou Soon. Pour Next, la préparation (taux de réussite récent par famille,

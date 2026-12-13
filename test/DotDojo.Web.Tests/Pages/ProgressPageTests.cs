@@ -81,7 +81,20 @@ public sealed class ProgressPageTests : BunitContext
         IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
 
         page.WaitForAssertion(() => page.FindAll(".families .family").Should().HaveCount(2));
-        page.Find(".families .family").TextContent.Should().Contain("C# et langage").And.Contain("30 %");
-        page.Find(".themes .mastery").TextContent.Should().Be("Maîtrise : 45 %");
+        page.Find(".families .family").TextContent.Should().Contain("C# et langage").And.Contain("20 questions maîtrisées sur 76");
+        page.FindAll(".themes .mastery").Select(m => m.TextContent)
+            .Should().Equal("Maîtrise : 1 question maîtrisée sur 29", "Maîtrise : 5 questions maîtrisées sur 14");
+    }
+
+    [Fact]
+    public void Readiness_Should_WaitFor5Answers_AndAgreeInNumber()
+    {
+        IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
+
+        page.WaitForAssertion(() => page.FindAll(".themes .theme").Should().HaveCount(2));
+        page.FindAll(".themes .theme > p.small").Select(p => p.TextContent)
+            .Should().Equal("1 juste sur 2 réponses", "5 justes sur 6 réponses");
+        page.FindAll(".themes .readiness-label:not(.mastery)").Select(r => r.TextContent)
+            .Should().Equal("Préparation : pas encore assez de réponses", "Préparation : 83 %");
     }
 }

@@ -49,7 +49,8 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
              SELECT q.theme_code AS {nameof(ThemeLevelMastery.ThemeCode)},
                     q.points AS {nameof(ThemeLevelMastery.Points)},
                     COUNT(*) AS {nameof(ThemeLevelMastery.Questions)},
-                    SUM(CASE WHEN l.is_correct = 1 THEN q.points ELSE 0 END) AS {nameof(ThemeLevelMastery.MasteredPoints)}
+                    SUM(CASE WHEN l.is_correct = 1 THEN q.points ELSE 0 END) AS {nameof(ThemeLevelMastery.MasteredPoints)},
+                    SUM(CASE WHEN l.is_correct = 1 THEN 1 ELSE 0 END) AS {nameof(ThemeLevelMastery.MasteredQuestions)}
              FROM progression.questions q
              LEFT JOIN latest l ON l.question_id = q.question_id AND l.recency = 1
              WHERE q.is_active = 1
@@ -126,12 +127,18 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
                 row.ReadinessPercent,
                 GradeBoard.Percent(
                     mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.MasteredPoints),
-                    mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.TotalPoints))))
+                    mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.TotalPoints)),
+                mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.MasteredQuestions),
+                mastery.Where(m => m.ThemeCode == row.ThemeCode).Sum(m => m.Questions)))
         ];
 
         FamilyMasteryResponse[] families =
         [
-            .. GradeBoard.FamilyMastery(mastery).Select(f => new FamilyMasteryResponse(f.Key.ToString(), f.Value))
+            .. GradeBoard.FamilyMastery(mastery).Select(f => new FamilyMasteryResponse(
+                f.Key.ToString(),
+                f.Value,
+                mastery.Where(m => ThemeFamilies.Of(m.ThemeCode) == f.Key).Sum(m => m.MasteredQuestions),
+                mastery.Where(m => ThemeFamilies.Of(m.ThemeCode) == f.Key).Sum(m => m.Questions)))
         ];
 
         GradeResponse[] outlook =

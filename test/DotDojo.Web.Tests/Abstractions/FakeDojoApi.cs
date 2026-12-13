@@ -190,10 +190,10 @@ public sealed class FakeDojoApi : IDojoApi
     public Task<ProgressView> GetProgressAsync(Guid learnerId, CancellationToken cancellationToken = default) =>
         Task.FromResult(new ProgressView(
             1,
-            [new ThemeProgressView("dotnet.efcore", 2, 1, 50, 45)],
+            [new ThemeProgressView("dotnet.efcore", 2, 1, 50, 45, 1, 29), new ThemeProgressView("dotnet.sql", 6, 5, 83, 30, 5, 14)],
             [new ReviewView(SeveralAnswers.Id, "dotnet.efcore", DateTime.UnixEpoch, SeveralAnswers.Statement)],
             "Yellow",
-            [new FamilyMasteryView("Language", 30), new FamilyMasteryView("Data", 45)],
+            [new FamilyMasteryView("Language", 30, 20, 76), new FamilyMasteryView("Data", 45, 6, 51)],
             [
                 new GradeView("Yellow", "Earned", 70, 100, true, null, []),
                 NextGrade,
