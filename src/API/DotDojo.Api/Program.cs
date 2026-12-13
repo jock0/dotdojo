@@ -91,6 +91,8 @@ app.UseSerilogRequestLogging();
 
 app.UseExceptionHandler();
 
+app.UseContentSecurityPolicy();
+
 app.UsePublicWidgetPolicies();
 
 app.UseAntiforgery();
