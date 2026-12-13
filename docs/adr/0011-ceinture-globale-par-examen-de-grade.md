@@ -42,10 +42,20 @@ marron et noire attendent environ 30 questions expert et 4 senior.
 - Le calcul en points de l'ADR 0010 devient la **maîtrise** : une question vaut les points de son niveau (junior 1 à
   expert 4) et compte quand la dernière réponse de l'apprenant est juste. La page Progression la donne par thème et
   par famille ; le résultat d'un kata donne celle du kata.
-- **Prêt pour le grade suivant** : la maîtrise mesurée sur les niveaux de cet examen, famille par famille avec les
-  poids ci-dessus, atteint son seuil de réussite (et, pour la noire, 70 % dans chaque famille). Alors seulement le
-  bouton « Passage de grade : ceinture X » apparaît. Sinon, une barre « encore N % pour débloquer ta ceinture X » et
-  les thèmes qui rapportent le plus de points manquants.
+- La maîtrise est un **indicateur** : elle mesure la couverture de la banque, pas la réussite, et n'a aucun effet sur
+  le bouton de l'examen.
+
+### La préparation ouvre le bouton
+
+- **Préparation au grade suivant** : par famille, le taux de réussite des **20 dernières réponses** aux niveaux de
+  l'examen visé ; une famille qui en a **moins de 5** compte 0 %, avec le message « réponds à quelques katas de
+  cette famille ». Puis la moyenne pondérée par les poids fixes.
+- Le bouton « Passage de grade : ceinture X » n'apparaît que lorsque la préparation atteint le seuil de réussite de
+  l'examen (70, 75, 75, 80, 85 %) et, pour la noire, 70 % dans chaque famille d'au moins 4 questions. Sinon, une
+  barre « encore N % pour débloquer ta ceinture X » et au plus trois thèmes à travailler en priorité : d'abord ceux
+  des erreurs récentes, pondérés comme la préparation, puis ceux qui ont le plus de points à maîtriser.
+- Écarté : la maîtrise comme préparation. Débloquer la jaune aurait demandé environ 235 questions maîtrisées, plus
+  dur que l'examen lui-même.
 
 ### Qui fait quoi
 
@@ -63,7 +73,8 @@ marron et noire attendent environ 30 questions expert et 4 senior.
 ## Conséquences
 
 - La ceinture ne se perd jamais : un grade acquis le reste.
-- Le sensei de l'accueil et de l'en-tête porte la ceinture du visiteur, gardée dans son navigateur avec son
-  identifiant.
+- Le sensei de l'accueil, de l'en-tête et du résultat d'un kata porte la ceinture du visiteur. La ceinture est
+  gardée par le serveur ; `wwwroot/sensei.js` la lit sur chaque page (`GET /api/learners/{id}/belt`) avec
+  l'identifiant du navigateur, et montre d'abord la dernière vue. Sans identifiant, le sensei reste en blanche.
 - Les teintes des familles quittent les couleurs des ceintures.
 - Les questions nouvelles entrent en `draft` et ne sont publiées qu'après relecture d'Alain, par lots de 10.

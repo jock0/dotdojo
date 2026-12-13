@@ -16,8 +16,10 @@ La réponse donne ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.m
 
 - la **ceinture**, de la blanche à la noire : le plus haut examen de grade réussi ;
 - la **maîtrise** par famille et par thème : la part des points dont la dernière réponse est juste ;
-- l'état des **cinq grades** : acquis, prochain, plus tard, bientôt ; pour le prochain, la préparation sur ses
-  niveaux, le repassage possible après un échec et les thèmes à travailler en priorité ;
+- l'état des **cinq grades** : acquis, prochain, plus tard, bientôt ; pour le prochain, la **préparation** (taux de
+  réussite des 20 dernières réponses de chaque famille aux niveaux de l'examen, 0 % sous 5 réponses, pondéré par les
+  poids fixes), le repassage possible après un échec, les thèmes à travailler en priorité et les familles qui
+  manquent de réponses ;
 - par thème, le nombre de réponses, de bonnes réponses et la **préparation** (20 dernières réponses) ;
 - les **questions à revoir** et le nombre de katas terminés.
 
