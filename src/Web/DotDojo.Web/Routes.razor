@@ -1,5 +1,8 @@
-<Router AppAssembly="typeof(App).Assembly">
+@* An address no page answers is re-executed on the not-found page by the host (Program.cs), with status 404;
+   NotFoundPage also serves a page that calls NavigationManager.NotFound(). *@
+<Router AppAssembly="typeof(App).Assembly" NotFoundPage="typeof(Pages.NotFoundPage)">
     <Found Context="routeData">
+        <PageMeta Page="routeData.PageType" />
         <RouteView RouteData="routeData" DefaultLayout="typeof(MainLayout)" />
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>

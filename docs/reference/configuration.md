@@ -20,9 +20,9 @@ les `:` deviennent `__` (`Widget:AllowedOrigins:0` → `Widget__AllowedOrigins__
 
 | Réglage | Défaut | Rôle |
 |---|---|---|
-| `{Module}:Outbox:IntervalInSeconds` | `10` | Fréquence de publication de l'outbox. |
+| `{Module}:Outbox:IntervalInSeconds` | `1` | Fréquence de publication de l'outbox. |
 | `{Module}:Outbox:BatchSize` | `50` | Messages publiés par passage. |
-| `{Module}:Inbox:IntervalInSeconds` | `10` | Fréquence de traitement de l'inbox. |
+| `{Module}:Inbox:IntervalInSeconds` | `1` | Fréquence de traitement de l'inbox. |
 | `{Module}:Inbox:BatchSize` | `50` | Messages traités par passage. |
 | `Sessions:Exams:CloseIntervalInSeconds` | `30` | Fréquence de clôture des examens expirés. |
 

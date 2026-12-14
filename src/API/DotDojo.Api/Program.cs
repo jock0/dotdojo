@@ -92,6 +92,9 @@ app.UseSerilogRequestLogging();
 
 app.UseExceptionHandler();
 
+// An unknown address gets the not-found page of the site, still with status 404.
+app.UseNotFoundPage();
+
 app.UseContentSecurityPolicy();
 
 app.UsePublicWidgetPolicies();

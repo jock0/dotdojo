@@ -1,0 +1,37 @@
+@page "/introuvable"
+@page "/en/introuvable"
+@* Static server rendering. An unknown address is re-executed here (Program.cs) under its own path, so the language
+   comes from /en/… like on every other page; the status stays 404, even when this address is asked directly. *@
+@using Microsoft.AspNetCore.Http
+@inject NavigationManager Navigation
+
+<PageTitle>DotDojo — @PageText.NotFoundTitle.In(language)</PageTitle>
+
+<section class="bandeau">
+    <div class="wrap intro">
+        <p class="code" aria-hidden="true">404</p>
+        <h1 class="stair">@PageText.NotFoundTitle.In(language)</h1>
+        <p class="lead">@PageText.NotFoundLead.In(language)</p>
+        <div class="actions">
+            <a class="btn" href="@SiteLanguage.Href(language, string.Empty)">@PageText.BackHome.In(language)</a>
+            <a class="btn sec" href="@SiteLanguage.Href(language, "katas")">@PageText.SeeTheKatas.In(language)</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    private string language = Languages.French;
+
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    protected override void OnInitialized()
+    {
+        language = SiteLanguage.Of(Navigation);
+
+        if (HttpContext is { Response.HasStarted: false })
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+        }
+    }
+}

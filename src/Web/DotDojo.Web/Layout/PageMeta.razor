@@ -1,0 +1,80 @@
+@* The head of every page for search engines and link previews: description, Open Graph, canonical address and the
+   address of the page in each language. Rendered on the server with the page, so readable without any script. *@
+@using DotDojo.Web.Pages
+@inject NavigationManager Navigation
+
+<HeadContent>
+    <meta name="description" content="@description" />
+    @if (Page == typeof(NotFoundPage))
+    {
+        @* An unknown address has no page to index, nor any other language. *@
+        <meta name="robots" content="noindex" />
+    }
+    else
+    {
+        <link rel="canonical" href="@address" />
+        <link rel="alternate" hreflang="fr" href="@french" />
+        <link rel="alternate" hreflang="en" href="@english" />
+        <link rel="alternate" hreflang="x-default" href="@french" />
+    }
+    <meta property="og:site_name" content="DotDojo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@address" />
+    <meta property="og:image" content="@image" />
+    <meta property="og:locale" content="@(language == Languages.English ? "en_GB" : "fr_FR")" />
+</HeadContent>
+
+@code {
+    private const string EnglishPrefix = "en";
+
+    // The title and the description of each page; the pages of one kata or one exam share those of their list.
+    private static readonly Dictionary<Type, (Text Title, Text Description)> Heads = new()
+    {
+        [typeof(Home)] = (UiText.Tagline, PageText.HomeDescription),
+        [typeof(KatasPage)] = (UiText.Katas, PageText.KatasDescription),
+        [typeof(StartKata)] = (UiText.Katas, PageText.KatasDescription),
+        [typeof(KataPage)] = (UiText.Katas, PageText.KatasDescription),
+        [typeof(ProgressPage)] = (UiText.Progress, PageText.ProgressDescription),
+        [typeof(ExamPage)] = (UiText.Progress, PageText.ProgressDescription),
+        [typeof(ExamRedirect)] = (UiText.Progress, PageText.ProgressDescription),
+        [typeof(AboutPage)] = (RulesText.Title, PageText.RulesDescription),
+        [typeof(QuestionOfTheDayPage)] = (UiText.QuestionOfTheDay, PageText.QuestionOfTheDayDescription),
+        [typeof(PrivacyPage)] = (UiText.PrivacyTitle, PageText.PrivacyDescription),
+        [typeof(NotFoundPage)] = (PageText.NotFoundTitle, PageText.NotFoundDescription)
+    };
+
+    private string language = Languages.French;
+    private string title = string.Empty;
+    private string description = string.Empty;
+    private string address = string.Empty;
+    private string french = string.Empty;
+    private string english = string.Empty;
+    private string image = string.Empty;
+
+    /// <summary>Le type de la page affichée, qui choisit son titre et sa description.</summary>
+    [Parameter, EditorRequired]
+    public Type? Page { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        language = SiteLanguage.Of(Navigation);
+
+        (Text Title, Text Description) texts = Page is not null && Heads.TryGetValue(Page, out var found)
+            ? found
+            : Heads[typeof(Home)];
+        title = $"DotDojo — {texts.Title.In(language)}";
+        description = texts.Description.In(language);
+
+        // Absolute addresses, from the request: the query (a filter, a level) is not another page.
+        string path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0].Split('?')[0];
+        bool inEnglish = path == EnglishPrefix || path.StartsWith(EnglishPrefix + "/", StringComparison.Ordinal);
+        string frenchPath = inEnglish ? path[EnglishPrefix.Length..].TrimStart('/') : path;
+
+        french = Navigation.BaseUri + frenchPath;
+        english = Navigation.BaseUri + (frenchPath.Length == 0 ? EnglishPrefix : $"{EnglishPrefix}/{frenchPath}");
+        address = inEnglish ? english : french;
+        image = Navigation.BaseUri + "_content/DotDojo.Web/dotdojo-ceinture-noire.svg";
+    }
+}
