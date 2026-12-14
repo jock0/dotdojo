@@ -2533,8 +2533,8 @@
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "Sum(long n, long acc) returns n == 0 ? acc : Sum(n - 1, acc + n), a call in tail position. In a Release build, Main wraps Sum(10_000_000, 0) in a try/catch (Exception). If the stack runs out, what happens?",
-      "fr": "Sum(long n, long acc) renvoie n == 0 ? acc : Sum(n - 1, acc + n), un appel en position terminale. En Release, Main entoure Sum(10_000_000, 0) d'un try/catch (Exception). Si la pile s'épuise, que se passe-t-il ?"
+      "en": "Sum(long n, long acc) returns n == 0 ? acc : n + Sum(n - 1, acc). In a Release build, Main wraps Sum(10_000_000, 0) in a try/catch (Exception). If the stack runs out, what happens?",
+      "fr": "Sum(long n, long acc) renvoie n == 0 ? acc : n + Sum(n - 1, acc). En Release, Main entoure Sum(10_000_000, 0) d'un try/catch (Exception). Si la pile s'épuise, que se passe-t-il ?"
     },
     "options": [
       {
@@ -2544,8 +2544,8 @@
       },
       {
         "key": "B",
-        "en": "Nothing: the C# compiler turns tail calls into loops in Release",
-        "fr": "Rien : le compilateur C# change les appels terminaux en boucles en Release"
+        "en": "Nothing: the C# compiler turns this recursion into a loop in Release",
+        "fr": "Rien : le compilateur C# change cette récursion en boucle en Release"
       },
       {
         "key": "C",
@@ -2562,8 +2562,8 @@
       "D"
     ],
     "explanation": {
-      "en": "A StackOverflowException cannot be caught with try/catch, and the process is terminated by default: the catch in Main never runs. The tail position does not save you. C# has no way to demand a tail call, so the code cannot count on the frame being reused. A thread's stack has a fixed size, set when the thread is created, and the runtime does not enlarge it on demand. The documented answer is to prevent the overflow: bound the depth with a counter, or rewrite the recursion as a loop, which is trivial here.",
-      "fr": "Une StackOverflowException ne peut pas être interceptée par try/catch, et le processus est arrêté par défaut : le catch de Main ne s'exécute jamais. La position terminale ne sauve rien. C# ne permet pas d'exiger un appel terminal : le code ne peut pas compter sur la réutilisation du cadre de pile. La pile d'un thread a une taille fixe, définie à sa création, et le runtime ne l'agrandit pas à la demande. La réponse documentée est de prévenir le débordement : borner la profondeur par un compteur, ou réécrire la récursion en boucle, ce qui est trivial ici."
+      "en": "A StackOverflowException cannot be caught with try/catch, and the process is terminated by default: the catch in Main never runs. The addition runs after the recursive call returns, so each call keeps its frame until the deepest one ends: ten million frames, which no compiler step turns into a loop. A thread's stack has a fixed size, set when the thread is created, and the runtime does not enlarge it on demand. The documented answer is to prevent the overflow: bound the depth with a counter, or rewrite the recursion as a loop, which is trivial here.",
+      "fr": "Une StackOverflowException ne peut pas être interceptée par try/catch, et le processus est arrêté par défaut : le catch de Main ne s'exécute jamais. L'addition a lieu après le retour de l'appel récursif : chaque appel garde son cadre jusqu'à la fin du plus profond, soit dix millions de cadres, qu'aucune étape de compilation ne change en boucle. La pile d'un thread a une taille fixe, définie à sa création, et le runtime ne l'agrandit pas à la demande. La réponse documentée est de prévenir le débordement : borner la profondeur par un compteur, ou réécrire la récursion en boucle, ce qui est trivial ici."
     },
     "source": { "title": "Microsoft Learn — StackOverflowException class", "url": "https://learn.microsoft.com/dotnet/api/system.stackoverflowexception" },
     "status": "draft"

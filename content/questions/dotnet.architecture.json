@@ -1398,7 +1398,7 @@
       "en": "The open/closed principle asks for code that is open for extension and closed for modification: you design an extension point so that new behaviour is added without editing existing logic. With an IDiscount interface, each new discount is a new class, and the calculator stays untouched and already tested. Sealing a class stops inheritance, not edits to its source, and it removes an extension point instead of creating one. The principle has nothing to do with release dates: editing a central switch for every new case is exactly what it aims to avoid. Copying the class duplicates the logic, so each fix must be applied to every copy.",
       "fr": "Le principe ouvert/fermé demande un code ouvert à l'extension et fermé à la modification : on prévoit un point d'extension pour ajouter un comportement sans retoucher la logique existante. Avec une interface IDiscount, chaque nouvelle remise est une nouvelle classe, et le calculateur reste intact et déjà testé. Marquer une classe sealed empêche l'héritage, pas la modification de son code, et supprime un point d'extension au lieu d'en créer un. Le principe n'a rien à voir avec une date de sortie : modifier un switch central à chaque nouveau cas, c'est justement ce qu'il veut éviter. Copier la classe duplique la logique : chaque correction doit alors être reportée dans toutes les copies."
     },
-    "source": { "title": "Microsoft Learn — Write extensible code: Extend code by using the SOLID principles", "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code#extend-code-by-using-the-solid-principles" },
+    "source": { "title": "Microsoft Learn — MSDN Magazine, Dangers of violating SOLID principles in C#: the open closed principle", "url": "https://learn.microsoft.com/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp#the-open-closed-principle" },
     "status": "draft"
   },
   {
@@ -1440,49 +1440,7 @@
       "en": "Composition is the whole-part relationship in which the existence of the part depends on the existence of the whole; it is drawn with a solid diamond on the side of the containing class. Order lines created within an order and removed with it match it exactly. Aggregation is the weaker whole-part link: the part can be shared and can outlive the whole, like a player who stays when a team is dissolved. A plain association only states that one class refers to another, with no ownership or lifetime rule. Generalization is inheritance, an is-a link, and an order line is not a kind of order.",
       "fr": "La composition est la relation tout-partie dans laquelle l'existence de la partie dépend de celle du tout ; on la dessine avec un losange plein du côté de la classe qui contient. Des lignes créées dans une commande et supprimées avec elle y correspondent exactement. L'agrégation est un lien tout-partie plus faible : la partie peut être partagée et survivre au tout, comme un joueur qui reste quand l'équipe est dissoute. Une association simple dit seulement qu'une classe en référence une autre, sans règle de propriété ni de durée de vie. La généralisation, c'est l'héritage, un lien « est un », et une ligne de commande n'est pas une sorte de commande."
     },
-    "source": { "title": "Microsoft Learn — UML Notation", "url": "https://learn.microsoft.com/previous-versions/windows/desktop/aa966255(v=bts.10)" },
-    "status": "draft"
-  },
-  {
-    "id": "dotnet.architecture-0038",
-    "version": 1,
-    "theme": "dotnet.architecture",
-    "level": "medior",
-    "type": "single",
-    "statement": {
-      "en": "A ShippingCalculator picks each carrier's price rule in a long switch, and every new carrier means editing it. The team wants to choose the rule at runtime and add carriers as new classes. Which pattern fits?",
-      "fr": "Un ShippingCalculator choisit la règle de prix de chaque transporteur dans un long switch, et chaque nouveau transporteur oblige à le modifier. L'équipe veut choisir la règle à l'exécution et ajouter les transporteurs comme nouvelles classes. Quel pattern convient ?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Singleton, so that one shared calculator holds every carrier's rule",
-        "fr": "Singleton, pour qu'un seul calculateur partagé porte les règles de tous"
-      },
-      {
-        "key": "B",
-        "en": "Strategy: each carrier rule implements one interface the calculator calls",
-        "fr": "Strategy : chaque règle implémente une interface qu'appelle le calculateur"
-      },
-      {
-        "key": "C",
-        "en": "Decorator: each carrier wraps the previous one and adds its own price",
-        "fr": "Decorator : chaque transporteur enveloppe le précédent et ajoute son prix"
-      },
-      {
-        "key": "D",
-        "en": "Observer: each carrier subscribes to price events raised by the calculator",
-        "fr": "Observer : chaque transporteur s'abonne aux événements de prix du calculateur"
-      }
-    ],
-    "correct": [
-      "B"
-    ],
-    "explanation": {
-      "en": "Strategy puts each variant of an algorithm behind a common interface, here an IShippingRule, and lets the caller pick the implementation at runtime, often through dependency injection or a key. The calculator no longer changes when a carrier is added. .NET itself uses the idea in Array.Sort, which accepts an IComparer and leaves the choice of comparison algorithm to the caller. A Singleton only controls how many instances exist; it does not make rules interchangeable. Decorator stacks behaviours around one object, whereas here exactly one rule must be chosen. Observer notifies many subscribers of an event; it does not select one algorithm.",
-      "fr": "Strategy place chaque variante d'un algorithme derrière une interface commune, ici une IShippingRule, et laisse l'appelant choisir l'implémentation à l'exécution, souvent par injection de dépendances ou par une clé. Le calculateur ne change plus quand un transporteur arrive. .NET applique lui-même l'idée dans Array.Sort, qui accepte un IComparer et laisse à l'appelant le choix de l'algorithme de comparaison. Un Singleton ne règle que le nombre d'instances ; il ne rend pas les règles interchangeables. Decorator empile des comportements autour d'un objet, alors qu'ici une seule règle doit être choisie. Observer prévient de nombreux abonnés d'un événement ; il ne sélectionne pas un algorithme."
-    },
-    "source": { "title": "Microsoft Learn — Discovering the Design Patterns You're Already Using in .NET: Strategy Pattern", "url": "https://learn.microsoft.com/archive/msdn-magazine/2005/july/discovering-the-design-patterns-you-re-already-using-in-net" },
+    "source": { "title": "Microsoft Learn — UML class diagrams: reference (Visual Studio 2015)", "url": "https://learn.microsoft.com/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference" },
     "status": "draft"
   },
   {
@@ -1612,48 +1570,6 @@
     "status": "draft"
   },
   {
-    "id": "dotnet.architecture-0042",
-    "version": 1,
-    "theme": "dotnet.architecture",
-    "level": "senior",
-    "type": "single",
-    "statement": {
-      "en": "An Order aggregate has a public Status property. The rule 'a shipped order cannot be cancelled' is checked in the CancelOrder API handler. A new batch job sets order.Status = Cancelled directly, and shipped orders end up cancelled. What is the most robust fix?",
-      "fr": "Un agrégat Order a une propriété Status publique. La règle « une commande expédiée ne peut pas être annulée » est vérifiée dans le handler de l'API CancelOrder. Un nouveau traitement par lot écrit directement order.Status = Cancelled, et des commandes expédiées se retrouvent annulées. Quelle correction est la plus robuste ?"
-    },
-    "options": [
-      {
-        "key": "A",
-        "en": "Copy the check from the API handler into the batch job as well",
-        "fr": "Recopier aussi la vérification du handler de l'API dans le traitement par lot"
-      },
-      {
-        "key": "B",
-        "en": "Make Status private to Order and expose Cancel(), which rejects shipped orders",
-        "fr": "Rendre Status privé à Order et exposer Cancel(), qui refuse une commande expédiée"
-      },
-      {
-        "key": "C",
-        "en": "Add a CHECK constraint so that the Status column only holds known values",
-        "fr": "Ajouter une contrainte CHECK pour que la colonne Status n'ait que des valeurs connues"
-      },
-      {
-        "key": "D",
-        "en": "Run a nightly job that finds shipped orders marked cancelled and restores them",
-        "fr": "Lancer un job de nuit qui retrouve les commandes expédiées annulées et les rétablit"
-      }
-    ],
-    "correct": [
-      "B"
-    ],
-    "explanation": {
-      "en": "The main responsibility of an aggregate is to enforce its invariants across state changes. When the state can only move through methods of the aggregate, a forbidden transition such as Shipped to Cancelled throws in Cancel() whoever the caller is: the API, the batch job or a future consumer. Copying the check into each caller fixes today's job but leaves the next caller free to break the rule again. A CHECK constraint knows which values are valid, not which transitions are, and Cancelled is a valid value. A nightly repair lets invalid states live for hours, and the cancellation may already have triggered refunds or emails.",
-      "fr": "La responsabilité principale d'un agrégat est de faire respecter ses invariants à chaque changement d'état. Quand l'état ne peut évoluer que par des méthodes de l'agrégat, une transition interdite comme Shipped vers Cancelled lève une exception dans Cancel(), quel que soit l'appelant : l'API, le traitement par lot ou un futur consommateur. Recopier la vérification dans chaque appelant corrige le traitement du jour mais laisse le suivant libre d'enfreindre à nouveau la règle. Une contrainte CHECK connaît les valeurs valides, pas les transitions valides, et Cancelled est une valeur valide. Une réparation de nuit laisse vivre des états invalides pendant des heures, et l'annulation a pu déjà déclencher des remboursements ou des e-mails."
-    },
-    "source": { "title": "Microsoft Learn — Designing validations in the domain model layer", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations" },
-    "status": "draft"
-  },
-  {
     "id": "dotnet.architecture-0043",
     "version": 1,
     "theme": "dotnet.architecture",
@@ -1734,7 +1650,7 @@
       "en": "SOLID groups five object-oriented design principles: single responsibility (one reason to change), open/closed (open for extension, closed for modification), Liskov substitution (a derived class can stand in for its base class), interface segregation (small, focused interfaces) and dependency inversion (depend on abstractions, not on concrete classes). The D is inversion, a principle; dependency injection is a technique that often serves it, not the letter itself. Separation of concerns and loose coupling are real design ideas, but they are not letters of SOLID. Encapsulation and inheritance are pillars of object-oriented programming, not SOLID principles.",
       "fr": "SOLID regroupe cinq principes de conception objet : responsabilité unique (une seule raison de changer), ouvert/fermé (ouvert à l'extension, fermé à la modification), substitution de Liskov (une classe dérivée peut remplacer sa classe de base), ségrégation des interfaces (des interfaces petites et ciblées) et inversion des dépendances (dépendre d'abstractions, pas de classes concrètes). Le D, c'est l'inversion, un principe ; l'injection de dépendances est une technique qui le sert souvent, pas la lettre elle-même. La séparation des préoccupations et le couplage faible sont de vraies idées de conception, mais pas des lettres de SOLID. L'encapsulation et l'héritage sont des piliers de la programmation objet, pas des principes SOLID."
     },
-    "source": { "title": "Microsoft Learn — Write extensible code: Extend code by using the SOLID principles", "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code#extend-code-by-using-the-solid-principles" },
+    "source": { "title": "Microsoft Learn — MSDN Magazine, Dangers of violating SOLID principles in C#", "url": "https://learn.microsoft.com/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp" },
     "status": "draft"
   }
 ]

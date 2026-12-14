@@ -670,8 +670,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The trigger runs once, with 500 rows in inserted: one order is audited",
-        "fr": "Le déclencheur s'exécute une fois, avec 500 lignes dans inserted : une commande est auditée"
+        "en": "It runs once, with 500 rows in inserted: one order is audited",
+        "fr": "Il s'exécute une fois, avec 500 lignes dans inserted : une commande auditée"
       },
       {
         "key": "B",
@@ -713,7 +713,7 @@
       {
         "key": "A",
         "en": "TRUNCATE TABLE: removes every row, keeps the structure, logs less than DELETE",
-        "fr": "TRUNCATE TABLE : vide toutes les lignes, garde la structure, journalise moins que DELETE"
+        "fr": "TRUNCATE TABLE : vide les lignes, garde la structure, journalise moins que DELETE"
       },
       {
         "key": "B",
