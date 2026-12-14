@@ -51,11 +51,15 @@ public sealed record KataView(
 /// <summary>Une réponse du kata dans la liste du bilan : l'énoncé et le niveau de la question, juste ou à revoir.</summary>
 public sealed record KataAnswerView(string QuestionId, Text Statement, bool IsCorrect, string Level = "");
 
-/// <summary>Une question telle qu'on la montre avant la réponse : jamais ses bonnes réponses.</summary>
+/// <summary>
+/// Une question telle qu'on la montre avant la réponse : jamais ses bonnes réponses, seulement leur nombre
+/// (<paramref name="AnswerCount"/>), affiché pour une question à plusieurs réponses.
+/// </summary>
 public sealed record QuestionView(
     string Id,
     string Level,
     bool HasSeveralAnswers,
+    int AnswerCount,
     Text Statement,
     IReadOnlyList<OptionView> Options);
 

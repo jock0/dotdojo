@@ -11,9 +11,11 @@
 
   const words = {
     fr: { title: "Question du jour", check: "Valider", right: "Bonne réponse", yours: "Ta réponse",
-          correct: "✔ Correct", review: "✘ À revoir", more: "Fais un kata complet sur DotDojo →", failed: "Question indisponible." },
+          correct: "✔ Correct", review: "✘ À revoir", more: "Fais un kata complet sur DotDojo →", failed: "Question indisponible.",
+          count: n => `${n} réponses` },
     en: { title: "Question of the day", check: "Check", right: "Right answer", yours: "Your answer",
-          correct: "✔ Correct", review: "✘ To review", more: "Do a full kata on DotDojo →", failed: "Question unavailable." }
+          correct: "✔ Correct", review: "✘ To review", more: "Do a full kata on DotDojo →", failed: "Question unavailable.",
+          count: n => `${n} answers` }
   };
 
   const dots = { Junior: "●○○○", Medior: "●●○○", Senior: "●●●○", Expert: "●●●●" };
@@ -59,6 +61,8 @@
 
       const body = card.appendChild(el("div", "body"));
       body.append(el("p", "statement", question.statement));
+      // How many answers a question with several expects ("2 réponses"), never which.
+      if (question.hasSeveralAnswers) body.append(el("p", "count", t.count(question.correctKeys.length)));
 
       const chosen = new Set();
       // The options arrive shuffled; the letter shown is the position, the key stays the answer.

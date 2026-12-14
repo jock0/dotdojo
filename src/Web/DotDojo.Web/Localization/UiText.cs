@@ -196,7 +196,8 @@ internal static class UiText
 
     public static readonly Text ChooseOne = new("One answer", "Une réponse");
 
-    public static readonly Text ChooseSeveral = new("Several answers", "Plusieurs réponses");
+    // The number of right answers of a question with several: "2 answers", "2 réponses".
+    public static readonly Text ChooseSeveralTemplate = new("{0} answers", "{0} réponses");
 
     public static readonly Text Skip = new("Skip", "Passer");
 

@@ -13,6 +13,7 @@ public sealed class FakeDojoApi : IDojoApi
         "dotnet.efcore-0001",
         "Medior",
         HasSeveralAnswers: false,
+        AnswerCount: 1,
         new Text("What does AsNoTracking() do?", "Que fait AsNoTracking() ?"),
         [new("A", new("Caches results", "Met en cache")), new("B", new("Skips the tracker", "Saute le suivi"))]);
 
@@ -20,7 +21,8 @@ public sealed class FakeDojoApi : IDojoApi
         "dotnet.efcore-0002",
         "Senior",
         HasSeveralAnswers: true,
-        new Text("Which two are true?", "Lesquelles sont vraies ?"),
+        AnswerCount: 2,
+        new Text("Which are true?", "Lesquelles sont vraies ?"),
         [new("A", new("One", "Un")), new("B", new("Two", "Deux")), new("C", new("Three", "Trois"))]);
 
     private static readonly Dictionary<string, string[]> CorrectKeys = new()

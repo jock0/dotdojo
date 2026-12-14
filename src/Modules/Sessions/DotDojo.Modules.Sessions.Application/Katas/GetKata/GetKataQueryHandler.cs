@@ -28,6 +28,7 @@ internal sealed class GetKataQueryHandler(
                 question.Id,
                 question.Level,
                 question.HasSeveralAnswers,
+                question.CorrectKeys.Count,
                 ToResponse(question.Statement),
                 [.. OptionOrder.Shuffle(question.Options, o => o.Key, $"{session.Id}:{question.Id}")
                     .Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))]);

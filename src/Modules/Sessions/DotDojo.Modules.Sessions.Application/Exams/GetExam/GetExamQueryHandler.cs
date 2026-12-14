@@ -62,6 +62,7 @@ internal sealed class GetExamQueryHandler(
             question.Id,
             question.Level,
             question.HasSeveralAnswers,
+            question.CorrectKeys.Count,
             ToResponse(question.Statement),
             [.. OptionOrder.Shuffle(question.Options, o => o.Key, optionSeed)
                 .Select(o => new OptionResponse(o.Key, ToResponse(o.Text)))],

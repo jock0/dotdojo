@@ -66,6 +66,7 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                 q.Id,
                 q.Level,
                 q.HasSeveralAnswers,
+                q.AnswerCount,
                 ToText(q.Statement),
                 [.. q.Options.Select(o => new OptionView(o.Key, ToText(o.Text)))])
             : null;
@@ -179,6 +180,7 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                     q.Id,
                     q.Level,
                     q.HasSeveralAnswers,
+                    q.AnswerCount,
                     ToText(q.Statement),
                     [.. q.Options.Select(o => new OptionView(o.Key, ToText(o.Text)))]),
                 q.SelectedKeys,
