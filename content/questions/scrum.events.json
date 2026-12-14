@@ -1162,5 +1162,89 @@
     },
     "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
     "status": "draft"
+  },
+  {
+    "id": "scrum.events-0032",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "At the Sprint Retrospective, the team lists what went wrong: an API delivered late, two failed deployments. In the next Sprint, the same problems come back. Which part of the Retrospective, as the Scrum Guide describes it, did the team skip?",
+      "fr": "À la Sprint Retrospective, l'équipe liste ce qui a mal tourné : une API livrée en retard, deux déploiements ratés. Au Sprint suivant, les mêmes problèmes reviennent. Quelle partie de la Retrospective, telle que la décrit le Scrum Guide, l'équipe a-t-elle sautée ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Assigning each problem to the Developer who caused it",
+        "fr": "Attribuer chaque problème au Developer qui l'a causé"
+      },
+      {
+        "key": "B",
+        "en": "Having the Product Owner approve the list of problems",
+        "fr": "Faire approuver la liste des problèmes par le Product Owner"
+      },
+      {
+        "key": "C",
+        "en": "Identifying the assumptions that led it astray and exploring their origins",
+        "fr": "Identifier les hypothèses qui l'ont fait dévier et en explorer les origines"
+      },
+      {
+        "key": "D",
+        "en": "Sending the list to management, which then decides on the changes to make",
+        "fr": "Transmettre la liste à la direction, qui décide ensuite des changements à faire"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The Guide: “The Scrum Team inspects how the last Sprint went with regards to individuals, interactions, processes, tools, and their Definition of Done. […] Assumptions that led them astray are identified and their origins explored.” A list of symptoms, with no search for why they happened, leaves the causes in place, and the problems return. The team then identifies the most helpful changes to improve its effectiveness. Blaming a person, an approval by the Product Owner or a decision by management have no place in the event: the Scrum Team improves itself.",
+      "fr": "Le Guide : « La Scrum Team inspecte le déroulement du dernier Sprint en ce qui concerne les individus, les interactions, les processus, les outils et leur Definition of Done. […] Les hypothèses qui les ont fait dévier sont identifiées et leurs origines explorées. » Une liste de symptômes, sans chercher pourquoi ils sont survenus, laisse les causes en place, et les problèmes reviennent. L'équipe identifie ensuite les changements les plus utiles pour améliorer son efficacité. Désigner un coupable, faire approuver par le Product Owner ou laisser décider la direction n'ont pas leur place dans l'événement : la Scrum Team s'améliore elle-même."
+    },
+    "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.events-0033",
+    "version": 1,
+    "theme": "scrum.events",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "After each Daily Scrum, a manager holds a 30-minute status meeting where every Developer reports on their tasks. The Developers find it useful, since the Daily Scrum feels too short to them. What does the Scrum Guide point to?",
+      "fr": "Après chaque Daily Scrum, un manager tient une réunion d'avancement de 30 minutes où chaque Developer rend compte de ses tâches. Les Developers la trouvent utile, car le Daily Scrum leur semble trop court. Vers quoi pointe le Scrum Guide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Extend the Daily Scrum to 45 minutes so it can absorb the status meeting",
+        "fr": "Allonger le Daily Scrum à 45 minutes pour qu'il absorbe la réunion d'avancement"
+      },
+      {
+        "key": "B",
+        "en": "A Daily Scrum that works removes the need for such meetings: find why it fails",
+        "fr": "Un Daily Scrum qui fonctionne rend ces réunions inutiles : chercher pourquoi il échoue"
+      },
+      {
+        "key": "C",
+        "en": "Nothing: Scrum does not deal with meetings held outside its events",
+        "fr": "Rien : Scrum ne se mêle pas des réunions tenues hors de ses événements"
+      },
+      {
+        "key": "D",
+        "en": "Move the status meeting before the Daily Scrum, to prepare for it",
+        "fr": "Placer la réunion d'avancement avant le Daily Scrum, pour le préparer"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Guide: “Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.” A status meeting the Developers find necessary is a sign that their Daily Scrum does not do this job, and the Scrum Master helps the team find out why. The Daily Scrum stays a 15-minute event for the Developers, focused on progress toward the Sprint Goal; it is not a report to a manager, before or after. The Guide also says that the events are used to minimize the need for meetings not defined in Scrum.",
+      "fr": "Le Guide : « Les Daily Scrums améliorent la communication, aident à identifier les obstacles, favorisent la prise de décision rapide et, par conséquent, éliminent la nécessité de faire d'autres réunions. » Une réunion d'avancement que les Developers jugent nécessaire est le signe que leur Daily Scrum ne remplit pas ce rôle, et le Scrum Master aide l'équipe à comprendre pourquoi. Le Daily Scrum reste un événement de 15 minutes pour les Developers, centré sur la progression vers l'Objectif de Sprint ; ce n'est pas un compte rendu à un manager, ni avant ni après. Le Guide dit aussi que les événements servent à réduire le besoin de réunions non définies par Scrum."
+    },
+    "source": { "title": "Scrum Guide 2020 — Daily Scrum", "url": "https://scrumguides.org/scrum-guide.html#daily-scrum" },
+    "status": "draft"
   }
 ]

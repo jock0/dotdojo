@@ -1583,5 +1583,47 @@
       "fr": "Chaque événement Scrum a une raison d'être. Si les événements semblent trop fréquents pour la valeur qu'ils apportent, Scrum.org suggère d'envisager un Sprint plus long, avec prudence, car l'inspection et l'adaptation fréquentes sont un principe de base. Fusionner la Retrospective dans la Sprint Review mélange deux objectifs et deux publics. L'autogestion ne permet pas de supprimer des événements : Scrum n'existe que dans sa totalité. Une enquête écrite supprime la conversation dont l'événement a besoin."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.scrum-master-0039",
+    "version": 1,
+    "theme": "scrum.scrum-master",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A Scrum Team delivers a usable Increment every Sprint, but its practices have not improved for months. A manager asks who, according to the 2020 Scrum Guide, is accountable for what. Which answer is right?",
+      "fr": "Une Scrum Team livre un Increment utilisable à chaque Sprint, mais ses pratiques ne progressent plus depuis des mois. Un manager demande qui, d'après le Scrum Guide 2020, est redevable de quoi. Quelle réponse est juste ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Product Owner is accountable for the Increment and for the team's effectiveness",
+        "fr": "Le Product Owner est redevable de l'Increment comme de l'efficacité de l'équipe"
+      },
+      {
+        "key": "B",
+        "en": "The Developers for the Increment, and the manager for the team's effectiveness",
+        "fr": "Les Developers de l'Increment, et le manager de l'efficacité de l'équipe"
+      },
+      {
+        "key": "C",
+        "en": "The whole Scrum Team is accountable for both, with no distinction",
+        "fr": "Toute la Scrum Team est redevable des deux, sans distinction"
+      },
+      {
+        "key": "D",
+        "en": "The whole Scrum Team for the Increment; the Scrum Master for its effectiveness",
+        "fr": "Toute la Scrum Team de l'Increment ; le Scrum Master de son efficacité"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Guide separates the two: “The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint”, and “The Scrum Master is accountable for the Scrum Team’s effectiveness. They do this by enabling the Scrum Team to improve its practices, within the Scrum framework.” Practices that no longer improve are therefore first the Scrum Master's concern, while the Increment remains the whole team's. Neither the Product Owner nor a manager outside the team holds these accountabilities.",
+      "fr": "Le Guide distingue les deux : « Toute la Scrum Team est responsable de la création d'un Increment qui ait de la valeur et qui soit utile, à chaque Sprint », et « Le Scrum Master est redevable de l'efficacité de la Scrum Team. Il permet à la Scrum Team d'améliorer ses pratiques en suivant le cadre de travail Scrum. » Des pratiques qui ne progressent plus concernent donc d'abord le Scrum Master, tandis que l'Increment reste l'affaire de toute l'équipe. Ni le Product Owner ni un manager extérieur à l'équipe ne portent ces responsabilités."
+    },
+    "source": { "title": "Scrum Guide 2020 — Scrum Master", "url": "https://scrumguides.org/scrum-guide.html#scrum-master" },
+    "status": "draft"
   }
 ]

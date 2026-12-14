@@ -1116,5 +1116,131 @@
       "fr": "Le Guide 2020 a rattaché un engagement à chaque artefact : l'Objectif de Produit pour le Product Backlog (nouveau), l'Objectif de Sprint pour le Sprint Backlog, la Definition of Done pour l'Increment."
     },
     "status": "published"
+  },
+  {
+    "id": "scrum.theory-0029",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A company holds Sprints, Sprint Planning, Daily Scrums and Sprint Reviews, adds pair programming and story points, but has replaced the Sprint Retrospective with a yearly survey. It calls this Scrum. What does the Scrum Guide say?",
+      "fr": "Une entreprise tient des Sprints, des Sprint Planning, des Daily Scrums et des Sprint Reviews, ajoute la programmation en binôme et les story points, mais a remplacé la Sprint Retrospective par une enquête annuelle. Elle appelle cela Scrum. Que dit le Scrum Guide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It is Scrum: the framework adapts to each context, events included",
+        "fr": "C'est du Scrum : le cadre s'adapte à chaque contexte, événements compris"
+      },
+      {
+        "key": "B",
+        "en": "It is no longer Scrum, because of pair programming and story points",
+        "fr": "Ce n'est plus du Scrum, à cause de la programmation en binôme et des story points"
+      },
+      {
+        "key": "C",
+        "en": "Adding practices is allowed, but without the Retrospective, the result is not Scrum",
+        "fr": "Ajouter des pratiques est permis, mais sans Retrospective, le résultat n'est pas du Scrum"
+      },
+      {
+        "key": "D",
+        "en": "It is Scrum as long as the Scrum Master approves of the replacement",
+        "fr": "C'est du Scrum tant que le Scrum Master approuve ce remplacement"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The end note of the Guide says: “The Scrum framework, as outlined herein, is immutable. While implementing only parts of Scrum is possible, the result is not Scrum.” It adds that Scrum functions well as a container for other techniques, methodologies and practices: pair programming and story points are allowed. Dropping an event, on the other hand, removes an opportunity to inspect and adapt, and no one, Scrum Master included, can grant an exception to the framework.",
+      "fr": "La note de fin du Guide dit : « Le cadre de travail Scrum, tel que décrit ici, est immuable. Bien que la mise en œuvre uniquement de certaines parties de Scrum soit possible, le résultat ne sera pas du Scrum. » Elle ajoute que Scrum peut fonctionner comme un conteneur pour d'autres techniques, méthodologies et pratiques : la programmation en binôme et les story points sont permis. Supprimer un événement, en revanche, retire une occasion d'inspecter et de s'adapter, et personne, Scrum Master compris, ne peut accorder d'exception au cadre."
+    },
+    "source": { "title": "Scrum Guide 2020 — End Note", "url": "https://scrumguides.org/scrum-guide.html#end-note" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.theory-0030",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A director wants to fix the release date now, by extending the burn-down chart of the first two Sprints to the end of the Product Backlog. What does the Scrum Guide say about such forecasts?",
+      "fr": "Un directeur veut fixer dès maintenant la date de sortie, en prolongeant jusqu'au bout du Product Backlog la courbe burn-down des deux premiers Sprints. Que dit le Scrum Guide de ces prévisions ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "They help, but do not replace empiricism: only what has happened guides decisions",
+        "fr": "Elles aident, sans remplacer l'empirisme : seul ce qui s'est passé guide les décisions"
+      },
+      {
+        "key": "B",
+        "en": "They are part of Scrum: the Guide requires a burn-down chart in each Sprint",
+        "fr": "Elles font partie de Scrum : le Guide impose une courbe burn-down à chaque Sprint"
+      },
+      {
+        "key": "C",
+        "en": "They are forbidden: Scrum gives no date before the last Sprint is over",
+        "fr": "Elles sont interdites : Scrum ne donne aucune date avant la fin du dernier Sprint"
+      },
+      {
+        "key": "D",
+        "en": "They commit the Developers, who must then hold the date they lead to",
+        "fr": "Elles engagent les Developers, qui doivent ensuite tenir la date obtenue"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Guide names burn-downs, burn-ups and cumulative flows as practices to forecast progress, then adds: “While proven useful, these do not replace the importance of empiricism. In complex environments, what will happen is unknown. Only what has already happened may be used for forward-looking decision making.” A forecast is therefore allowed, but it is revised Sprint after Sprint from what is actually Done. The Guide requires no burn-down chart, forbids none, and a forecast does not commit the Developers to a date.",
+      "fr": "Le Guide cite les courbes burn-down, burn-up et les diagrammes de flux cumulatifs parmi les pratiques pour évaluer la progression, puis ajoute : « Bien que leur utilité soit prouvée, ces courbes ne remplacent pas l'importance de l'empirisme. Dans des environnements complexes, une grande part est laissée à l'inconnu. Seul ce qui s'est déjà passé peut être utilisé pour une prise de décision à venir. » Une prévision est donc permise, mais elle se revoit Sprint après Sprint à partir de ce qui est réellement Done. Le Guide n'impose aucune courbe, n'en interdit aucune, et une prévision n'engage pas les Developers sur une date."
+    },
+    "source": { "title": "Scrum Guide 2020 — The Sprint", "url": "https://scrumguides.org/scrum-guide.html#the-sprint" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.theory-0031",
+    "version": 1,
+    "theme": "scrum.theory",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A team builds the company's internal payment API, used only by other teams. A manager says Scrum does not fit: there is no product, only a technical component. What does the Scrum Guide say?",
+      "fr": "Une équipe construit l'API de paiement interne de l'entreprise, utilisée seulement par d'autres équipes. Un manager dit que Scrum ne convient pas : il n'y a pas de produit, juste un composant technique. Que dit le Scrum Guide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It can be one: a clear boundary, known stakeholders, defined users",
+        "fr": "Ce peut en être un : limite claire, parties prenantes connues, utilisateurs définis"
+      },
+      {
+        "key": "B",
+        "en": "A product must always be sold to customers outside the company",
+        "fr": "Un produit doit forcément être vendu à des clients hors de l'entreprise"
+      },
+      {
+        "key": "C",
+        "en": "Scrum applies only to software with a user interface",
+        "fr": "Scrum ne s'applique qu'à un logiciel doté d'une interface"
+      },
+      {
+        "key": "D",
+        "en": "It becomes a product only once its Product Goal is reached",
+        "fr": "Il ne devient un produit qu'une fois son Objectif de Produit atteint"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The Guide: “A product is a vehicle to deliver value. It has a clear boundary, known stakeholders, well-defined users or customers. A product could be a service, a physical product, or something more abstract.” An internal API with its own boundary, the teams that consume it and the people who fund it fits that definition: it can have a Product Owner, a Product Goal and a Product Backlog. Nothing in the Guide requires a sale, a user interface, or a Product Goal already reached.",
+      "fr": "Le Guide : « Un produit est un vecteur de valeur. Il a une limite claire, des parties prenantes connues, des utilisateurs ou des clients bien définis. Un produit peut être un service, un produit physique ou quelque chose plus abstrait. » Une API interne, avec sa limite, les équipes qui la consomment et ceux qui la financent, répond à cette définition : elle peut avoir un Product Owner, un Objectif de Produit et un Product Backlog. Rien dans le Guide n'exige une vente, une interface ou un Objectif de Produit déjà atteint."
+    },
+    "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
+    "status": "draft"
   }
 ]

@@ -614,5 +614,47 @@
     },
     "source": { "title": "Microsoft Learn — SQL Server transaction locking and row versioning guide", "url": "https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0016",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An older table stores Email as varchar(200), with an index. EF Core maps the string property with no column type, so it sends the parameter as nvarchar. The lookup by email now scans the whole index. Why?",
+      "fr": "Une table ancienne stocke Email en varchar(200), avec un index. EF Core mappe la propriété string sans type de colonne : il envoie donc le paramètre en nvarchar. La recherche par email parcourt maintenant tout l'index. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An nvarchar parameter disables every index of the table for the query",
+        "fr": "Un paramètre nvarchar désactive tous les index de la table pour la requête"
+      },
+      {
+        "key": "B",
+        "en": "EF Core wraps the column in LOWER() when the parameter is nvarchar",
+        "fr": "EF Core enveloppe la colonne dans LOWER() quand le paramètre est en nvarchar"
+      },
+      {
+        "key": "C",
+        "en": "nvarchar ranks higher, so the column side is converted, which can prevent a seek",
+        "fr": "nvarchar a la priorité : c'est la colonne qui est convertie, ce qui peut empêcher un seek"
+      },
+      {
+        "key": "D",
+        "en": "A varchar column can be compared with literals only, never with a parameter",
+        "fr": "Une colonne varchar ne se compare qu'à des littéraux, jamais à un paramètre"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When an operator combines two data types, SQL Server first converts the one with the lower precedence to the one with the higher precedence, and nvarchar ranks above varchar. The comparison therefore applies CONVERT_IMPLICIT to the column, not to the parameter, and with a SQL collation, common on older databases, the index can no longer be searched by a seek: it is scanned. The fix is in the model: IsUnicode(false) or HasColumnType(\"varchar(200)\"), so that EF Core sends a varchar parameter. The other indexes stay usable, EF Core adds no LOWER(), and a varchar column compares with a parameter without trouble.",
+      "fr": "Quand un opérateur combine deux types de données, SQL Server convertit d'abord celui qui a la priorité la plus basse vers celui qui a la plus haute, et nvarchar passe avant varchar. La comparaison applique donc CONVERT_IMPLICIT à la colonne, pas au paramètre, et avec un classement SQL, fréquent sur les bases anciennes, l'index ne peut plus être parcouru par un seek : il est lu en entier. La correction est dans le modèle : IsUnicode(false) ou HasColumnType(\"varchar(200)\"), pour qu'EF Core envoie un paramètre varchar. Les autres index restent utilisables, EF Core n'ajoute aucun LOWER(), et une colonne varchar se compare sans difficulté à un paramètre."
+    },
+    "source": { "title": "Microsoft Learn — Data type precedence (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/data-types/data-type-precedence-transact-sql" },
+    "status": "draft"
   }
 ]

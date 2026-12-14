@@ -766,5 +766,89 @@
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
     "status": "draft"
+  },
+  {
+    "id": "scrum.artifacts-0021",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Three Scrum Teams work on one product. Each team's work meets the Definition of Done, but the three parts have never run together: integration is planned for the last Sprint before the release. What does the Scrum Guide say?",
+      "fr": "Trois Scrum Teams travaillent sur un même produit. Le travail de chaque équipe satisfait la Definition of Done, mais les trois parties n'ont jamais tourné ensemble : l'intégration est prévue au dernier Sprint avant la sortie. Que dit le Scrum Guide ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each team has its own Increment; integrating them is left to the release",
+        "fr": "Chaque équipe a son propre Increment ; les intégrer relève de la sortie"
+      },
+      {
+        "key": "B",
+        "en": "There is no Increment yet: each one must be verified to work with all the others",
+        "fr": "Il n'y a pas encore d'Increment : chacun doit être vérifié avec tous les autres"
+      },
+      {
+        "key": "C",
+        "en": "The Scrum Master integrates the parts at the Sprint Review",
+        "fr": "Le Scrum Master intègre les parties lors de la Sprint Review"
+      },
+      {
+        "key": "D",
+        "en": "Integration takes a Sprint of its own, called a hardening Sprint",
+        "fr": "L'intégration demande un Sprint à part, appelé Sprint de stabilisation"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The Guide: “Each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together. In order to provide value, the Increment must be usable.” Three parts that have never run together are not verified as one whole: there is no usable Increment of the product, whatever the checks of each team say. Scrum has no integration or hardening Sprint: integration belongs in every Sprint. The Scrum Master does not integrate the work, and the Sprint Review inspects an Increment, it does not build one.",
+      "fr": "Le Guide : « Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, ce qui garantit que tous les Increments fonctionnent ensemble. Afin de fournir une valeur, l'Increment doit être utilisable. » Trois parties qui n'ont jamais tourné ensemble ne sont pas vérifiées comme un tout : il n'y a pas d'Increment utilisable du produit, quels que soient les contrôles de chaque équipe. Scrum n'a pas de Sprint d'intégration ou de stabilisation : l'intégration se fait à chaque Sprint. Le Scrum Master n'intègre pas le travail, et la Sprint Review inspecte un Increment, elle ne le construit pas."
+    },
+    "source": { "title": "Scrum Guide 2020 — Increment", "url": "https://scrumguides.org/scrum-guide.html#increment" },
+    "status": "draft"
+  },
+  {
+    "id": "scrum.artifacts-0022",
+    "version": 1,
+    "theme": "scrum.artifacts",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A team adopts a Definition of Ready of twelve criteria: no item enters Sprint Planning unless it meets all twelve. What does the Scrum Guide say about when an item is ready?",
+      "fr": "Une équipe adopte une Definition of Ready de douze critères : aucun élément n'entre en Sprint Planning sans les remplir tous. Que dit le Scrum Guide du moment où un élément est prêt ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Definition of Ready is the commitment of the Product Backlog",
+        "fr": "La Definition of Ready est l'engagement du Product Backlog"
+      },
+      {
+        "key": "B",
+        "en": "The Scrum Master sets the Definition of Ready for the organization",
+        "fr": "Le Scrum Master fixe la Definition of Ready pour toute l'organisation"
+      },
+      {
+        "key": "C",
+        "en": "The Guide requires a Definition of Ready, as it does a Definition of Done",
+        "fr": "Le Guide exige une Definition of Ready, comme une Definition of Done"
+      },
+      {
+        "key": "D",
+        "en": "An item is ready when the team can make it Done within one Sprint",
+        "fr": "Un élément est prêt quand l'équipe peut le rendre Done en un seul Sprint"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The Guide has no Definition of Ready. It says: “Product Backlog items that can be Done by the Scrum Team within one Sprint are deemed ready for selection in a Sprint Planning event. They usually acquire this degree of transparency after refining activities.” A team may use a checklist as a practice, but a rigid gate of twelve criteria can hold back valuable items that could be Done. The commitment of the Product Backlog is the Product Goal, and the Scrum Master sets no such rule for the organization.",
+      "fr": "Le Guide n'a pas de Definition of Ready. Il dit : « Les éléments du Product Backlog qui sont susceptibles d'être réalisés dans un seul Sprint par la Scrum Team sont considérés comme prêts à être traités en Sprint Planning. Ils acquièrent généralement ce degré de transparence après avoir été affinés. » Une équipe peut se servir d'une liste de contrôle comme pratique, mais une barrière rigide de douze critères peut retenir des éléments de valeur qui pourraient être Done. L'engagement du Product Backlog est l'Objectif de Produit, et le Scrum Master ne fixe pas une telle règle pour l'organisation."
+    },
+    "source": { "title": "Scrum Guide 2020 — Product Backlog", "url": "https://scrumguides.org/scrum-guide.html#product-backlog" },
+    "status": "draft"
   }
 ]

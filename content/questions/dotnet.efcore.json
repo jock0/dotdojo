@@ -1211,5 +1211,47 @@
     },
     "source": { "title": "Microsoft Learn — Multi-tenancy with EF Core", "url": "https://learn.microsoft.com/ef/core/miscellaneous/multitenancy" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0031",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A query loads orders with their lines through AsSplitQuery(). Under load, an order sometimes comes back with a total that does not match its lines. Why?",
+      "fr": "Une requête charge des commandes avec leurs lignes par AsSplitQuery(). Sous charge, une commande revient parfois avec un total qui ne correspond pas à ses lignes. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each part runs as its own query: a write in between makes them disagree",
+        "fr": "Chaque partie est une requête à part : une écriture entre les deux les rend incohérentes"
+      },
+      {
+        "key": "B",
+        "en": "Split queries do not track entities, so the total is computed too early",
+        "fr": "Les requêtes fractionnées ne suivent pas les entités : le total est calculé trop tôt"
+      },
+      {
+        "key": "C",
+        "en": "SQL Server merges the split queries and drops the duplicate rows",
+        "fr": "SQL Server fusionne les requêtes fractionnées et supprime les lignes en double"
+      },
+      {
+        "key": "D",
+        "en": "AsSplitQuery caches the lines of each order for the lifetime of the app",
+        "fr": "AsSplitQuery met en cache les lignes de chaque commande pendant toute la vie de l'application"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A split query sends one SQL query for the orders and one per included collection. Most databases guarantee consistency within one query, not across several: if an order changes between the query for the headers and the one for the lines, the two results describe different states. The EF Core documentation suggests wrapping the queries in a serializable or snapshot transaction, which has a cost of its own, or keeping a single query where consistency matters more. Split queries track entities as usual, SQL Server never merges them, and EF Core caches no results.",
+      "fr": "Une requête fractionnée envoie une requête SQL pour les commandes et une par collection incluse. La plupart des bases garantissent la cohérence au sein d'une requête, pas entre plusieurs : si une commande change entre la requête des en-têtes et celle des lignes, les deux résultats décrivent des états différents. La documentation d'EF Core propose d'envelopper les requêtes dans une transaction serializable ou snapshot, qui a son propre coût, ou de garder une seule requête là où la cohérence compte davantage. Les requêtes fractionnées suivent les entités comme d'habitude, SQL Server ne les fusionne jamais, et EF Core ne met aucun résultat en cache."
+    },
+    "source": { "title": "Microsoft Learn — Single vs. split queries: characteristics of split queries", "url": "https://learn.microsoft.com/ef/core/querying/single-split-queries#characteristics-of-split-queries" },
+    "status": "draft"
   }
 ]
