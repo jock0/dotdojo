@@ -69,19 +69,12 @@ public sealed record GradeOutlook(
 public sealed record FamilyReadiness(ThemeFamily Family, int Weight, int Answers, int Percent);
 
 /// <summary>
-/// La ceinture, la maîtrise et l'état des grades (ADR 0011). La <b>préparation</b> au prochain grade : par famille, le
-/// taux de réussite des 20 dernières réponses aux niveaux de l'examen (0 % sous 5 réponses), puis la moyenne pondérée
-/// par les poids fixes. La <b>maîtrise</b> (points des questions dont la dernière réponse est juste) n'est qu'un
-/// indicateur, sans effet sur le bouton de l'examen.
+/// La ceinture, la maîtrise et l'état des grades (ADR 0011). La <b>préparation</b> au prochain grade suit
+/// <see cref="GradeReadiness"/>. La <b>maîtrise</b> (points des questions dont la dernière réponse est juste) n'est
+/// qu'un indicateur, sans effet sur le bouton de l'examen.
 /// </summary>
 public static class GradeBoard
 {
-    /// <summary>Les dernières réponses d'une famille qui font sa préparation.</summary>
-    public const int ReadinessWindow = 20;
-
-    /// <summary>En dessous de ce nombre de réponses, une famille compte 0 % : la mesure ne dirait rien.</summary>
-    public const int MinimumAnswers = 5;
-
     private const int MaxPriorityThemes = 3;
 
     /// <summary>Une part en pour cent, arrondie vers le bas ; 0 quand il n'y a rien à compter.</summary>
@@ -149,13 +142,13 @@ public static class GradeBoard
             family => answers
                 .Where(a => ThemeFamilies.Of(a.ThemeCode) == family && levels.Contains(a.Points))
                 .OrderByDescending(a => a.AnsweredOnUtc)
-                .Take(ReadinessWindow)
+                .Take(GradeReadiness.Window)
                 .ToArray());
 
         var familyPercent = windows.ToDictionary(
             w => w.Key,
-            w => w.Value.Length < MinimumAnswers ? 0 : Percent(w.Value.Count(a => a.IsCorrect), w.Value.Length));
-        int readiness = ThemeFamilies.All.Sum(f => ThemeFamilies.Weight(f) * familyPercent[f]) / 100;
+            w => GradeReadiness.FamilyPercent(w.Value.Count(a => a.IsCorrect), w.Value.Length));
+        int readiness = GradeReadiness.Of(family => familyPercent[family]);
 
         bool familiesHold = exam.FamilyMinimumPercent is not { } minimum || exam.QuestionsPerFamily()
             .Where(f => f.Value >= GradeExam.FamilyRuleMinimumQuestions)
@@ -175,7 +168,7 @@ public static class GradeBoard
             readiness >= exam.PassPercent && familiesHold,
             retake,
             PriorityThemes(windows, rows.Where(r => levels.Contains(r.Points)).ToArray()),
-            [.. ThemeFamilies.All.Where(f => windows[f].Length < MinimumAnswers)],
+            [.. ThemeFamilies.All.Where(f => windows[f].Length < GradeReadiness.MinimumAnswers)],
             [.. ThemeFamilies.All.Select(f => new FamilyReadiness(f, ThemeFamilies.Weight(f), windows[f].Length, familyPercent[f]))]);
     }
 
