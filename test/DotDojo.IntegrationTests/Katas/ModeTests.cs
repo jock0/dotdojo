@@ -68,7 +68,7 @@ public sealed class ModeTests(IntegrationTestWebAppFactory factory) : BaseIntegr
 
         // The learner id sent was dropped: the session, and so its events, belong to no one.
         SessionsDb.ChangeTracker.Clear();
-        Guid kataId = Guid.Parse(kata.Segments[^1]);
+        var kataId = Guid.Parse(kata.Segments[^1]);
         (await SessionsDb.Set<QuizSession>().SingleAsync(s => s.Id == kataId)).LearnerId.Should().BeNull();
         await WaitForEventsAsync();
 
