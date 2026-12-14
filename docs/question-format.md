@@ -84,3 +84,16 @@ En français, l'énoncé, les options et l'explication s'adressent à l'apprenan
 - Les options sont **mélangées à l'affichage**, de façon stable pour un même kata, un même examen ou un même jour du widget ; la lettre affichée suit la position, la clé reste celle du fichier. Dans le fichier, la bonne réponse change tout de même de lettre d'une question à l'autre.
 - Les options ont une **longueur et un niveau de détail comparables** : la bonne réponse ne doit pas se repérer parce qu'elle est la plus longue ou la plus précise. Le validateur refuse une bonne réponse plus de 1,25 fois plus longue que le plus long piège, et une option plus de 2 fois plus longue que la plus courte, en anglais comme en français. Les questions publiées avant cette règle sont listées dans `tools/option-length-baseline.txt`, à réécrire.
 - Un piège est entièrement faux : pas d'option à moitié vraie selon la version de .NET ou le réglage.
+
+## Questions à plusieurs réponses (`multiple`)
+
+- Jamais au niveau `junior`. En `senior` et `expert`, environ une question sur quatre.
+- **5 options, dont 2 ou 3 bonnes réponses.**
+- L'écran affiche le nombre de réponses attendues (« 2 réponses ») : l'énoncé ne le dit pas. Le validateur refuse
+  « (choose two) », « Which three… », « (deux réponses) » ou « Lesquelles trois… » dans l'énoncé d'une question
+  `multiple`.
+- La correction est **tout ou rien** : la réponse est juste si elle contient exactement les bonnes options, dans
+  n'importe quel ordre. Elle compte comme une seule réponse, juste ou fausse, pour la maîtrise et la préparation.
+- Chaque bonne réponse et chaque piège est justifié dans l'explication.
+- Les questions `multiple` écrites avant ces règles sont listées dans `tools/multiple-shape-baseline.txt` : le
+  validateur les signale sans les refuser.

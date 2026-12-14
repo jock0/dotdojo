@@ -1,0 +1,33 @@
+# Questions with several answers written before the rule of 14/12/2026 (never junior, 5 options, 2 or 3 right
+# answers, see docs/question-format.md). tools/validate-questions.py only reports them; a question that now passes
+# must leave this list, so that it only shrinks.
+dotnet.ai-0012
+dotnet.architecture-0020
+dotnet.architecture-0021
+dotnet.architecture-0023
+dotnet.architecture-0024
+dotnet.architecture-0026
+dotnet.aspnetcore-0014
+dotnet.caching-0007
+dotnet.csharp-0008
+dotnet.csharp-0021
+dotnet.efcore-0027
+dotnet.efcore-0028
+dotnet.messaging-0010
+dotnet.messaging-0014
+dotnet.performance-0018
+scrum.artifacts-0001
+scrum.events-0028
+scrum.scrum-master-0015
+scrum.scrum-master-0016
+scrum.scrum-master-0017
+scrum.scrum-master-0023
+scrum.scrum-master-0032
+scrum.scrum-master-0035
+scrum.scrum-master-0036
+scrum.situations-0034
+scrum.situations-0036
+scrum.situations-0039
+scrum.theory-0002
+scrum.theory-0011
+scrum.theory-0016
