@@ -11,7 +11,8 @@
 .watermark {
     position: absolute;
     right: 24px;
-    top: -10px;
+    /* Below the border of the header: the glyph starts inside the page, never over the header. */
+    top: 24px;
     font-family: var(--titre);
     font-size: 200px;
     font-weight: 800;
