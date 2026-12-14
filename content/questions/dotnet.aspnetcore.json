@@ -534,13 +534,13 @@
   },
   {
     "id": "dotnet.aspnetcore-0014",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "You must add API versioning without changing existing URLs. Which two approaches fit?",
-      "fr": "Tu dois versionner une API sans modifier les URL existantes. Quelles sont les deux approches adaptées ?"
+      "en": "You must add API versioning without changing existing URLs. Which approaches fit?",
+      "fr": "Tu dois versionner une API sans modifier les URL existantes. Quelles approches sont adaptées ?"
     },
     "options": [
       {

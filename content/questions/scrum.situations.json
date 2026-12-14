@@ -934,13 +934,13 @@
   },
   {
     "id": "scrum.situations-0024",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "A department head wants to speed delivery up. Which two of the following actions are consistent with Scrum?",
-      "fr": "Un chef de département veut accélérer les livraisons. Quelles sont deux actions compatibles avec Scrum ?"
+      "en": "A department head wants to speed delivery up. Which actions are consistent with Scrum?",
+      "fr": "Un chef de département veut accélérer les livraisons. Quelles actions sont compatibles avec Scrum ?"
     },
     "options": [
       {
@@ -1340,13 +1340,13 @@
   },
   {
     "id": "scrum.situations-0034",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "Which three of the following are signs of a Scrum Team practicing Scrum poorly or not self-managing?",
-      "fr": "Parmi les propositions suivantes, lesquelles sont trois signes d'une Scrum Team pratiquant mal Scrum ou ne s'autogérant pas ?"
+      "en": "Which are signs of a Scrum Team practicing Scrum poorly or not self-managing?",
+      "fr": "Lesquels sont des signes d'une Scrum Team qui pratique mal Scrum ou ne s'autogère pas ?"
     },
     "options": [
       {
@@ -1434,13 +1434,13 @@
   },
   {
     "id": "scrum.situations-0036",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two are ways a Scrum Master serves to enable effective Scrum Teams?",
-      "fr": "Quelles sont deux façons dont le Scrum Master contribue à l'efficacité des Scrum Teams ?"
+      "en": "Which are ways a Scrum Master serves to enable effective Scrum Teams?",
+      "fr": "Par quels moyens le Scrum Master contribue-t-il à l'efficacité des Scrum Teams ?"
     },
     "options": [
       {
@@ -1548,13 +1548,13 @@
   },
   {
     "id": "scrum.situations-0039",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "Which three statements about Scrum are incorrect or misleading?",
-      "fr": "Quelles sont trois affirmations incorrectes ou trompeuses sur Scrum ?"
+      "en": "Which statements about Scrum are incorrect or misleading?",
+      "fr": "Quelles affirmations sur Scrum sont incorrectes ou trompeuses ?"
     },
     "options": [
       {

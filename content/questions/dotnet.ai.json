@@ -452,13 +452,13 @@
   },
   {
     "id": "dotnet.ai-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two measures reduce the cost of an LLM feature?",
-      "fr": "Quelles sont les deux mesures qui réduisent le coût d'une fonctionnalité LLM ?"
+      "en": "Which measures reduce the cost of an LLM feature?",
+      "fr": "Quelles mesures réduisent le coût d'une fonctionnalité LLM ?"
     },
     "options": [
       {

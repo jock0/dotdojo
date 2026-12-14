@@ -247,13 +247,13 @@
   },
   {
     "id": "dotnet.caching-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two kinds of data should not go into a shared cache as is?",
-      "fr": "Quels sont les deux types de données à ne pas mettre tels quels dans un cache partagé ?"
+      "en": "Which kinds of data should not go into a shared cache as is?",
+      "fr": "Quels types de données ne faut-il pas mettre tels quels dans un cache partagé ?"
     },
     "options": [
       {

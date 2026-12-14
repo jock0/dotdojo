@@ -370,13 +370,13 @@
   },
   {
     "id": "dotnet.messaging-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two new problems does adding a message queue introduce?",
-      "fr": "Quels sont les deux nouveaux problèmes qu'introduit l'ajout d'une file de messages ?"
+      "en": "Which new problems does adding a message queue introduce?",
+      "fr": "Quels nouveaux problèmes introduit l'ajout d'une file de messages ?"
     },
     "options": [
       {
@@ -535,13 +535,13 @@
   },
   {
     "id": "dotnet.messaging-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "An outbox processor runs as a Quartz job marked [DisallowConcurrentExecution] and locks its batch of rows when reading it (FOR UPDATE in PostgreSQL, WITH (UPDLOCK, READPAST) in SQL Server). Why both? (choose two)",
-      "fr": "Un processeur d'outbox tourne comme job Quartz marqué [DisallowConcurrentExecution] et verrouille son lot de lignes à la lecture (FOR UPDATE en PostgreSQL, WITH (UPDLOCK, READPAST) en SQL Server). Pourquoi les deux ? (deux réponses)"
+      "en": "An outbox processor runs as a Quartz job marked [DisallowConcurrentExecution] and locks its batch of rows when reading it (FOR UPDATE in PostgreSQL, WITH (UPDLOCK, READPAST) in SQL Server). Why both?",
+      "fr": "Un processeur d'outbox tourne comme job Quartz marqué [DisallowConcurrentExecution] et verrouille son lot de lignes à la lecture (FOR UPDATE en PostgreSQL, WITH (UPDLOCK, READPAST) en SQL Server). Pourquoi les deux ?"
     },
     "options": [
       {

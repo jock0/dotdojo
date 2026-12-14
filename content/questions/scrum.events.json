@@ -740,13 +740,13 @@
   },
   {
     "id": "scrum.events-0020",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two statements are true during the Sprint?",
-      "fr": "Quelles sont deux affirmations vraies durant le Sprint ?"
+      "en": "Which statements are true during the Sprint?",
+      "fr": "Quelles affirmations sont vraies durant le Sprint ?"
     },
     "options": [
       {
@@ -1044,13 +1044,13 @@
   },
   {
     "id": "scrum.events-0028",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "In which two Scrum events may people from outside the Scrum Team take part?",
-      "fr": "À quels deux événements Scrum des personnes extérieures à la Scrum Team peuvent-elles participer ?"
+      "en": "In which Scrum events may people from outside the Scrum Team take part?",
+      "fr": "À quels événements Scrum des personnes extérieures à la Scrum Team peuvent-elles participer ?"
     },
     "options": [
       {

@@ -740,13 +740,13 @@
   },
   {
     "id": "scrum.roles-0020",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two activities are part of Product Backlog management, for which the Product Owner is accountable?",
-      "fr": "Quelles sont deux activités de gestion du Product Backlog dont le Product Owner est redevable ?"
+      "en": "Which activities are part of Product Backlog management, for which the Product Owner is accountable?",
+      "fr": "Quelles activités font partie de la gestion du Product Backlog, dont le Product Owner est redevable ?"
     },
     "options": [
       {
@@ -828,13 +828,13 @@
   },
   {
     "id": "scrum.roles-0022",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two are the Developers always accountable for?",
-      "fr": "De quoi les Developers sont-ils toujours redevables ? Choisissez deux réponses."
+      "en": "What are the Developers always accountable for?",
+      "fr": "De quoi les Developers sont-ils toujours redevables ?"
     },
     "options": [
       {
