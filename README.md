@@ -25,7 +25,7 @@
 
 ## Fonctionnalités
 
-- **435 questions** .NET et Scrum PSM I, en quatre niveaux, chacune expliquée, en français et en anglais.
+- **622 questions** .NET et Scrum PSM I, en quatre niveaux, chacune expliquée, en français et en anglais.
 - **Katas** de 10 questions, corrigés à chaque réponse. Une question passée revient en fin de kata ; les questions
   ratées se rejouent d'un clic.
 - **Examen chronométré** : 90 secondes par question, correction à la fin. L'heure de fin est tenue par le serveur.

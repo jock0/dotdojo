@@ -39,7 +39,7 @@ services:
         condition: service_healthy
     restart: "no"
 
-  # The 425 questions of content/questions, loaded or updated (idempotent).
+  # The questions of content/questions, loaded or updated (idempotent).
   import:
     <<: *dotdojo
     command: ["import-questions", "content/questions"]
