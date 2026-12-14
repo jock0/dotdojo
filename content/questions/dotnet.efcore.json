@@ -1169,5 +1169,47 @@
       "fr": "La base applique « Quantity = Quantity - qty » de façon atomique, donc les deux retraits comptent (résultat 5) et la clause WHERE refuse un stock négatif (0 ligne = rupture). Attention : ExecuteUpdate contourne le change tracker et les jetons de concurrence."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.efcore-0030",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A multi-tenant DbContext builds its filter in OnModelCreating from a local variable: var tenant = tenantService.TenantId; then HasQueryFilter(o => o.TenantId == tenant). Tenant 2 sees the orders of tenant 1. Why?",
+      "fr": "Un DbContext multi-locataire construit son filtre dans OnModelCreating à partir d'une variable locale : var tenant = tenantService.TenantId; puis HasQueryFilter(o => o.TenantId == tenant). Le locataire 2 voit les commandes du locataire 1. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Query filters apply to Find only, not to LINQ queries",
+        "fr": "Les filtres de requête ne s'appliquent qu'à Find, pas aux requêtes LINQ"
+      },
+      {
+        "key": "B",
+        "en": "The model is built once and cached: the filter keeps the first tenant",
+        "fr": "Le modèle est construit une fois et mis en cache : le filtre garde le premier locataire"
+      },
+      {
+        "key": "C",
+        "en": "SQL Server keeps the plan with the value of tenant 1 as a constant",
+        "fr": "SQL Server garde le plan avec la valeur du locataire 1 en constante"
+      },
+      {
+        "key": "D",
+        "en": "AsNoTracking is missing, so the change tracker returns tenant 1's rows",
+        "fr": "Il manque AsNoTracking : le suivi des modifications renvoie les lignes du locataire 1"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "OnModelCreating runs once per context type: EF Core caches the model and reuses it for every instance. The lambda captured the local variable of that first run, so every context filters on the first tenant. The filter must refer to a member of the context, such as a _tenantId field set in its constructor: EF Core then reads that member on each instance, at query time. With AddDbContextPool, the constructor runs only once per pooled instance, so the field must be set again for each request. Filters apply to LINQ queries; the plan cache holds a parameterised query, not the value; and tracking does not choose which rows the database returns.",
+      "fr": "OnModelCreating ne s'exécute qu'une fois par type de contexte : EF Core met le modèle en cache et le réutilise pour chaque instance. La lambda a capturé la variable locale de cette première exécution : tous les contextes filtrent donc sur le premier locataire. Le filtre doit faire référence à un membre du contexte, par exemple un champ _tenantId fixé dans son constructeur : EF Core lit alors ce membre sur chaque instance, au moment de la requête. Avec AddDbContextPool, le constructeur ne s'exécute qu'une fois par instance du pool : le champ doit donc être refixé à chaque requête. Les filtres s'appliquent aux requêtes LINQ ; le cache de plans garde une requête paramétrée, pas la valeur ; et le suivi ne choisit pas les lignes que renvoie la base."
+    },
+    "source": { "title": "Microsoft Learn — Multi-tenancy with EF Core", "url": "https://learn.microsoft.com/ef/core/miscellaneous/multitenancy" },
+    "status": "draft"
   }
 ]

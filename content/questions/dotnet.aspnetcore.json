@@ -867,5 +867,173 @@
     },
     "source": { "title": "Microsoft Learn — ASP.NET Core best practices: avoid blocking calls", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/best-practices#avoid-blocking-calls" },
     "status": "published"
+  },
+  {
+    "id": "dotnet.aspnetcore-0023",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A SignalR hub runs on 3 instances behind a load balancer without session affinity, with the Redis backplane. Clients set to WebSockets only, with SkipNegotiation, work; clients that fall back to Long Polling fail at random. Why?",
+      "fr": "Un hub SignalR tourne sur 3 instances derrière un répartiteur sans affinité de session, avec le fond de panier Redis. Les clients réglés en WebSockets seuls, avec SkipNegotiation, marchent ; ceux qui retombent en Long Polling échouent au hasard. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The Redis backplane carries WebSocket traffic only, not Long Polling",
+        "fr": "Le fond de panier Redis ne transporte que le trafic WebSockets, pas le Long Polling"
+      },
+      {
+        "key": "B",
+        "en": "Every request of a connection must reach the same instance; Redis does not route them",
+        "fr": "Chaque requête d'une connexion doit arriver à la même instance ; Redis ne les route pas"
+      },
+      {
+        "key": "C",
+        "en": "Long Polling needs the hub to be registered with AddMessagePackProtocol()",
+        "fr": "Le Long Polling exige d'enregistrer le hub avec AddMessagePackProtocol()"
+      },
+      {
+        "key": "D",
+        "en": "Redis drops the messages of a group whose members sit on several instances",
+        "fr": "Redis perd les messages d'un groupe dont les membres sont sur plusieurs instances"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "SignalR needs every HTTP request of one connection to reach the same server process. A WebSocket without negotiation is a single request that carries the whole connection; with Long Polling, each poll is a new request that may land on an instance that does not know the connection. The backplane forwards messages between instances, groups spread over several of them included, whatever the transport; it does not route a client's requests. Without sticky sessions, only three setups work: a single server, Azure SignalR Service, or WebSockets only with SkipNegotiation. MessagePack is a message format, unrelated to the transport.",
+      "fr": "SignalR exige que toutes les requêtes HTTP d'une connexion arrivent au même processus serveur. Un WebSocket sans négociation est une seule requête qui porte toute la connexion ; en Long Polling, chaque attente est une nouvelle requête, qui peut tomber sur une instance qui ne connaît pas la connexion. Le fond de panier relaie les messages entre instances, y compris vers des groupes répartis sur plusieurs d'entre elles, quel que soit le transport ; il ne route pas les requêtes d'un client. Sans affinité de session, trois cas seulement fonctionnent : un seul serveur, Azure SignalR Service, ou WebSockets seuls avec SkipNegotiation. MessagePack est un format de message, sans rapport avec le transport."
+    },
+    "source": { "title": "Microsoft Learn — ASP.NET Core SignalR hosting and scaling: sticky sessions", "url": "https://learn.microsoft.com/aspnet/core/signalr/scale#sticky-sessions" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0024",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A public v1 API, used by clients you do not control, returns a status field set to \"pending\" or \"paid\". Which change, though it only adds something, can break existing clients?",
+      "fr": "Une API publique v1, utilisée par des clients que tu ne contrôles pas, renvoie un champ status qui vaut \"pending\" ou \"paid\". Quel changement, qui ne fait pourtant qu'ajouter, peut casser des clients existants ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Returning a new status, \"refunded\", that a closed client enum lacks",
+        "fr": "Renvoyer un nouveau statut, \"refunded\", absent d'une énumération client fermée"
+      },
+      {
+        "key": "B",
+        "en": "Adding an optional refundedAt property to the response body",
+        "fr": "Ajouter une propriété facultative refundedAt au corps de la réponse"
+      },
+      {
+        "key": "C",
+        "en": "Adding a new endpoint, GET /v1/orders/{id}/refunds",
+        "fr": "Ajouter un nouvel endpoint, GET /v1/orders/{id}/refunds"
+      },
+      {
+        "key": "D",
+        "en": "Accepting a new, optional query parameter, ?expand=refunds",
+        "fr": "Accepter un nouveau paramètre de requête facultatif, ?expand=refunds"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A client that maps status to a closed enum, or handles it with an exhaustive switch, fails or misbehaves on a value it does not know: the response only grew, but the set of values was part of the contract. The Microsoft REST API guidelines therefore recommend extensible enums, documented as partial lists, so that clients expect new values from the start. A new optional property is ignored by the clients that do not know it, and a new endpoint or an optional parameter changes nothing for the calls that exist.",
+      "fr": "Un client qui convertit status en énumération fermée, ou qui le traite par un switch exhaustif, échoue ou se trompe sur une valeur qu'il ne connaît pas : la réponse n'a fait que grandir, mais l'ensemble des valeurs faisait partie du contrat. Les règles d'API REST de Microsoft recommandent donc des énumérations extensibles, documentées comme des listes partielles, pour que les clients attendent de nouvelles valeurs dès le départ. Une nouvelle propriété facultative est ignorée par les clients qui ne la connaissent pas, et un nouvel endpoint ou un paramètre facultatif ne change rien aux appels existants."
+    },
+    "source": { "title": "Microsoft REST API Guidelines (Azure) — Enums and SDKs", "url": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#enums--sdks-client-libraries" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0025",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A class implements IMiddleware and is added with app.UseMiddleware<AuditMiddleware>(), but it is never registered in the service container. What happens?",
+      "fr": "Une classe implémente IMiddleware et est ajoutée par app.UseMiddleware<AuditMiddleware>(), mais elle n'est jamais enregistrée dans le conteneur de services. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It works: UseMiddleware builds it once at startup, like a convention middleware",
+        "fr": "Il fonctionne : UseMiddleware le construit au démarrage, comme un middleware par convention"
+      },
+      {
+        "key": "B",
+        "en": "The app does not compile: an analyzer requires the registration",
+        "fr": "L'application ne compile pas : un analyseur exige l'enregistrement"
+      },
+      {
+        "key": "C",
+        "en": "It is skipped without a word, and the next middleware runs",
+        "fr": "Il est sauté sans un mot, et le middleware suivant s'exécute"
+      },
+      {
+        "key": "D",
+        "en": "The requests that reach it fail: it is resolved from the container per request",
+        "fr": "Les requêtes qui l'atteignent échouent : il est résolu dans le conteneur à chaque requête"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "UseMiddleware checks whether the type implements IMiddleware. If it does, the middleware is not built by convention: on each request, the IMiddlewareFactory registered in the container resolves the type from the services. The class must therefore be registered, as a scoped or transient service; unregistered, the resolution throws when a request reaches it. In return, it is activated per request and can take scoped services, such as a DbContext, in its constructor, which a convention middleware, built once, cannot. Nothing is checked at compile time, and a failed activation is never skipped.",
+      "fr": "UseMiddleware regarde si le type implémente IMiddleware. Si oui, le middleware n'est pas construit par convention : à chaque requête, l'IMiddlewareFactory enregistrée dans le conteneur résout le type depuis les services. La classe doit donc être enregistrée, comme service scoped ou transient ; sinon, la résolution lève une exception quand une requête l'atteint. En échange, il est activé à chaque requête et peut recevoir des services scoped, comme un DbContext, dans son constructeur, ce que ne peut pas un middleware par convention, construit une seule fois. Rien n'est vérifié à la compilation, et une activation ratée n'est jamais sautée."
+    },
+    "source": { "title": "Microsoft Learn — Factory-based middleware activation in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/extensibility" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0026",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A team sets EnableForHttps = true on the response compression middleware to compress every HTTPS response. Which responses does this expose, and to what?",
+      "fr": "Une équipe passe EnableForHttps à true dans le middleware de compression des réponses, pour compresser toutes les réponses HTTPS. Quelles réponses sont alors exposées, et à quoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Static files: an attacker can read them from the size of the encrypted stream",
+        "fr": "Les fichiers statiques : un attaquant peut les lire d'après la taille du flux chiffré"
+      },
+      {
+        "key": "B",
+        "en": "Dynamic pages that mix a secret with attacker input: the CRIME and BREACH attacks",
+        "fr": "Les pages dynamiques qui mêlent un secret et une saisie de l'attaquant : CRIME et BREACH"
+      },
+      {
+        "key": "C",
+        "en": "All of them: TLS refuses compressed bodies and drops the connection",
+        "fr": "Toutes : TLS refuse les corps compressés et coupe la connexion"
+      },
+      {
+        "key": "D",
+        "en": "None: compression happens after encryption, so it reveals nothing",
+        "fr": "Aucune : la compression a lieu après le chiffrement, elle ne révèle donc rien"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Compression happens before encryption, so the size of the encrypted response follows how well its content compresses. When a page reflects attacker input next to a secret, such as a session identifier, the attacker can send guesses and watch which ones make the response shorter, one character at a time: these are the CRIME and BREACH attacks. That is why EnableForHttps is false by default. A static file holds no secret and no attacker input, so its size teaches nothing, and TLS carries compressed bodies without any trouble.",
+      "fr": "La compression a lieu avant le chiffrement : la taille de la réponse chiffrée suit donc la façon dont son contenu se compresse. Quand une page renvoie une saisie de l'attaquant à côté d'un secret, comme un identifiant de session, l'attaquant peut envoyer des essais et regarder lesquels raccourcissent la réponse, un caractère après l'autre : ce sont les attaques CRIME et BREACH. C'est pour cela qu'EnableForHttps vaut false par défaut. Un fichier statique ne contient ni secret ni saisie de l'attaquant, sa taille n'apprend donc rien, et TLS transporte sans difficulté des corps compressés."
+    },
+    "source": { "title": "Microsoft Learn — Response compression in ASP.NET Core: compression with HTTPS", "url": "https://learn.microsoft.com/aspnet/core/performance/response-compression#explore-compression-with-https" },
+    "status": "draft"
   }
 ]

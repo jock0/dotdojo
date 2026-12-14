@@ -572,5 +572,47 @@
       "fr": "Un réplica en lecture est mis à jour de façon asynchrone : une lecture juste après une écriture peut renvoyer une donnée périmée, donc les lectures qui doivent voir leurs propres écritures vont au primaire. Un réplica soulage les lectures et ne fait rien pour les écritures, qui vont toujours au primaire. Ce n'est pas une sauvegarde, puisqu'une suppression par erreur est répliquée elle aussi, et il sert justement à exécuter des SELECT."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.sql-0015",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A SQL Server database runs with READ_COMMITTED_SNAPSHOT on and accelerated database recovery off. tempdb fills up during a long batch. What happens?",
+      "fr": "Une base SQL Server tourne avec READ_COMMITTED_SNAPSHOT activé et la récupération accélérée (ADR) désactivée. tempdb se remplit pendant un long traitement. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Every update fails until tempdb has room for its row versions again",
+        "fr": "Toute mise à jour échoue jusqu'à ce que tempdb ait de nouveau de la place pour ses versions"
+      },
+      {
+        "key": "B",
+        "en": "Readers fall back to shared locks and wait for writers, as without the option",
+        "fr": "Les lecteurs repassent aux verrous partagés et attendent les écrivains, comme sans l'option"
+      },
+      {
+        "key": "C",
+        "en": "The versions move into the user database, as with accelerated recovery",
+        "fr": "Les versions passent dans la base utilisateur, comme avec la récupération accélérée"
+      },
+      {
+        "key": "D",
+        "en": "Updates still succeed, but a read that needs a missing version may fail",
+        "fr": "Les mises à jour réussissent encore, mais une lecture qui a besoin d'une version manquante peut échouer"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Without accelerated database recovery, row versions live in the version store of tempdb. When tempdb is full, updates stop generating versions but still succeed; it is a read that needs one of the missing versions that fails. Readers do not fall back to shared locks, and the versions do not move to the user database: they are kept there only when accelerated database recovery is on, in its persistent version store. Watching the space of tempdb is therefore part of running a database under read committed snapshot.",
+      "fr": "Sans récupération accélérée, les versions de lignes vivent dans le magasin de versions de tempdb. Quand tempdb est plein, les mises à jour cessent de produire des versions mais réussissent encore ; c'est une lecture qui a besoin d'une des versions manquantes qui échoue. Les lecteurs ne repassent pas aux verrous partagés, et les versions ne partent pas dans la base utilisateur : elles n'y sont gardées que si la récupération accélérée est activée, dans son magasin de versions persistant. Surveiller la place de tempdb fait donc partie de l'exploitation d'une base en read committed snapshot."
+    },
+    "source": { "title": "Microsoft Learn — SQL Server transaction locking and row versioning guide", "url": "https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide" },
+    "status": "draft"
   }
 ]

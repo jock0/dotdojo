@@ -528,5 +528,89 @@
     },
     "source": { "title": "Microsoft Learn — Configure ASP.NET Core Data Protection", "url": "https://learn.microsoft.com/aspnet/core/security/data-protection/configuration/overview" },
     "status": "published"
+  },
+  {
+    "id": "dotnet.security-0015",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A shop replaces every card number (PAN) in its order database with a token from its payment provider. Only the provider's vault can turn a token back into a PAN. What does this change for the PCI DSS scope?",
+      "fr": "Une boutique remplace chaque numéro de carte (PAN) de sa base de commandes par un jeton de son prestataire de paiement. Seul le coffre du prestataire peut retrouver le PAN d'un jeton. Qu'est-ce que cela change au périmètre PCI DSS ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The whole shop leaves PCI DSS, payment page and card capture included",
+        "fr": "Toute la boutique sort de PCI DSS, page de paiement et saisie de carte comprises"
+      },
+      {
+        "key": "B",
+        "en": "Nothing: a token stands for a PAN, so every system storing one stays in scope",
+        "fr": "Rien : un jeton représente un PAN, donc tout système qui en stocke reste dans le périmètre"
+      },
+      {
+        "key": "C",
+        "en": "The database leaves scope only if each token is an unsalted SHA-256 hash of the PAN",
+        "fr": "La base ne sort du périmètre que si chaque jeton est un hash SHA-256 sans sel du PAN"
+      },
+      {
+        "key": "D",
+        "en": "Systems that hold only tokens and cannot reach the vault may leave scope; the vault stays",
+        "fr": "Un système qui n'a que des jetons, sans accès au coffre, peut sortir du périmètre ; pas le coffre"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The PCI SSC tokenization guidelines allow systems that store, process or transmit only tokens, and no cardholder data, to be considered outside the cardholder data environment, provided they cannot recover a PAN and are segmented from that environment. Whatever can exchange a token for a PAN, and every system connected to it, stays in scope. What decides is whether the PAN can be recovered, not what the token stands for. Tokenization reduces the scope without removing the shop from PCI DSS: the page that captures the card still handles card data. An unsalted hash is the weak choice: card numbers are few enough to be recomputed, and the guidelines speak of a hash with a strong secret salt.",
+      "fr": "Les lignes directrices du PCI SSC sur la tokenisation permettent de considérer hors de l'environnement des données de carte les systèmes qui ne stockent, ne traitent ou ne transmettent que des jetons, sans données de carte, à condition qu'ils ne puissent retrouver aucun PAN et qu'ils soient isolés de cet environnement. Ce qui peut échanger un jeton contre un PAN, et tout système qui y est relié, reste dans le périmètre. Ce qui compte, c'est de pouvoir retrouver le PAN ou non, pas ce que le jeton représente. La tokenisation réduit le périmètre sans sortir la boutique de PCI DSS : la page qui saisit la carte manipule toujours des données de carte. Un hash sans sel est le mauvais choix : les numéros de carte sont assez peu nombreux pour être recalculés, et les lignes directrices parlent d'un hash avec un sel secret robuste."
+    },
+    "source": { "title": "PCI Security Standards Council — Information Supplement: PCI DSS Tokenization Guidelines, section 3.1", "url": "https://listings.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0016",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An endpoint downloads an image from a URL given by the user. The code resolves the host name, rejects private and loopback addresses, then calls HttpClient.GetAsync(url) with the default settings. What is still wrong?",
+      "fr": "Un endpoint télécharge une image depuis une URL donnée par l'utilisateur. Le code résout le nom d'hôte, refuse les adresses privées et de bouclage, puis appelle HttpClient.GetAsync(url) avec les réglages par défaut. Qu'est-ce qui ne va toujours pas ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing: once the address is checked, the request can only reach that host",
+        "fr": "Rien : une fois l'adresse vérifiée, la requête ne peut viser que cet hôte"
+      },
+      {
+        "key": "B",
+        "en": "Only HTTPS is missing: no certificate is issued for an internal address",
+        "fr": "Il manque seulement HTTPS : aucun certificat n'est émis pour une adresse interne"
+      },
+      {
+        "key": "C",
+        "en": "A second DNS answer or a redirect can reach an internal address after the check",
+        "fr": "Une autre réponse DNS ou une redirection peut viser une adresse interne après le contrôle"
+      },
+      {
+        "key": "D",
+        "en": "The URL should be refused only when it holds an IP; host names are safe",
+        "fr": "Il faut refuser l'URL seulement si elle contient une IP ; les noms d'hôte sont sûrs"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "HttpClient resolves the host name again when it connects: a DNS server run by the attacker can answer with a public address for the check, then with an internal one for the request (DNS rebinding). HttpClient also follows redirects by default, so a public page can send the request on to an internal address that was never checked. OWASP asks to connect only to the validated address and to turn redirects off; in .NET 5 and later, that means AllowAutoRedirect = false and a SocketsHttpHandler.ConnectCallback that checks the address actually used. HTTPS does not help, since the attacker chooses the host, and a host name is no safer than an IP: it is precisely what rebinding plays on.",
+      "fr": "HttpClient résout de nouveau le nom d'hôte au moment de se connecter : un serveur DNS tenu par l'attaquant peut répondre par une adresse publique au contrôle, puis par une adresse interne à la requête (DNS rebinding). HttpClient suit aussi les redirections par défaut : une page publique peut renvoyer la requête vers une adresse interne jamais contrôlée. L'OWASP demande de ne se connecter qu'à l'adresse validée et de couper les redirections ; en .NET 5 et plus, cela donne AllowAutoRedirect = false et un SocketsHttpHandler.ConnectCallback qui contrôle l'adresse réellement utilisée. HTTPS n'aide pas, puisque l'attaquant choisit l'hôte, et un nom d'hôte n'est pas plus sûr qu'une IP : c'est justement sur lui que joue le rebinding."
+    },
+    "source": { "title": "OWASP Cheat Sheet Series — Server-Side Request Forgery Prevention", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" },
+    "status": "draft"
   }
 ]

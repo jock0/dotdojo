@@ -1,0 +1,86 @@
+[
+  {
+    "id": "dotnet.devops-0001",
+    "version": 1,
+    "theme": "dotnet.devops",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A rolling deployment runs versions N and N+1 of an API side by side for several minutes, on the same database. Version N+1 renames the column Customer.Name to FullName. Which plan avoids errors during the deployment?",
+      "fr": "Un déploiement progressif fait tourner côte à côte les versions N et N+1 d'une API pendant plusieurs minutes, sur la même base. La version N+1 renomme la colonne Customer.Name en FullName. Quel plan évite les erreurs pendant le déploiement ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Rename the column in a migration run just before the deployment starts",
+        "fr": "Renommer la colonne par une migration lancée juste avant le déploiement"
+      },
+      {
+        "key": "B",
+        "en": "Rename the column once every instance runs N+1, in the same release",
+        "fr": "Renommer la colonne une fois toutes les instances en N+1, dans la même version"
+      },
+      {
+        "key": "C",
+        "en": "Add FullName, write both and copy the data, drop Name in a later release",
+        "fr": "Ajouter FullName, écrire les deux et recopier, supprimer Name dans une version suivante"
+      },
+      {
+        "key": "D",
+        "en": "Rename it in one transaction: old instances wait on the lock, then resume",
+        "fr": "Renommer dans une seule transaction : les anciennes instances attendent le verrou, puis reprennent"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "During the rollout, N and N+1 run against the same database, so the schema must suit both. Renamed before the rollout, the column breaks every instance still on N; renamed after, it breaks the instances of N+1 that start before it; a transaction only delays the moment the old code meets a missing column. Expand then contract avoids all three: add FullName, deploy code that writes both columns and reads FullName, copy the existing values, and drop Name in a later release, once no running version reads it. Azure DevOps works this way: its binaries understand the schema of version N and of version N-1.",
+      "fr": "Pendant le déploiement, N et N+1 tournent sur la même base : le schéma doit convenir aux deux. Renommée avant, la colonne casse toutes les instances encore en N ; renommée après, elle casse les instances de N+1 qui démarrent avant ; une transaction ne fait que retarder le moment où l'ancien code rencontre une colonne absente. Étendre puis contracter évite les trois : ajouter FullName, déployer un code qui écrit les deux colonnes et lit FullName, recopier les valeurs existantes, et supprimer Name dans une version suivante, quand plus aucune version en service ne la lit. Azure DevOps fonctionne ainsi : ses binaires comprennent le schéma de la version N et celui de la version N-1."
+    },
+    "source": { "title": "Microsoft Learn — Eliminate downtime through versioned service updates", "url": "https://learn.microsoft.com/devops/operate/achieving-no-downtime-versioned-service-updates" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.devops-0002",
+    "version": 1,
+    "theme": "dotnet.devops",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An ASP.NET Core app on .NET 8 runs in Kubernetes with the default settings. Some requests take up to 45 seconds, and each deployment cuts them off. What must change for them to finish?",
+      "fr": "Une application ASP.NET Core en .NET 8 tourne dans Kubernetes avec les réglages par défaut. Certaines requêtes durent jusqu'à 45 secondes, et chaque déploiement les coupe. Que faut-il changer pour qu'elles se terminent ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Raise HostOptions.ShutdownTimeout and the pod's grace period, both 30 s by default",
+        "fr": "Relever HostOptions.ShutdownTimeout et le délai de grâce du pod, tous deux de 30 s par défaut"
+      },
+      {
+        "key": "B",
+        "en": "Nothing in the app: Kestrel ignores SIGTERM until its requests are done",
+        "fr": "Rien dans l'application : Kestrel ignore SIGTERM tant que ses requêtes ne sont pas finies"
+      },
+      {
+        "key": "C",
+        "en": "Raise only the pod's grace period: the host waits as long as it needs",
+        "fr": "Relever seulement le délai de grâce du pod : l'hôte attend autant qu'il le faut"
+      },
+      {
+        "key": "D",
+        "en": "Handle SIGKILL in the app to finish the requests before it stops",
+        "fr": "Intercepter SIGKILL dans l'application pour finir les requêtes avant l'arrêt"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "On SIGTERM, the host starts a graceful shutdown and gives the hosted services, Kestrel among them, until HostOptions.ShutdownTimeout to stop: 30 seconds since .NET 6, 5 seconds before. Kubernetes, for its part, gives the pod 30 seconds by default (terminationGracePeriodSeconds), then kills it with SIGKILL. A 45-second request therefore needs both: a longer ShutdownTimeout, and a grace period above it, so that the pod is not killed first. Raising only the grace period leaves the host at 30 seconds; SIGKILL cannot be caught; and Kestrel does stop on SIGTERM, within the shutdown timeout.",
+      "fr": "Sur SIGTERM, l'hôte lance un arrêt propre et laisse aux services hébergés, Kestrel compris, jusqu'à HostOptions.ShutdownTimeout pour s'arrêter : 30 secondes depuis .NET 6, 5 secondes avant. Kubernetes, de son côté, laisse 30 secondes au pod par défaut (terminationGracePeriodSeconds), puis le tue par SIGKILL. Une requête de 45 secondes demande donc les deux : un ShutdownTimeout plus long, et un délai de grâce au-dessus, pour que le pod ne soit pas tué avant. Relever seulement le délai de grâce laisse l'hôte à 30 secondes ; SIGKILL ne s'intercepte pas ; et Kestrel s'arrête bien sur SIGTERM, dans le délai d'arrêt."
+    },
+    "source": { "title": "Microsoft Learn — .NET Generic Host in ASP.NET Core: ShutdownTimeout", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host#shutdown-timeout" },
+    "status": "draft"
+  }
+]
