@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.testing-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.testing",
     "level": "medior",
     "type": "single",
@@ -53,13 +53,13 @@
     "options": [
       {
         "key": "A",
-        "en": "With [SetUp] and [TearDown]",
-        "fr": "Avec [SetUp] et [TearDown]"
+        "en": "With [SetUp] and [TearDown] attributes on methods of the test class",
+        "fr": "Avec les attributs [SetUp] et [TearDown] sur des méthodes de la classe"
       },
       {
         "key": "B",
-        "en": "With IClassFixture<T>, since xUnit creates a new class instance for each test",
-        "fr": "Avec IClassFixture<T>, car xUnit crée une nouvelle instance de la classe pour chaque test"
+        "en": "With IClassFixture<T>, as xUnit builds a new instance per test",
+        "fr": "Avec IClassFixture<T>, car xUnit crée une instance par test"
       },
       {
         "key": "C",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.testing-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.testing",
     "level": "junior",
     "type": "single",
@@ -100,17 +100,17 @@
       {
         "key": "B",
         "en": "That Send throws",
-        "fr": "Que Send lève une exception"
+        "fr": "Que Send lève une exception quand on l'appelle"
       },
       {
         "key": "C",
-        "en": "That Send returns a Mail",
-        "fr": "Que Send renvoie un Mail"
+        "en": "That Send returns a Mail to the caller",
+        "fr": "Que Send renvoie un Mail à l'appelant"
       },
       {
         "key": "D",
-        "en": "That Send was called exactly once with any Mail",
-        "fr": "Que Send a été appelé exactement une fois avec n'importe quel Mail"
+        "en": "That Send was called exactly once",
+        "fr": "Que Send a été appelé exactement une fois"
       }
     ],
     "correct": [
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.testing-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.testing",
     "level": "medior",
     "type": "single",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Running the real app in memory for integration tests, with the option to replace services",
-        "fr": "Exécuter l'application réelle en mémoire pour des tests d'intégration, avec la possibilité de remplacer des services"
+        "en": "Running the real app in memory for integration tests",
+        "fr": "Lancer l'application réelle en mémoire pour des tests d'intégration"
       },
       {
         "key": "B",
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "en": "Generating controllers",
-        "fr": "Générer des contrôleurs"
+        "en": "Generating controllers from the OpenAPI document of the app",
+        "fr": "Générer des contrôleurs à partir du document OpenAPI de l'application"
       }
     ],
     "correct": [
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.testing-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.testing",
     "level": "junior",
     "type": "single",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "Test, deploy, fix",
-        "fr": "Test, déploiement, correction"
+        "en": "Test, deploy, then fix",
+        "fr": "Test, déploiement, puis correction"
       },
       {
         "key": "D",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.testing-0007",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "medior",
     "type": "single",
@@ -258,13 +258,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Architecture tests (NetArchTest or ArchUnitNET) run in CI that fail when a module depends on another module's internals",
-        "fr": "Des tests d'architecture (NetArchTest ou ArchUnitNET) exécutés en CI, qui échouent quand un module dépend des internes d'un autre"
+        "en": "Architecture tests in CI that fail when one module depends on another's internals",
+        "fr": "Des tests d'architecture en CI qui échouent quand un module dépend des internes d'un autre"
       },
       {
         "key": "B",
-        "en": "A code review checklist only",
-        "fr": "Seulement une checklist de revue de code"
+        "en": "A code review checklist only, checked by hand by a senior developer on every pull request",
+        "fr": "Seulement une checklist de revue de code, vérifiée à la main par un développeur senior à chaque pull request"
       },
       {
         "key": "C",
@@ -299,7 +299,7 @@
     "options": [
       { "key": "A", "en": "In a subclass of HttpClient that overrides GetFromJsonAsync", "fr": "Dans une sous-classe de HttpClient qui redéfinit GetFromJsonAsync" },
       { "key": "B", "en": "In a derived HttpMessageHandler, given to the HttpClient constructor", "fr": "Dans un HttpMessageHandler dérivé, passé au constructeur de HttpClient" },
-      { "key": "C", "en": "In a mock of IHttpClientFactory that returns a client with no address", "fr": "Dans un mock de IHttpClientFactory qui renvoie un client sans adresse" },
+      { "key": "C", "en": "In a mock of IHttpClientFactory that returns a client with no address", "fr": "Dans un mock de IHttpClientFactory qui renvoie un client sans aucune adresse" },
       { "key": "D", "en": "In a hosts file that points the host of the API to localhost", "fr": "Dans un fichier hosts qui fait pointer l'hôte de l'API vers localhost" }
     ],
     "correct": ["B"],
@@ -345,7 +345,7 @@
       "fr": "Avec xUnit, vingt classes de tests démarrent chacune un conteneur SQL Server par IClassFixture. Comment n'en démarrer qu'un pour toutes, et à quel prix ?"
     },
     "options": [
-      { "key": "A", "en": "A collection fixture: one container, but the classes of the collection stop running in parallel", "fr": "Une collection fixture : un seul conteneur, mais les classes de la collection ne tournent plus en parallèle" },
+      { "key": "A", "en": "A collection fixture: one container, but its classes no longer run in parallel", "fr": "Une collection fixture : un seul conteneur, mais ses classes ne tournent plus en parallèle" },
       { "key": "B", "en": "A static field in each class: xUnit shares it between every class of the assembly", "fr": "Un champ static dans chaque classe : xUnit le partage entre toutes les classes de l'assembly" },
       { "key": "C", "en": "Nothing to change: IClassFixture already reuses one container for every class", "fr": "Rien à changer : IClassFixture réutilise déjà le même conteneur pour toutes les classes" },
       { "key": "D", "en": "Make the fixture IAsyncLifetime: xUnit then creates it once for the assembly", "fr": "Rendre la fixture IAsyncLifetime : xUnit la crée alors une seule fois pour l'assembly" }
@@ -423,8 +423,8 @@
       },
       {
         "key": "C",
-        "en": "The test waits five real minutes: this delay ignores the injected provider",
-        "fr": "Le test attend cinq vraies minutes : cette attente ignore le fournisseur injecté"
+        "en": "The test waits five real minutes: the delay ignores the injected provider",
+        "fr": "Le test attend cinq vraies minutes : ce délai ignore le fournisseur injecté"
       },
       {
         "key": "D",

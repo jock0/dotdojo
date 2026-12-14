@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.performance-0007",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -263,13 +263,13 @@
       },
       {
         "key": "B",
-        "en": "The array is zeroed and can be used after Return()",
-        "fr": "Le tableau est remis à zéro et utilisable après Return()"
+        "en": "The array is zeroed on Rent and can still be used safely after calling Return()",
+        "fr": "Le tableau est remis à zéro à la location et reste utilisable après Return()"
       },
       {
         "key": "C",
-        "en": "The array may be larger than 1,000 elements and must be returned with Return()",
-        "fr": "Le tableau peut faire plus de 1 000 éléments et doit être rendu avec Return()"
+        "en": "The array may be larger than 1,000 elements and must go back via Return()",
+        "fr": "Le tableau peut dépasser 1 000 éléments et doit être rendu avec Return()"
       },
       {
         "key": "D",
@@ -319,7 +319,7 @@
   },
   {
     "id": "dotnet.performance-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "junior",
     "type": "single",
@@ -330,8 +330,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Never: the compiler optimizes everything",
-        "fr": "Jamais : le compilateur optimise tout"
+        "en": "Never: the compiler turns every concatenation into a StringBuilder itself",
+        "fr": "Jamais : le compilateur transforme lui-même toute concaténation en StringBuilder"
       },
       {
         "key": "B",
@@ -345,8 +345,8 @@
       },
       {
         "key": "D",
-        "en": "When building a string through many appends, for example in a loop",
-        "fr": "Pour construire une chaîne par de nombreux ajouts, par exemple dans une boucle"
+        "en": "When building a string through many appends, such as in a loop",
+        "fr": "Pour construire une chaîne par de nombreux ajouts, comme dans une boucle"
       }
     ],
     "correct": [
@@ -442,7 +442,7 @@
   },
   {
     "id": "dotnet.performance-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.performance",
     "level": "junior",
     "type": "single",
@@ -454,7 +454,7 @@
       {
         "key": "A",
         "en": "It cannot inherit from another type but can implement interfaces",
-        "fr": "Il ne peut pas hériter d'un autre type mais peut implémenter des interfaces"
+        "fr": "Il ne peut hériter d'aucun type mais peut implémenter des interfaces"
       },
       {
         "key": "B",
@@ -468,8 +468,8 @@
       },
       {
         "key": "D",
-        "en": "Assigning it copies a reference",
-        "fr": "L'affecter copie une référence"
+        "en": "Assigning it copies a reference to the same instance, as with a class",
+        "fr": "L'affecter copie une référence vers la même instance, comme pour une classe"
       }
     ],
     "correct": [
@@ -483,7 +483,7 @@
   },
   {
     "id": "dotnet.performance-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -504,13 +504,13 @@
       },
       {
         "key": "C",
-        "en": "When a class must implement several contracts",
-        "fr": "Quand une classe doit implémenter plusieurs contrats"
+        "en": "When a class must implement several contracts from different hierarchies",
+        "fr": "Quand une classe doit implémenter plusieurs contrats issus de hiérarchies différentes"
       },
       {
         "key": "D",
-        "en": "When closely related types share state, constructors or implementation",
-        "fr": "Quand des types proches partagent un état, des constructeurs ou une implémentation"
+        "en": "When closely related types share state, constructors or code",
+        "fr": "Quand des types proches partagent un état, des constructeurs ou du code"
       }
     ],
     "correct": [
@@ -524,7 +524,7 @@
   },
   {
     "id": "dotnet.performance-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -535,13 +535,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Outside code can only subscribe (+=) and unsubscribe (-=); only the declaring class can raise it",
-        "fr": "Le code extérieur peut seulement s'abonner (+=) et se désabonner (-=) ; seule la classe déclarante peut le déclencher"
+        "en": "Outside code can only use += and -=; only the declaring class can raise it",
+        "fr": "Le code extérieur peut seulement faire += et -= ; seule la classe déclarante le déclenche"
       },
       {
         "key": "B",
-        "en": "It makes the delegate asynchronous",
-        "fr": "Il rend le délégué asynchrone"
+        "en": "It makes the delegate asynchronous, so each subscriber runs on a thread-pool thread",
+        "fr": "Il rend le délégué asynchrone : chaque abonné est alors appelé sur un thread distinct du pool"
       },
       {
         "key": "C",
@@ -565,7 +565,7 @@
   },
   {
     "id": "dotnet.performance-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.performance",
     "level": "junior",
     "type": "single",
@@ -581,13 +581,13 @@
       },
       {
         "key": "B",
-        "en": "They are static methods in a static class with this on the first parameter, resolved at compile time",
-        "fr": "Ce sont des méthodes statiques d'une classe statique avec this sur le premier paramètre, résolues à la compilation"
+        "en": "Static methods in a static class, with this on the first parameter, resolved at compile time",
+        "fr": "Des méthodes statiques d'une classe statique, avec this sur le premier paramètre, résolues à la compilation"
       },
       {
         "key": "C",
-        "en": "They can access private members of the extended type",
-        "fr": "Elles peuvent accéder aux membres privés du type étendu"
+        "en": "They can access private members of the extended type, because the compiler treats them as its own",
+        "fr": "Elles peuvent accéder aux membres privés du type étendu, car le compilateur les traite comme ses propres méthodes"
       },
       {
         "key": "D",
@@ -637,7 +637,7 @@
   },
   {
     "id": "dotnet.performance-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -653,8 +653,8 @@
       },
       {
         "key": "B",
-        "en": "It is the same as var",
-        "fr": "C'est la même chose que var"
+        "en": "It is the same as var: the compiler infers the type from the assigned value",
+        "fr": "C'est la même chose que var : le compilateur déduit le type depuis la valeur affectée"
       },
       {
         "key": "C",
@@ -664,7 +664,7 @@
       {
         "key": "D",
         "en": "No compile-time checking: errors appear at runtime and calls are slower",
-        "fr": "Pas de vérification à la compilation : les erreurs apparaissent à l'exécution et les appels sont plus lents"
+        "fr": "Aucune vérification à la compilation : erreurs à l'exécution et appels plus lents"
       }
     ],
     "correct": [
@@ -721,7 +721,7 @@
   },
   {
     "id": "dotnet.performance-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "expert",
     "type": "single",
@@ -732,8 +732,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It stays in Gen 0 until the next full GC",
-        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet"
+        "en": "It stays in Gen 0 until the next full GC, since only a full collection can promote it",
+        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, car seule une collecte complète peut le faire changer de génération"
       },
       {
         "key": "B",
@@ -747,8 +747,8 @@
       },
       {
         "key": "D",
-        "en": "It is promoted to Gen 1 (then Gen 2); most objects die young, so collecting the small Gen 0 often is cheap and Gen 2 is collected rarely",
-        "fr": "Il est promu en Gen 1 (puis Gen 2) ; la plupart des objets meurent jeunes, donc collecter souvent la petite Gen 0 coûte peu et la Gen 2 est collectée rarement"
+        "en": "It is promoted to Gen 1; most objects die young, so collecting Gen 0 often is cheap",
+        "fr": "Il est promu en Gen 1 ; la plupart des objets meurent jeunes, donc collecter souvent la Gen 0 coûte peu"
       }
     ],
     "correct": [
@@ -762,7 +762,7 @@
   },
   {
     "id": "dotnet.performance-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "expert",
     "type": "single",
@@ -778,13 +778,13 @@
       },
       {
         "key": "B",
-        "en": "The GC compacts by moving objects; pinned objects cannot move, which fragments the heap",
-        "fr": "Le GC compacte en déplaçant les objets ; un objet épinglé ne peut pas bouger, ce qui fragmente le tas"
+        "en": "The GC compacts by moving objects; pinned ones cannot move, which fragments the heap",
+        "fr": "Le GC compacte en déplaçant les objets ; épinglés, ils ne bougent pas, ce qui fragmente le tas"
       },
       {
         "key": "C",
-        "en": "Pinned objects are copied to native memory",
-        "fr": "Les objets épinglés sont copiés en mémoire native"
+        "en": "Pinned objects are copied to native memory, then copied back to the heap when unpinned",
+        "fr": "Les objets épinglés sont copiés en mémoire native, puis recopiés dans le tas une fois désépinglés"
       },
       {
         "key": "D",

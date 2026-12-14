@@ -59,8 +59,8 @@
       },
       {
         "key": "B",
-        "en": "Nothing in the app: Kestrel ignores SIGTERM until its requests are done",
-        "fr": "Rien dans l'application : Kestrel ignore SIGTERM tant que ses requêtes ne sont pas finies"
+        "en": "Nothing in the app: Kestrel ignores SIGTERM until all of its open requests are done",
+        "fr": "Rien dans l'application : Kestrel ignore SIGTERM tant que toutes ses requêtes ouvertes ne sont pas finies"
       },
       {
         "key": "C",
@@ -154,7 +154,7 @@
       {
         "key": "D",
         "en": "Tag the database check and run it for the readiness probe only",
-        "fr": "Étiqueter la vérification de la base et la réserver à la sonde de disponibilité"
+        "fr": "Étiqueter la vérification de la base, réservée à la sonde de disponibilité"
       }
     ],
     "correct": [

@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.sql-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A table has at most one; its leaf level holds the data rows in key order",
-        "fr": "Une table en a au plus un ; son niveau feuille contient les lignes dans l'ordre de la clé"
+        "en": "At most one per table; its leaf level holds the rows in key order",
+        "fr": "Au plus un par table ; son niveau feuille contient les lignes, triées par clé"
       },
       {
         "key": "B",
@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "It is stored separately from the data",
-        "fr": "Il est stocké séparément des données"
+        "en": "It is stored separately from the data rows, like a nonclustered index",
+        "fr": "Il est stocké à part des lignes de données, comme n'importe quel index non cluster"
       }
     ],
     "correct": [
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.sql-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "Rebuild statistics only",
-        "fr": "Recalculer uniquement les statistiques"
+        "en": "Rebuild statistics only, so the optimizer picks a better plan",
+        "fr": "Recalculer uniquement les statistiques, pour que l'optimiseur choisisse un meilleur plan"
       },
       {
         "key": "D",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.sql-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The function on the column prevents an index seek; use a range on OrderDate",
-        "fr": "La fonction sur la colonne empêche un index seek ; utiliser une plage sur OrderDate"
+        "en": "A function on the column prevents a seek; use a date range",
+        "fr": "La fonction sur la colonne empêche un seek ; utiliser une plage de dates"
       },
       {
         "key": "B",
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "en": "YEAR() is not supported in WHERE",
-        "fr": "YEAR() n'est pas supporté dans WHERE"
+        "en": "YEAR() is not supported in a WHERE clause, only in the SELECT list",
+        "fr": "YEAR() n'est pas supporté dans une clause WHERE, seulement dans le SELECT"
       }
     ],
     "correct": [
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.sql-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -217,13 +217,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Parameter sniffing: the cached plan was built for the first parameter values",
-        "fr": "Le parameter sniffing : le plan en cache a été construit pour les premières valeurs de paramètres"
+        "en": "Parameter sniffing: the cached plan was built for the first values",
+        "fr": "Le parameter sniffing : le plan en cache a été construit pour les premières valeurs"
       },
       {
         "key": "B",
-        "en": "The connection pool is too small",
-        "fr": "Le pool de connexions est trop petit"
+        "en": "The connection pool is too small for the number of concurrent calls",
+        "fr": "Le pool de connexions est trop petit pour le nombre d'appels simultanés de la procédure"
       },
       {
         "key": "C",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.sql-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -258,8 +258,8 @@
     "options": [
       {
         "key": "A",
-        "en": "All rows of both tables",
-        "fr": "Toutes les lignes des deux tables"
+        "en": "All rows of both tables, with NULLs on each side where no match exists",
+        "fr": "Toutes les lignes des deux tables, avec des NULL de chaque côté faute de correspondance"
       },
       {
         "key": "B",
@@ -268,8 +268,8 @@
       },
       {
         "key": "C",
-        "en": "All rows of the left table, with NULLs where there is no match on the right",
-        "fr": "Toutes les lignes de la table de gauche, avec des NULL quand il n'y a pas de correspondance à droite"
+        "en": "All left-table rows, with NULLs where the right has no match",
+        "fr": "Toutes les lignes de gauche, avec des NULL là où la droite ne correspond pas"
       },
       {
         "key": "D",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.sql-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -381,13 +381,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Always, normalization is outdated",
-        "fr": "Toujours, la normalisation est dépassée"
+        "en": "Always, since normalization is outdated on modern hardware and storage",
+        "fr": "Toujours, car la normalisation est dépassée avec le matériel et le stockage actuels"
       },
       {
         "key": "B",
-        "en": "For read-heavy reporting, accepting redundancy and the cost of keeping copies in sync",
-        "fr": "Pour du reporting très sollicité en lecture, en acceptant la redondance et le coût de synchronisation"
+        "en": "For read-heavy reporting, accepting redundancy and sync costs",
+        "fr": "Pour du reporting très lu, en acceptant redondance et coût de synchronisation"
       },
       {
         "key": "C",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.sql-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "expert",
     "type": "single",
@@ -468,8 +468,8 @@
       },
       {
         "key": "B",
-        "en": "A read lock becomes a write lock",
-        "fr": "Un verrou de lecture devient un verrou d'écriture"
+        "en": "A shared read lock becomes an exclusive write lock when the transaction then updates the row",
+        "fr": "Un verrou de lecture partagé devient un verrou d'écriture exclusif quand la transaction modifie ensuite la ligne"
       },
       {
         "key": "C",
@@ -478,8 +478,8 @@
       },
       {
         "key": "D",
-        "en": "Many row or page locks are converted into a table lock (around 5,000 locks), which can block other sessions",
-        "fr": "Beaucoup de verrous de ligne ou de page sont convertis en verrou de table (environ 5 000 verrous), ce qui peut bloquer les autres sessions"
+        "en": "Many row or page locks become a table lock (about 5,000), which can block others",
+        "fr": "Les verrous de ligne ou de page deviennent un verrou de table (vers 5 000), qui peut bloquer les autres"
       }
     ],
     "correct": [
@@ -493,7 +493,7 @@
   },
   {
     "id": "dotnet.sql-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -509,8 +509,8 @@
       },
       {
         "key": "B",
-        "en": "Partitioning requires several servers",
-        "fr": "Le partitionnement exige plusieurs serveurs"
+        "en": "Partitioning requires several servers, with one partition of the table on each server",
+        "fr": "Le partitionnement exige plusieurs serveurs, avec une partition de la table sur chacun d'eux"
       },
       {
         "key": "C",
@@ -519,8 +519,8 @@
       },
       {
         "key": "D",
-        "en": "Partitioning splits a table inside one database; sharding spreads data across several databases or servers",
-        "fr": "Le partitionnement découpe une table dans une base ; le sharding répartit les données sur plusieurs bases ou serveurs"
+        "en": "Partitioning splits a table in one database; sharding spans several databases",
+        "fr": "Le partitionnement découpe une table dans une base ; le sharding couvre plusieurs bases"
       }
     ],
     "correct": [
@@ -602,7 +602,7 @@
       {
         "key": "D",
         "en": "Updates still succeed, but a read that needs a missing version may fail",
-        "fr": "Les mises à jour réussissent encore, mais une lecture qui a besoin d'une version manquante peut échouer"
+        "fr": "Les mises à jour passent encore ; une lecture qui exige une version absente peut échouer"
       }
     ],
     "correct": [

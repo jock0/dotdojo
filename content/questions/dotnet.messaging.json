@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.messaging-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -53,23 +53,23 @@
     "options": [
       {
         "key": "A",
-        "en": "The queue is blocked",
-        "fr": "La queue est bloquée"
+        "en": "The queue is blocked until the message is completed",
+        "fr": "La queue est bloquée jusqu'à ce que le message soit terminé"
       },
       {
         "key": "B",
-        "en": "The message goes to another queue at once",
-        "fr": "Le message part immédiatement dans une autre queue"
+        "en": "The message goes to the dead-letter queue at once, on the first failure",
+        "fr": "Le message part immédiatement dans la dead-letter queue, dès le premier échec"
       },
       {
         "key": "C",
-        "en": "The message is lost",
-        "fr": "Le message est perdu"
+        "en": "The message is lost, since it was already read",
+        "fr": "Le message est perdu, puisqu'il a déjà été lu"
       },
       {
         "key": "D",
-        "en": "The lock expires and the message is delivered again; handlers must be idempotent",
-        "fr": "Le verrou expire et le message est relivré ; les handlers doivent être idempotents"
+        "en": "The lock expires and the message is delivered again",
+        "fr": "Le verrou expire et le message est relivré"
       }
     ],
     "correct": [
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.messaging-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Commands are asynchronous, events are synchronous",
-        "fr": "Les commandes sont asynchrones, les événements synchrones"
+        "en": "Commands are asynchronous, events are synchronous and block the publisher until every subscriber has handled them",
+        "fr": "Les commandes sont asynchrones, les événements synchrones et bloquent l'émetteur jusqu'au traitement par tous les abonnés"
       },
       {
         "key": "B",
-        "en": "There is no difference",
-        "fr": "Il n'y a aucune différence"
+        "en": "There is no difference; both are routed the same way",
+        "fr": "Il n'y a aucune différence ; les deux sont routés de la même façon"
       },
       {
         "key": "C",
-        "en": "Events cannot carry data",
-        "fr": "Les événements ne transportent pas de données"
+        "en": "Events cannot carry data, only the name of what happened",
+        "fr": "Les événements ne transportent pas de données, seulement le nom de ce qui s'est passé"
       },
       {
         "key": "D",
-        "en": "A command is sent to one logical endpoint (Send); an event is published to any number of subscribers (Publish)",
-        "fr": "Une commande est envoyée à un seul endpoint logique (Send) ; un événement est publié vers un nombre quelconque d'abonnés (Publish)"
+        "en": "A command goes to one endpoint (Send); an event is published to any number of subscribers (Publish)",
+        "fr": "Une commande va à un seul endpoint (Send) ; un événement est publié vers un nombre quelconque d'abonnés (Publish)"
       }
     ],
     "correct": [
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.messaging-0006",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -217,23 +217,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Keeping a database change and the messages it produces consistent, by storing outgoing messages in the same transaction",
-        "fr": "Garder cohérents une modification en base et les messages qu'elle produit, en stockant les messages sortants dans la même transaction"
+        "en": "Keeping data and outgoing messages consistent: both are saved in one transaction",
+        "fr": "Garder cohérents les données et les messages sortants : les deux sont enregistrés dans une transaction"
       },
       {
         "key": "B",
-        "en": "Encrypting messages",
-        "fr": "Chiffrer les messages"
+        "en": "Encrypting messages before they leave the database for the broker",
+        "fr": "Chiffrer les messages avant qu'ils quittent la base pour le broker"
       },
       {
         "key": "C",
-        "en": "Compressing large messages",
-        "fr": "Compresser les gros messages"
+        "en": "Compressing large messages so that they fit within the maximum message size of the broker",
+        "fr": "Compresser les gros messages pour qu'ils tiennent dans la taille maximale de message autorisée par le broker"
       },
       {
         "key": "D",
-        "en": "Ordering messages",
-        "fr": "Ordonner les messages"
+        "en": "Ordering messages so consumers receive them in the order they were sent",
+        "fr": "Ordonner les messages pour que les consommateurs les reçoivent dans l'ordre d'envoi"
       }
     ],
     "correct": [
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.messaging-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -258,23 +258,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It is deleted after the first failure",
-        "fr": "Il est supprimé au premier échec"
+        "en": "It is deleted after the first failure and the handler logs an error",
+        "fr": "Il est supprimé au premier échec, et le handler journalise une erreur"
       },
       {
         "key": "B",
-        "en": "It is retried forever",
-        "fr": "Il est réessayé indéfiniment"
+        "en": "It is retried forever until the handler finally succeeds",
+        "fr": "Il est réessayé indéfiniment, jusqu'à ce que le handler réussisse"
       },
       {
         "key": "C",
-        "en": "Immediate retries, then delayed retries, then it is moved to the error queue",
-        "fr": "Des retries immédiats, puis des retries différés, puis il part dans la error queue"
+        "en": "Immediate retries, then delayed retries, then the error queue",
+        "fr": "Retries immédiats, puis retries différés, puis la error queue"
       },
       {
         "key": "D",
-        "en": "The endpoint stops",
-        "fr": "L'endpoint s'arrête"
+        "en": "The endpoint stops processing all messages",
+        "fr": "L'endpoint arrête de traiter tous les messages"
       }
     ],
     "correct": [
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.messaging-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "senior",
     "type": "single",
@@ -299,23 +299,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Use a topic",
-        "fr": "Utiliser un topic"
+        "en": "Use a topic, so that each subscription receives the messages in the order they were sent",
+        "fr": "Utiliser un topic, pour que chaque abonnement reçoive les messages dans leur ordre d'envoi"
       },
       {
         "key": "B",
-        "en": "It is always guaranteed",
-        "fr": "C'est toujours garanti"
+        "en": "It is always guaranteed, since a queue is first in, first out",
+        "fr": "C'est toujours garanti, puisqu'une queue est premier entré, premier sorti"
       },
       {
         "key": "C",
-        "en": "Use sessions: messages with the same SessionId are processed in order by one receiver",
-        "fr": "Utiliser les sessions : les messages de même SessionId sont traités dans l'ordre par un seul récepteur"
+        "en": "Sessions: messages with the same SessionId go in order to one receiver",
+        "fr": "Les sessions : les messages de même SessionId vont dans l'ordre à un seul récepteur"
       },
       {
         "key": "D",
-        "en": "Raise the prefetch count",
-        "fr": "Augmenter le prefetch"
+        "en": "Raise the prefetch count so messages arrive in larger batches",
+        "fr": "Augmenter le prefetch pour recevoir les messages par lots plus grands"
       }
     ],
     "correct": [
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.messaging-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -340,23 +340,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Record the processed message id in the same transaction as the side effects, and skip ids already seen",
-        "fr": "Enregistrer l'identifiant du message traité dans la même transaction que les effets, et ignorer les identifiants déjà vus"
+        "en": "Store the handled message id in the side effects' transaction, skip ids already seen",
+        "fr": "Stocker l'id du message traité dans la transaction des effets, et ignorer les ids déjà vus"
       },
       {
         "key": "B",
-        "en": "Process each message twice to be sure",
-        "fr": "Traiter chaque message deux fois pour être sûr"
+        "en": "Process each message twice to be sure it was handled",
+        "fr": "Traiter chaque message deux fois pour être sûr qu'il a été traité"
       },
       {
         "key": "C",
-        "en": "Use a topic instead of a queue",
-        "fr": "Utiliser un topic au lieu d'une queue"
+        "en": "Use a topic instead of a queue, so that each message reaches the consumer exactly once",
+        "fr": "Utiliser un topic au lieu d'une queue, pour que chaque message n'arrive qu'une fois au consommateur"
       },
       {
         "key": "D",
-        "en": "Increase MaxDeliveryCount",
-        "fr": "Augmenter MaxDeliveryCount"
+        "en": "Increase MaxDeliveryCount so more attempts are allowed",
+        "fr": "Augmenter MaxDeliveryCount pour autoriser plus de tentatives"
       }
     ],
     "correct": [
@@ -453,7 +453,7 @@
   },
   {
     "id": "dotnet.messaging-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -464,23 +464,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Configure the broker for exactly-once delivery",
-        "fr": "Configurer le broker en livraison « exactement une fois »"
+        "en": "Configure the broker for exactly-once delivery: it then never delivers a message twice to any consumer",
+        "fr": "Configurer le broker en livraison « exactement une fois » : il ne livre alors jamais deux fois un message à un consommateur"
       },
       {
         "key": "B",
-        "en": "Idempotent consumer: record processed message IDs (inbox table) in the same transaction as the side effects and skip duplicates",
-        "fr": "Consommateur idempotent : enregistrer les IDs de messages traités (table inbox) dans la même transaction que les effets et ignorer les doublons"
+        "en": "Idempotent consumer: record handled IDs (inbox) in the side effects' transaction, skip duplicates",
+        "fr": "Consommateur idempotent : stocker les IDs traités (inbox) dans la transaction des effets, ignorer les doublons"
       },
       {
         "key": "C",
-        "en": "Lower the lock duration",
-        "fr": "Réduire la durée du verrou"
+        "en": "Lower the lock duration so the message is released sooner",
+        "fr": "Réduire la durée du verrou pour libérer le message plus tôt"
       },
       {
         "key": "D",
-        "en": "Disable retries",
-        "fr": "Désactiver les retries"
+        "en": "Disable retries on the receiver",
+        "fr": "Désactiver les retries côté récepteur"
       }
     ],
     "correct": [
@@ -494,7 +494,7 @@
   },
   {
     "id": "dotnet.messaging-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
@@ -505,23 +505,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Each repository method calls outbox.Add()",
-        "fr": "Chaque méthode de repository appelle outbox.Add()"
+        "en": "Each repository method calls outbox.Add() for the events it raises",
+        "fr": "Chaque méthode de repository appelle outbox.Add() pour les événements levés"
       },
       {
         "key": "B",
-        "en": "A database trigger copies the changed rows",
-        "fr": "Un trigger en base copie les lignes modifiées"
+        "en": "A database trigger copies the changed rows into the outbox table",
+        "fr": "Un trigger en base copie les lignes modifiées dans la table outbox"
       },
       {
         "key": "C",
-        "en": "An EF Core SaveChangesInterceptor collects the DomainEvents of tracked entities, clears them and adds OutboxMessage rows in the same SaveChanges",
-        "fr": "Un SaveChangesInterceptor EF Core récupère les DomainEvents des entités suivies, les vide et ajoute des lignes OutboxMessage dans le même SaveChanges"
+        "en": "A SaveChangesInterceptor turns the DomainEvents of tracked entities into OutboxMessage rows in the same SaveChanges",
+        "fr": "Un SaveChangesInterceptor transforme les DomainEvents des entités suivies en lignes OutboxMessage dans le même SaveChanges"
       },
       {
         "key": "D",
-        "en": "A MediatR pipeline behavior publishes them to the broker after the command",
-        "fr": "Un pipeline behavior MediatR les publie vers le broker après la commande"
+        "en": "A MediatR pipeline behavior publishes them to the broker after the command, once the handler has returned without error",
+        "fr": "Un pipeline behavior MediatR les publie vers le broker après la commande, une fois que le handler a terminé sans aucune erreur"
       }
     ],
     "correct": [
@@ -577,7 +577,7 @@
   },
   {
     "id": "dotnet.messaging-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "senior",
     "type": "single",
@@ -588,23 +588,23 @@
     "options": [
       {
         "key": "A",
-        "en": "One message can have several handlers; if one fails and the message is replayed, the handlers that succeeded are skipped and only the failed one runs again",
-        "fr": "Un message peut avoir plusieurs handlers ; si l'un échoue et que le message est rejoué, ceux qui ont réussi sont sautés et seul celui en échec est réexécuté"
+        "en": "A message can have several handlers; on replay, the ones that succeeded are skipped, the failed one runs",
+        "fr": "Un message peut avoir plusieurs handlers ; au rejeu, ceux qui ont réussi sont sautés et seul celui en échec repart"
       },
       {
         "key": "B",
-        "en": "To route the message to the right module",
-        "fr": "Pour router le message vers le bon module"
+        "en": "To route the message to the right module when it is replayed",
+        "fr": "Pour router le message vers le bon module lors d'un rejeu"
       },
       {
         "key": "C",
-        "en": "For logging only",
-        "fr": "Uniquement pour les logs"
+        "en": "For logging only, to know which handler wrote the row",
+        "fr": "Uniquement pour les logs, pour savoir quel handler a écrit la ligne"
       },
       {
         "key": "D",
-        "en": "Because message ids are not unique",
-        "fr": "Parce que les ids de message ne sont pas uniques"
+        "en": "Because message ids are not unique: two different messages often share an id, and the name breaks the tie",
+        "fr": "Parce que les ids de message ne sont pas uniques : deux messages distincts partagent souvent un id, le nom les départage"
       }
     ],
     "correct": [
@@ -618,7 +618,7 @@
   },
   {
     "id": "dotnet.messaging-0016",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "senior",
     "type": "single",
@@ -629,23 +629,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A saga (a state machine, for example with MassTransit) correlated by the conference id waits for both integration events, in any order, then publishes CancellationCompleted",
-        "fr": "Une saga (machine à états, par exemple avec MassTransit) corrélée par l'id de la conférence attend les deux événements d'intégration, dans n'importe quel ordre, puis publie CancellationCompleted"
+        "en": "A saga keyed by the conference id waits for both events, in any order, then publishes CancellationCompleted",
+        "fr": "Une saga corrélée par l'id de conférence attend les deux événements, dans tout ordre, puis publie CancellationCompleted"
       },
       {
         "key": "B",
-        "en": "A single SaveChanges on a shared DbContext",
-        "fr": "Un seul SaveChanges sur un DbContext partagé"
+        "en": "A single SaveChanges on a DbContext shared by both modules",
+        "fr": "Un seul SaveChanges sur un DbContext partagé par les deux modules"
       },
       {
         "key": "C",
-        "en": "The first module calls the other module's repositories directly",
-        "fr": "Le premier module appelle directement les repositories de l'autre"
+        "en": "The first module calls the other module's repositories directly, then marks the cancellation complete",
+        "fr": "Le premier module appelle directement les repositories de l'autre, puis marque l'annulation comme terminée"
       },
       {
         "key": "D",
-        "en": "A distributed transaction across the two schemas",
-        "fr": "Une transaction distribuée sur les deux schémas"
+        "en": "A distributed transaction across the two schemas, so that the refunds and the archiving commit together or not at all",
+        "fr": "Une transaction distribuée sur les deux schémas, pour que les remboursements et l'archivage valident ensemble ou pas du tout"
       }
     ],
     "correct": [
@@ -659,7 +659,7 @@
   },
   {
     "id": "dotnet.messaging-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.messaging",
     "level": "senior",
     "type": "single",
@@ -670,23 +670,23 @@
     "options": [
       {
         "key": "A",
-        "en": "RabbitMQ publisher confirms",
-        "fr": "Les publisher confirms de RabbitMQ"
+        "en": "RabbitMQ publisher confirms, which drop duplicate publishes",
+        "fr": "Les publisher confirms de RabbitMQ, qui écartent les publications en double"
       },
       {
         "key": "B",
-        "en": "The inbox constraint on EventId",
-        "fr": "La contrainte de l'inbox sur EventId"
+        "en": "The inbox constraint on EventId, because the database rejects the second insert of the same business request",
+        "fr": "La contrainte de l'inbox sur EventId, car la base rejette la seconde insertion de la même demande métier"
       },
       {
         "key": "C",
-        "en": "Business-level idempotency: a unique business key (e.g. InspectionRequestId or an idempotency key) checked or constrained on the processing side",
-        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId ou une clé d'idempotence) vérifiée ou contrainte côté traitement"
+        "en": "Business-level idempotency: a unique business key (e.g. InspectionRequestId) enforced when processing",
+        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId) imposée au traitement"
       },
       {
         "key": "D",
-        "en": "Increasing RetryCount",
-        "fr": "Augmenter RetryCount"
+        "en": "Increasing RetryCount on the consumer",
+        "fr": "Augmenter RetryCount côté consommateur"
       }
     ],
     "correct": [
@@ -700,7 +700,7 @@
   },
   {
     "id": "dotnet.messaging-0018",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "expert",
     "type": "single",
@@ -709,7 +709,7 @@
       "fr": "Un handler ajoute une commande, puis publie OrderPlaced sur le courtier ; l'unité de travail valide la transaction en fin de requête. Une fois, la validation a échoué sur une contrainte et l'expédition a reçu une commande qui n'existe pas. Pendant une panne du courtier, l'erreur de publication a été journalisée puis ignorée, et des commandes ont été enregistrées sans que leur événement parte. Quelle conception supprime les deux pannes ?"
     },
     "options": [
-      { "key": "A", "en": "A transactional outbox: the event is stored in the order's transaction, and a relay publishes it after the commit.", "fr": "Une outbox transactionnelle : l'événement est enregistré dans la transaction de la commande, un relais le publie après validation." },
+      { "key": "A", "en": "A transactional outbox: the event is saved in the order's transaction; a relay publishes it after the commit.", "fr": "Une outbox transactionnelle : l'événement est stocké dans la transaction de la commande, un relais le publie ensuite." },
       { "key": "B", "en": "Publish after the commit instead, at the very end of the request, once the unit of work has saved the order.", "fr": "Publier plutôt après la validation, tout à la fin de la requête, une fois la commande enregistrée par l'unité de travail." },
       { "key": "C", "en": "Enlist the broker in the database transaction with a TransactionScope, so that both commit or neither does.", "fr": "Enrôler le courtier dans la transaction de la base avec un TransactionScope, pour que les deux valident ou aucun." },
       { "key": "D", "en": "Retry the publish three times with a growing delay, and only then log the error and carry on with the request.", "fr": "Relancer la publication trois fois avec un délai croissant, puis seulement journaliser l'erreur et finir la requête." }
@@ -724,7 +724,7 @@
   },
   {
     "id": "dotnet.messaging-0019",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.messaging",
     "level": "expert",
     "type": "single",
@@ -735,7 +735,7 @@
     "options": [
       { "key": "A", "en": "The broker reorders messages as soon as several consumers are connected: go back to a single consumer.", "fr": "Le courtier réordonne les messages dès que plusieurs consommateurs sont connectés : revenir à un seul consommateur." },
       { "key": "B", "en": "Set the prefetch count to 1, so that each consumer takes only one message at a time from the queue.", "fr": "Mettre le préchargement à 1, pour que chaque consommateur ne prenne qu'un message à la fois dans la file." },
-      { "key": "C", "en": "Consumers run in parallel, so one account's events can finish out of order: partition the queue by account.", "fr": "Les consommateurs travaillent en parallèle : les événements d'un compte finissent dans le désordre ; partitionner par compte." },
+      { "key": "C", "en": "In parallel, one account's events can finish out of order: partition the queue by account.", "fr": "En parallèle, les événements d'un compte peuvent finir dans le désordre : partitionner la file par compte." },
       { "key": "D", "en": "Bind a fanout exchange, so that every consumer receives every event and applies all of them.", "fr": "Lier un échange fanout, pour que chaque consommateur reçoive chaque événement et les applique tous." }
     ],
     "correct": ["C"],

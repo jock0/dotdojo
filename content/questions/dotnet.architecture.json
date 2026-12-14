@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.architecture-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -17,18 +17,18 @@
       },
       {
         "key": "B",
-        "en": "High-level modules depend on abstractions, not on low-level details",
-        "fr": "Les modules de haut niveau dépendent d'abstractions, pas des détails de bas niveau"
+        "en": "High-level modules depend on abstractions, not on details",
+        "fr": "Les modules de haut niveau dépendent d'abstractions, pas des détails"
       },
       {
         "key": "C",
-        "en": "Every class must have an interface",
-        "fr": "Chaque classe doit avoir une interface"
+        "en": "Every class must have an interface, even with a single implementation",
+        "fr": "Chaque classe doit avoir une interface, même avec une seule implémentation"
       },
       {
         "key": "D",
-        "en": "Dependencies are created with 'new'",
-        "fr": "Les dépendances sont créées avec 'new'"
+        "en": "Dependencies are created with 'new' in the class that uses them",
+        "fr": "Les dépendances sont créées avec 'new' dans la classe qui les utilise"
       }
     ],
     "correct": [
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.architecture-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -53,23 +53,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It does not matter",
-        "fr": "Peu importe"
+        "en": "It does not matter, as long as the layers compile",
+        "fr": "Peu importe, tant que les couches compilent"
       },
       {
         "key": "B",
-        "en": "Outward, from the domain to the database",
-        "fr": "Vers l'extérieur, du domaine vers la base"
+        "en": "Outward, from the domain to the database, so the domain can call the infrastructure",
+        "fr": "Vers l'extérieur, du domaine vers la base, pour que le domaine appelle l'infrastructure"
       },
       {
         "key": "C",
-        "en": "Inward, toward the domain; the domain references neither infrastructure nor the UI",
-        "fr": "Vers l'intérieur, vers le domaine ; le domaine ne référence ni l'infrastructure ni l'interface"
+        "en": "Inward: the domain references neither infrastructure nor UI",
+        "fr": "Vers l'intérieur : le domaine ne référence ni l'infrastructure ni l'interface"
       },
       {
         "key": "D",
-        "en": "Both ways",
-        "fr": "Dans les deux sens"
+        "en": "Both ways, depending on the layer",
+        "fr": "Dans les deux sens, selon la couche"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.architecture-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -110,7 +110,7 @@
       {
         "key": "D",
         "en": "Big-bang rewrite",
-        "fr": "Réécriture complète en une fois"
+        "fr": "Réécriture complète, livrée en une seule fois"
       }
     ],
     "correct": [
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.architecture-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Decorator: a class implementing IProductRepository that wraps the real one",
-        "fr": "Décorateur : une classe qui implémente IProductRepository et enveloppe la vraie"
+        "en": "Decorator: wraps the real repository behind the same interface",
+        "fr": "Décorateur : enveloppe le vrai repository derrière la même interface"
       },
       {
         "key": "B",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "en": "Observer",
-        "fr": "Observateur"
+        "en": "Observer: the repository raises an event on each read and a listener caches the result",
+        "fr": "Observateur : le repository lève un événement à chaque lecture et un abonné met le résultat en cache"
       },
       {
         "key": "D",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.architecture-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -463,23 +463,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A sequence of local transactions, each with a compensating action if a later step fails",
-        "fr": "Une suite de transactions locales, chacune avec une action de compensation si une étape suivante échoue"
+        "en": "Local transactions in sequence, each undone by a compensating action on failure",
+        "fr": "Une suite de transactions locales, chacune annulée par une compensation en cas d'échec"
       },
       {
         "key": "B",
-        "en": "By locking all services until the end",
-        "fr": "En verrouillant tous les services jusqu'à la fin"
+        "en": "By locking the data of all services until the last step commits",
+        "fr": "En verrouillant les données de tous les services jusqu'au commit de la dernière étape"
       },
       {
         "key": "C",
-        "en": "With a two-phase commit across all databases",
-        "fr": "Avec un commit en deux phases sur toutes les bases"
+        "en": "With a two-phase commit across all databases, run by a central transaction manager",
+        "fr": "Avec un commit en deux phases sur toutes les bases, piloté par un gestionnaire de transactions central"
       },
       {
         "key": "D",
-        "en": "It cannot",
-        "fr": "Elle ne le peut pas"
+        "en": "It cannot: without two-phase commit, no distributed transaction is possible",
+        "fr": "Elle ne le peut pas : sans commit en deux phases, aucune transaction distribuée n'est possible"
       }
     ],
     "correct": [
@@ -493,7 +493,7 @@
   },
   {
     "id": "dotnet.architecture-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -504,23 +504,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Kafka is a partitioned log with retention and replay; RabbitMQ is a broker that routes messages to queues and removes them once acknowledged",
-        "fr": "Kafka est un journal partitionné avec rétention et rejeu ; RabbitMQ est un broker qui route les messages vers des files et les supprime après acquittement"
+        "en": "Kafka is a partitioned log with retention and replay; RabbitMQ routes messages to queues and removes them once acked",
+        "fr": "Kafka est un journal partitionné avec rétention et rejeu ; RabbitMQ route les messages vers des files et les supprime après acquittement"
       },
       {
         "key": "B",
-        "en": "RabbitMQ keeps messages for replay by default",
-        "fr": "RabbitMQ garde les messages pour rejeu par défaut"
+        "en": "RabbitMQ keeps messages for replay by default, so a new consumer can reread the whole history of a queue",
+        "fr": "RabbitMQ garde les messages pour rejeu par défaut, si bien qu'un nouveau consommateur peut relire tout l'historique d'une file"
       },
       {
         "key": "C",
-        "en": "They are the same product",
-        "fr": "C'est le même produit"
+        "en": "They are the same product, sold under two different names",
+        "fr": "C'est le même produit, vendu sous deux noms différents"
       },
       {
         "key": "D",
-        "en": "Kafka cannot guarantee any ordering",
-        "fr": "Kafka ne peut garantir aucun ordre"
+        "en": "Kafka cannot guarantee any ordering, not even within a partition, so consumers must always reorder messages themselves",
+        "fr": "Kafka ne peut garantir aucun ordre, même au sein d'une partition, donc les consommateurs doivent toujours remettre eux-mêmes les messages en ordre"
       }
     ],
     "correct": [
@@ -534,7 +534,7 @@
   },
   {
     "id": "dotnet.architecture-0014",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -545,23 +545,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Never, they are always better",
-        "fr": "Jamais, ils sont toujours meilleurs"
+        "en": "Never, they are always better than a monolith",
+        "fr": "Jamais, ils sont toujours meilleurs qu'un monolithe"
       },
       {
         "key": "B",
-        "en": "A small team with unclear domain boundaries: a modular monolith is simpler and scales horizontally too",
-        "fr": "Une petite équipe avec des frontières de domaine floues : un monolithe modulaire est plus simple et monte aussi en charge horizontalement"
+        "en": "A small team with unclear domain boundaries: a modular monolith is simpler",
+        "fr": "Une petite équipe aux frontières de domaine floues : un monolithe modulaire est plus simple"
       },
       {
         "key": "C",
-        "en": "Whenever the app has more than ten users",
-        "fr": "Dès que l'application a plus de dix utilisateurs"
+        "en": "Whenever the app has more than ten users, because network calls then become too slow",
+        "fr": "Dès que l'application a plus de dix utilisateurs, car les appels réseau deviennent alors trop lents"
       },
       {
         "key": "D",
-        "en": "When using .NET",
-        "fr": "Quand on utilise .NET"
+        "en": "When using .NET, because the runtime does not support distributed services",
+        "fr": "Quand on utilise .NET, car le runtime ne prend pas en charge les services distribués"
       }
     ],
     "correct": [
@@ -575,7 +575,7 @@
   },
   {
     "id": "dotnet.architecture-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -586,23 +586,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It replaces the message broker",
-        "fr": "Il remplace le broker de messages"
+        "en": "It replaces the message broker for asynchronous messages between services",
+        "fr": "Il remplace le broker de messages pour les échanges asynchrones entre services"
       },
       {
         "key": "B",
-        "en": "A single entry point that handles routing, authentication, rate limiting and sometimes aggregation",
-        "fr": "Un point d'entrée unique qui gère le routage, l'authentification, le rate limiting et parfois l'agrégation"
+        "en": "A single entry point: routing, authentication, rate limiting, sometimes aggregation",
+        "fr": "Un point d'entrée unique : routage, authentification, rate limiting, parfois agrégation"
       },
       {
         "key": "C",
-        "en": "It compiles the services",
-        "fr": "Il compile les services"
+        "en": "It compiles the services before each deployment",
+        "fr": "Il compile les services avant chaque déploiement"
       },
       {
         "key": "D",
-        "en": "It stores the data of every service",
-        "fr": "Il stocke les données de chaque service"
+        "en": "It stores the data of every service in one central database shared by all the services",
+        "fr": "Il stocke les données de chaque service dans une base centrale partagée par tous les services"
       }
     ],
     "correct": [
@@ -616,7 +616,7 @@
   },
   {
     "id": "dotnet.architecture-0016",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -627,23 +627,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Write code",
-        "fr": "Écrire du code"
+        "en": "Write the code of the main feature",
+        "fr": "Écrire le code de la fonction principale"
       },
       {
         "key": "B",
-        "en": "Choose the database brand",
-        "fr": "Choisir la marque de la base de données"
+        "en": "Choose the database brand, since every later choice depends on it",
+        "fr": "Choisir la marque de la base de données, car tous les choix suivants en dépendent"
       },
       {
         "key": "C",
-        "en": "Clarify functional and non-functional requirements (users, volumes, latency, consistency) before drawing anything",
-        "fr": "Clarifier les exigences fonctionnelles et non fonctionnelles (utilisateurs, volumes, latence, cohérence) avant de dessiner quoi que ce soit"
+        "en": "Clarify the functional and non-functional requirements",
+        "fr": "Clarifier les exigences fonctionnelles et non fonctionnelles"
       },
       {
         "key": "D",
-        "en": "Draw microservices",
-        "fr": "Dessiner des microservices"
+        "en": "Draw one microservice per feature on the whiteboard",
+        "fr": "Dessiner un microservice par fonctionnalité au tableau"
       }
     ],
     "correct": [
@@ -657,7 +657,7 @@
   },
   {
     "id": "dotnet.architecture-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -668,23 +668,23 @@
     "options": [
       {
         "key": "A",
-        "en": "DbSet and DbContext already implement Repository and Unit of Work; a thin generic wrapper often hides EF features (Include, projections, AsNoTracking) without real benefit",
-        "fr": "DbSet et DbContext implémentent déjà Repository et Unit of Work ; une fine couche générique masque souvent des fonctions d'EF (Include, projections, AsNoTracking) sans vrai bénéfice"
+        "en": "DbSet and DbContext already implement Repository and Unit of Work; a generic wrapper often hides EF features",
+        "fr": "DbSet et DbContext implémentent déjà Repository et Unit of Work ; une couche générique masque souvent des fonctions d'EF"
       },
       {
         "key": "B",
-        "en": "Repositories make EF Core slower by design",
-        "fr": "Les repositories rendent EF Core plus lent par nature"
+        "en": "Repositories make EF Core slower by design, because every query goes through an extra layer of reflection at runtime",
+        "fr": "Les repositories rendent EF Core plus lent par nature, car chaque requête traverse une couche de réflexion supplémentaire à l'exécution"
       },
       {
         "key": "C",
-        "en": "EF Core forbids repositories",
-        "fr": "EF Core interdit les repositories"
+        "en": "EF Core forbids repositories and throws when one wraps a DbContext",
+        "fr": "EF Core interdit les repositories et lève une exception si l'un d'eux enveloppe un DbContext"
       },
       {
         "key": "D",
-        "en": "Repositories cannot be unit tested",
-        "fr": "Les repositories ne peuvent pas être testés unitairement"
+        "en": "Repositories cannot be unit tested, because they always need a real database behind them",
+        "fr": "Les repositories ne peuvent pas être testés unitairement, car ils exigent toujours une vraie base"
       }
     ],
     "correct": [
@@ -698,7 +698,7 @@
   },
   {
     "id": "dotnet.architecture-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -709,23 +709,23 @@
     "options": [
       {
         "key": "A",
-        "en": "When the concrete type to create depends on runtime data or configuration, so callers depend only on an abstraction",
-        "fr": "Quand le type concret à créer dépend de données ou de la configuration à l'exécution, pour que l'appelant ne dépende que d'une abstraction"
+        "en": "When the concrete type depends on runtime data or configuration, behind an abstraction",
+        "fr": "Quand le type concret dépend de données ou de la configuration à l'exécution, derrière une abstraction"
       },
       {
         "key": "B",
-        "en": "To notify several listeners",
-        "fr": "Pour notifier plusieurs écouteurs"
+        "en": "To notify several listeners when the state of an object changes",
+        "fr": "Pour notifier plusieurs écouteurs quand l'état d'un objet change"
       },
       {
         "key": "C",
-        "en": "To guarantee a single instance",
-        "fr": "Pour garantir une instance unique"
+        "en": "To guarantee a single instance shared by the whole application",
+        "fr": "Pour garantir une instance unique, partagée par toute l'application"
       },
       {
         "key": "D",
-        "en": "To add behaviour around an existing object",
-        "fr": "Pour ajouter un comportement autour d'un objet existant"
+        "en": "To add behaviour such as logging or caching around an existing object, without changing its class",
+        "fr": "Pour ajouter un comportement, comme des logs ou un cache, autour d'un objet existant sans modifier sa classe"
       }
     ],
     "correct": [
@@ -739,7 +739,7 @@
   },
   {
     "id": "dotnet.architecture-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -750,13 +750,13 @@
     "options": [
       {
         "key": "A",
-        "en": "if (_instance == null) _instance = new T(); without any lock",
-        "fr": "if (_instance == null) _instance = new T(); sans aucun verrou"
+        "en": "if (_instance == null) _instance = new T(); return _instance; in the Instance getter, without any lock",
+        "fr": "if (_instance == null) _instance = new T(); return _instance; dans le getter Instance, sans aucun verrou"
       },
       {
         "key": "B",
-        "en": "private static readonly Lazy<T> _instance = new(() => new T()); public static T Instance => _instance.Value;",
-        "fr": "private static readonly Lazy<T> _instance = new(() => new T()); public static T Instance => _instance.Value;"
+        "en": "static readonly Lazy<T> _lazy = new(() => new T()); public static T Instance => _lazy.Value;",
+        "fr": "static readonly Lazy<T> _lazy = new(() => new T()); public static T Instance => _lazy.Value;"
       },
       {
         "key": "C",
@@ -765,8 +765,8 @@
       },
       {
         "key": "D",
-        "en": "A public static field set in every constructor",
-        "fr": "Un champ statique public affecté dans chaque constructeur"
+        "en": "A public static field that every constructor sets to the new instance",
+        "fr": "Un champ statique public que chaque constructeur affecte à la nouvelle instance"
       }
     ],
     "correct": [
@@ -865,7 +865,7 @@
   },
   {
     "id": "dotnet.architecture-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -876,23 +876,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Explicit mapping code (extension methods or constructors), or a compile-time source generator such as Mapperly",
-        "fr": "Du code de mapping explicite (méthodes d'extension ou constructeurs), ou un générateur de source à la compilation comme Mapperly"
+        "en": "Explicit mapping code, or a compile-time source generator such as Mapperly",
+        "fr": "Du code de mapping explicite, ou un générateur de source à la compilation comme Mapperly"
       },
       {
         "key": "B",
-        "en": "JSON serialize then deserialize into the DTO",
-        "fr": "Sérialiser en JSON puis désérialiser dans le DTO"
+        "en": "JSON serialize then deserialize into the DTO, which copies matching properties",
+        "fr": "Sérialiser en JSON puis désérialiser dans le DTO, ce qui copie les propriétés de même nom"
       },
       {
         "key": "C",
-        "en": "Returning EF Core entities directly from the API",
-        "fr": "Renvoyer directement les entités EF Core depuis l'API"
+        "en": "Returning EF Core entities directly from the API, so no mapping layer is needed at all",
+        "fr": "Renvoyer directement les entités EF Core depuis l'API, pour ne plus avoir de couche de mapping"
       },
       {
         "key": "D",
-        "en": "Reflection-based mapping written by hand",
-        "fr": "Un mapping par réflexion écrit à la main"
+        "en": "Reflection-based mapping written by hand, cached per type",
+        "fr": "Un mapping par réflexion écrit à la main, mis en cache par type"
       }
     ],
     "correct": [
@@ -990,7 +990,7 @@
   },
   {
     "id": "dotnet.architecture-0025",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1001,23 +1001,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Users publishes integration events (UserRegistered, UserProfileUpdated); Ticketing keeps its own Customers copy, accepting eventual consistency",
-        "fr": "Users publie des événements d'intégration (UserRegistered, UserProfileUpdated) ; Ticketing garde sa propre copie Customers, en acceptant la cohérence à terme"
+        "en": "Users publishes integration events; Ticketing keeps its own Customers copy, eventually consistent",
+        "fr": "Users publie des événements d'intégration ; Ticketing garde sa propre copie Customers, cohérente à terme"
       },
       {
         "key": "B",
-        "en": "Ticketing references the Users.Domain project",
-        "fr": "Ticketing référence le projet Users.Domain"
+        "en": "Ticketing references the Users.Domain project and loads users through it",
+        "fr": "Ticketing référence le projet Users.Domain et charge les utilisateurs par lui"
       },
       {
         "key": "C",
-        "en": "Ticketing reads the users schema directly",
-        "fr": "Ticketing lit directement le schéma users"
+        "en": "Ticketing reads the users schema directly with its own queries",
+        "fr": "Ticketing lit directement le schéma users avec ses propres requêtes"
       },
       {
         "key": "D",
-        "en": "Ticketing calls the Users public API synchronously on every request",
-        "fr": "Ticketing appelle l'API publique de Users en synchrone à chaque requête"
+        "en": "Ticketing calls the Users public API synchronously on every request, so names are always up to date",
+        "fr": "Ticketing appelle l'API publique de Users en synchrone à chaque requête, pour avoir des noms toujours à jour"
       }
     ],
     "correct": [
@@ -1074,7 +1074,7 @@
   },
   {
     "id": "dotnet.architecture-0027",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1085,23 +1085,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A C# lock around the handler",
-        "fr": "Un lock C# autour du handler"
+        "en": "A C# lock around the handler, so only one request runs the check at a time",
+        "fr": "Un lock C# autour du handler, pour qu'une seule requête fasse la vérification à la fois"
       },
       {
         "key": "B",
-        "en": "The Serializable isolation level on every request of the application",
-        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application"
+        "en": "The Serializable isolation level on every request of the application, so that all database transactions run one after another",
+        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application, pour que toutes les transactions s'exécutent l'une après l'autre"
       },
       {
         "key": "C",
-        "en": "A unique index on (apartment_id, start_date)",
-        "fr": "Un index unique sur (apartment_id, start_date)"
+        "en": "A unique index on (apartment_id, start_date), so the database rejects the second insert",
+        "fr": "Un index unique sur (apartment_id, start_date), pour que la base rejette la seconde insertion"
       },
       {
         "key": "D",
-        "en": "Make both transactions update the same parent row (for example Apartment.LastBookedOnUtc) protected by a row version: the second SaveChanges throws a concurrency exception, returned as a booking conflict",
-        "fr": "Faire mettre à jour la même ligne parente par les deux transactions (par exemple Apartment.LastBookedOnUtc), protégée par une version de ligne : le second SaveChanges lève une exception de concurrence, renvoyée comme conflit de réservation"
+        "en": "Make both transactions update the same parent row under a row version: the second SaveChanges throws a concurrency exception",
+        "fr": "Faire mettre à jour la même ligne parente, protégée par une version de ligne : le second SaveChanges lève une exception de concurrence"
       }
     ],
     "correct": [
@@ -1150,7 +1150,7 @@
     "options": [
       { "key": "A", "en": "Orders reads the customer table directly in the Customers database, read-only", "fr": "Commandes lit la table des clients directement dans la base de Clients, en lecture seule" },
       { "key": "B", "en": "A distributed transaction updates both databases on every change of name", "fr": "Une transaction distribuée met à jour les deux bases à chaque changement de nom" },
-      { "key": "C", "en": "Orders keeps a copy of the name, updated by the events that Customers publishes", "fr": "Commandes garde une copie du nom, mise à jour par les événements publiés par Clients" },
+      { "key": "C", "en": "Orders keeps a copy of the name, updated by events that Customers publishes", "fr": "Commandes garde une copie du nom, mise à jour par les événements publiés par Clients" },
       { "key": "D", "en": "Customers writes the new name into the Orders database on every change", "fr": "Clients écrit le nouveau nom dans la base de Commandes à chaque modification" }
     ],
     "correct": ["C"],
@@ -1199,7 +1199,7 @@
       { "key": "A", "en": "The trace context (traceparent) was not put in the headers of the message", "fr": "Le contexte de trace (traceparent) n'a pas été mis dans les en-têtes du message" },
       { "key": "B", "en": "Activity.Current does not flow across an await without ConfigureAwait(true)", "fr": "Activity.Current ne traverse pas un await sans ConfigureAwait(true)" },
       { "key": "C", "en": "The consumer must use the same ActivitySource as the publisher", "fr": "Le consommateur doit utiliser le même ActivitySource que l'émetteur" },
-      { "key": "D", "en": "RabbitMQ replaces the trace id each time a message goes through an exchange", "fr": "RabbitMQ remplace l'identifiant de trace à chaque passage par un exchange" }
+      { "key": "D", "en": "RabbitMQ replaces the trace id each time the message goes through an exchange", "fr": "RabbitMQ remplace l'identifiant de trace à chaque passage du message par un exchange" }
     ],
     "correct": ["A"],
     "explanation": {
@@ -1222,7 +1222,7 @@
     "options": [
       { "key": "A", "en": "So that every retry starts the total timeout of the call again from zero", "fr": "Pour que chaque relance remette à zéro le délai total de l'appel" },
       { "key": "B", "en": "So that the circuit breaker counts one failure per call, retries included", "fr": "Pour que le disjoncteur ne compte qu'un échec par appel, relances comprises" },
-      { "key": "C", "en": "A slow attempt is cut off then retried, and the whole call stays bounded", "fr": "Une tentative trop lente est coupée puis relancée, et l'appel entier reste borné" },
+      { "key": "C", "en": "A slow attempt is cut off then retried, and the whole call stays bounded", "fr": "Une tentative lente est coupée puis relancée, et tout l'appel reste borné" },
       { "key": "D", "en": "The order has no effect: the timeout strategies run in parallel", "fr": "L'ordre est sans effet : les stratégies de délai s'appliquent en parallèle" }
     ],
     "correct": ["C"],
@@ -1613,7 +1613,7 @@
   },
   {
     "id": "dotnet.architecture-0044",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1639,8 +1639,8 @@
       },
       {
         "key": "D",
-        "en": "Single responsibility, object encapsulation, Liskov substitution, inheritance, dependency inversion",
-        "fr": "Responsabilité unique, encapsulation des objets, substitution de Liskov, héritage, inversion des dépendances"
+        "en": "Single responsibility, object encapsulation, Liskov substitution, class inheritance, dependency inversion",
+        "fr": "Responsabilité unique, encapsulation des objets, substitution de Liskov, héritage de classe, inversion des dépendances"
       }
     ],
     "correct": [

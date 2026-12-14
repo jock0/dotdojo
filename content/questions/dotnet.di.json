@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.di-0002",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "senior",
     "type": "single",
@@ -53,23 +53,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It only fails in production",
-        "fr": "Cela échoue seulement en production"
+        "en": "It only fails in production, under concurrent load",
+        "fr": "Cela échoue seulement en production, sous charge concurrente"
       },
       {
         "key": "B",
-        "en": "None, the container creates a new one per request",
-        "fr": "Aucun, le conteneur en crée un nouveau par requête"
+        "en": "None, the container creates a new scoped instance per request and injects it again",
+        "fr": "Aucun, le conteneur crée une nouvelle instance scoped par requête et la réinjecte"
       },
       {
         "key": "C",
-        "en": "The scoped instance is captured and lives as long as the singleton (captive dependency)",
-        "fr": "L'instance scoped est capturée et vit aussi longtemps que le singleton (dépendance captive)"
+        "en": "The scoped instance lives as long as the singleton (captive dependency)",
+        "fr": "L'instance scoped vit aussi longtemps que le singleton (dépendance captive)"
       },
       {
         "key": "D",
-        "en": "The singleton becomes scoped",
-        "fr": "Le singleton devient scoped"
+        "en": "The singleton becomes scoped automatically",
+        "fr": "Le singleton devient automatiquement scoped"
       }
     ],
     "correct": [
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.di-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.di",
     "level": "senior",
     "type": "single",
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Inject the DbContext in the constructor",
-        "fr": "Injecter le DbContext dans le constructeur"
+        "en": "Inject the DbContext in the constructor, as in a controller, and reuse it for every run",
+        "fr": "Injecter le DbContext dans le constructeur, comme dans un contrôleur, et le réutiliser à chaque exécution"
       },
       {
         "key": "B",
-        "en": "Inject IServiceScopeFactory, create a scope per unit of work and resolve the DbContext from it",
-        "fr": "Injecter IServiceScopeFactory, créer un scope par unité de travail et y résoudre le DbContext"
+        "en": "Inject IServiceScopeFactory; resolve the DbContext in a scope per unit of work",
+        "fr": "Injecter IServiceScopeFactory ; résoudre le DbContext dans un scope par unité de travail"
       },
       {
         "key": "C",
-        "en": "Use HttpContext.RequestServices",
-        "fr": "Utiliser HttpContext.RequestServices"
+        "en": "Use HttpContext.RequestServices to resolve it",
+        "fr": "Utiliser HttpContext.RequestServices pour le résoudre"
       },
       {
         "key": "D",
-        "en": "Create a static DbContext",
-        "fr": "Créer un DbContext statique"
+        "en": "Create a static DbContext shared by all runs",
+        "fr": "Créer un DbContext statique partagé par toutes les exécutions"
       }
     ],
     "correct": [
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.di-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.di",
     "level": "junior",
     "type": "single",
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Zero until first use",
-        "fr": "Zéro jusqu'au premier usage"
+        "en": "Zero until the first use of the service",
+        "fr": "Zéro jusqu'au premier usage du service"
       },
       {
         "key": "B",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "One, shared by the request",
-        "fr": "Une, partagée par la requête"
+        "en": "One, shared by every class within the request",
+        "fr": "Une, partagée par toutes les classes de la requête"
       },
       {
         "key": "D",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.di-0006",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "medior",
     "type": "single",
@@ -217,23 +217,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It must be a static class",
-        "fr": "Il doit être une classe statique"
+        "en": "It must be a static class with static members",
+        "fr": "Il doit être une classe statique aux membres statiques"
       },
       {
         "key": "B",
-        "en": "It must implement IDisposable",
-        "fr": "Il doit implémenter IDisposable"
+        "en": "It must implement IDisposable so the container can release it at application shutdown",
+        "fr": "Il doit implémenter IDisposable pour que le conteneur le libère à l'arrêt de l'application"
       },
       {
         "key": "C",
-        "en": "It must be thread-safe, since concurrent requests use the same instance",
-        "fr": "Il doit être thread-safe, car les requêtes concurrentes utilisent la même instance"
+        "en": "It must be thread-safe: concurrent requests share the instance",
+        "fr": "Il doit être thread-safe : les requêtes concurrentes partagent l'instance"
       },
       {
         "key": "D",
-        "en": "It must not have dependencies",
-        "fr": "Il ne doit avoir aucune dépendance"
+        "en": "It must not have any dependencies of its own",
+        "fr": "Il ne doit avoir aucune dépendance propre"
       }
     ],
     "correct": [
@@ -319,7 +319,7 @@
   },
   {
     "id": "dotnet.di-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "medior",
     "type": "single",
@@ -330,23 +330,23 @@
     "options": [
       {
         "key": "A",
-        "en": "The garbage collector, immediately after use",
-        "fr": "Le garbage collector, juste après usage"
+        "en": "The garbage collector, immediately after the last use",
+        "fr": "Le garbage collector, juste après le dernier usage"
       },
       {
         "key": "B",
-        "en": "The container, when the scope (or the root provider for singletons) is disposed",
-        "fr": "Le conteneur, quand le scope (ou le provider racine pour les singletons) est libéré"
+        "en": "The container, when its scope (or the root provider) is disposed",
+        "fr": "Le conteneur, quand son scope (ou le provider racine) est libéré"
       },
       {
         "key": "C",
-        "en": "The class that injected it, by calling Dispose",
-        "fr": "La classe qui l'a injecté, en appelant Dispose"
+        "en": "The class that injected it, by calling Dispose in its own Dispose method",
+        "fr": "La classe qui l'a injecté, en appelant Dispose dans sa propre méthode Dispose"
       },
       {
         "key": "D",
-        "en": "Nobody: it leaks",
-        "fr": "Personne : il fuit"
+        "en": "Nobody: it leaks until the process ends",
+        "fr": "Personne : il fuit jusqu'à la fin du processus"
       }
     ],
     "correct": [
@@ -360,7 +360,7 @@
   },
   {
     "id": "dotnet.di-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "medior",
     "type": "single",
@@ -371,18 +371,18 @@
     "options": [
       {
         "key": "A",
-        "en": "Use static fields",
-        "fr": "Utiliser des champs statiques"
+        "en": "Use static fields, one per implementation",
+        "fr": "Utiliser des champs statiques, un par implémentation"
       },
       {
         "key": "B",
-        "en": "Register both: the last one is always injected and there is no other way",
-        "fr": "Enregistrer les deux : la dernière est toujours injectée et il n'y a pas d'autre moyen"
+        "en": "Register both: the last one registered is always injected, and there is no other way to choose",
+        "fr": "Enregistrer les deux : la dernière enregistrée est toujours injectée, et il n'y a pas d'autre moyen de choisir"
       },
       {
         "key": "C",
-        "en": "It is impossible without a third-party container",
-        "fr": "C'est impossible sans conteneur tiers"
+        "en": "It is impossible without a third-party container such as Autofac",
+        "fr": "C'est impossible sans un conteneur tiers comme Autofac"
       },
       {
         "key": "D",
@@ -460,7 +460,7 @@
     "options": [
       {
         "key": "A",
-        "en": "The built-in container, from the registration made in Program.cs",
+        "en": "The built-in container, from the registration in Program.cs",
         "fr": "Le conteneur intégré, à partir de l'enregistrement fait dans Program.cs"
       },
       {
@@ -549,8 +549,8 @@
       },
       {
         "key": "B",
-        "en": "The proposal is the fix: one parameter makes the class simpler to test",
-        "fr": "La proposition règle tout : un seul paramètre rend la classe plus simple à tester"
+        "en": "The proposal is the fix: a single parameter makes the class simpler to build, read and test",
+        "fr": "La proposition règle tout : un seul paramètre rend la classe plus simple à construire, lire et tester"
       },
       {
         "key": "C",

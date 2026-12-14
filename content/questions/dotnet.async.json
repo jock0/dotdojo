@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.async-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -69,7 +69,7 @@
       {
         "key": "D",
         "en": "For any fire-and-forget method",
-        "fr": "Pour toute méthode lancée sans attente"
+        "fr": "Pour toute méthode lancée sans attendre son résultat"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.async-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -99,13 +99,13 @@
       },
       {
         "key": "B",
-        "en": "It runs the tasks one after the other",
-        "fr": "Il exécute les tâches l'une après l'autre"
+        "en": "It runs the tasks one after the other, so the total time is the sum of both durations",
+        "fr": "Il exécute les tâches l'une après l'autre, donc la durée totale est la somme des deux durées"
       },
       {
         "key": "C",
-        "en": "It waits for both and observes all failures; both versions run concurrently once started",
-        "fr": "Il attend les deux et observe toutes les erreurs ; une fois lancées, les deux tâches s'exécutent en parallèle dans les deux cas"
+        "en": "It waits for both and observes every failure; both forms run concurrently",
+        "fr": "Il attend les deux et observe toutes les erreurs ; les deux formes s'exécutent en parallèle"
       },
       {
         "key": "D",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.async-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -176,13 +176,13 @@
     "options": [
       {
         "key": "A",
-        "en": "It stops automatically, nothing to do",
-        "fr": "Il s'arrête tout seul, rien à faire"
+        "en": "It stops automatically when the client disconnects, nothing to do",
+        "fr": "Il s'arrête tout seul quand le client se déconnecte, rien à faire"
       },
       {
         "key": "B",
-        "en": "Accept a CancellationToken parameter and pass it to every async call",
-        "fr": "Accepter un paramètre CancellationToken et le transmettre à chaque appel async"
+        "en": "Accept a CancellationToken and pass it to each async call",
+        "fr": "Accepter un CancellationToken et le passer à chaque appel async"
       },
       {
         "key": "C",
@@ -237,7 +237,7 @@
   },
   {
     "id": "dotnet.async-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -248,8 +248,8 @@
     "options": [
       {
         "key": "A",
-        "en": "On hot paths that often complete synchronously, to avoid an allocation",
-        "fr": "Sur des chemins très sollicités qui se terminent souvent de façon synchrone, pour éviter une allocation"
+        "en": "On hot paths that often complete synchronously, saving an allocation",
+        "fr": "Sur des chemins très sollicités et souvent synchrones, pour éviter une allocation"
       },
       {
         "key": "B",
@@ -258,8 +258,8 @@
       },
       {
         "key": "C",
-        "en": "When you need to await the result several times",
-        "fr": "Quand on doit attendre le résultat plusieurs fois"
+        "en": "When you need to await the same result several times, from several callers",
+        "fr": "Quand on doit attendre le même résultat plusieurs fois, depuis plusieurs appelants"
       },
       {
         "key": "D",
@@ -319,7 +319,7 @@
   },
   {
     "id": "dotnet.async-0009",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -335,8 +335,8 @@
       },
       {
         "key": "B",
-        "en": "StartNew returns Task<Task> for an async delegate and uses TaskScheduler.Current; Task.Run unwraps and uses the default scheduler",
-        "fr": "StartNew renvoie Task<Task> pour un délégué async et utilise TaskScheduler.Current ; Task.Run déballe et utilise le scheduler par défaut"
+        "en": "StartNew gives Task<Task> and uses TaskScheduler.Current; Task.Run unwraps and uses the default scheduler",
+        "fr": "StartNew renvoie Task<Task> et utilise TaskScheduler.Current ; Task.Run déballe et utilise le scheduler par défaut"
       },
       {
         "key": "C",
@@ -345,8 +345,8 @@
       },
       {
         "key": "D",
-        "en": "StartNew cannot run async code",
-        "fr": "StartNew ne peut pas exécuter de code async"
+        "en": "StartNew cannot run async code: an async lambda passed to it fails to compile, so only Task.Run accepts one",
+        "fr": "StartNew ne peut pas exécuter de code async : une lambda async qui lui est passée ne compile pas, seul Task.Run l'accepte"
       }
     ],
     "correct": [
@@ -360,7 +360,7 @@
   },
   {
     "id": "dotnet.async-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "junior",
     "type": "single",
@@ -381,13 +381,13 @@
       },
       {
         "key": "C",
-        "en": "await foreach, with WithCancellation(token) for cancellation",
-        "fr": "await foreach, avec WithCancellation(token) pour l'annulation"
+        "en": "await foreach, with WithCancellation(token) to cancel",
+        "fr": "await foreach, avec WithCancellation(token) pour annuler"
       },
       {
         "key": "D",
-        "en": "foreach with .Result on each item",
-        "fr": "foreach avec .Result sur chaque élément"
+        "en": "foreach with .Result on each item, since each item is a Task",
+        "fr": "foreach avec .Result sur chaque élément, car chaque élément est une Task"
       }
     ],
     "correct": [
@@ -401,7 +401,7 @@
   },
   {
     "id": "dotnet.async-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -412,8 +412,8 @@
     "options": [
       {
         "key": "A",
-        "en": "ASP.NET Core runs everything on one thread",
-        "fr": "ASP.NET Core exécute tout sur un seul thread"
+        "en": "ASP.NET Core runs every request on a single thread, so nothing can ever wait on another thread",
+        "fr": "ASP.NET Core exécute tout sur un seul thread, donc aucune continuation ne peut attendre un autre thread"
       },
       {
         "key": "B",
@@ -422,8 +422,8 @@
       },
       {
         "key": "C",
-        "en": "The UI has a SynchronizationContext: the continuation waits for the blocked UI thread; ASP.NET Core has none",
-        "fr": "L'UI a un SynchronizationContext : la continuation attend le thread d'UI bloqué ; ASP.NET Core n'en a pas"
+        "en": "The continuation needs the blocked UI thread's SynchronizationContext; ASP.NET Core has none",
+        "fr": "La continuation a besoin du SynchronizationContext du thread d'UI, bloqué ; ASP.NET Core n'en a pas"
       },
       {
         "key": "D",
@@ -442,7 +442,7 @@
   },
   {
     "id": "dotnet.async-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -453,8 +453,8 @@
     "options": [
       {
         "key": "A",
-        "en": "await task.WaitAsync(TimeSpan.FromSeconds(5)), or a CancellationTokenSource with CancelAfter passed to the call",
-        "fr": "await task.WaitAsync(TimeSpan.FromSeconds(5)), ou un CancellationTokenSource avec CancelAfter passé à l'appel"
+        "en": "await task.WaitAsync(TimeSpan.FromSeconds(5)), or a CancellationTokenSource with CancelAfter",
+        "fr": "await task.WaitAsync(TimeSpan.FromSeconds(5)), ou un CancellationTokenSource avec CancelAfter"
       },
       {
         "key": "B",
@@ -463,8 +463,8 @@
       },
       {
         "key": "C",
-        "en": "Thread.Sleep(5000) before the call",
-        "fr": "Thread.Sleep(5000) avant l'appel"
+        "en": "Thread.Sleep(5000) before the call, so that the operation is given only five seconds to complete",
+        "fr": "Thread.Sleep(5000) avant l'appel, pour que l'opération n'ait que cinq secondes pour se terminer"
       },
       {
         "key": "D",
@@ -483,7 +483,7 @@
   },
   {
     "id": "dotnet.async-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -509,8 +509,8 @@
       },
       {
         "key": "D",
-        "en": "Run tasks one after the other",
-        "fr": "Exécuter les tâches l'une après l'autre"
+        "en": "Run tasks one after the other, starting each one only when the previous one has completed",
+        "fr": "Exécuter les tâches l'une après l'autre, chacune ne démarrant qu'une fois la précédente entièrement terminée"
       }
     ],
     "correct": [
@@ -524,7 +524,7 @@
   },
   {
     "id": "dotnet.async-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -545,8 +545,8 @@
       },
       {
         "key": "C",
-        "en": "Task.WhenAll on 10,000 tasks",
-        "fr": "Task.WhenAll sur 10 000 tâches"
+        "en": "Task.WhenAll on 10,000 tasks, letting the thread pool limit how many calls run at once",
+        "fr": "Task.WhenAll sur 10 000 tâches, en laissant le pool de threads limiter le nombre d'appels simultanés"
       },
       {
         "key": "D",
@@ -596,7 +596,7 @@
   },
   {
     "id": "dotnet.async-0016",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -612,13 +612,13 @@
       },
       {
         "key": "B",
-        "en": "Throughput under load, because threads are freed while waiting; not the latency of one request",
-        "fr": "Le débit sous charge, car les threads sont libérés pendant l'attente ; pas la latence d'une requête"
+        "en": "Throughput under load, because threads are freed while waiting",
+        "fr": "Le débit sous charge, car les threads sont libérés pendant l'attente"
       },
       {
         "key": "C",
-        "en": "The latency of each request",
-        "fr": "La latence de chaque requête"
+        "en": "The latency of each request, since the awaited I/O itself completes faster",
+        "fr": "La latence de chaque requête, car l'I/O attendue se termine elle-même plus vite"
       },
       {
         "key": "D",
@@ -719,7 +719,7 @@
   },
   {
     "id": "dotnet.async-0019",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -735,8 +735,8 @@
       },
       {
         "key": "B",
-        "en": "Two separate Task.Delay calls",
-        "fr": "Deux appels Task.Delay séparés"
+        "en": "Two separate Task.Delay calls: one that watches the client, one that counts the 10 seconds",
+        "fr": "Deux appels Task.Delay séparés : l'un surveille le client, l'autre compte les 10 secondes"
       },
       {
         "key": "C",
@@ -760,7 +760,7 @@
   },
   {
     "id": "dotnet.async-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "expert",
     "type": "single",
@@ -781,13 +781,13 @@
       },
       {
         "key": "C",
-        "en": "async/await is replaced by a new keyword",
-        "fr": "async/await est remplacé par un nouveau mot-clé"
+        "en": "async/await is replaced by a new keyword, and existing async code must be migrated to it to compile on .NET 11",
+        "fr": "async/await est remplacé par un nouveau mot-clé, et le code async existant doit être migré vers lui pour compiler en .NET 11"
       },
       {
         "key": "D",
-        "en": "The runtime itself suspends and resumes async methods, instead of relying on a compiler-generated state machine; you still write async/await the same way",
-        "fr": "Le runtime suspend et reprend lui-même les méthodes async, au lieu d'une machine à états générée par le compilateur ; on écrit toujours async/await de la même façon"
+        "en": "The runtime, not a compiler-generated state machine, suspends and resumes async methods; code is unchanged",
+        "fr": "Le runtime, et non une machine à états du compilateur, suspend et reprend les méthodes async ; le code ne change pas"
       }
     ],
     "correct": [
@@ -832,7 +832,7 @@
   },
   {
     "id": "dotnet.async-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -843,8 +843,8 @@
     "options": [
       {
         "key": "A",
-        "en": "No: blocking on async code (sync-over-async) is still a deadlock and thread-starvation risk",
-        "fr": "Non : bloquer sur du code async (sync-over-async) reste un risque d'interblocage et de famine de threads"
+        "en": "No: sync-over-async still risks deadlocks and thread starvation",
+        "fr": "Non : le sync-over-async reste un risque d'interblocage et de famine de threads"
       },
       {
         "key": "B",
@@ -853,8 +853,8 @@
       },
       {
         "key": "C",
-        "en": "Yes, the runtime detects and breaks deadlocks",
-        "fr": "Oui, le runtime détecte et casse les interblocages"
+        "en": "Yes, the runtime detects deadlocks and breaks them by resuming the blocked thread",
+        "fr": "Oui, le runtime détecte les interblocages et les casse en relançant le thread bloqué"
       },
       {
         "key": "D",
@@ -873,7 +873,7 @@
   },
   {
     "id": "dotnet.async-0023",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "expert",
     "type": "single",
@@ -889,13 +889,13 @@
       },
       {
         "key": "B",
-        "en": "No: source code stays the same; the choice between Task and ValueTask follows the same rules as before",
-        "fr": "Non : le code source reste le même ; le choix entre Task et ValueTask suit les mêmes règles qu'avant"
+        "en": "No: source code is unchanged; choose Task or ValueTask by the same rules as before",
+        "fr": "Non : le code source ne change pas ; on choisit Task ou ValueTask selon les mêmes règles"
       },
       {
         "key": "C",
-        "en": "Yes, otherwise Runtime Async does not apply",
-        "fr": "Oui, sinon Runtime Async ne s'applique pas"
+        "en": "Yes, otherwise Runtime Async does not apply and the methods keep the old state machine",
+        "fr": "Oui, sinon Runtime Async ne s'applique pas et les méthodes gardent l'ancienne machine à états"
       },
       {
         "key": "D",
@@ -955,7 +955,7 @@
   },
   {
     "id": "dotnet.async-0025",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -976,13 +976,13 @@
       },
       {
         "key": "C",
-        "en": "The lambda becomes async void: Parallel.ForEach returns before the calls finish and exceptions are lost; use Parallel.ForEachAsync or Task.WhenAll with throttling",
-        "fr": "La lambda devient async void : Parallel.ForEach rend la main avant la fin des appels et les exceptions sont perdues ; utiliser Parallel.ForEachAsync ou Task.WhenAll avec limitation"
+        "en": "The lambda is async void: Parallel.ForEach returns before the calls end and exceptions are lost",
+        "fr": "La lambda est async void : Parallel.ForEach rend la main avant la fin des appels et les exceptions sont perdues"
       },
       {
         "key": "D",
-        "en": "HttpClient cannot be used from several threads",
-        "fr": "HttpClient ne peut pas être utilisé depuis plusieurs threads"
+        "en": "HttpClient cannot be used from several threads at once, so the parallel calls corrupt its connection pool",
+        "fr": "HttpClient ne peut pas être utilisé depuis plusieurs threads à la fois : les appels parallèles corrompent son pool de connexions"
       }
     ],
     "correct": [
@@ -996,7 +996,7 @@
   },
   {
     "id": "dotnet.async-0026",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1012,8 +1012,8 @@
       },
       {
         "key": "B",
-        "en": "The factory may run several times; only one value is stored. Wrap values in Lazy<T> if the factory must run once",
-        "fr": "La fabrique peut s'exécuter plusieurs fois ; une seule valeur est stockée. Envelopper la valeur dans Lazy<T> si la fabrique ne doit s'exécuter qu'une fois"
+        "en": "The factory may run several times, but only one value is stored",
+        "fr": "La fabrique peut s'exécuter plusieurs fois, mais une seule valeur est stockée"
       },
       {
         "key": "C",
@@ -1022,8 +1022,8 @@
       },
       {
         "key": "D",
-        "en": "The factory runs exactly once, under a lock",
-        "fr": "La fabrique s'exécute exactement une fois, sous verrou"
+        "en": "The factory runs exactly once, under a lock that makes the other threads wait",
+        "fr": "La fabrique s'exécute exactement une fois, sous un verrou qui fait attendre les autres threads"
       }
     ],
     "correct": [
@@ -1061,7 +1061,7 @@
   },
   {
     "id": "dotnet.async-0028",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1087,7 +1087,7 @@
       },
       {
         "key": "D",
-        "en": "The channel grows past 100: the bound is only a hint for its initial size",
+        "en": "The channel grows past 100: the bound is only a hint for its initial capacity",
         "fr": "Le canal dépasse 100 : la borne n'est qu'une indication de sa taille de départ"
       }
     ],

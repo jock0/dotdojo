@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.aspnetcore-0001",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "UseRouting, UseAuthentication, UseAuthorization, then the endpoints",
-        "fr": "UseRouting, UseAuthentication, UseAuthorization, puis les endpoints"
+        "en": "UseRouting, UseAuthentication, UseAuthorization, endpoints",
+        "fr": "UseRouting, UseAuthentication, UseAuthorization, endpoints"
       },
       {
         "key": "B",
@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "UseAuthorization, UseAuthentication, UseRouting",
-        "fr": "UseAuthorization, UseAuthentication, UseRouting"
+        "en": "UseAuthorization, UseAuthentication, UseRouting, then the endpoints",
+        "fr": "UseAuthorization, UseAuthentication, UseRouting, puis les endpoints"
       }
     ],
     "correct": [
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -63,13 +63,13 @@
       },
       {
         "key": "C",
-        "en": "Automatic 400 responses with ProblemDetails on invalid models, binding source inference and attribute routing",
-        "fr": "Des réponses 400 automatiques en ProblemDetails si le modèle est invalide, l'inférence des sources de binding et le routage par attributs"
+        "en": "Automatic 400 ProblemDetails on invalid models, binding source inference, attribute routing",
+        "fr": "400 ProblemDetails automatiques si modèle invalide, inférence des sources de binding, routage par attributs"
       },
       {
         "key": "D",
-        "en": "Swagger documentation without configuration",
-        "fr": "La documentation Swagger sans configuration"
+        "en": "Swagger documentation generated for every action, with no configuration or extra package needed",
+        "fr": "Une documentation Swagger générée pour chaque action, sans configuration ni package supplémentaire à installer"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -99,13 +99,13 @@
       },
       {
         "key": "B",
-        "en": "A health check endpoint",
-        "fr": "Un endpoint de health check"
+        "en": "A health check endpoint that reports the state of the API and its dependencies",
+        "fr": "Un endpoint de health check qui expose l'état de l'API et de ses dépendances"
       },
       {
         "key": "C",
-        "en": "A standard JSON format for HTTP API errors (RFC 9457, formerly 7807)",
-        "fr": "Un format JSON standard pour les erreurs d'API HTTP (RFC 9457, ex-7807)"
+        "en": "A standard JSON format for HTTP API errors (RFC 9457)",
+        "fr": "Un format JSON standard pour les erreurs d'API HTTP (RFC 9457)"
       },
       {
         "key": "D",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "en": "Middlewares cannot short-circuit a request",
-        "fr": "Les middlewares ne peuvent pas court-circuiter une requête"
+        "en": "Middlewares cannot short-circuit a request: only filters can stop it before the action",
+        "fr": "Les middlewares ne peuvent pas court-circuiter une requête : seuls les filtres peuvent l'arrêter avant l'action"
       },
       {
         "key": "C",
@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "en": "A middleware runs for every request in the pipeline; a filter runs inside MVC with access to the action context and arguments",
-        "fr": "Un middleware s'exécute pour chaque requête du pipeline ; un filtre s'exécute dans MVC avec accès au contexte et aux arguments de l'action"
+        "en": "A middleware runs for every request; a filter runs inside MVC with the action context",
+        "fr": "Un middleware s'exécute pour chaque requête ; un filtre s'exécute dans MVC avec le contexte de l'action"
       }
     ],
     "correct": [
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -351,7 +351,7 @@
       {
         "key": "C",
         "en": "Command-line arguments",
-        "fr": "Les arguments de ligne de commande"
+        "fr": "La ligne de commande"
       },
       {
         "key": "D",
@@ -576,7 +576,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0015",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -597,13 +597,13 @@
       },
       {
         "key": "C",
-        "en": "It binds the parameter from the request body",
-        "fr": "Il lie le paramètre depuis le corps de la requête"
+        "en": "It binds the parameter from the JSON request body, like [FromBody]",
+        "fr": "Il lie le paramètre depuis le corps JSON de la requête, comme [FromBody]"
       },
       {
         "key": "D",
-        "en": "Method injection: the service is resolved only when that action runs",
-        "fr": "Injection par méthode : le service n'est résolu que quand cette action s'exécute"
+        "en": "Method injection: the service is resolved for that action only",
+        "fr": "Injection par méthode : le service n'est résolu que pour cette action"
       }
     ],
     "correct": [
@@ -699,7 +699,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -720,8 +720,8 @@
       },
       {
         "key": "C",
-        "en": "Wrap every call in try/catch with a loop",
-        "fr": "Entourer chaque appel d'un try/catch dans une boucle"
+        "en": "Wrap every call in try/catch inside a retry loop with Thread.Sleep",
+        "fr": "Entourer chaque appel d'un try/catch dans une boucle avec Thread.Sleep"
       },
       {
         "key": "D",
@@ -740,7 +740,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0019",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -751,8 +751,8 @@
     "options": [
       {
         "key": "A",
-        "en": "In appsettings.json committed to Git",
-        "fr": "Dans appsettings.json versionné dans Git"
+        "en": "In appsettings.json committed to Git, as long as the repository stays private",
+        "fr": "Dans appsettings.json versionné dans Git, à condition que le dépôt reste privé"
       },
       {
         "key": "B",
@@ -761,8 +761,8 @@
       },
       {
         "key": "C",
-        "en": "In a secret store such as Azure Key Vault, or better, no password at all with a managed identity",
-        "fr": "Dans un coffre de secrets comme Azure Key Vault, ou mieux, aucun mot de passe grâce à une managed identity"
+        "en": "In a secret store like Key Vault, or none at all with a managed identity",
+        "fr": "Dans un coffre comme Azure Key Vault, ou aucun grâce à une managed identity"
       },
       {
         "key": "D",
@@ -822,7 +822,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -832,7 +832,7 @@
     },
     "options": [
       { "key": "A", "en": "HttpContext is thread-static: the work started by Task.Run reads the context of whichever request last used that thread.", "fr": "HttpContext est lié au thread : le travail lancé par Task.Run lit le contexte de la dernière requête passée sur ce thread." },
-      { "key": "B", "en": "HttpContext only lives for its own request: once the response is sent, the server recycles it for another request or disposes it.", "fr": "HttpContext ne vit que le temps de sa requête : une fois la réponse envoyée, le serveur le recycle pour une autre requête ou le libère." },
+      { "key": "B", "en": "HttpContext lives only for its request: after the response, the server reuses it for another request or disposes it.", "fr": "HttpContext ne vit que le temps de sa requête : après la réponse, le serveur le recycle pour une autre requête ou le libère." },
       { "key": "C", "en": "The authentication middleware disposes the ClaimsPrincipal at the end of the request, so later reads of User fail.", "fr": "Le middleware d'authentification libère le ClaimsPrincipal en fin de requête : les lectures suivantes de User échouent." },
       { "key": "D", "en": "Task.Run has no synchronization context, so reading HttpContext properties from it returns stale or default values.", "fr": "Task.Run n'a pas de contexte de synchronisation : les propriétés de HttpContext y renvoient des valeurs périmées ou par défaut." }
     ],
@@ -886,8 +886,8 @@
       },
       {
         "key": "B",
-        "en": "Every request of a connection must reach the same instance; Redis does not route them",
-        "fr": "Chaque requête d'une connexion doit arriver à la même instance ; Redis ne les route pas"
+        "en": "A connection's requests must all reach one instance; Redis does not route them",
+        "fr": "Toutes les requêtes d'une connexion doivent viser la même instance ; Redis ne les route pas"
       },
       {
         "key": "C",
@@ -896,8 +896,8 @@
       },
       {
         "key": "D",
-        "en": "Redis drops the messages of a group whose members sit on several instances",
-        "fr": "Redis perd les messages d'un groupe dont les membres sont sur plusieurs instances"
+        "en": "Redis drops the messages sent to a group whose members are connected to several instances",
+        "fr": "Redis perd les messages envoyés à un groupe dont les membres sont connectés à plusieurs instances"
       }
     ],
     "correct": [
@@ -1012,8 +1012,8 @@
       },
       {
         "key": "B",
-        "en": "Dynamic pages that mix a secret with attacker input: the CRIME and BREACH attacks",
-        "fr": "Les pages dynamiques qui mêlent un secret et une saisie de l'attaquant : CRIME et BREACH"
+        "en": "Dynamic pages mixing a secret and attacker input: CRIME and BREACH attacks",
+        "fr": "Les pages dynamiques mêlant un secret et une saisie de l'attaquant : CRIME et BREACH"
       },
       {
         "key": "C",
@@ -1164,7 +1164,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0030",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1190,7 +1190,7 @@
       },
       {
         "key": "D",
-        "en": "An endpoint filter, also added with AddEndpointFilter on MapControllers()",
+        "en": "An endpoint filter, also added by AddEndpointFilter on MapControllers()",
         "fr": "Un filtre d'endpoint, ajouté aussi par AddEndpointFilter sur MapControllers()"
       }
     ],
@@ -1416,7 +1416,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0036",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1427,8 +1427,8 @@
     "options": [
       {
         "key": "A",
-        "en": "An action filter, in OnActionExecuting",
-        "fr": "Un filtre d'action, dans OnActionExecuting"
+        "en": "An action filter, at the start of OnActionExecuting",
+        "fr": "Un filtre d'action, au début de OnActionExecuting"
       },
       {
         "key": "B",
@@ -1962,7 +1962,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0049",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -1973,7 +1973,7 @@
     "options": [
       {
         "key": "A",
-        "en": "ControllerBase, which handles HTTP requests without view support",
+        "en": "ControllerBase, which handles HTTP requests without views",
         "fr": "ControllerBase, qui traite les requêtes HTTP sans gérer les vues"
       },
       {

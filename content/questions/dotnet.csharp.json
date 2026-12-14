@@ -196,7 +196,7 @@
   },
   {
     "id": "dotnet.csharp-0006",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -207,8 +207,8 @@
     "options": [
       {
         "key": "A",
-        "en": "readonly is a compile-time constant; const can be set in the constructor",
-        "fr": "readonly est une constante de compilation ; const peut être affecté dans le constructeur"
+        "en": "readonly is a compile-time constant; const can still be assigned in any constructor of the class",
+        "fr": "readonly est une constante de compilation ; const peut encore être affecté dans n'importe quel constructeur de la classe"
       },
       {
         "key": "B",
@@ -222,8 +222,8 @@
       },
       {
         "key": "D",
-        "en": "const is a compile-time constant; readonly is set once at runtime, in the declaration or a constructor",
-        "fr": "const est une constante de compilation ; readonly est affecté une fois à l'exécution, à la déclaration ou dans un constructeur"
+        "en": "const is fixed at compile time; readonly is set once at runtime (declaration or constructor)",
+        "fr": "const est fixé à la compilation ; readonly est affecté une fois à l'exécution (déclaration ou constructeur)"
       }
     ],
     "correct": [
@@ -361,7 +361,7 @@
   },
   {
     "id": "dotnet.csharp-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -377,13 +377,13 @@
       },
       {
         "key": "B",
-        "en": "Once, before the first instance is created or a static member is accessed",
-        "fr": "Une fois, avant la première instanciation ou le premier accès à un membre statique"
+        "en": "Once, before the first instance or first static member access",
+        "fr": "Une fois, avant la première instance ou le premier accès à un membre statique"
       },
       {
         "key": "C",
-        "en": "When the application starts, for every class",
-        "fr": "Au démarrage de l'application, pour chaque classe"
+        "en": "When the application starts, for every class, even those never used",
+        "fr": "Au démarrage de l'application, pour chaque classe, même celles jamais utilisées"
       },
       {
         "key": "D",
@@ -484,7 +484,7 @@
   },
   {
     "id": "dotnet.csharp-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
@@ -495,13 +495,13 @@
     "options": [
       {
         "key": "A",
-        "en": "volatile makes x++ thread-safe",
-        "fr": "volatile rend x++ thread-safe"
+        "en": "volatile makes x++ thread-safe, because the field is never cached in a register",
+        "fr": "volatile rend x++ thread-safe, puisque le champ n'est jamais mis en cache dans un registre"
       },
       {
         "key": "B",
-        "en": "volatile guarantees visibility, not atomicity; Interlocked.Increment is atomic",
-        "fr": "volatile garantit la visibilité, pas l'atomicité ; Interlocked.Increment est atomique"
+        "en": "volatile gives visibility, not atomicity; Interlocked.Increment is atomic",
+        "fr": "volatile assure la visibilité, pas l'atomicité ; Interlocked.Increment est atomique"
       },
       {
         "key": "C",
@@ -525,7 +525,7 @@
   },
   {
     "id": "dotnet.csharp-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -536,8 +536,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Auto is asynchronous, Manual is synchronous",
-        "fr": "Auto est asynchrone, Manual est synchrone"
+        "en": "Auto is asynchronous and can be awaited, Manual is synchronous and blocks the calling thread",
+        "fr": "Auto est asynchrone et peut être attendu avec await, Manual est synchrone et bloque le thread appelant"
       },
       {
         "key": "B",
@@ -551,8 +551,8 @@
       },
       {
         "key": "D",
-        "en": "Auto releases one waiting thread then resets; Manual stays signaled and releases all until Reset()",
-        "fr": "Auto libère un thread en attente puis se réarme ; Manual reste signalé et libère tous les threads jusqu'à Reset()"
+        "en": "Auto releases one waiter, then resets; Manual stays signaled for all until Reset()",
+        "fr": "Auto libère un thread puis se réarme ; Manual reste signalé pour tous jusqu'à Reset()"
       }
     ],
     "correct": [
@@ -566,7 +566,7 @@
   },
   {
     "id": "dotnet.csharp-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -577,13 +577,13 @@
     "options": [
       {
         "key": "A",
-        "en": "ref: initialized, read and write; out: must be assigned by the method; in: read-only reference",
-        "fr": "ref : initialisé, lecture et écriture ; out : doit être assigné par la méthode ; in : référence en lecture seule"
+        "en": "ref: initialized, read-write; out: assigned by the method; in: read-only reference",
+        "fr": "ref : initialisé, lu et écrit ; out : assigné par la méthode ; in : référence en lecture seule"
       },
       {
         "key": "B",
-        "en": "out requires the variable to be initialized first",
-        "fr": "out exige que la variable soit initialisée avant"
+        "en": "out requires the variable to be initialized before the call, just like ref, or it won't compile",
+        "fr": "out exige que la variable soit initialisée avant l'appel, comme ref, sinon le code ne compile pas"
       },
       {
         "key": "C",
@@ -607,7 +607,7 @@
   },
   {
     "id": "dotnet.csharp-0016",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -623,8 +623,8 @@
       },
       {
         "key": "B",
-        "en": "Overloading: same name, different signatures, resolved at compile time; overriding: virtual method redefined with override, resolved at runtime",
-        "fr": "Surcharge : même nom, signatures différentes, choisie à la compilation ; redéfinition : méthode virtual redéfinie avec override, choisie à l'exécution"
+        "en": "Overloading: same name, new signature, compile time; overriding: override of a virtual, runtime",
+        "fr": "Surcharge : même nom, autre signature, à la compilation ; redéfinition : override d'un virtual, à l'exécution"
       },
       {
         "key": "C",
@@ -633,8 +633,8 @@
       },
       {
         "key": "D",
-        "en": "Overriding requires a different signature",
-        "fr": "La redéfinition exige une signature différente"
+        "en": "Overriding requires a different signature, otherwise the compiler reports a duplicate member error",
+        "fr": "La redéfinition exige une signature différente de la méthode de base, sinon le compilateur signale un membre en double"
       }
     ],
     "correct": [
@@ -648,7 +648,7 @@
   },
   {
     "id": "dotnet.csharp-0017",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -664,13 +664,13 @@
       },
       {
         "key": "B",
-        "en": "A record with only init properties whose values are themselves immutable (string, int, ImmutableList)",
-        "fr": "Un record aux propriétés init dont les valeurs sont elles-mêmes immuables (string, int, ImmutableList)"
+        "en": "A record with only init properties of immutable types (string, int, ImmutableList)",
+        "fr": "Un record aux seules propriétés init de types immuables (string, int, ImmutableList)"
       },
       {
         "key": "C",
-        "en": "A record with an init property of type List<string>",
-        "fr": "Un record avec une propriété init de type List<string>"
+        "en": "A record with an init property of type List<string>, since init forbids any change after creation",
+        "fr": "Un record avec une propriété init de type List<string>, car init interdit tout changement après la création"
       },
       {
         "key": "D",
@@ -689,7 +689,7 @@
   },
   {
     "id": "dotnet.csharp-0018",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -700,8 +700,8 @@
     "options": [
       {
         "key": "A",
-        "en": "All fields are readonly, so the compiler can avoid defensive copies (for example with in parameters)",
-        "fr": "Tous les champs sont readonly, ce qui permet au compilateur d'éviter les copies défensives (par exemple avec des paramètres in)"
+        "en": "All fields are readonly, so the compiler can skip defensive copies",
+        "fr": "Tous les champs sont readonly : le compilateur peut éviter les copies défensives"
       },
       {
         "key": "B",
@@ -715,8 +715,8 @@
       },
       {
         "key": "D",
-        "en": "It is thread-safe for writes",
-        "fr": "Il est thread-safe en écriture"
+        "en": "It is thread-safe for writes, since the runtime locks it on every assignment",
+        "fr": "Il est thread-safe en écriture, car le runtime pose un verrou à chaque affectation de ses champs"
       }
     ],
     "correct": [
@@ -854,7 +854,7 @@
   },
   {
     "id": "dotnet.csharp-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -870,13 +870,13 @@
       },
       {
         "key": "B",
-        "en": "The compiler can check that a switch handles every case, replacing exceptions or nullable flags for expected outcomes",
-        "fr": "Le compilateur peut vérifier qu'un switch traite tous les cas, à la place des exceptions ou d'indicateurs nullables pour les résultats attendus"
+        "en": "The compiler can check that a switch handles every case",
+        "fr": "Le compilateur peut vérifier qu'un switch traite tous les cas"
       },
       {
         "key": "C",
-        "en": "It removes the need for interfaces",
-        "fr": "Il supprime le besoin d'interfaces"
+        "en": "It removes the need for interfaces, since each case is a separate type",
+        "fr": "Il supprime le besoin d'interfaces, puisque chaque cas est un type à part"
       },
       {
         "key": "D",
@@ -904,7 +904,7 @@
       "fr": "Une structure mutable Meter a un champ int _reads, une méthode Touch() qui l'incrémente, et un membre déclaré public readonly int Read() qui appelle Touch() puis renvoie _reads. On crée un Meter, on appelle Read() une fois, puis on affiche le résultat d'un second appel à Read(). Qu'est-ce qui s'affiche ?"
     },
     "options": [
-      { "key": "A", "en": "0: the readonly member calls Touch on a hidden copy of the struct, so the original field never changes.", "fr": "0 : le membre readonly appelle Touch sur une copie cachée de la structure, le champ d'origine ne change pas." },
+      { "key": "A", "en": "0: the readonly member runs Touch on a hidden copy, so the original field never changes.", "fr": "0 : le membre readonly exécute Touch sur une copie cachée, le champ d'origine ne change pas." },
       { "key": "B", "en": "2: each call to Read increments the field once, because Touch writes through the this reference.", "fr": "2 : chaque appel à Read incrémente le champ une fois, car Touch écrit à travers la référence this." },
       { "key": "C", "en": "Nothing: the compiler rejects the call, since a readonly member may never call a non-readonly one.", "fr": "Rien : le compilateur refuse l'appel, car un membre readonly ne peut jamais appeler un membre non readonly." },
       { "key": "D", "en": "1: the first call is dropped because its result is unused, so only the second call increments.", "fr": "1 : le premier appel est supprimé car son résultat n'est pas utilisé, seul le second incrémente." }
@@ -1520,7 +1520,7 @@
   },
   {
     "id": "dotnet.csharp-0039",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -1546,8 +1546,8 @@
       },
       {
         "key": "D",
-        "en": "When order is Paid, whatever the number of lines",
-        "fr": "Quand order est payée, quel que soit le nombre de lignes"
+        "en": "When order is Paid, whatever the number of lines, even zero",
+        "fr": "Quand order est payée, quel que soit le nombre de lignes, même zéro"
       }
     ],
     "correct": [
@@ -1562,7 +1562,7 @@
   },
   {
     "id": "dotnet.csharp-0040",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1578,7 +1578,7 @@
       },
       {
         "key": "B",
-        "en": "The loop runs forever and the call never returns",
+        "en": "The loop runs forever, so the call itself never returns",
         "fr": "La boucle tourne sans fin et l'appel ne revient pas"
       },
       {
@@ -2108,7 +2108,7 @@
   },
   {
     "id": "dotnet.csharp-0053",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2119,7 +2119,7 @@
     "options": [
       {
         "key": "A",
-        "en": "HashSet<int>: unique elements, and Add returns false on a duplicate",
+        "en": "HashSet<int>: unique elements; Add returns false on a duplicate",
         "fr": "HashSet<int> : éléments uniques, et Add renvoie false sur un doublon"
       },
       {
@@ -2234,7 +2234,7 @@
   },
   {
     "id": "dotnet.csharp-0056",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -2250,8 +2250,8 @@
       },
       {
         "key": "B",
-        "en": "set => Name = value.Trim();",
-        "fr": "set => Name = value.Trim();"
+        "en": "set => this.Name = value.Trim();",
+        "fr": "set => this.Name = value.Trim();"
       },
       {
         "key": "C",
@@ -2402,7 +2402,7 @@
   },
   {
     "id": "dotnet.csharp-0060",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -2418,8 +2418,8 @@
       },
       {
         "key": "B",
-        "en": "IEnumerable<object> b = new List<int>();",
-        "fr": "IEnumerable<object> b = new List<int>();"
+        "en": "IEnumerable<object> b = new List<int> { 1, 2 };",
+        "fr": "IEnumerable<object> b = new List<int> { 1, 2 };"
       },
       {
         "key": "C",
@@ -2906,7 +2906,7 @@
   },
   {
     "id": "dotnet.csharp-0072",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -2933,7 +2933,7 @@
       {
         "key": "D",
         "en": "Both, first Report.Header() and then the SalesReport override",
-        "fr": "Les deux, d'abord Report.Header() puis SalesReport.Header()"
+        "fr": "Les deux, d'abord Report.Header() puis la redéfinition de SalesReport"
       }
     ],
     "correct": [
@@ -3032,7 +3032,7 @@
   },
   {
     "id": "dotnet.csharp-0075",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3044,7 +3044,7 @@
       {
         "key": "A",
         "en": "Turn it into a method, such as LoadBalance(), since callers expect a cheap read",
-        "fr": "En faire une méthode, comme LoadBalance(), car l'appelant attend une lecture peu coûteuse"
+        "fr": "En faire une méthode, comme LoadBalance() : l'appelant attend une lecture peu coûteuse"
       },
       {
         "key": "B",
@@ -3464,7 +3464,7 @@
   },
   {
     "id": "dotnet.csharp-0085",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -3485,8 +3485,8 @@
       },
       {
         "key": "C",
-        "en": "The executable has one entry point; the library has none and is used by other code",
-        "fr": "L'exécutable a un point d'entrée ; la bibliothèque n'en a pas et sert à d'autre code"
+        "en": "The executable has an entry point; the library has none and serves other code",
+        "fr": "L'exécutable a un point d'entrée ; la bibliothèque non, d'autre code l'utilise"
       },
       {
         "key": "D",

@@ -73,7 +73,7 @@
   },
   {
     "id": "scrum.roles-0003",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -89,8 +89,8 @@
       },
       {
         "key": "B",
-        "en": "They set their own budget and deadlines",
-        "fr": "Elle fixe son propre budget et ses échéances"
+        "en": "They set their own budget and delivery deadlines for the product",
+        "fr": "Elle fixe elle-même son budget et les échéances de livraison du produit"
       },
       {
         "key": "C",
@@ -114,7 +114,7 @@
   },
   {
     "id": "scrum.roles-0004",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -125,13 +125,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The members together have all the skills necessary to create value each Sprint",
-        "fr": "Ses membres ont ensemble toutes les compétences nécessaires pour créer de la valeur à chaque Sprint"
+        "en": "Together, the members have all the skills to create value each Sprint",
+        "fr": "Ensemble, ses membres ont toutes les compétences pour créer de la valeur à chaque Sprint"
       },
       {
         "key": "B",
-        "en": "The team includes one specialist per technical layer",
-        "fr": "L'équipe compte un spécialiste par couche technique"
+        "en": "The team includes one specialist per technical layer: front end, back end, database, tests",
+        "fr": "L'équipe compte un spécialiste par couche technique : front-end, back-end, base de données, tests"
       },
       {
         "key": "C",
@@ -432,7 +432,7 @@
   },
   {
     "id": "scrum.roles-0012",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -448,13 +448,13 @@
       },
       {
         "key": "B",
-        "en": "The most senior team defines it for the others",
-        "fr": "L'équipe la plus expérimentée la définit pour les autres"
+        "en": "The most senior team defines it, and the other teams must adopt it",
+        "fr": "L'équipe la plus expérimentée la définit et les autres équipes doivent l'adopter"
       },
       {
         "key": "C",
-        "en": "They must mutually define and comply with the same Definition of Done",
-        "fr": "Elles doivent la définir ensemble et se conformer à la même Definition of Done"
+        "en": "They mutually define and comply with one Definition of Done",
+        "fr": "Elles définissent ensemble une même Definition of Done et s'y conforment"
       },
       {
         "key": "D",
@@ -998,7 +998,7 @@
   },
   {
     "id": "scrum.roles-0026",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -1024,7 +1024,7 @@
       },
       {
         "key": "D",
-        "en": "The Developers, through discussion with the Product Owner",
+        "en": "The Developers, discussing with the Product Owner",
         "fr": "Les Developers, en discutant avec le Product Owner"
       }
     ],

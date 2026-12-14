@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.efcore-0002",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "N+1 queries; use Include or a projection with Select",
-        "fr": "N+1 requêtes ; utiliser Include ou une projection avec Select"
+        "en": "N+1 queries; use Include or a Select projection",
+        "fr": "N+1 requêtes ; utiliser Include ou une projection Select"
       },
       {
         "key": "B",
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "A deadlock; use a transaction",
-        "fr": "Un interblocage ; utiliser une transaction"
+        "en": "A deadlock between the loop's queries; use a transaction",
+        "fr": "Un interblocage entre les requêtes de la boucle ; utiliser une transaction"
       },
       {
         "key": "D",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.efcore-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -99,8 +99,8 @@
       },
       {
         "key": "B",
-        "en": "AsSplitQuery(), which loads each collection in a separate query",
-        "fr": "AsSplitQuery(), qui charge chaque collection dans une requête séparée"
+        "en": "AsSplitQuery(): one query per collection",
+        "fr": "AsSplitQuery() : une requête par collection"
       },
       {
         "key": "C",
@@ -109,8 +109,8 @@
       },
       {
         "key": "D",
-        "en": "A larger command timeout",
-        "fr": "Un délai de commande plus long"
+        "en": "A larger command timeout so the big result set can finish",
+        "fr": "Un délai de commande plus long pour laisser finir le gros résultat"
       }
     ],
     "correct": [
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.efcore-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Add a rowversion concurrency token; SaveChanges throws DbUpdateConcurrencyException on conflict",
-        "fr": "Ajouter un jeton de concurrence rowversion ; SaveChanges lève DbUpdateConcurrencyException en cas de conflit"
+        "en": "A rowversion token; SaveChanges throws DbUpdateConcurrencyException on conflict",
+        "fr": "Un jeton rowversion ; SaveChanges lève DbUpdateConcurrencyException en cas de conflit"
       },
       {
         "key": "B",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "EF Core prevents it automatically without configuration",
-        "fr": "EF Core l'empêche automatiquement sans configuration"
+        "en": "EF Core prevents it automatically on every SaveChanges, without any configuration",
+        "fr": "EF Core l'empêche automatiquement à chaque SaveChanges, sans la moindre configuration de ta part"
       },
       {
         "key": "D",
@@ -278,7 +278,7 @@
   },
   {
     "id": "dotnet.efcore-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -294,8 +294,8 @@
       },
       {
         "key": "B",
-        "en": "Run a set-based UPDATE or DELETE in the database without loading entities",
-        "fr": "Exécutent un UPDATE ou DELETE ensembliste en base sans charger les entités"
+        "en": "Run a set-based UPDATE or DELETE without loading entities",
+        "fr": "Exécutent un UPDATE ou DELETE ensembliste sans charger les entités"
       },
       {
         "key": "C",
@@ -304,8 +304,8 @@
       },
       {
         "key": "D",
-        "en": "Queue changes until SaveChanges",
-        "fr": "Mettent les changements en attente jusqu'à SaveChanges"
+        "en": "Queue the changes in the change tracker until the next SaveChanges",
+        "fr": "Mettent les changements en attente dans le change tracker jusqu'au prochain SaveChanges"
       }
     ],
     "correct": [
@@ -350,7 +350,7 @@
   },
   {
     "id": "dotnet.efcore-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -366,7 +366,7 @@
       },
       {
         "key": "B",
-        "en": "Eager loading",
+        "en": "Eager loading with Include",
         "fr": "Le chargement anticipé (eager)"
       },
       {
@@ -391,7 +391,7 @@
   },
   {
     "id": "dotnet.efcore-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -402,8 +402,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A property ignored by EF Core",
-        "fr": "Une propriété ignorée par EF Core"
+        "en": "A property kept in the CLR class but ignored by the EF Core model",
+        "fr": "Une propriété présente dans la classe C# mais ignorée par le modèle EF Core"
       },
       {
         "key": "B",
@@ -417,8 +417,8 @@
       },
       {
         "key": "D",
-        "en": "A property in the model and the table but not in the CLR class, read with EF.Property<T>(entity, name)",
-        "fr": "Une propriété présente dans le modèle et la table mais pas dans la classe C#, lue avec EF.Property<T>(entity, nom)"
+        "en": "A property in the model and the table but not in the CLR class",
+        "fr": "Une propriété du modèle et de la table, absente de la classe C#"
       }
     ],
     "correct": [
@@ -473,7 +473,7 @@
   },
   {
     "id": "dotnet.efcore-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -489,8 +489,8 @@
       },
       {
         "key": "B",
-        "en": "A separate entity with its own key",
-        "fr": "Une entité séparée avec sa propre clé"
+        "en": "A separate entity with its own key and table",
+        "fr": "Une entité séparée avec sa propre clé et sa table"
       },
       {
         "key": "C",
@@ -514,7 +514,7 @@
   },
   {
     "id": "dotnet.efcore-0014",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -525,8 +525,8 @@
     "options": [
       {
         "key": "A",
-        "en": "TPT: one table per type, joined",
-        "fr": "TPT : une table par type, avec jointures"
+        "en": "TPT: one table per type, joined on every query",
+        "fr": "TPT : une table par type, avec jointures à chaque requête"
       },
       {
         "key": "B",
@@ -596,7 +596,7 @@
   },
   {
     "id": "dotnet.efcore-0016",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -607,13 +607,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The connection pool is configured in EF Core only",
-        "fr": "Le pool de connexions se configure uniquement dans EF Core"
+        "en": "The connection pool is configured in EF Core only, never in the connection string",
+        "fr": "Le pool de connexions se configure uniquement dans EF Core, jamais dans la chaîne de connexion"
       },
       {
         "key": "B",
-        "en": "DbContext pooling reuses context instances; the connection pool (SqlClient) reuses physical connections",
-        "fr": "Le pool de DbContext réutilise les instances de contexte ; le pool de connexions (SqlClient) réutilise les connexions physiques"
+        "en": "Context pooling reuses DbContext instances; SqlClient pooling reuses connections",
+        "fr": "Le pool de DbContext réutilise les contextes ; celui de SqlClient, les connexions"
       },
       {
         "key": "C",
@@ -637,7 +637,7 @@
   },
   {
     "id": "dotnet.efcore-0017",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -648,8 +648,8 @@
     "options": [
       {
         "key": "A",
-        "en": "SetNull configured in the database",
-        "fr": "SetNull configuré en base"
+        "en": "SetNull configured in the database foreign key constraint",
+        "fr": "SetNull configuré dans la contrainte de clé étrangère en base"
       },
       {
         "key": "B",
@@ -658,8 +658,8 @@
       },
       {
         "key": "C",
-        "en": "ClientSetNull: tracked dependents get their foreign key set to null",
-        "fr": "ClientSetNull : les dépendants suivis voient leur clé étrangère passer à null"
+        "en": "ClientSetNull: EF nulls the FK of tracked dependents",
+        "fr": "ClientSetNull : EF met à null la FK des dépendants suivis"
       },
       {
         "key": "D",
@@ -760,7 +760,7 @@
   },
   {
     "id": "dotnet.efcore-0020",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -776,8 +776,8 @@
       },
       {
         "key": "B",
-        "en": "Log the generated SQL (LogTo, logging category Database.Command) or use a profiler / APM and count queries per request",
-        "fr": "Logger le SQL généré (LogTo, catégorie Database.Command) ou un profiler / APM, et compter les requêtes par requête HTTP"
+        "en": "Log the SQL (LogTo) or use a profiler; count queries per request",
+        "fr": "Logger le SQL (LogTo) ou utiliser un profiler, et compter les requêtes par appel"
       },
       {
         "key": "C",
@@ -786,8 +786,8 @@
       },
       {
         "key": "D",
-        "en": "Increase the command timeout",
-        "fr": "Augmenter le délai de commande"
+        "en": "Increase the command timeout until the slow requests no longer fail",
+        "fr": "Augmenter le délai de commande jusqu'à ce que les requêtes lentes n'échouent plus"
       }
     ],
     "correct": [
@@ -801,7 +801,7 @@
   },
   {
     "id": "dotnet.efcore-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -812,8 +812,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Rewrite it in a stored procedure immediately",
-        "fr": "La réécrire tout de suite en procédure stockée"
+        "en": "Rewrite it in a stored procedure immediately, since EF Core SQL is slow",
+        "fr": "La réécrire tout de suite en procédure stockée, car le SQL d'EF Core est lent"
       },
       {
         "key": "B",
@@ -822,8 +822,8 @@
       },
       {
         "key": "C",
-        "en": "Capture the generated SQL and its actual execution plan on production-sized data",
-        "fr": "Capturer le SQL généré et son plan d'exécution réel sur des données de volume production"
+        "en": "Capture the generated SQL and its actual plan on production-sized data",
+        "fr": "Capturer le SQL généré et son plan réel sur un volume de production"
       },
       {
         "key": "D",
@@ -842,7 +842,7 @@
   },
   {
     "id": "dotnet.efcore-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -858,13 +858,13 @@
       },
       {
         "key": "B",
-        "en": "A SaveChangesInterceptor (or overriding SaveChanges) that walks ChangeTracker.Entries() for Added and Modified entities",
-        "fr": "Un SaveChangesInterceptor (ou une surcharge de SaveChanges) qui parcourt ChangeTracker.Entries() pour les entités Added et Modified"
+        "en": "A SaveChangesInterceptor that walks ChangeTracker entries for Added and Modified",
+        "fr": "Un SaveChangesInterceptor qui parcourt les entrées Added et Modified du ChangeTracker"
       },
       {
         "key": "C",
-        "en": "A database trigger only, invisible to the application",
-        "fr": "Un trigger en base seulement, invisible pour l'application"
+        "en": "A database trigger only, invisible to the application and blind to the current user",
+        "fr": "Un trigger en base seulement, invisible pour l'application et aveugle à l'utilisateur courant"
       },
       {
         "key": "D",
@@ -924,7 +924,7 @@
   },
   {
     "id": "dotnet.efcore-0024",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -935,8 +935,8 @@
     "options": [
       {
         "key": "A",
-        "en": "EnsureCreated() at every start",
-        "fr": "EnsureCreated() à chaque démarrage"
+        "en": "EnsureCreated() at every start, which also applies pending migrations",
+        "fr": "EnsureCreated() à chaque démarrage, qui applique aussi les migrations en attente"
       },
       {
         "key": "B",
@@ -965,7 +965,7 @@
   },
   {
     "id": "dotnet.efcore-0025",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -981,8 +981,8 @@
       },
       {
         "key": "B",
-        "en": "Complex reporting queries with window functions or hints, hot read paths, or set-based bulk work EF cannot express well",
-        "fr": "Requêtes de reporting complexes avec fonctions de fenêtrage ou hints, chemins de lecture très sollicités, ou traitements ensemblistes qu'EF exprime mal"
+        "en": "Complex reporting, hot read paths, or bulk work EF expresses poorly",
+        "fr": "Reporting complexe, lectures critiques ou traitements de masse qu'EF exprime mal"
       },
       {
         "key": "C",
@@ -991,8 +991,8 @@
       },
       {
         "key": "D",
-        "en": "Whenever the database is SQL Server",
-        "fr": "Dès que la base est SQL Server"
+        "en": "Whenever the database is SQL Server, whatever the shape of the query",
+        "fr": "Dès que la base est SQL Server, quelle que soit la requête ou la taille des tables"
       }
     ],
     "correct": [
@@ -1006,7 +1006,7 @@
   },
   {
     "id": "dotnet.efcore-0026",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "medior",
     "type": "single",
@@ -1017,8 +1017,8 @@
     "options": [
       {
         "key": "A",
-        "en": "modelBuilder.HasDefaultSchema(\"ticketing\") plus a migrations history table placed in that schema (MigrationsHistoryTable(..., \"ticketing\"))",
-        "fr": "modelBuilder.HasDefaultSchema(\"ticketing\") plus une table d'historique des migrations placée dans ce schéma (MigrationsHistoryTable(..., \"ticketing\"))"
+        "en": "HasDefaultSchema(\"ticketing\") plus a migrations history table in that schema",
+        "fr": "HasDefaultSchema(\"ticketing\") et une table d'historique des migrations dans ce schéma"
       },
       {
         "key": "B",
@@ -1027,8 +1027,8 @@
       },
       {
         "key": "C",
-        "en": "One shared DbContext with all entities, split by naming convention",
-        "fr": "Un seul DbContext partagé avec toutes les entités, séparées par convention de nommage"
+        "en": "One shared DbContext with all entities, split into modules by table naming convention",
+        "fr": "Un seul DbContext partagé avec toutes les entités, réparties en modules par convention de nommage des tables"
       },
       {
         "key": "D",
@@ -1131,7 +1131,7 @@
   },
   {
     "id": "dotnet.efcore-0029",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "single",
@@ -1147,13 +1147,13 @@
       },
       {
         "key": "B",
-        "en": "Read the product, subtract in C#, SaveChanges",
-        "fr": "Lire le produit, soustraire en C#, SaveChanges"
+        "en": "Read the product, subtract the ordered quantity in C#, then call SaveChanges",
+        "fr": "Lire le produit, soustraire la quantité commandée en C#, puis appeler SaveChanges"
       },
       {
         "key": "C",
-        "en": "An atomic UPDATE: ExecuteUpdateAsync(s => s.SetProperty(p => p.Quantity, p => p.Quantity - qty)) filtered by Quantity >= qty, then check the affected row count",
-        "fr": "Un UPDATE atomique : ExecuteUpdateAsync(s => s.SetProperty(p => p.Quantity, p => p.Quantity - qty)) filtré sur Quantity >= qty, puis vérifier le nombre de lignes affectées"
+        "en": "An atomic ExecuteUpdate (Quantity - qty) filtered on Quantity >= qty",
+        "fr": "Un ExecuteUpdate atomique (Quantity - qty) filtré sur Quantity >= qty"
       },
       {
         "key": "D",
@@ -1189,7 +1189,7 @@
       {
         "key": "B",
         "en": "The model is built once and cached: the filter keeps the first tenant",
-        "fr": "Le modèle est construit une fois et mis en cache : le filtre garde le premier locataire"
+        "fr": "Le modèle est bâti une fois et mis en cache : le filtre garde le premier locataire"
       },
       {
         "key": "C",
@@ -1225,7 +1225,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Each part runs as its own query: a write in between makes them disagree",
+        "en": "Each part is its own query: a write in between makes them disagree",
         "fr": "Chaque partie est une requête à part : une écriture entre les deux les rend incohérentes"
       },
       {
@@ -1272,13 +1272,13 @@
       },
       {
         "key": "B",
-        "en": "The first update stays: each call runs in its own transaction",
+        "en": "The first update stays: each call has its own transaction",
         "fr": "La première mise à jour reste : chaque appel a sa propre transaction"
       },
       {
         "key": "C",
-        "en": "Nothing yet: ExecuteUpdate waits for SaveChanges to run",
-        "fr": "Rien encore : ExecuteUpdate attend que SaveChanges s'exécute"
+        "en": "Nothing yet: ExecuteUpdate waits for SaveChanges to run its SQL",
+        "fr": "Rien encore : ExecuteUpdate attend que SaveChanges exécute son SQL"
       },
       {
         "key": "D",
@@ -1340,7 +1340,7 @@
   },
   {
     "id": "dotnet.efcore-0034",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -1362,7 +1362,7 @@
       {
         "key": "C",
         "en": "It maps .NET classes to tables, so code works with objects, not SQL",
-        "fr": "Il fait correspondre classes .NET et tables : le code manipule des objets"
+        "fr": "Il associe les classes .NET aux tables : le code manipule des objets"
       },
       {
         "key": "D",

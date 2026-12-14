@@ -83,7 +83,7 @@
   },
   {
     "id": "scrum.events-0003",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "Eight hours",
-        "fr": "Huit heures"
+        "en": "Eight full hours",
+        "fr": "Huit heures pleines"
       },
       {
         "key": "D",
@@ -278,7 +278,7 @@
   },
   {
     "id": "scrum.events-0008",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -289,8 +289,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Why is this Sprint valuable, what can be Done this Sprint, how will the chosen work get done",
-        "fr": "Pourquoi ce Sprint est-il important, que peut-on faire durant ce Sprint, comment le travail choisi sera-t-il réalisé"
+        "en": "Why the Sprint is valuable, what can be Done, how the work gets done",
+        "fr": "Pourquoi ce Sprint a de la valeur, ce qui peut être fait, comment le réaliser"
       },
       {
         "key": "B",
@@ -401,7 +401,7 @@
   },
   {
     "id": "scrum.events-0011",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -412,13 +412,13 @@
     "options": [
       {
         "key": "A",
-        "en": "To let the Product Owner reorder the Sprint Backlog",
-        "fr": "Permettre au Product Owner de réordonner le Sprint Backlog"
+        "en": "To let the Product Owner reorder the Sprint Backlog and assign tasks to Developers",
+        "fr": "Permettre au Product Owner de réordonner le Sprint Backlog et d'attribuer les tâches"
       },
       {
         "key": "B",
-        "en": "To inspect progress toward the Sprint Goal and adapt the Sprint Backlog as necessary",
-        "fr": "Inspecter la progression vers l'Objectif de Sprint et adapter le Sprint Backlog si nécessaire"
+        "en": "To inspect progress toward the Sprint Goal and adapt the Sprint Backlog",
+        "fr": "Inspecter la progression vers l'Objectif de Sprint et adapter le Sprint Backlog"
       },
       {
         "key": "C",
@@ -545,7 +545,7 @@
   },
   {
     "id": "scrum.events-0015",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -561,7 +561,7 @@
       },
       {
         "key": "B",
-        "en": "To inspect the outcome of the Sprint and determine future adaptations",
+        "en": "To inspect the Sprint's outcome and determine future adaptations",
         "fr": "Inspecter le résultat du Sprint et déterminer les adaptations futures"
       },
       {
@@ -571,7 +571,7 @@
       },
       {
         "key": "D",
-        "en": "To obtain the stakeholders' formal acceptance of the Increment",
+        "en": "To obtain the formal acceptance of the Increment by the stakeholders",
         "fr": "Obtenir l'acceptation formelle de l'Increment par les parties prenantes"
       }
     ],
@@ -617,7 +617,7 @@
   },
   {
     "id": "scrum.events-0017",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -629,7 +629,7 @@
       {
         "key": "A",
         "en": "To plan ways to increase quality and effectiveness",
-        "fr": "Réfléchir à des pistes pour améliorer la qualité et l'efficacité"
+        "fr": "Planifier comment améliorer la qualité et l'efficacité"
       },
       {
         "key": "B",
@@ -643,8 +643,8 @@
       },
       {
         "key": "D",
-        "en": "To refine the Product Backlog for the next Sprint",
-        "fr": "Affiner le Product Backlog pour le prochain Sprint"
+        "en": "To refine the Product Backlog items for the next Sprint",
+        "fr": "Affiner les éléments du Product Backlog pour le prochain Sprint"
       }
     ],
     "correct": [
@@ -818,7 +818,7 @@
   },
   {
     "id": "scrum.events-0022",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -829,8 +829,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Product Owner must split the Product Backlog",
-        "fr": "Le Product Owner doit scinder le Product Backlog"
+        "en": "The Product Owner must split the Product Backlog into several smaller ones",
+        "fr": "Le Product Owner doit scinder le Product Backlog en plusieurs backlogs plus petits"
       },
       {
         "key": "B",
@@ -839,8 +839,8 @@
       },
       {
         "key": "C",
-        "en": "The Sprint Goal may become invalid, complexity may rise, and risk may increase",
-        "fr": "L'Objectif de Sprint risque de ne plus être le bon, la complexité augmente et le risque aussi"
+        "en": "The Sprint Goal may become invalid, and complexity and risk may rise",
+        "fr": "L'Objectif de Sprint peut devenir caduc, la complexité et le risque augmentent"
       },
       {
         "key": "D",
@@ -890,7 +890,7 @@
   },
   {
     "id": "scrum.events-0024",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -906,8 +906,8 @@
       },
       {
         "key": "B",
-        "en": "Never. Every Sprint produces a usable Increment that meets the Definition of Done",
-        "fr": "Jamais. Chaque Sprint produit un Increment utilisable conforme à la Definition of Done"
+        "en": "Never. Every Sprint produces a usable, Done Increment",
+        "fr": "Jamais. Chaque Sprint produit un Increment utilisable et terminé"
       },
       {
         "key": "C",
@@ -916,8 +916,8 @@
       },
       {
         "key": "D",
-        "en": "Whenever the Product Owner requests it",
-        "fr": "Chaque fois que le Product Owner le demande"
+        "en": "Whenever the Product Owner requests it before a production release",
+        "fr": "Chaque fois que le Product Owner le demande avant une mise en production"
       }
     ],
     "correct": [
@@ -1003,7 +1003,7 @@
   },
   {
     "id": "scrum.events-0027",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -1020,7 +1020,7 @@
       {
         "key": "B",
         "en": "An actionable plan for the next day of work",
-        "fr": "Un plan d'action pour la prochaine journée de travail"
+        "fr": "Un plan d'action pour le prochain jour de travail"
       },
       {
         "key": "C",
@@ -1153,7 +1153,7 @@
       { "key": "A", "en": "Yes: every Retrospective must place at least one improvement in the Sprint Backlog of the next Sprint.", "fr": "Oui : chaque Retrospective doit placer au moins une amélioration dans le Sprint Backlog suivant." },
       { "key": "B", "en": "Yes, but only when the improvement concerns the Definition of Done, which binds the next Sprint.", "fr": "Oui, mais seulement si l'amélioration porte sur la Definition of Done, qui lie le Sprint suivant." },
       { "key": "C", "en": "No: improvements go to the Product Backlog, where the Product Owner orders them with other items.", "fr": "Non : les améliorations vont au Product Backlog, où le Product Owner les ordonne avec le reste." },
-      { "key": "D", "en": "No: that rule was dropped in 2020; the improvements may be added to the next Sprint Backlog.", "fr": "Non : cette règle a disparu en 2020 ; les améliorations peuvent entrer dans le Sprint Backlog suivant." }
+      { "key": "D", "en": "No: that rule was dropped in 2020; the improvements may be added to the next Sprint Backlog.", "fr": "Non : la règle a disparu en 2020 ; une amélioration peut entrer dans le Sprint Backlog suivant." }
     ],
     "correct": ["D"],
     "explanation": {

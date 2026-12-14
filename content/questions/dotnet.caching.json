@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.caching-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "junior",
     "type": "single",
@@ -17,13 +17,13 @@
       },
       {
         "key": "B",
-        "en": "The cache writes to the database itself",
-        "fr": "Le cache écrit lui-même dans la base"
+        "en": "The cache writes to the database itself, so the app only ever talks to the cache",
+        "fr": "Le cache écrit lui-même dans la base, et l'application ne s'adresse jamais qu'au cache"
       },
       {
         "key": "C",
-        "en": "The app reads the cache; on a miss it reads the database and fills the cache; on a write it updates the database and invalidates the key",
-        "fr": "L'application lit le cache ; en cas d'absence elle lit la base et remplit le cache ; à l'écriture elle met à jour la base et invalide la clé"
+        "en": "App reads the cache, fills it from the database on a miss, invalidates on write",
+        "fr": "Lecture du cache, remplissage depuis la base si absent, invalidation à l'écriture"
       },
       {
         "key": "D",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.caching-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "medior",
     "type": "single",
@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Write-through writes cache and database synchronously; write-behind writes the cache and persists later, risking data loss",
-        "fr": "Write-through écrit cache et base de façon synchrone ; write-behind écrit le cache et persiste plus tard, avec un risque de perte"
+        "en": "Write-through writes both at once; write-behind persists later and can lose data",
+        "fr": "Write-through écrit les deux à la fois ; write-behind persiste après, au risque de perdre"
       },
       {
         "key": "B",
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "Write-through never touches the database",
-        "fr": "Write-through ne touche jamais la base"
+        "en": "Write-through never touches the database; the cache flushes data to it on eviction",
+        "fr": "Write-through ne touche jamais la base ; le cache n'y écrit ses données qu'au moment de l'éviction"
       },
       {
         "key": "D",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.caching-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "senior",
     "type": "single",
@@ -104,13 +104,13 @@
       },
       {
         "key": "C",
-        "en": "Many requests miss at once when a hot key expires and all hit the database; use a single recompute (lock), early refresh or HybridCache",
-        "fr": "Beaucoup de requêtes ratent en même temps quand une clé chaude expire et frappent toutes la base ; un seul recalcul (verrou), un rafraîchissement anticipé ou HybridCache"
+        "en": "Hot-key expiry sends all misses to the DB; single recompute, early refresh or HybridCache",
+        "fr": "Expiration d'une clé chaude, ratés en masse sur la base ; recalcul unique, refresh anticipé ou HybridCache"
       },
       {
         "key": "D",
-        "en": "The cache is full; add memory",
-        "fr": "Le cache est plein ; ajouter de la mémoire"
+        "en": "The cache is full, so hot keys get evicted under memory pressure; add more memory to the node",
+        "fr": "Le cache est plein, donc les clés chaudes sont évincées sous la pression mémoire ; ajouter de la mémoire au nœud"
       }
     ],
     "correct": [
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.caching-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "senior",
     "type": "single",
@@ -135,13 +135,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Cache penetration; cache the negative result for a short time or use a Bloom filter",
-        "fr": "Cache penetration ; mettre en cache le résultat négatif peu de temps ou utiliser un filtre de Bloom"
+        "en": "Cache penetration; cache the negative result briefly or use a Bloom filter",
+        "fr": "Cache penetration ; mettre le résultat négatif en cache un temps ou un filtre de Bloom"
       },
       {
         "key": "B",
-        "en": "Cache warming; restart the app",
-        "fr": "Cache warming ; redémarrer l'application"
+        "en": "Cache warming; restart the app so the cache is preloaded with every possible id",
+        "fr": "Cache warming ; redémarrer l'application pour précharger le cache avec tous les id possibles"
       },
       {
         "key": "C",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.caching-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "senior",
     "type": "single",
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Use the same TTL for every key",
-        "fr": "Utiliser le même TTL pour toutes les clés"
+        "en": "Use the same TTL for every key so expirations stay predictable",
+        "fr": "Utiliser le même TTL pour toutes les clés afin que les expirations restent prévisibles"
       },
       {
         "key": "B",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.caching-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "medior",
     "type": "single",
@@ -227,13 +227,13 @@
       },
       {
         "key": "C",
-        "en": "The cache is shared, so instances return consistent data and an invalidation applies everywhere",
-        "fr": "Le cache est partagé : les instances renvoient des données cohérentes et une invalidation s'applique partout"
+        "en": "The cache is shared: all instances see the same data and invalidations",
+        "fr": "Le cache est partagé : toutes les instances voient les mêmes données et invalidations"
       },
       {
         "key": "D",
-        "en": "IMemoryCache does not work in ASP.NET Core",
-        "fr": "IMemoryCache ne fonctionne pas dans ASP.NET Core"
+        "en": "IMemoryCache does not work in ASP.NET Core apps that run behind a load balancer",
+        "fr": "IMemoryCache ne fonctionne pas dans une application ASP.NET Core placée derrière un load balancer"
       }
     ],
     "correct": [
@@ -356,8 +356,8 @@
       },
       {
         "key": "D",
-        "en": "Adding them fails: with a limit, every entry must give a size",
-        "fr": "Leur ajout échoue : avec une limite, chaque entrée doit donner une taille"
+        "en": "The add fails: with a limit, every entry needs a size",
+        "fr": "L'ajout échoue : avec une limite, toute entrée exige une taille"
       }
     ],
     "correct": [
@@ -430,7 +430,7 @@
       },
       {
         "key": "B",
-        "en": "After 5 minutes without being read; each read pushes it back",
+        "en": "After 5 minutes without a read; each read resets it",
         "fr": "Après 5 minutes sans lecture ; chaque lecture la repousse"
       },
       {

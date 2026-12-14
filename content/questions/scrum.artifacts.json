@@ -54,7 +54,7 @@
   },
   {
     "id": "scrum.artifacts-0002",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -65,8 +65,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The release plan",
-        "fr": "Le plan de release"
+        "en": "The product's release plan",
+        "fr": "Le plan de release du produit"
       },
       {
         "key": "B",
@@ -208,7 +208,7 @@
   },
   {
     "id": "scrum.artifacts-0006",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -224,8 +224,8 @@
       },
       {
         "key": "B",
-        "en": "A complete list of requirements agreed before the first Sprint",
-        "fr": "Une liste complète d'exigences validée avant le premier Sprint"
+        "en": "A complete list of requirements, agreed with stakeholders before the first Sprint",
+        "fr": "Une liste complète d'exigences, validée avec les parties prenantes avant le premier Sprint"
       },
       {
         "key": "C",
@@ -234,8 +234,8 @@
       },
       {
         "key": "D",
-        "en": "An emergent, ordered list of what is needed to improve the product, and the single source of work undertaken by the Scrum Team",
-        "fr": "Une liste ordonnée et émergente de ce qui est nécessaire pour améliorer le produit, et l'unique source du travail entrepris par la Scrum Team"
+        "en": "An emergent, ordered list of what is needed to improve the product",
+        "fr": "Une liste ordonnée et émergente de ce qui est nécessaire pour améliorer le produit"
       }
     ],
     "correct": [
@@ -249,7 +249,7 @@
   },
   {
     "id": "scrum.artifacts-0007",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -275,8 +275,8 @@
       },
       {
         "key": "D",
-        "en": "It is an ongoing activity, carried out as needed",
-        "fr": "C'est une activité continue, menée selon les besoins"
+        "en": "An ongoing activity, carried out as needed",
+        "fr": "Une activité continue, menée selon les besoins"
       }
     ],
     "correct": [
@@ -290,7 +290,7 @@
   },
   {
     "id": "scrum.artifacts-0008",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -301,8 +301,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Sprint Goal, the Product Backlog items selected for the Sprint, and an actionable plan for delivering the Increment",
-        "fr": "L'Objectif de Sprint, les éléments du Product Backlog choisis pour le Sprint et un plan d'action pour réaliser l'Increment"
+        "en": "The Sprint Goal, the selected items and an actionable plan to deliver the Increment",
+        "fr": "L'Objectif de Sprint, les éléments choisis et un plan d'action pour réaliser l'Increment"
       },
       {
         "key": "B",
@@ -311,8 +311,8 @@
       },
       {
         "key": "C",
-        "en": "The Product Backlog items selected for the Sprint and their tasks",
-        "fr": "Les éléments du Product Backlog choisis pour le Sprint et leurs tâches"
+        "en": "The Product Backlog items selected for the Sprint and the tasks broken down from them",
+        "fr": "Les éléments du Product Backlog choisis pour le Sprint, ainsi que les tâches qui en découlent"
       },
       {
         "key": "D",
@@ -372,7 +372,7 @@
   },
   {
     "id": "scrum.artifacts-0010",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -388,8 +388,8 @@
       },
       {
         "key": "B",
-        "en": "Collaborate with the Product Owner to negotiate the scope of the Sprint Backlog without affecting the Sprint Goal",
-        "fr": "Collaborer avec le Product Owner pour négocier le périmètre du Sprint Backlog sans affecter l'Objectif de Sprint"
+        "en": "Renegotiate the scope with the Product Owner, keeping the Sprint Goal intact",
+        "fr": "Renégocier le périmètre avec le Product Owner, sans toucher à l'Objectif de Sprint"
       },
       {
         "key": "C",
@@ -398,8 +398,8 @@
       },
       {
         "key": "D",
-        "en": "Lower the Definition of Done to finish on time",
-        "fr": "Abaisser la Definition of Done pour finir à temps"
+        "en": "Lower the Definition of Done for this Sprint so that the work can still finish on time",
+        "fr": "Abaisser la Definition of Done pour ce Sprint afin que le travail finisse quand même à temps"
       }
     ],
     "correct": [
@@ -516,7 +516,7 @@
   },
   {
     "id": "scrum.artifacts-0014",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -537,13 +537,13 @@
       },
       {
         "key": "C",
-        "en": "It is automatically carried into the next Sprint Backlog",
-        "fr": "Il est automatiquement reporté dans le prochain Sprint Backlog"
+        "en": "It is automatically carried into the next Sprint Backlog and finished there before any new item",
+        "fr": "Il est automatiquement reporté dans le prochain Sprint Backlog et fini avant tout nouvel élément"
       },
       {
         "key": "D",
-        "en": "It cannot be released or presented at the Sprint Review; it returns to the Product Backlog for future consideration",
-        "fr": "Il ne peut être ni publié ni présenté à la Sprint Review ; il retourne au Product Backlog pour être pris en compte ultérieurement"
+        "en": "It cannot be released or presented at the Sprint Review; it returns to the Product Backlog",
+        "fr": "Il ne peut être ni publié ni présenté à la Sprint Review ; il retourne au Product Backlog"
       }
     ],
     "correct": [
@@ -680,7 +680,7 @@
   },
   {
     "id": "scrum.artifacts-0018",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -701,13 +701,13 @@
       },
       {
         "key": "C",
-        "en": "By giving everyone a shared understanding of what work was completed as part of the Increment",
-        "fr": "En donnant à chacun une compréhension commune du travail Fini dans le cadre de l'Increment"
+        "en": "By giving everyone a shared understanding of the work completed in the Increment",
+        "fr": "En donnant à chacun une compréhension commune du travail Fini dans l'Increment"
       },
       {
         "key": "D",
-        "en": "By describing the acceptance criteria of each Product Backlog item",
-        "fr": "En décrivant les critères d'acceptation de chaque élément du Product Backlog"
+        "en": "By describing the acceptance criteria of each Product Backlog item in the Sprint Backlog",
+        "fr": "En décrivant les critères d'acceptation de chaque élément du Product Backlog du Sprint"
       }
     ],
     "correct": [
@@ -732,7 +732,7 @@
     "options": [
       { "key": "A", "en": "Each team may keep its own Definition of Done, as long as every one of them is written down and visible.", "fr": "Chaque équipe peut garder sa propre Definition of Done, du moment que chacune est écrite et visible." },
       { "key": "B", "en": "The Product Owner sets the Definition of Done of the product, and each team adapts it to its own module.", "fr": "Le Product Owner fixe la Definition of Done du produit, et chaque équipe l'adapte à son propre module." },
-      { "key": "C", "en": "The teams agree together on one Definition of Done for the product, and all three of them comply with it.", "fr": "Les équipes s'accordent ensemble sur une seule Definition of Done du produit, et toutes les trois la respectent." },
+      { "key": "C", "en": "The teams agree together on one Definition of Done for the product, and all three of them comply with it.", "fr": "Les équipes s'accordent sur une seule Definition of Done du produit, et toutes les trois la respectent." },
       { "key": "D", "en": "The Scrum Masters write one Definition of Done for all teams, and the Developers sign it at Sprint Planning.", "fr": "Les Scrum Masters rédigent une Definition of Done commune, que les Developers signent au Sprint Planning." }
     ],
     "correct": ["C"],
@@ -780,13 +780,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Each team has its own Increment; integrating them is left to the release",
-        "fr": "Chaque équipe a son propre Increment ; les intégrer relève de la sortie"
+        "en": "Each team has its own Increment; integrating them is left to the final release",
+        "fr": "Chaque équipe a son propre Increment ; leur intégration relève de la sortie finale"
       },
       {
         "key": "B",
-        "en": "There is no Increment yet: each one must be verified to work with all the others",
-        "fr": "Il n'y a pas encore d'Increment : chacun doit être vérifié avec tous les autres"
+        "en": "No Increment exists yet: each must be verified to work with all the others",
+        "fr": "Pas encore d'Increment : chacun doit être vérifié avec tous les autres"
       },
       {
         "key": "C",
@@ -838,7 +838,7 @@
       {
         "key": "D",
         "en": "An item is ready when the team can make it Done within one Sprint",
-        "fr": "Un élément est prêt quand l'équipe peut le rendre Done en un seul Sprint"
+        "fr": "Un élément est prêt quand l'équipe peut le rendre Done en un Sprint"
       }
     ],
     "correct": [

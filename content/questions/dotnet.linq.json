@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.linq-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Yes: the query runs when it is enumerated (deferred execution)",
-        "fr": "Oui : la requête s'exécute au moment de l'énumération (exécution différée)"
+        "en": "Yes: the query runs when enumerated (deferred execution)",
+        "fr": "Oui : la requête s'exécute à l'énumération (exécution différée)"
       },
       {
         "key": "B",
@@ -22,8 +22,8 @@
       },
       {
         "key": "C",
-        "en": "No: Where copies the list when it is called",
-        "fr": "Non : Where copie la liste au moment de l'appel"
+        "en": "No: Where copies the list when it is called and filters that copy",
+        "fr": "Non : Where copie la liste au moment de l'appel et filtre cette copie"
       },
       {
         "key": "D",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.linq-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -58,8 +58,8 @@
       },
       {
         "key": "B",
-        "en": "IQueryable always loads the whole table",
-        "fr": "IQueryable charge toujours toute la table"
+        "en": "IQueryable always loads the whole table, before any filter is applied to it",
+        "fr": "IQueryable charge toujours toute la table, avant même d'appliquer le moindre filtre"
       },
       {
         "key": "C",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "On IQueryable the filter is translated to SQL; after AsEnumerable() rows are loaded and filtered in memory",
-        "fr": "Sur IQueryable le filtre est traduit en SQL ; après AsEnumerable() les lignes sont chargées puis filtrées en mémoire"
+        "en": "IQueryable filters in SQL; after AsEnumerable(), filtering is in memory",
+        "fr": "IQueryable filtre en SQL ; après AsEnumerable(), le filtre se fait en mémoire"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.linq-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -100,12 +100,12 @@
       {
         "key": "B",
         "en": "The query can run twice; materialize it with ToList() first",
-        "fr": "La requête peut s'exécuter deux fois ; il faut la matérialiser avec ToList() d'abord"
+        "fr": "La requête peut s'exécuter deux fois ; matérialise-la avec ToList() d'abord"
       },
       {
         "key": "C",
-        "en": "Results are cached automatically",
-        "fr": "Les résultats sont mis en cache automatiquement"
+        "en": "Results are cached automatically after the first enumeration",
+        "fr": "Les résultats sont mis en cache automatiquement après la première énumération"
       },
       {
         "key": "D",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.linq-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -232,8 +232,8 @@
       },
       {
         "key": "D",
-        "en": "Any() loads the rows into memory",
-        "fr": "Any() charge les lignes en mémoire"
+        "en": "Any() loads the matching rows into memory before testing them",
+        "fr": "Any() charge les lignes correspondantes en mémoire avant de les tester"
       }
     ],
     "correct": [
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.linq-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.linq",
     "level": "senior",
     "type": "single",
@@ -309,13 +309,13 @@
       },
       {
         "key": "C",
-        "en": "Func is slower to compile",
-        "fr": "Func est plus lent à compiler"
+        "en": "Func is slower to compile, so EF Core prefers expression trees to keep its queries fast",
+        "fr": "Func est plus lent à compiler, donc EF Core préfère les arbres d'expressions pour garder des requêtes rapides"
       },
       {
         "key": "D",
-        "en": "An expression tree is code as data that the provider can translate into SQL; a Func is compiled code that only runs in memory",
-        "fr": "Un arbre d'expressions est du code sous forme de données que le provider traduit en SQL ; un Func est du code compilé qui ne s'exécute qu'en mémoire"
+        "en": "An expression tree is data the provider can turn into SQL; a Func runs only in memory",
+        "fr": "Un arbre d'expressions est une donnée que le provider traduit en SQL ; un Func ne s'exécute qu'en mémoire"
       }
     ],
     "correct": [

@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.security-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -22,8 +22,8 @@
       },
       {
         "key": "C",
-        "en": "Using stored procedures with concatenated dynamic SQL",
-        "fr": "Des procédures stockées avec du SQL dynamique concaténé"
+        "en": "Using stored procedures that build dynamic SQL by concatenating the input",
+        "fr": "Des procédures stockées qui construisent du SQL dynamique en concaténant la saisie"
       },
       {
         "key": "D",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.security-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "Only that it is well-formed JSON",
-        "fr": "Seulement qu'il est du JSON bien formé"
+        "en": "Only that it is well-formed JSON with the expected claims",
+        "fr": "Seulement qu'il est du JSON bien formé avec les claims attendus"
       },
       {
         "key": "D",
@@ -155,7 +155,7 @@
   },
   {
     "id": "dotnet.security-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -171,13 +171,13 @@
       },
       {
         "key": "B",
-        "en": "OAuth 2.0 is for delegated authorization (access tokens); OpenID Connect adds authentication with an ID token",
-        "fr": "OAuth 2.0 sert à l'autorisation déléguée (access tokens) ; OpenID Connect ajoute l'authentification avec un ID token"
+        "en": "OAuth 2.0 does delegated authorization; OpenID Connect adds authentication",
+        "fr": "OAuth 2.0 fait de l'autorisation déléguée ; OpenID Connect ajoute l'authentification"
       },
       {
         "key": "C",
-        "en": "OAuth 2.0 is for authentication only",
-        "fr": "OAuth 2.0 sert uniquement à l'authentification"
+        "en": "OAuth 2.0 is for authentication only; OpenID Connect adds authorization on top of it",
+        "fr": "OAuth 2.0 sert uniquement à l'authentification ; OpenID Connect y ajoute l'autorisation"
       },
       {
         "key": "D",
@@ -237,7 +237,7 @@
   },
   {
     "id": "dotnet.security-0007",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -253,8 +253,8 @@
       },
       {
         "key": "B",
-        "en": "Nothing, it queues requests forever",
-        "fr": "Rien, il met les requêtes en file indéfiniment"
+        "en": "Nothing: it queues every extra request forever, until capacity frees up",
+        "fr": "Rien : il met chaque requête en trop en file indéfiniment, jusqu'à libérer de la place"
       },
       {
         "key": "C",
@@ -263,8 +263,8 @@
       },
       {
         "key": "D",
-        "en": "503 by default; set RejectionStatusCode = 429 to return Too Many Requests",
-        "fr": "503 par défaut ; régler RejectionStatusCode = 429 pour renvoyer Too Many Requests"
+        "en": "503 by default; set RejectionStatusCode = 429 for Too Many Requests",
+        "fr": "503 par défaut ; RejectionStatusCode = 429 pour Too Many Requests"
       }
     ],
     "correct": [
@@ -278,7 +278,7 @@
   },
   {
     "id": "dotnet.security-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -289,8 +289,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Disable retries on the client",
-        "fr": "Désactiver les retries côté client"
+        "en": "Disable retries on the client, so that a payment request can never be sent twice",
+        "fr": "Désactiver les retries côté client, pour qu'un paiement ne puisse jamais partir deux fois"
       },
       {
         "key": "B",
@@ -299,8 +299,8 @@
       },
       {
         "key": "C",
-        "en": "The client sends an Idempotency-Key; the server stores the key with the result and returns the same result for a repeat",
-        "fr": "Le client envoie une Idempotency-Key ; le serveur stocke la clé avec le résultat et renvoie le même résultat en cas de répétition"
+        "en": "Client sends an Idempotency-Key; server replays the stored result on a repeat",
+        "fr": "Une Idempotency-Key du client ; le serveur renvoie le résultat stocké si elle revient"
       },
       {
         "key": "D",
@@ -360,7 +360,7 @@
   },
   {
     "id": "dotnet.security-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -386,8 +386,8 @@
       },
       {
         "key": "D",
-        "en": "Browsers often disable JavaScript validation",
-        "fr": "Les navigateurs désactivent souvent la validation JavaScript"
+        "en": "Browsers often disable JavaScript validation on forms by default",
+        "fr": "Les navigateurs désactivent souvent par défaut la validation JavaScript des formulaires"
       }
     ],
     "correct": [
@@ -401,7 +401,7 @@
   },
   {
     "id": "dotnet.security-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -412,8 +412,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Roles are checked on the client, policies on the server",
-        "fr": "Les rôles sont vérifiés côté client, les policies côté serveur"
+        "en": "Roles are checked on the client, policies on the server by the ASP.NET Core authorization middleware",
+        "fr": "Les rôles sont vérifiés côté client, les policies côté serveur par le middleware d'autorisation d'ASP.NET Core"
       },
       {
         "key": "B",
@@ -422,8 +422,8 @@
       },
       {
         "key": "C",
-        "en": "[Authorize(Roles = \"Admin\")] checks role claims only; a policy combines requirements (claims, custom handlers, resource checks) and is the recommended, more flexible model",
-        "fr": "[Authorize(Roles = \"Admin\")] ne vérifie que des claims de rôle ; une policy combine des exigences (claims, handlers personnalisés, contrôles sur la ressource) et c'est le modèle recommandé, plus souple"
+        "en": "Roles check role claims only; a policy combines requirements (claims, handlers, resources)",
+        "fr": "Les rôles ne testent que des claims de rôle ; une policy combine des exigences (claims, handlers, ressources)"
       },
       {
         "key": "D",
@@ -442,7 +442,7 @@
   },
   {
     "id": "dotnet.security-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -458,8 +458,8 @@
       },
       {
         "key": "B",
-        "en": "A custom IAuthorizationPolicyProvider builds a policy with a PermissionRequirement on demand from the policy name; a handler checks the permission claims added by an IClaimsTransformation",
-        "fr": "Un IAuthorizationPolicyProvider personnalisé construit à la demande une policy avec un PermissionRequirement à partir du nom ; un handler vérifie les claims de permission ajoutés par un IClaimsTransformation"
+        "en": "A custom IAuthorizationPolicyProvider builds the policy from its name on demand; a handler checks permission claims",
+        "fr": "Un IAuthorizationPolicyProvider personnalisé crée la policy à la demande d'après son nom ; un handler vérifie les claims"
       },
       {
         "key": "C",
@@ -468,8 +468,8 @@
       },
       {
         "key": "D",
-        "en": "The identity provider (for example Keycloak) evaluates the permission and rejects the request before ASP.NET Core",
-        "fr": "Le fournisseur d'identité (par exemple Keycloak) évalue la permission et rejette la requête avant ASP.NET Core"
+        "en": "The identity provider (for example Keycloak) evaluates the permission and rejects the request before it reaches ASP.NET Core",
+        "fr": "Le fournisseur d'identité (par exemple Keycloak) évalue la permission et rejette la requête avant qu'elle n'atteigne ASP.NET Core"
       }
     ],
     "correct": [
@@ -557,8 +557,8 @@
       },
       {
         "key": "D",
-        "en": "Systems that hold only tokens and cannot reach the vault may leave scope; the vault stays",
-        "fr": "Un système qui n'a que des jetons, sans accès au coffre, peut sortir du périmètre ; pas le coffre"
+        "en": "Systems with only tokens and no vault access may leave scope; the vault stays",
+        "fr": "Un système à jetons seuls, sans accès au coffre, peut sortir du périmètre ; pas le coffre"
       }
     ],
     "correct": [
@@ -594,8 +594,8 @@
       },
       {
         "key": "C",
-        "en": "A second DNS answer or a redirect can reach an internal address after the check",
-        "fr": "Une autre réponse DNS ou une redirection peut viser une adresse interne après le contrôle"
+        "en": "A new DNS answer or a redirect can still reach an internal address",
+        "fr": "Une nouvelle réponse DNS ou une redirection peut encore viser une adresse interne"
       },
       {
         "key": "D",
@@ -741,7 +741,7 @@
   },
   {
     "id": "dotnet.security-0020",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -757,7 +757,7 @@
       },
       {
         "key": "B",
-        "en": "403 for both: the role check fails in both cases",
+        "en": "403 for both: the role check fails in both cases, token or not",
         "fr": "403 pour les deux : la vérification du rôle échoue dans les deux cas"
       },
       {

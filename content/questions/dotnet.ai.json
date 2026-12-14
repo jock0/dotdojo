@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.ai-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The total number of tokens the model can handle in one call, prompt and answer included",
-        "fr": "Le nombre total de tokens que le modèle peut traiter en un appel, prompt et réponse compris"
+        "en": "All tokens of one call, prompt and answer included",
+        "fr": "Tous les tokens d'un appel, prompt et réponse compris"
       },
       {
         "key": "B",
@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "The number of users at the same time",
-        "fr": "Le nombre d'utilisateurs simultanés"
+        "en": "The number of users who can query the model at the same time",
+        "fr": "Le nombre d'utilisateurs qui peuvent interroger le modèle en même temps"
       }
     ],
     "correct": [
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.ai-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Longer answers",
-        "fr": "Des réponses plus longues"
+        "en": "Longer, more detailed answers",
+        "fr": "Des réponses plus longues et détaillées"
       },
       {
         "key": "B",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "More deterministic, focused answers",
-        "fr": "Des réponses plus déterministes et ciblées"
+        "en": "More deterministic answers",
+        "fr": "Des réponses plus déterministes"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.ai-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -99,13 +99,13 @@
       },
       {
         "key": "B",
-        "en": "A vector representing the meaning of a text, so that similar texts have close vectors (cosine similarity)",
-        "fr": "Un vecteur qui représente le sens d'un texte, de sorte que des textes proches aient des vecteurs proches (similarité cosinus)"
+        "en": "A vector of a text's meaning: similar texts get close vectors",
+        "fr": "Un vecteur du sens d'un texte : des textes proches ont des vecteurs proches"
       },
       {
         "key": "C",
-        "en": "A database index on text columns",
-        "fr": "Un index de base sur des colonnes texte"
+        "en": "A database index on text columns, used for full-text keyword search",
+        "fr": "Un index de base de données sur des colonnes texte, pour la recherche par mots-clés"
       },
       {
         "key": "D",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.ai-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -145,13 +145,13 @@
       },
       {
         "key": "C",
-        "en": "Retrieves relevant passages from your own data and injects them into the prompt so the model answers from them, with sources",
-        "fr": "Récupère des passages pertinents dans tes propres données et les injecte dans le prompt pour que le modèle réponde à partir d'eux, avec sources"
+        "en": "Injects passages retrieved from your data into the prompt",
+        "fr": "Injecte dans le prompt des passages trouvés dans tes données"
       },
       {
         "key": "D",
-        "en": "Retrains the model on your data",
-        "fr": "Réentraîne le modèle sur tes données"
+        "en": "Retrains the model on your data so it learns your documents",
+        "fr": "Réentraîne le modèle sur tes données pour qu'il apprenne tes documents"
       }
     ],
     "correct": [
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.ai-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -186,13 +186,13 @@
       },
       {
         "key": "C",
-        "en": "Retrieval returns focused passages that fit the context window; chunks too large dilute meaning, too small lose context",
-        "fr": "La recherche renvoie des passages ciblés qui tiennent dans la fenêtre de contexte ; trop gros, le sens se dilue, trop petits, le contexte se perd"
+        "en": "Retrieval returns focused passages that fit the context window",
+        "fr": "La recherche renvoie des passages ciblés qui tiennent dans le contexte"
       },
       {
         "key": "D",
-        "en": "It encrypts the documents",
-        "fr": "Cela chiffre les documents"
+        "en": "It encrypts the documents before they are sent to the embedding model",
+        "fr": "Cela chiffre les documents avant de les transmettre au modèle d'embedding"
       }
     ],
     "correct": [
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.ai-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -217,8 +217,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The model executes the code on its servers",
-        "fr": "Le modèle exécute le code sur ses serveurs"
+        "en": "The model itself executes the function code on its servers, then answers",
+        "fr": "Le modèle exécute lui-même le code de la fonction sur ses serveurs, puis répond"
       },
       {
         "key": "B",
@@ -227,8 +227,8 @@
       },
       {
         "key": "C",
-        "en": "Your application: the model returns a structured request (name + JSON arguments), your code runs it and sends back the result",
-        "fr": "Ton application : le modèle renvoie une demande structurée (nom + arguments JSON), ton code l'exécute et renvoie le résultat"
+        "en": "Your application, from the name and JSON arguments the model returns",
+        "fr": "Ton application, à partir du nom et des arguments JSON renvoyés par le modèle"
       },
       {
         "key": "D",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.ai-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "senior",
     "type": "single",
@@ -386,8 +386,8 @@
       },
       {
         "key": "B",
-        "en": "Trust it, the document is internal",
-        "fr": "S'y fier, le document est interne"
+        "en": "Trust it, since the document is internal and comes from the company's own store",
+        "fr": "S'y fier, puisque le document est interne et vient du propre stockage de l'entreprise"
       },
       {
         "key": "C",
@@ -396,8 +396,8 @@
       },
       {
         "key": "D",
-        "en": "Treat retrieved content and tool output as data (prompt injection); keep secrets out of the prompt and give tools least privilege",
-        "fr": "Traiter le contenu récupéré et les sorties d'outils comme des données (prompt injection) ; garder les secrets hors du prompt et donner le moindre privilège aux outils"
+        "en": "Prompt injection: treat it as data; keep secrets out of the prompt",
+        "fr": "Prompt injection : le traiter comme une donnée ; garder les secrets hors du prompt"
       }
     ],
     "correct": [
@@ -411,7 +411,7 @@
   },
   {
     "id": "dotnet.ai-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -427,8 +427,8 @@
       },
       {
         "key": "B",
-        "en": "The models are different and always smarter",
-        "fr": "Les modèles sont différents et toujours plus intelligents"
+        "en": "The models are different, trained separately and always smarter than OpenAI's own",
+        "fr": "Les modèles sont différents, entraînés à part et toujours plus intelligents que ceux d'OpenAI"
       },
       {
         "key": "C",
@@ -437,8 +437,8 @@
       },
       {
         "key": "D",
-        "en": "Enterprise controls: Entra ID, private networking, data residency in an Azure region, compliance",
-        "fr": "Contrôles d'entreprise : Entra ID, réseau privé, résidence des données dans une région Azure, conformité"
+        "en": "Enterprise controls: Entra ID, private networking, data residency, compliance",
+        "fr": "Contrôles d'entreprise : Entra ID, réseau privé, résidence des données, conformité"
       }
     ],
     "correct": [
@@ -494,7 +494,7 @@
   },
   {
     "id": "dotnet.ai-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -505,13 +505,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The first words appear quickly, which improves perceived latency",
-        "fr": "Les premiers mots apparaissent vite, ce qui améliore la latence perçue"
+        "en": "The first words appear quickly: better perceived latency",
+        "fr": "Les premiers mots arrivent vite : meilleure latence perçue"
       },
       {
         "key": "B",
-        "en": "It makes answers more accurate",
-        "fr": "Cela rend les réponses plus exactes"
+        "en": "It makes answers more accurate, since the model checks each token",
+        "fr": "Cela rend les réponses plus exactes, car le modèle vérifie chaque token"
       },
       {
         "key": "C",
@@ -587,7 +587,7 @@
     "options": [
       { "key": "A", "en": "The model is called again: this cache only serves embeddings, not chat responses", "fr": "Le modèle est rappelé : ce cache ne sert qu'aux embeddings, pas aux réponses de chat" },
       { "key": "B", "en": "The model is called again, because a non-zero temperature turns the cache off", "fr": "Le modèle est rappelé, car une température non nulle désactive le cache" },
-      { "key": "C", "en": "It gets the cached response, with no call to the model: the same answer, word for word", "fr": "Elle reçoit la réponse en cache, sans appel au modèle : la même réponse, mot pour mot" },
+      { "key": "C", "en": "It gets the cached response, no model call: the same answer, word for word", "fr": "Elle reçoit la réponse en cache, sans appel au modèle : la même, mot pour mot" },
       { "key": "D", "en": "It gets the cached response only if both requests come from the same user", "fr": "Elle reçoit la réponse en cache seulement si les deux viennent du même utilisateur" }
     ],
     "correct": ["C"],

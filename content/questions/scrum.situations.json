@@ -83,7 +83,7 @@
   },
   {
     "id": "scrum.situations-0003",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -99,13 +99,13 @@
       },
       {
         "key": "B",
-        "en": "Wait for the Sprint Review to announce what was not finished",
-        "fr": "Attendre la Sprint Review pour annoncer ce qui n'a pas été terminé"
+        "en": "Keep to the plan and wait for the Sprint Review to announce to everyone what was not finished",
+        "fr": "S'en tenir au plan et attendre la Sprint Review pour annoncer à tous ce qui n'a pas été terminé"
       },
       {
         "key": "C",
-        "en": "Collaborate with the Product Owner as soon as possible to renegotiate the scope without affecting the Sprint Goal",
-        "fr": "Collaborer au plus vite avec le Product Owner pour renégocier le périmètre sans affecter l'Objectif de Sprint"
+        "en": "Renegotiate the scope with the Product Owner at once, without affecting the Sprint Goal",
+        "fr": "Renégocier vite le périmètre avec le Product Owner, sans affecter l'Objectif de Sprint"
       },
       {
         "key": "D",
@@ -206,7 +206,7 @@
   },
   {
     "id": "scrum.situations-0006",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -227,13 +227,13 @@
       },
       {
         "key": "C",
-        "en": "Make sure the Product Backlog is visible to them and that they take part in the Sprint Review, where the Increment and progress toward the Product Goal are inspected",
-        "fr": "Veiller à ce que le Product Backlog leur soit visible et qu'elles participent à la Sprint Review, où l'Increment et la progression vers l'Objectif de Produit sont inspectés"
+        "en": "Make the Product Backlog visible to them and invite them to the Sprint Review to inspect progress",
+        "fr": "Rendre le Product Backlog visible pour elles et les inviter à la Sprint Review pour inspecter la progression"
       },
       {
         "key": "D",
-        "en": "Write the weekly report yourself from the Daily Scrum notes",
-        "fr": "Rédiger toi-même le rapport hebdomadaire à partir des notes du Daily Scrum"
+        "en": "Write the weekly report yourself every Friday from the Daily Scrum notes and send it to every stakeholder",
+        "fr": "Rédiger toi-même chaque vendredi le rapport hebdomadaire à partir des notes du Daily Scrum et l'envoyer à chacune"
       }
     ],
     "correct": [
@@ -247,7 +247,7 @@
   },
   {
     "id": "scrum.situations-0007",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -268,13 +268,13 @@
       },
       {
         "key": "C",
-        "en": "Every Sprint, including the first, must produce a usable Increment; architecture and infrastructure are built alongside it",
-        "fr": "Chaque Sprint, y compris le premier, doit produire un Increment utilisable ; l'architecture et l'infrastructure se construisent en même temps"
+        "en": "Every Sprint, even the first, must produce a usable Increment; the architecture is built alongside it",
+        "fr": "Chaque Sprint, même le premier, doit produire un Increment utilisable ; l'architecture se construit en même temps"
       },
       {
         "key": "D",
-        "en": "This is required: no feature work may start before the architecture is complete",
-        "fr": "C'est obligatoire : aucun travail fonctionnel ne peut démarrer avant la fin de l'architecture"
+        "en": "This is required: no feature work may start before the whole architecture and infrastructure are complete",
+        "fr": "C'est obligatoire : aucun travail fonctionnel ne peut démarrer avant la fin de toute l'architecture et de l'infrastructure"
       }
     ],
     "correct": [
@@ -288,7 +288,7 @@
   },
   {
     "id": "scrum.situations-0008",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -304,7 +304,7 @@
       },
       {
         "key": "B",
-        "en": "Ensure the event takes place and help the team understand its purpose",
+        "en": "Make sure it takes place and help the team see its purpose",
         "fr": "S'assurer que l'événement a lieu et aider l'équipe à en comprendre l'objectif"
       },
       {
@@ -329,7 +329,7 @@
   },
   {
     "id": "scrum.situations-0009",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -340,8 +340,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It is presented, clearly labelled as 90% done",
-        "fr": "Il est présenté, clairement indiqué comme fini à 90 %"
+        "en": "It is presented, clearly labelled as 90% done, with a note on the remaining work",
+        "fr": "Il est présenté, clairement indiqué comme fini à 90 %, avec ce qu'il reste à faire"
       },
       {
         "key": "B",
@@ -355,8 +355,8 @@
       },
       {
         "key": "D",
-        "en": "It is not presented at the Sprint Review and returns to the Product Backlog for future consideration",
-        "fr": "Il n'est pas présenté à la Sprint Review et retourne au Product Backlog pour être pris en compte ultérieurement"
+        "en": "It is not presented at the Sprint Review and returns to the Product Backlog",
+        "fr": "Il n'est pas présenté à la Sprint Review et retourne au Product Backlog"
       }
     ],
     "correct": [
@@ -370,7 +370,7 @@
   },
   {
     "id": "scrum.situations-0010",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -386,7 +386,7 @@
       },
       {
         "key": "B",
-        "en": "Keep to the Definition of Done and renegotiate the scope with the Product Owner",
+        "en": "Keep to the Definition of Done and renegotiate scope with the Product Owner",
         "fr": "Respecter la Definition of Done et renégocier le périmètre avec le Product Owner"
       },
       {
@@ -396,8 +396,8 @@
       },
       {
         "key": "D",
-        "en": "Skip the tests, because the Product Owner is accountable for value",
-        "fr": "Sauter les tests, car le Product Owner est redevable de la valeur"
+        "en": "Skip the tests, because the Product Owner is accountable for value and has the final say",
+        "fr": "Sauter les tests, car le Product Owner est redevable de la valeur et a le dernier mot"
       }
     ],
     "correct": [
@@ -411,7 +411,7 @@
   },
   {
     "id": "scrum.situations-0011",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -422,8 +422,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Only the Product Owner can cancel the Sprint; the CEO should discuss the change with the Product Owner",
-        "fr": "Seul le Product Owner peut annuler le Sprint ; le CEO doit discuter du changement avec le Product Owner"
+        "en": "Only the Product Owner can cancel the Sprint; the CEO should talk to them",
+        "fr": "Seul le Product Owner peut annuler le Sprint ; le CEO doit en parler avec lui"
       },
       {
         "key": "B",
@@ -432,8 +432,8 @@
       },
       {
         "key": "C",
-        "en": "The CEO can cancel the Sprint directly, being the highest authority",
-        "fr": "Le CEO peut annuler directement le Sprint, étant la plus haute autorité"
+        "en": "The CEO can cancel the Sprint directly, being the highest authority in the organization",
+        "fr": "Le CEO peut annuler directement le Sprint, étant la plus haute autorité de l'organisation"
       },
       {
         "key": "D",
@@ -493,7 +493,7 @@
   },
   {
     "id": "scrum.situations-0013",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -509,8 +509,8 @@
       },
       {
         "key": "B",
-        "en": "The Sprint ends as planned; the unfinished item returns to the Product Backlog",
-        "fr": "Le Sprint se termine comme prévu ; l'élément non terminé retourne au Product Backlog"
+        "en": "The Sprint ends as planned; the item returns to the Product Backlog",
+        "fr": "Le Sprint se termine comme prévu ; l'élément retourne au Product Backlog"
       },
       {
         "key": "C",
@@ -519,8 +519,8 @@
       },
       {
         "key": "D",
-        "en": "The Sprint is extended and the next one is shortened by two days",
-        "fr": "Le Sprint est prolongé et le suivant raccourci de deux jours"
+        "en": "The Sprint is extended by two days and the next one is shortened to compensate",
+        "fr": "Le Sprint est prolongé de deux jours et le suivant raccourci d'autant pour compenser"
       }
     ],
     "correct": [
@@ -657,7 +657,7 @@
   },
   {
     "id": "scrum.situations-0017",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -668,8 +668,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Correct: testers are accountable for quality",
-        "fr": "Exact : les testeurs sont redevables de la qualité"
+        "en": "Correct: in Scrum, testers are accountable for quality and the Developers only for writing the code",
+        "fr": "Exact : les testeurs sont redevables de la qualité, tandis que les Developers ne répondent que de l'écriture du code"
       },
       {
         "key": "B",
@@ -678,8 +678,8 @@
       },
       {
         "key": "C",
-        "en": "There are no sub-teams; the work is not part of an Increment until it meets the Definition of Done, and the Developers hold each other accountable",
-        "fr": "Il n'y a pas de sous-équipes ; le travail ne fait partie d'un Increment que s'il satisfait à la Definition of Done, et les Developers se tiennent mutuellement responsables"
+        "en": "No sub-teams: work joins the Increment only once Done, and Developers hold each other accountable",
+        "fr": "Pas de sous-équipes : seul le travail Fini entre dans l'Increment ; les Developers sont responsables ensemble"
       },
       {
         "key": "D",
@@ -698,7 +698,7 @@
   },
   {
     "id": "scrum.situations-0018",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -709,13 +709,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The commitment was the Sprint Goal and it was met; the two items return to the Product Backlog",
-        "fr": "L'engagement portait sur l'Objectif de Sprint et il est tenu ; les deux éléments retournent au Product Backlog"
+        "en": "The Sprint Goal, the commitment, was met; the two items return to the Product Backlog",
+        "fr": "L'engagement était l'Objectif de Sprint, et il est tenu ; les deux éléments retournent au Product Backlog"
       },
       {
         "key": "B",
-        "en": "The two items are automatically placed at the top of the next Sprint Backlog",
-        "fr": "Les deux éléments sont automatiquement placés en tête du prochain Sprint Backlog"
+        "en": "The two items are automatically placed at the top of the next Sprint Backlog, ahead of new work",
+        "fr": "Les deux éléments sont automatiquement placés en tête du prochain Sprint Backlog, avant tout nouveau travail"
       },
       {
         "key": "C",
@@ -780,7 +780,7 @@
   },
   {
     "id": "scrum.situations-0020",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -791,8 +791,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Turn it back into a working session in which the Scrum Team and stakeholders inspect the outcome and collaborate on what to do next",
-        "fr": "En refaire une session de travail où la Scrum Team et les parties prenantes inspectent le résultat et collaborent sur la suite"
+        "en": "Turn it into a working session: inspect the outcome with stakeholders and plan what comes next",
+        "fr": "En faire une session de travail : inspecter le résultat avec les parties prenantes et décider de la suite"
       },
       {
         "key": "B",
@@ -806,8 +806,8 @@
       },
       {
         "key": "D",
-        "en": "Shorten it, since nobody has questions",
-        "fr": "La raccourcir, puisque personne n'a de question"
+        "en": "Shorten it to the slides alone, since nobody has any questions and the stakeholders leave anyway",
+        "fr": "La réduire aux seules diapositives, puisque personne n'a de question et que les parties prenantes partent de toute façon"
       }
     ],
     "correct": [
@@ -821,7 +821,7 @@
   },
   {
     "id": "scrum.situations-0021",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -833,7 +833,7 @@
       {
         "key": "A",
         "en": "Refine the Product Backlog as needed during the current Sprint",
-        "fr": "Affiner le Product Backlog selon les besoins pendant le Sprint en cours"
+        "fr": "Affiner le Product Backlog au besoin pendant le Sprint en cours"
       },
       {
         "key": "B",
@@ -862,7 +862,7 @@
   },
   {
     "id": "scrum.situations-0022",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -873,8 +873,8 @@
     "options": [
       {
         "key": "A",
-        "en": "No changes are made that would endanger the Sprint Goal; only if it has become obsolete could the Product Owner cancel the Sprint",
-        "fr": "Aucun changement ne doit remettre en cause l'Objectif de Sprint ; seulement s'il est devenu obsolète, le Product Owner pourrait annuler le Sprint"
+        "en": "The Sprint Goal stays; only if it became obsolete could the Product Owner cancel the Sprint",
+        "fr": "L'Objectif de Sprint tient ; le Product Owner n'annulerait le Sprint que s'il devenait obsolète"
       },
       {
         "key": "B",
@@ -883,8 +883,8 @@
       },
       {
         "key": "C",
-        "en": "The Product Owner may change the Sprint Goal at any time",
-        "fr": "Le Product Owner peut changer l'Objectif de Sprint à tout moment"
+        "en": "The Product Owner may change the Sprint Goal at any time, since they manage the Product Backlog",
+        "fr": "Le Product Owner peut changer l'Objectif de Sprint à tout moment, puisqu'il gère le Product Backlog"
       },
       {
         "key": "D",
@@ -981,7 +981,7 @@
   },
   {
     "id": "scrum.situations-0025",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -992,13 +992,13 @@
     "options": [
       {
         "key": "A",
-        "en": "At Sprint Planning, when the item is assigned",
-        "fr": "Au Sprint Planning, lorsque l'élément est attribué"
+        "en": "At Sprint Planning, when the item is assigned to a named Developer",
+        "fr": "Au Sprint Planning, lorsque l'élément est attribué à un Developer nommé"
       },
       {
         "key": "B",
-        "en": "Never: the Sprint Backlog items are owned collectively by the Developers",
-        "fr": "Jamais : les éléments du Sprint Backlog appartiennent collectivement aux Developers"
+        "en": "Never: the Developers own Sprint Backlog items collectively",
+        "fr": "Jamais : les éléments appartiennent collectivement aux Developers"
       },
       {
         "key": "C",
@@ -1063,7 +1063,7 @@
   },
   {
     "id": "scrum.situations-0027",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -1079,8 +1079,8 @@
       },
       {
         "key": "B",
-        "en": "As needed, taking into account a short-term reduction in productivity",
-        "fr": "Selon les besoins, en tenant compte d'une baisse temporaire de productivité"
+        "en": "As needed, accepting a short-term drop in productivity",
+        "fr": "Selon les besoins, en acceptant une baisse temporaire de productivité"
       },
       {
         "key": "C",
@@ -1089,8 +1089,8 @@
       },
       {
         "key": "D",
-        "en": "Every Sprint, to promote shared learning",
-        "fr": "À chaque Sprint, pour favoriser l'apprentissage partagé"
+        "en": "Every Sprint, to promote shared learning across the whole team",
+        "fr": "À chaque Sprint, pour favoriser l'apprentissage partagé dans toute l'équipe"
       }
     ],
     "correct": [
@@ -1217,7 +1217,7 @@
   },
   {
     "id": "scrum.situations-0031",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1233,8 +1233,8 @@
       },
       {
         "key": "B",
-        "en": "Never: the entire Scrum Team is accountable for creating value every Sprint",
-        "fr": "Jamais : toute la Scrum Team est redevable de la création de valeur à chaque Sprint"
+        "en": "Never: the whole Scrum Team is accountable for creating value",
+        "fr": "Jamais : toute la Scrum Team est redevable de la création de valeur"
       },
       {
         "key": "C",
@@ -1243,8 +1243,8 @@
       },
       {
         "key": "D",
-        "en": "When they take on more work",
-        "fr": "Lorsqu'il prend plus de travail"
+        "en": "When they take on more work, since the extra item is then theirs",
+        "fr": "Lorsqu'il prend plus de travail, puisque l'élément en plus est alors le sien"
       }
     ],
     "correct": [
@@ -1258,7 +1258,7 @@
   },
   {
     "id": "scrum.situations-0032",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -1274,8 +1274,8 @@
       },
       {
         "key": "B",
-        "en": "Management may feel less anxious, the organization may not understand what has changed, and without a new vocabulary very little change may actually happen",
-        "fr": "La direction sera peut-être moins anxieuse, l'organisation risque de ne pas comprendre ce qui a changé et, sans nouveau vocabulaire, très peu de changement réel se produira"
+        "en": "Management is reassured, but people may not see what changed and little may actually change",
+        "fr": "La direction est rassurée, mais l'organisation risque de ne pas voir ce qui a changé et très peu changera vraiment"
       },
       {
         "key": "C",
@@ -1284,8 +1284,8 @@
       },
       {
         "key": "D",
-        "en": "The Scrum Master must refuse, because the Scrum Guide forbids renaming",
-        "fr": "Le Scrum Master doit refuser, car le Guide Scrum interdit de renommer"
+        "en": "The Scrum Master must refuse, because the Scrum Guide explicitly forbids renaming its events and artifacts",
+        "fr": "Le Scrum Master doit refuser, car le Guide Scrum interdit explicitement de renommer ses événements et ses artefacts"
       }
     ],
     "correct": [
@@ -1299,7 +1299,7 @@
   },
   {
     "id": "scrum.situations-0033",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -1315,13 +1315,13 @@
       },
       {
         "key": "B",
-        "en": "Long enough to finish every item the stakeholders request",
-        "fr": "Assez long pour terminer tous les éléments demandés par les parties prenantes"
+        "en": "Long enough to finish every item the stakeholders request, even if that takes over a month",
+        "fr": "Assez long pour terminer tous les éléments demandés par les parties prenantes, même s'il faut plus d'un mois"
       },
       {
         "key": "C",
-        "en": "Short enough to keep business risk acceptable to the Product Owner, short enough to synchronize with other business events, and one month or less",
-        "fr": "Assez court pour que le risque métier reste acceptable pour le Product Owner, assez court pour se synchroniser avec les autres événements de l'entreprise, et d'un mois ou moins"
+        "en": "Short enough to keep business risk acceptable and fit business events; a month at most",
+        "fr": "Assez court pour un risque métier acceptable et pour suivre les événements métier ; un mois au plus"
       },
       {
         "key": "D",
@@ -1393,7 +1393,7 @@
   },
   {
     "id": "scrum.situations-0035",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1404,8 +1404,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Support the Product Owner with insights into high-value product capabilities, and support the Scrum Master in fostering organizational change toward empiricism and self-management",
-        "fr": "Soutenir le Product Owner par des informations sur les capacités produit à forte valeur, et soutenir le Scrum Master dans le changement organisationnel vers l'empirisme et l'autogestion"
+        "en": "Help the Product Owner with insights and the Scrum Master with change toward empiricism",
+        "fr": "Aider le Product Owner par des informations et le Scrum Master dans le changement vers l'empirisme"
       },
       {
         "key": "B",
@@ -1414,8 +1414,8 @@
       },
       {
         "key": "C",
-        "en": "Identify and remove people who are not working hard enough",
-        "fr": "Identifier et écarter les personnes qui ne travaillent pas assez"
+        "en": "Identify and remove people who are not working hard enough, based on individual velocity",
+        "fr": "Identifier et écarter les personnes qui ne travaillent pas assez, d'après leur vélocité individuelle"
       },
       {
         "key": "D",
@@ -1642,7 +1642,7 @@
   },
   {
     "id": "scrum.situations-0041",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
@@ -1653,7 +1653,7 @@
     "options": [
       {
         "key": "A",
-        "en": "It can take no more than a maximum amount of time",
+        "en": "It has a maximum duration it cannot exceed",
         "fr": "Il ne peut pas dépasser une durée maximale"
       },
       {
@@ -1717,7 +1717,7 @@
     },
     "options": [
       { "key": "A", "en": "The Scrum Master extends the Sprint by a few days, so that the whole forecast can still be delivered.", "fr": "Le Scrum Master prolonge le Sprint de quelques jours, pour que toute la prévision soit encore livrée." },
-      { "key": "B", "en": "The Developers and the Product Owner renegotiate the scope of the Sprint Backlog, keeping the Sprint Goal.", "fr": "Les Developers et le Product Owner renégocient le périmètre du Sprint Backlog, sans toucher au Sprint Goal." },
+      { "key": "B", "en": "The Developers and Product Owner renegotiate the Sprint Backlog scope, keeping the Sprint Goal.", "fr": "Les Developers et le Product Owner revoient le périmètre du Sprint Backlog, en gardant le Sprint Goal." },
       { "key": "C", "en": "The Developers lower the Definition of Done for that item only, so that the Sprint still ends on time.", "fr": "Les Developers allègent la Definition of Done pour cet élément seulement, pour finir le Sprint à temps." },
       { "key": "D", "en": "The Product Owner rewrites the Sprint Goal to match what the Developers can still finish in time.", "fr": "Le Product Owner réécrit le Sprint Goal pour qu'il colle à ce que les Developers peuvent encore finir." }
     ],

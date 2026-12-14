@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.blazor-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "junior",
     "type": "single",
@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Server and Client only",
-        "fr": "Server et Client uniquement"
+        "en": "Server and Client only, chosen once for the whole application in Program.cs",
+        "fr": "Server et Client uniquement, choisis une fois pour toute l'application dans Program.cs"
       },
       {
         "key": "B",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.blazor-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "junior",
     "type": "single",
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "Through dependency injection only",
-        "fr": "Uniquement par injection de dépendances"
+        "en": "Through dependency injection only, by registering the value as a service",
+        "fr": "Uniquement par injection de dépendances, en enregistrant la valeur comme service"
       },
       {
         "key": "D",
@@ -195,13 +195,13 @@
       },
       {
         "key": "B",
-        "en": "Blazor calls OnInitializedAsync again after every render of the page",
+        "en": "Blazor calls OnInitializedAsync again after every render of the page component",
         "fr": "Blazor rappelle OnInitializedAsync après chaque rendu de la page"
       },
       {
         "key": "C",
         "en": "The browser sends the page request twice, once per HTTP version",
-        "fr": "Le navigateur envoie deux fois la requête de la page, une par version HTTP"
+        "fr": "Le navigateur envoie deux fois la requête de la page, une pour chaque version d'HTTP"
       },
       {
         "key": "D",

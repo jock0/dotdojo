@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.scrum-master-0001",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "single",
@@ -22,13 +22,13 @@
       },
       {
         "key": "C",
-        "en": "Establishing Scrum as defined in the Scrum Guide and the Scrum Team's effectiveness",
-        "fr": "La mise en place de Scrum tel que défini dans le Guide Scrum et l'efficacité de la Scrum Team"
+        "en": "Establishing Scrum and the Scrum Team's effectiveness",
+        "fr": "La mise en place de Scrum et l'efficacité de la Scrum Team"
       },
       {
         "key": "D",
-        "en": "Delivering the Increment on time and on budget",
-        "fr": "La livraison de l'Increment dans les délais et le budget"
+        "en": "Delivering the Increment on time and on budget for stakeholders",
+        "fr": "La livraison de l'Increment dans les délais et le budget convenus"
       }
     ],
     "correct": [
@@ -161,7 +161,7 @@
   },
   {
     "id": "scrum.scrum-master-0005",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "single",
@@ -182,8 +182,8 @@
       },
       {
         "key": "C",
-        "en": "The technical lead who validates the Developers' design choices",
-        "fr": "Le référent technique qui valide les choix de conception des Developers"
+        "en": "The technical lead who validates the Developers' design choices before coding",
+        "fr": "Le référent technique qui valide les choix de conception des Developers avant le code"
       },
       {
         "key": "D",
@@ -249,7 +249,7 @@
   },
   {
     "id": "scrum.scrum-master-0007",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -265,8 +265,8 @@
       },
       {
         "key": "B",
-        "en": "Replace the Daily Scrum with a written status report",
-        "fr": "Remplacer le Daily Scrum par un rapport d'avancement écrit"
+        "en": "Replace the Daily Scrum with a written status report sent each morning",
+        "fr": "Remplacer le Daily Scrum par un rapport d'avancement écrit envoyé tous les matins"
       },
       {
         "key": "C",
@@ -275,8 +275,8 @@
       },
       {
         "key": "D",
-        "en": "Coach the Developers so that they keep the event within its 15-minute timebox",
-        "fr": "Accompagner les Developers pour qu'ils tiennent l'événement dans sa timebox de 15 minutes"
+        "en": "Coach the Developers to keep the event within its 15-minute timebox",
+        "fr": "Accompagner les Developers pour tenir l'événement dans sa timebox de 15 minutes"
       }
     ],
     "correct": [
@@ -321,7 +321,7 @@
   },
   {
     "id": "scrum.scrum-master-0009",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -337,8 +337,8 @@
       },
       {
         "key": "B",
-        "en": "A coach stays neutral and does not share their own experience or advice; a mentor actively shares experience, advice and opinions",
-        "fr": "Un coach reste neutre et ne partage ni son expérience ni ses conseils ; un mentor partage activement expérience, conseils et opinions"
+        "en": "A coach stays neutral and gives no advice; a mentor shares experience and advice",
+        "fr": "Un coach reste neutre et ne conseille pas ; un mentor partage expérience et conseils"
       },
       {
         "key": "C",
@@ -347,8 +347,8 @@
       },
       {
         "key": "D",
-        "en": "Coaching is short-term; mentoring happens in a single session",
-        "fr": "Le coaching est de courte durée ; le mentorat tient en une séance"
+        "en": "Coaching is short-term; mentoring happens in a single, one-off session with a senior expert",
+        "fr": "Le coaching est de courte durée ; le mentorat tient en une séance unique avec un expert senior"
       }
     ],
     "correct": [
@@ -403,7 +403,7 @@
   },
   {
     "id": "scrum.scrum-master-0011",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -414,8 +414,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Directing",
-        "fr": "La direction"
+        "en": "Directing the team",
+        "fr": "La direction de l'équipe"
       },
       {
         "key": "B",
@@ -526,7 +526,7 @@
   },
   {
     "id": "scrum.scrum-master-0014",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.scrum-master",
     "level": "senior",
     "type": "single",
@@ -537,8 +537,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Make the switch from coaching to mentoring explicit so the person is not confused",
-        "fr": "Annoncer explicitement le passage du coaching au mentorat pour ne pas semer la confusion"
+        "en": "Make the switch from coaching to mentoring explicit",
+        "fr": "Annoncer explicitement le passage du coaching au mentorat"
       },
       {
         "key": "B",
@@ -777,7 +777,7 @@
   },
   {
     "id": "scrum.scrum-master-0020",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -788,8 +788,8 @@
     "options": [
       {
         "key": "A",
-        "en": "People follow a leader because they believe in the vision and trust the person, not because of organizational authority",
-        "fr": "On suit un leader parce qu'on croit en sa vision et qu'on lui fait confiance, pas en raison d'une autorité hiérarchique"
+        "en": "People follow a leader out of trust and belief in the vision, not authority",
+        "fr": "On suit un leader par confiance et adhésion à sa vision, pas par autorité"
       },
       {
         "key": "B",
@@ -955,7 +955,7 @@
   },
   {
     "id": "scrum.scrum-master-0024",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -966,8 +966,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Yes: removing impediments is the Scrum Master's sole accountability",
-        "fr": "Oui : lever les obstacles est la seule responsabilité du Scrum Master"
+        "en": "Yes: removing impediments is the Scrum Master's sole accountability, whatever their source",
+        "fr": "Oui : lever les obstacles est la seule responsabilité du Scrum Master, quelle que soit leur origine"
       },
       {
         "key": "B",
@@ -981,8 +981,8 @@
       },
       {
         "key": "D",
-        "en": "No: most impediments are resolved by those who face them; the Scrum Master steps in when the team cannot resolve them itself",
-        "fr": "Non : la plupart des obstacles sont levés par ceux qui les rencontrent ; le Scrum Master intervient quand l'équipe ne peut pas les résoudre seule"
+        "en": "No: the team resolves most itself; the Scrum Master steps in when it cannot",
+        "fr": "Non : l'équipe lève elle-même la plupart ; le Scrum Master intervient quand elle ne peut pas"
       }
     ],
     "correct": [
@@ -1126,7 +1126,7 @@
   },
   {
     "id": "scrum.scrum-master-0028",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -1137,13 +1137,13 @@
     "options": [
       {
         "key": "A",
-        "en": "We know what we don't know and experts can analyze a solution",
-        "fr": "On sait ce qu'on ne sait pas et des experts peuvent analyser une solution"
+        "en": "We know what we don't know, and experts can analyze their way to a solution",
+        "fr": "On sait ce qu'on ne sait pas, et des experts peuvent analyser le problème jusqu'à une solution"
       },
       {
         "key": "B",
-        "en": "We don't know what we don't know; cause and effect can only be explained in hindsight",
-        "fr": "On ne sait pas ce qu'on ne sait pas ; les relations de cause à effet ne s'expliquent qu'a posteriori"
+        "en": "We don't know what we don't know; cause and effect show only in hindsight",
+        "fr": "On ne sait pas ce qu'on ne sait pas ; cause et effet ne s'expliquent qu'a posteriori"
       },
       {
         "key": "C",
@@ -1167,7 +1167,7 @@
   },
   {
     "id": "scrum.scrum-master-0029",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -1183,8 +1183,8 @@
       },
       {
         "key": "B",
-        "en": "As a successful learning process, not as a failure of the team or the person who proposed it",
-        "fr": "Comme un apprentissage réussi, pas comme un échec de l'équipe ou de la personne qui l'a proposée"
+        "en": "As successful learning, not as a failure of the team or of its author",
+        "fr": "Comme un apprentissage réussi, pas comme un échec de l'équipe ou de son auteur"
       },
       {
         "key": "C",
@@ -1193,8 +1193,8 @@
       },
       {
         "key": "D",
-        "en": "As a failure to be noted in the team's performance review",
-        "fr": "Comme un échec à consigner dans l'évaluation de l'équipe"
+        "en": "As a failure to be noted in the team's performance review at the end of the year",
+        "fr": "Comme un échec à consigner dans l'évaluation de l'équipe lors de son entretien annuel"
       }
     ],
     "correct": [
@@ -1249,7 +1249,7 @@
   },
   {
     "id": "scrum.scrum-master-0031",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "single",
@@ -1261,12 +1261,12 @@
       {
         "key": "A",
         "en": "To require that each accountability be a full-time position",
-        "fr": "Pour exiger que chaque accountability soit un poste à temps plein"
+        "fr": "Pour exiger que chaque accountability soit un poste à temps plein, sans aucun cumul"
       },
       {
         "key": "B",
-        "en": "To emphasize an ownership mindset and results, rather than an organizational construct such as a job title",
-        "fr": "Pour souligner un état d'esprit de propriété et les résultats, plutôt qu'un construct organisationnel comme un intitulé de poste"
+        "en": "To stress ownership and results rather than a job title",
+        "fr": "Pour souligner l'appropriation et les résultats plutôt qu'un intitulé de poste"
       },
       {
         "key": "C",
@@ -1504,7 +1504,7 @@
   },
   {
     "id": "scrum.scrum-master-0037",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "single",
@@ -1515,13 +1515,13 @@
     "options": [
       {
         "key": "A",
-        "en": "As a lecture, since professionals prefer it",
-        "fr": "Sous forme de cours magistral, car les professionnels le préfèrent"
+        "en": "As a lecture, since professionals prefer it to hands-on exercises or self-study",
+        "fr": "Sous forme de cours magistral, car les professionnels le préfèrent aux exercices"
       },
       {
         "key": "B",
-        "en": "Around the learning outcomes the learners need to achieve, using varied methods and assessing the impact",
-        "fr": "Autour des résultats d'apprentissage à atteindre, avec des méthodes variées et une évaluation de l'impact"
+        "en": "Around learning outcomes, with varied methods and assessed impact",
+        "fr": "Autour des résultats visés, avec des méthodes variées et un impact évalué"
       },
       {
         "key": "C",
@@ -1545,7 +1545,7 @@
   },
   {
     "id": "scrum.scrum-master-0038",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.scrum-master",
     "level": "senior",
     "type": "single",
@@ -1556,8 +1556,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Merge the Retrospective into the Sprint Review",
-        "fr": "Fusionner la Retrospective avec la Sprint Review"
+        "en": "Merge the Retrospective into the Sprint Review, held as one longer meeting",
+        "fr": "Fusionner la Retrospective avec la Sprint Review, en une seule réunion plus longue"
       },
       {
         "key": "B",
@@ -1566,8 +1566,8 @@
       },
       {
         "key": "C",
-        "en": "If events feel too frequent with limited value, consider lengthening the Sprint, with caution, since frequent inspection and adaptation is a basic tenet",
-        "fr": "Si les événements semblent trop fréquents pour peu de valeur, envisager d'allonger le Sprint, avec prudence, car l'inspection et l'adaptation fréquentes sont un principe de base"
+        "en": "Consider a longer Sprint, cautiously, as frequent inspection matters",
+        "fr": "Envisager un Sprint plus long, avec prudence, car l'inspection fréquente compte"
       },
       {
         "key": "D",

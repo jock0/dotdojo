@@ -126,7 +126,7 @@
   },
   {
     "id": "scrum.theory-0004",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -142,13 +142,13 @@
       },
       {
         "key": "B",
-        "en": "Decisions are based on the forecast in the project plan",
-        "fr": "Les décisions s'appuient sur les prévisions du plan de projet"
+        "en": "Decisions are based on the forecast in the project plan, made before work starts",
+        "fr": "Les décisions s'appuient sur les prévisions du plan de projet établi au départ"
       },
       {
         "key": "C",
-        "en": "Knowledge comes from experience and decisions are based on what is observed",
-        "fr": "La connaissance provient de l'expérience et les décisions s'appuient sur ce qui est observé"
+        "en": "Knowledge comes from experience; decide based on what is observed",
+        "fr": "La connaissance vient de l'expérience ; on décide selon ce qui est observé"
       },
       {
         "key": "D",
@@ -770,7 +770,7 @@
   },
   {
     "id": "scrum.theory-0020",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "senior",
     "type": "single",
@@ -786,8 +786,8 @@
       },
       {
         "key": "B",
-        "en": "Two cross-functional Scrum Teams sharing the same Product Owner, Product Goal and Product Backlog",
-        "fr": "Deux Scrum Teams pluridisciplinaires partageant le même Product Owner, le même Objectif de Produit et le même Product Backlog"
+        "en": "Two cross-functional Scrum Teams sharing one Product Owner, Product Goal and Product Backlog",
+        "fr": "Deux Scrum Teams pluridisciplinaires partageant Product Owner, Objectif de Produit et Product Backlog"
       },
       {
         "key": "C",
@@ -796,8 +796,8 @@
       },
       {
         "key": "D",
-        "en": "Any split is wrong because a Development Team must have between 3 and 9 members",
-        "fr": "Toute répartition est fausse car une Development Team doit compter entre 3 et 9 membres"
+        "en": "Any split is wrong, because the Scrum Guide requires a Development Team of 3 to 9 members each",
+        "fr": "Toute répartition est fausse, car le Guide Scrum exige que chaque Development Team compte de 3 à 9 membres"
       }
     ],
     "correct": [
@@ -914,7 +914,7 @@
   },
   {
     "id": "scrum.theory-0024",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -925,8 +925,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Positions",
-        "fr": "Postes"
+        "en": "Positions in the team",
+        "fr": "Postes dans l'équipe"
       },
       {
         "key": "B",
@@ -941,7 +941,7 @@
       {
         "key": "D",
         "en": "Accountabilities",
-        "fr": "Responsabilités (accountabilities)"
+        "fr": "Responsabilités"
       }
     ],
     "correct": [
@@ -996,7 +996,7 @@
   },
   {
     "id": "scrum.theory-0026",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -1007,8 +1007,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Increment must be potentially releasable but does not need to be usable",
-        "fr": "L'Increment doit être potentiellement livrable mais pas nécessairement utilisable"
+        "en": "The Increment must be potentially releasable, but it does not need to be usable until the final release",
+        "fr": "L'Increment doit être potentiellement livrable, mais il n'a pas besoin d'être utilisable avant la version finale"
       },
       {
         "key": "B",
@@ -1022,8 +1022,8 @@
       },
       {
         "key": "D",
-        "en": "Each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together",
-        "fr": "Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, garantissant que tous les Increments fonctionnent ensemble"
+        "en": "Each Increment adds to all prior ones and is thoroughly verified, so all Increments work together",
+        "fr": "Chaque Increment s'ajoute aux précédents et est vérifié en profondeur, pour que tous fonctionnent ensemble"
       }
     ],
     "correct": [
@@ -1037,7 +1037,7 @@
   },
   {
     "id": "scrum.theory-0027",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -1053,8 +1053,8 @@
       },
       {
         "key": "B",
-        "en": "The team's manager and single point of contact for stakeholders",
-        "fr": "Le manager de l'équipe et point de contact unique des parties prenantes"
+        "en": "The team's manager and the single point of contact for all stakeholders",
+        "fr": "Le manager de l'équipe et le point de contact unique de toutes les parties prenantes"
       },
       {
         "key": "C",
@@ -1064,7 +1064,7 @@
       {
         "key": "D",
         "en": "A true leader who serves the Scrum Team and the larger organization",
-        "fr": "Un véritable leader au service de la Scrum Team et de l'ensemble de l'organisation"
+        "fr": "Un véritable leader au service de la Scrum Team et de toute l'organisation"
       }
     ],
     "correct": [
@@ -1135,13 +1135,13 @@
       },
       {
         "key": "B",
-        "en": "It is no longer Scrum, because of pair programming and story points",
+        "en": "It is no longer Scrum, because pair programming and story points were added",
         "fr": "Ce n'est plus du Scrum, à cause de la programmation en binôme et des story points"
       },
       {
         "key": "C",
-        "en": "Adding practices is allowed, but without the Retrospective, the result is not Scrum",
-        "fr": "Ajouter des pratiques est permis, mais sans Retrospective, le résultat n'est pas du Scrum"
+        "en": "Adding practices is allowed, but without the Retrospective it is not Scrum",
+        "fr": "Ajouter des pratiques est permis, mais sans Retrospective, ce n'est pas du Scrum"
       },
       {
         "key": "D",
@@ -1172,8 +1172,8 @@
     "options": [
       {
         "key": "A",
-        "en": "They help, but do not replace empiricism: only what has happened guides decisions",
-        "fr": "Elles aident, sans remplacer l'empirisme : seul ce qui s'est passé guide les décisions"
+        "en": "They help, but do not replace empiricism: only the past guides decisions",
+        "fr": "Elles aident, sans remplacer l'empirisme : seul le passé guide les décisions"
       },
       {
         "key": "B",

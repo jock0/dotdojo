@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.azure-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.azure",
     "level": "junior",
     "type": "single",
@@ -12,13 +12,13 @@
     "options": [
       {
         "key": "A",
-        "en": "A gateway in front of APIs: policies (rate limits, auth, transformations), products, subscriptions and a developer portal",
-        "fr": "Une passerelle devant les API : politiques (quotas, authentification, transformations), produits, abonnements et portail développeur"
+        "en": "A gateway in front of APIs, applying policies such as rate limits",
+        "fr": "Une passerelle devant les API, qui applique des politiques comme les quotas"
       },
       {
         "key": "B",
-        "en": "Running containers",
-        "fr": "Exécuter des conteneurs"
+        "en": "Running containers and scaling them out across a managed cluster of nodes",
+        "fr": "Exécuter des conteneurs et les faire monter en charge sur un cluster de nœuds géré"
       },
       {
         "key": "C",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.azure-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.azure",
     "level": "junior",
     "type": "single",
@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Only a list of scripts",
-        "fr": "Seulement une liste de scripts"
+        "en": "Only a flat list of scripts run one after another",
+        "fr": "Seulement une liste plate de scripts exécutés les uns après les autres"
       },
       {
         "key": "B",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "Stages contain jobs, jobs contain steps (tasks or scripts)",
-        "fr": "Des stages contiennent des jobs, qui contiennent des steps (tâches ou scripts)"
+        "en": "Stages contain jobs, which contain steps",
+        "fr": "Des stages contiennent des jobs, qui contiennent des steps"
       }
     ],
     "correct": [
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.azure-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.azure",
     "level": "medior",
     "type": "single",
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "An identity to access other Azure resources (Key Vault, SQL, Service Bus) without secrets in code or configuration",
-        "fr": "Une identité pour accéder à d'autres ressources Azure (Key Vault, SQL, Service Bus) sans secret dans le code ou la configuration"
+        "en": "An identity to reach other Azure resources without secrets in code",
+        "fr": "Une identité pour accéder à d'autres ressources Azure sans secret dans le code"
       },
       {
         "key": "B",
@@ -109,8 +109,8 @@
       },
       {
         "key": "D",
-        "en": "User login for the app",
-        "fr": "La connexion des utilisateurs à l'application"
+        "en": "User login for the app, so that its own users can sign in with Entra ID",
+        "fr": "La connexion des utilisateurs à l'application, qui peuvent ainsi se connecter avec Entra ID"
       }
     ],
     "correct": [
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.azure-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.azure",
     "level": "junior",
     "type": "single",
@@ -181,8 +181,8 @@
       },
       {
         "key": "B",
-        "en": "An Azure CLI extension for logs",
-        "fr": "Une extension Azure CLI pour les logs"
+        "en": "An Azure CLI extension that queries and filters the logs of Azure resources",
+        "fr": "Une extension Azure CLI qui interroge et filtre les logs des ressources Azure"
       },
       {
         "key": "C",
@@ -191,8 +191,8 @@
       },
       {
         "key": "D",
-        "en": "A declarative infrastructure-as-code language for Azure that compiles to ARM templates",
-        "fr": "Un langage déclaratif d'infrastructure as code pour Azure, compilé en templates ARM"
+        "en": "A declarative infrastructure-as-code language for Azure, compiled to ARM",
+        "fr": "Un langage déclaratif d'infrastructure as code pour Azure, compilé en ARM"
       }
     ],
     "correct": [
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.azure-0006",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.azure",
     "level": "junior",
     "type": "single",
@@ -217,13 +217,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Directory.Packages.props sets ManagePackageVersionsCentrally=true and lists PackageVersion items; projects keep PackageReference without a Version",
-        "fr": "Directory.Packages.props active ManagePackageVersionsCentrally=true et liste les PackageVersion ; les projets gardent des PackageReference sans Version"
+        "en": "Directory.Packages.props lists PackageVersion items; PackageReference omits Version",
+        "fr": "Directory.Packages.props liste les PackageVersion ; les PackageReference n'ont pas de Version"
       },
       {
         "key": "B",
-        "en": "NuGet automatically aligns versions to the latest at each build",
-        "fr": "NuGet aligne automatiquement les versions sur la dernière à chaque build"
+        "en": "NuGet automatically aligns every project to the latest version of each package at each build",
+        "fr": "NuGet aligne automatiquement chaque projet sur la dernière version de chaque package à chaque build"
       },
       {
         "key": "C",
@@ -305,8 +305,8 @@
       },
       {
         "key": "B",
-        "en": "In a variable of the YAML pipeline, printed in the logs",
-        "fr": "Dans une variable du pipeline YAML, affichée dans les journaux"
+        "en": "In a variable of the YAML pipeline, printed in plain text in the logs",
+        "fr": "Dans une variable du pipeline YAML, affichée en clair dans les journaux"
       },
       {
         "key": "C",
