@@ -28,7 +28,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/");
 
-        html.Should().Contain("<html lang=\"fr\" data-theme=\"dojo\">");
+        html.Should().Contain("<html lang=\"fr\" data-theme=\"dojo\" data-mode=\"dojo\">");
         html.Should().Contain("Une question, une explication, zéro trou en entretien.");
         html.Should().Contain("href=\"katas?famille=data\"").And.Contain("Données");
     }
@@ -38,7 +38,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/en");
 
-        html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\">");
+        html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\" data-mode=\"dojo\">");
         html.Should().Contain("One question, one explanation, no gap at the interview.");
         html.Should().Contain("href=\"en/katas?famille=data\"");
         html.Should().Contain("href=\"./\"", "the language switch leads back to the French home page");
@@ -66,7 +66,7 @@ public sealed class PagesTests : BaseIntegrationTest
         html.Should().Contain("Tous (Junior + Medior)");
         html.Should().Contain("aria-disabled=\"true\" title=\"Se débloque à la ceinture verte\"");
         html.Should().Contain("aria-disabled=\"true\" title=\"Se débloque à la ceinture bleue\"");
-        html.Should().NotContain("href=\"katas?niveau=Senior\"");
+        html.Should().NotContain(" href=\"katas?niveau=Senior\"", "only data-href keeps the address, for the script");
         html.Should().Contain("Senior se débloque à la ceinture verte").And.Contain("Expert se débloque à la ceinture bleue");
         html.Should().Contain("Junior · Medior");
     }

@@ -65,10 +65,11 @@
             @foreach (ThemeInfo theme in shown)
             {
                 ThemeEntry entry = ThemeCatalog.Get(theme.Code);
-                string[] levels = OpenLevelsOf(theme);
+                string[] levels = level is null ? OpenLevelsOf(theme) : [level];
                 int count = levels.Sum(theme.CountAt);
-                @* The whole card is the link. In Dojo mode, mastery 0 and "Start" until wwwroot/progress.js reads the learner's. *@
-                <li hidden="@(count == 0)" data-counts="@Counts(theme)">
+                @* The whole card is the link. In Dojo mode, mastery 0 and "Start" until wwwroot/progress.js reads the learner's;
+                   a card of a locked level stays hidden until the script opens it. *@
+                <li hidden="@(count == 0 || !levels.All(open.Contains))" data-counts="@Counts(theme)">
                     <a class="card theme mastery-card go-@ThemeCatalog.Slug(entry.Family)" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
                        aria-label="@(Free ? UiText.PlayKata(entry.Label).In(Language) : UiText.BeginKata(entry.Label).In(Language))"
                        data-theme-code="@entry.Code"
@@ -153,9 +154,8 @@
             .ThenBy(t => t.Code, StringComparer.Ordinal)];
     }
 
-    // The levels of a card: the one chosen, or every open level, where the theme has questions.
-    private string[] OpenLevelsOf(ThemeInfo theme) =>
-        [.. (level is null ? open : [level]).Where(l => open.Contains(l) && theme.CountAt(l) > 0)];
+    // The levels of a card when no level is chosen: every open level where the theme has questions.
+    private string[] OpenLevelsOf(ThemeInfo theme) => [.. open.Where(l => theme.CountAt(l) > 0)];
 
     // Every level of the theme, for the script to count again once it knows the belt.
     private static string Counts(ThemeInfo theme) =>
