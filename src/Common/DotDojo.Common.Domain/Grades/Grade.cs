@@ -37,6 +37,9 @@ public static class QuestionLevels
     /// <summary>Le fonctionnement interne ou un cas rare.</summary>
     public const string Expert = "Expert";
 
+    /// <summary>Les quatre niveaux, du plus simple au plus difficile.</summary>
+    public static IReadOnlyList<string> All { get; } = [Junior, Medior, Senior, Expert];
+
     /// <summary>Les points d'un niveau : junior 1, medior 2, senior 3, expert 4 ; 0 pour un niveau inconnu.</summary>
     public static int Points(string level) => level?.ToUpperInvariant() switch
     {
