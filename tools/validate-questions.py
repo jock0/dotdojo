@@ -38,6 +38,10 @@ COUNT_RE = re.compile(
     r"|\b(?:quelles|lesquelles|lesquels|quels)\s+(?:deux|trois|quatre|\d)\b"
     r"|\b(?:deux|trois|quatre|\d)\s+(?:réponses|options|affirmations|propositions|des suivant)",
     re.I)
+# Over the published bank, the right answer of a single question is the longest option (in English or in French, ties
+# included) in at most this share of the questions: with four options, chance gives a quarter. Above it, a candidate who
+# always picks the longest option would score too well.
+LONGEST_SHARE = 0.30
 # The order of the options can change: an explanation names the options it refutes, never their position.
 POSITION_RE = re.compile(
     r"\b(first|second|third|fourth|fifth|last) option|\b(première|deuxième|troisième|quatrième|cinquième|dernière) option",
@@ -154,6 +158,16 @@ def length_errors(q):
     return errors
 
 
+def right_is_longest(q):
+    """True when, in English or in French, the right answer is at least as long as every wrong option."""
+    for lang in ("en", "fr"):
+        right = [len(o.get(lang, "")) for o in q["options"] if o.get("key") in q["correct"]]
+        wrong = [len(o.get(lang, "")) for o in q["options"] if o.get("key") not in q["correct"]]
+        if right and wrong and max(right) >= max(wrong):
+            return True
+    return False
+
+
 def load_baseline(path=BASELINE):
     if not path.exists():
         return set()
@@ -173,6 +187,8 @@ def main():
     failures = 0
     reported = 0
     total = 0
+    singles = 0
+    longest = 0
     for path in sorted(folder.glob("*.json")):
         try:
             questions = json.loads(path.read_text(encoding="utf-8"))
@@ -203,13 +219,24 @@ def main():
                     reported += 1
                     for note in shape:
                         print(f"{path.name}: {label}: note, written before the rule: {note}")
+            # A true/false question has two options whose lengths say nothing: it is left out.
+            if (isinstance(q, dict) and not errors and q.get("type") == "single"
+                    and q.get("status") == "published" and len(q.get("options", [])) > 2):
+                singles += 1
+                longest += right_is_longest(q)
             if label in seen:
                 errors.append(f"duplicate id, also in {seen[label]}")
             seen[label] = path.name
             for e in errors:
                 print(f"{path.name}: {label}: {e}")
             failures += bool(errors)
-    print(f"{total} questions, {failures} invalid, {reported} multiple written before the rule")
+    share = longest / singles if singles else 0
+    if share > LONGEST_SHARE:
+        print(f"bank: the right answer is the longest option in {share:.0%} of the published single questions "
+              f"({longest} of {singles}, at most {LONGEST_SHARE:.0%}): rebalance the options")
+        failures += 1
+    print(f"{total} questions, {failures} invalid, {reported} multiple written before the rule; "
+          f"right answer the longest option in {share:.0%} of the published single questions")
     return 1 if failures or total == 0 else 0
 
 

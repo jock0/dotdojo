@@ -83,6 +83,10 @@ En français, l'énoncé, les options et l'explication s'adressent à l'apprenan
 - L'explication nomme les options qu'elle réfute, jamais leur position (« la deuxième option ») : l'ordre des options peut changer, à l'affichage comme dans le fichier. Le validateur refuse ces renvois.
 - Les options sont **mélangées à l'affichage**, de façon stable pour un même kata, un même examen ou un même jour du widget ; la lettre affichée suit la position, la clé reste celle du fichier. Dans le fichier, la bonne réponse change tout de même de lettre d'une question à l'autre.
 - Les options ont une **longueur et un niveau de détail comparables** : la bonne réponse ne doit pas se repérer parce qu'elle est la plus longue ou la plus précise. Le validateur refuse une bonne réponse plus de 1,25 fois plus longue que le plus long piège, et une option plus de 2 fois plus longue que la plus courte, en anglais comme en français. Les questions publiées avant cette règle sont listées dans `tools/option-length-baseline.txt`, à réécrire.
+- Sur la banque publiée, la bonne réponse d'une question `single` n'est l'option la plus longue (en anglais ou en
+  français, égalité comprise) que dans **30 % des questions au plus** : avec quatre options, le hasard en donne un
+  quart. Les questions vrai/faux, à deux options, ne comptent pas : la longueur de « Vrai » et de « Faux » ne dit rien. Au-delà, un candidat qui choisit toujours l'option la plus longue s'en sortirait trop bien. Le validateur
+  calcule cette part et la refuse au-dessus du seuil.
 - Un piège est entièrement faux : pas d'option à moitié vraie selon la version de .NET ou le réglage.
 
 ## Questions à plusieurs réponses (`multiple`)
