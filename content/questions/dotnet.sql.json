@@ -656,5 +656,47 @@
     },
     "source": { "title": "Microsoft Learn — Data type precedence (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/data-types/data-type-precedence-transact-sql" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0017",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An AFTER UPDATE trigger on Orders runs SELECT @Id = Id FROM inserted, then writes one audit row for @Id. A batch job runs a single UPDATE that changes 500 orders. What happens?",
+      "fr": "Un déclencheur AFTER UPDATE sur Orders exécute SELECT @Id = Id FROM inserted, puis écrit une ligne d'audit pour @Id. Un traitement par lot lance un seul UPDATE qui modifie 500 commandes. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The trigger runs once, with 500 rows in inserted: one order is audited",
+        "fr": "Le déclencheur s'exécute une fois, avec 500 lignes dans inserted : une commande est auditée"
+      },
+      {
+        "key": "B",
+        "en": "The trigger runs 500 times, once per row, and every order is audited",
+        "fr": "Le déclencheur s'exécute 500 fois, une par ligne, et chaque commande est auditée"
+      },
+      {
+        "key": "C",
+        "en": "SQL Server refuses the UPDATE, since the trigger handles one row",
+        "fr": "SQL Server refuse l'UPDATE, puisque le déclencheur ne traite qu'une ligne"
+      },
+      {
+        "key": "D",
+        "en": "The trigger is skipped, because set-based updates never fire it",
+        "fr": "Le déclencheur est sauté, car un UPDATE ensembliste ne le lance jamais"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A DML trigger fires once per statement, not once per row: one UPDATE of 500 orders runs the trigger once, with 500 rows in inserted and in deleted. SELECT @Id = Id FROM inserted keeps the value of one of those rows, so the trigger audits a single order and silently skips the other 499. Nothing refuses the statement, and set-based statements do fire triggers. A trigger must be written for sets: INSERT INTO Audit (OrderId, …) SELECT Id, … FROM inserted, joining deleted when it needs the old values.",
+      "fr": "Un déclencheur DML s'exécute une fois par instruction, pas une fois par ligne : un UPDATE de 500 commandes le lance une seule fois, avec 500 lignes dans inserted et dans deleted. SELECT @Id = Id FROM inserted garde la valeur d'une seule de ces lignes : le déclencheur audite une commande et ignore les 499 autres sans le dire. Rien ne refuse l'instruction, et une instruction ensembliste lance bien les déclencheurs. Un déclencheur s'écrit pour des ensembles : INSERT INTO Audit (OrderId, …) SELECT Id, … FROM inserted, avec une jointure sur deleted s'il faut les anciennes valeurs."
+    },
+    "source": { "title": "Microsoft Learn — Create DML triggers to handle multiple rows of data", "url": "https://learn.microsoft.com/sql/relational-databases/triggers/create-dml-triggers-to-handle-multiple-rows-of-data" },
+    "status": "draft"
   }
 ]

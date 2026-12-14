@@ -964,5 +964,96 @@
     },
     "source": { "title": "Microsoft Learn — Debug.AssertInterpolatedStringHandler", "url": "https://learn.microsoft.com/dotnet/api/system.diagnostics.debug.assertinterpolatedstringhandler" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0026",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "Span<T> is a ref struct. Which of these does the compiler refuse with a Span<byte>?",
+      "fr": "Span<T> est un ref struct. Lesquelles de ces utilisations d'un Span<byte> le compilateur refuse-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Assigning it to a variable of type object",
+        "fr": "L'affecter à une variable de type object"
+      },
+      {
+        "key": "B",
+        "en": "Passing it as an argument to a synchronous method",
+        "fr": "Le passer en argument à une méthode synchrone"
+      },
+      {
+        "key": "C",
+        "en": "Storing it in a field of an ordinary class",
+        "fr": "Le ranger dans un champ d'une classe ordinaire"
+      },
+      {
+        "key": "D",
+        "en": "Capturing it in a lambda given to a LINQ method",
+        "fr": "Le capturer dans une lambda passée à une méthode LINQ"
+      },
+      {
+        "key": "E",
+        "en": "Declaring it as a local in a synchronous method",
+        "fr": "Le déclarer en variable locale d'une méthode synchrone"
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": {
+      "en": "A ref struct must never leave the stack. Assigning it to object would box it on the heap, so the compiler refuses; it refuses it as the type of a field in a class or in a non-ref struct; and it refuses its capture by a lambda or a local function, whose closure may outlive the call. A Span<byte> can be a local and an argument of a synchronous method: that is its normal use. Since C# 13, it can also be used in async methods and iterators, but not across an await or a yield return. To keep a buffer on the heap, use Memory<T>.",
+      "fr": "Un ref struct ne doit jamais quitter la pile. L'affecter à object le mettrait en boîte sur le tas : le compilateur refuse ; il le refuse comme type d'un champ de classe ou de struct non ref ; et il refuse sa capture par une lambda ou une fonction locale, dont la fermeture peut survivre à l'appel. Un Span<byte> peut être une variable locale et un argument de méthode synchrone : c'est son usage normal. Depuis C# 13, il peut aussi servir dans une méthode async ou un itérateur, mais pas de part et d'autre d'un await ou d'un yield return. Pour garder un tampon sur le tas, il y a Memory<T>."
+    },
+    "source": { "title": "Microsoft Learn — ref struct types", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/ref-struct" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0027",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In catch (HttpRequestException e) when (Log(e)), the Log method writes the exception and always returns false. What is this pattern for?",
+      "fr": "Dans catch (HttpRequestException e) when (Log(e)), la méthode Log écrit l'exception et renvoie toujours false. À quoi sert ce motif ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Retrying the failed call automatically once the error is logged",
+        "fr": "Réessayer l'appel qui a échoué une fois l'erreur écrite"
+      },
+      {
+        "key": "B",
+        "en": "Swallowing the exception after it has been logged",
+        "fr": "Avaler l'exception après l'avoir écrite dans le journal"
+      },
+      {
+        "key": "C",
+        "en": "Logging it without catching it: the stack stays intact",
+        "fr": "La journaliser sans l'attraper : la pile reste intacte"
+      },
+      {
+        "key": "D",
+        "en": "Turning the exception into a warning for the caller",
+        "fr": "Changer l'exception en simple avertissement pour l'appelant"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "An exception filter is evaluated before the stack is unwound. Log runs with the whole stack still in place, then returns false: the catch block is skipped and the search for a handler goes on, as if the catch did not exist. An outer handler, or the debugger, sees the exception with its original state. catch { Log(e); throw; } also logs, but it unwinds the stack down to that catch before throwing again. The filter does not retry anything, does not swallow the exception, and does not change its type.",
+      "fr": "Un filtre d'exception est évalué avant le déroulement de la pile. Log s'exécute avec toute la pile encore en place, puis renvoie false : le bloc catch est sauté et la recherche d'un gestionnaire continue, comme si ce catch n'existait pas. Un gestionnaire plus haut, ou le débogueur, voit l'exception dans son état d'origine. catch { Log(e); throw; } journalise aussi, mais déroule la pile jusqu'à ce catch avant de relancer. Le filtre ne réessaie rien, n'avale pas l'exception et ne change pas son type."
+    },
+    "source": { "title": "Microsoft Learn — Exception-handling statements: exception filters", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements#exception-filters-vs-traditional-exception-handling" },
+    "status": "draft"
   }
 ]

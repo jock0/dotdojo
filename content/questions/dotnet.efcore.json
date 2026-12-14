@@ -1295,5 +1295,47 @@
     },
     "source": { "title": "Microsoft Learn — ExecuteUpdate and ExecuteDelete: transactions", "url": "https://learn.microsoft.com/ef/core/saving/execute-insert-update-delete#transactions" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0033",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A team seeds 50,000 reference rows with HasData in OnModelCreating. Each new migration is slow to add and the model snapshot is huge. What does the EF Core documentation recommend?",
+      "fr": "Une équipe insère 50 000 lignes de référence avec HasData dans OnModelCreating. Chaque nouvelle migration est lente à créer et l'instantané du modèle est énorme. Que recommande la documentation d'EF Core ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Split the rows across several DbContext classes",
+        "fr": "Répartir les lignes entre plusieurs classes DbContext"
+      },
+      {
+        "key": "B",
+        "en": "Keep HasData, but let the database generate the keys",
+        "fr": "Garder HasData, en laissant la base générer les clés"
+      },
+      {
+        "key": "C",
+        "en": "Move HasData into a migration that the snapshot ignores",
+        "fr": "Déplacer HasData dans une migration que l'instantané ignore"
+      },
+      {
+        "key": "D",
+        "en": "UseSeeding, which runs when the database is updated",
+        "fr": "UseSeeding, qui s'exécute à la mise à jour de la base"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "HasData data is managed by migrations: it is captured in the model snapshot and compared from one migration to the next, so large data makes huge files and slow tooling. The documentation advises UseSeeding and UseAsyncSeeding, added in EF Core 9, for large data, test data or data that depends on the database state: they run during EnsureCreated, Migrate and dotnet ef database update, under the migration lock. HasData suits small static data such as ZIP codes, and it needs explicit key values, since it compares rows by key without a database. Several contexts or a hand-made migration would still carry the data in a snapshot.",
+      "fr": "Les données de HasData sont gérées par les migrations : elles sont capturées dans l'instantané du modèle et comparées d'une migration à l'autre, si bien que de gros volumes donnent d'énormes fichiers et un outillage lent. La documentation conseille UseSeeding et UseAsyncSeeding, ajoutés dans EF Core 9, pour les gros volumes, les données de test ou celles qui dépendent de l'état de la base : ils s'exécutent pendant EnsureCreated, Migrate et dotnet ef database update, sous le verrou des migrations. HasData convient aux petites données statiques comme les codes postaux, et exige des clés explicites, puisqu'il compare les lignes par clé sans base. Plusieurs contextes ou une migration écrite à la main garderaient les données dans un instantané."
+    },
+    "source": { "title": "Microsoft Learn — Data seeding: limitations of model managed data", "url": "https://learn.microsoft.com/ef/core/modeling/data-seeding#limitations-of-model-managed-data" },
+    "status": "draft"
   }
 ]

@@ -1058,5 +1058,257 @@
     },
     "source": { "title": "Microsoft Learn — ValueTask Struct: remarks", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0028",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A producer writes orders with WriteAsync into Channel.CreateBounded<Order>(100), and the consumer falls behind. With the default options, what happens once 100 orders are waiting?",
+      "fr": "Un producteur écrit des commandes avec WriteAsync dans Channel.CreateBounded<Order>(100), et le consommateur prend du retard. Avec les options par défaut, que se passe-t-il une fois 100 commandes en attente ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The oldest order is dropped to make room for the new one",
+        "fr": "La commande la plus ancienne est jetée pour faire de la place"
+      },
+      {
+        "key": "B",
+        "en": "WriteAsync waits for room, which slows the producer to the consumer's pace",
+        "fr": "WriteAsync attend une place, ce qui cale le producteur sur le consommateur"
+      },
+      {
+        "key": "C",
+        "en": "WriteAsync throws ChannelClosedException, and the order is lost",
+        "fr": "WriteAsync lève ChannelClosedException, et la commande est perdue"
+      },
+      {
+        "key": "D",
+        "en": "The channel grows past 100: the bound is only a hint for its initial size",
+        "fr": "Le canal dépasse 100 : la borne n'est qu'une indication de sa taille de départ"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A bounded channel uses BoundedChannelFullMode.Wait by default: when it is full, WriteAsync does not complete until a reader makes room. The producer is held back to the consumer's pace, which is the backpressure a bounded channel is for, and memory stays bounded. Dropping items is opt-in, through DropOldest, DropNewest or DropWrite, and then nothing waits. A full channel is not a closed one: ChannelClosedException only comes after the writer is completed. The bound is enforced, never exceeded.",
+      "fr": "Un canal borné utilise par défaut BoundedChannelFullMode.Wait : quand il est plein, WriteAsync ne se termine pas avant qu'un lecteur libère une place. Le producteur est freiné au rythme du consommateur, c'est la contre-pression qu'apporte un canal borné, et la mémoire reste bornée. Jeter des éléments est un choix explicite, par DropOldest, DropNewest ou DropWrite, et alors rien n'attend. Un canal plein n'est pas un canal fermé : ChannelClosedException ne vient qu'après la fin de l'écrivain. La borne est respectée, jamais dépassée."
+    },
+    "source": { "title": "Microsoft Learn — Channels: bounding strategies", "url": "https://learn.microsoft.com/dotnet/core/extensions/channels#bounding-strategies" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0029",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A Lazy<PriceClient> is built with a factory that reads a remote setting. On first access, the setting service is down for a moment and the factory throws. A minute later, the service is back. What does Value do now?",
+      "fr": "Un Lazy<PriceClient> est construit avec une fabrique qui lit un réglage distant. Au premier accès, le service de réglages est brièvement indisponible et la fabrique lève une exception. Une minute plus tard, le service est revenu. Que fait Value maintenant ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It calls the factory again and returns the new client",
+        "fr": "Il rappelle la fabrique et renvoie le nouveau client"
+      },
+      {
+        "key": "B",
+        "en": "It returns null, the value left by the failed attempt",
+        "fr": "Il renvoie null, la valeur laissée par l'échec"
+      },
+      {
+        "key": "C",
+        "en": "It throws the same exception again: the failure is cached",
+        "fr": "Il relève la même exception : l'échec est mis en cache"
+      },
+      {
+        "key": "D",
+        "en": "It waits until a retry in the background has succeeded, then returns",
+        "fr": "Il attend qu'une nouvelle tentative en arrière-plan réussisse"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With any constructor that takes a factory, Lazy<T> caches exceptions: if the factory throws on the first access to Value, every later access throws that same exception, even once the cause is gone. The instance stays broken for the life of the process, which surprises when the Lazy is a static field or a singleton. LazyThreadSafetyMode.PublicationOnly does not cache exceptions, so a later access tries again; otherwise, catch the failure and replace the Lazy, or use a cache with an expiry. Lazy never returns null for a failure, and never retries in the background.",
+      "fr": "Avec tout constructeur qui prend une fabrique, Lazy<T> met les exceptions en cache : si la fabrique lève une exception au premier accès à Value, chaque accès suivant relève cette même exception, même une fois la cause disparue. L'instance reste cassée pour toute la vie du processus, ce qui surprend quand le Lazy est un champ statique ou un singleton. LazyThreadSafetyMode.PublicationOnly ne met pas les exceptions en cache : un accès suivant retente ; sinon, il faut intercepter l'échec et remplacer le Lazy, ou passer par un cache avec expiration. Lazy ne renvoie jamais null après un échec, et ne retente jamais en arrière-plan."
+    },
+    "source": { "title": "Microsoft Learn — Lazy initialization: exceptions in lazy objects", "url": "https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#exceptions-in-lazy-objects" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0030",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A singleton service keeps prices in a Dictionary<string, decimal> that concurrent requests read and write without any lock. What is the risk?",
+      "fr": "Un service singleton garde des prix dans un Dictionary<string, decimal> que des requêtes concurrentes lisent et écrivent sans aucun verrou. Quel est le risque ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "None: since .NET Core, Dictionary locks itself on each write",
+        "fr": "Aucun : depuis .NET Core, Dictionary se verrouille à chaque écriture"
+      },
+      {
+        "key": "B",
+        "en": "Only stale reads: each write is atomic, so the data stays whole",
+        "fr": "Des lectures périmées seulement : chaque écriture est atomique"
+      },
+      {
+        "key": "C",
+        "en": "An exception at the first concurrent write, before any damage",
+        "fr": "Une exception dès la première écriture concurrente, avant le moindre dégât"
+      },
+      {
+        "key": "D",
+        "en": "Writes alongside other accesses can corrupt its internal state",
+        "fr": "Des écritures pendant d'autres accès peuvent corrompre son état interne"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A Dictionary<TKey,TValue> supports several readers at once only as long as nobody modifies it. A write that runs while other threads read or write can leave its internal buckets inconsistent: lost entries, wrong values or exceptions, with no warning when it happens. It takes no lock of its own, its writes are not atomic, and no check detects concurrent use. For a shared cache, use ConcurrentDictionary<TKey,TValue>, or guard every access with the same lock.",
+      "fr": "Un Dictionary<TKey,TValue> accepte plusieurs lecteurs à la fois seulement tant que personne ne le modifie. Une écriture pendant que d'autres threads lisent ou écrivent peut laisser ses compartiments internes incohérents : entrées perdues, valeurs fausses ou exceptions, sans alerte au moment où cela arrive. Il ne prend aucun verrou de lui-même, ses écritures ne sont pas atomiques, et aucun contrôle ne détecte l'usage concurrent. Pour un cache partagé, il faut ConcurrentDictionary<TKey,TValue>, ou protéger chaque accès par le même verrou."
+    },
+    "source": { "title": "Microsoft Learn — Dictionary<TKey,TValue> Class: thread safety", "url": "https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2#thread-safety" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0031",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A class wraps a network stream whose final flush is asynchronous, so it implements IAsyncDisposable. How should a caller release it?",
+      "fr": "Une classe enveloppe un flux réseau dont le vidage final est asynchrone : elle implémente donc IAsyncDisposable. Comment l'appelant doit-il la libérer ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "With await using, which awaits DisposeAsync when the block ends",
+        "fr": "Avec await using, qui attend DisposeAsync à la fin du bloc"
+      },
+      {
+        "key": "B",
+        "en": "With using: the compiler awaits DisposeAsync on its own when it is present",
+        "fr": "Avec using : le compilateur attend DisposeAsync de lui-même"
+      },
+      {
+        "key": "C",
+        "en": "By calling DisposeAsync().Result in a finally block",
+        "fr": "En appelant DisposeAsync().Result dans un bloc finally"
+      },
+      {
+        "key": "D",
+        "en": "Nothing: the garbage collector calls DisposeAsync for it",
+        "fr": "Rien : le ramasse-miettes appelle DisposeAsync pour elle"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "await using is to IAsyncDisposable what using is to IDisposable: at the end of the block, even after an exception, it calls DisposeAsync and awaits it, so the final flush completes without blocking a thread. A plain using needs IDisposable; on a type that only implements IAsyncDisposable, it does not compile. Blocking on .Result in a finally block holds a thread and risks a deadlock where there is a synchronization context. The garbage collector never calls DisposeAsync: at most a finalizer, which cannot await anything.",
+      "fr": "await using est à IAsyncDisposable ce que using est à IDisposable : à la fin du bloc, même après une exception, il appelle DisposeAsync et l'attend, si bien que le vidage final se termine sans bloquer de thread. Un using simple exige IDisposable ; sur un type qui n'implémente qu'IAsyncDisposable, il ne compile pas. Bloquer sur .Result dans un finally immobilise un thread et risque un interblocage là où existe un contexte de synchronisation. Le ramasse-miettes n'appelle jamais DisposeAsync : tout au plus un finaliseur, qui ne peut rien attendre."
+    },
+    "source": { "title": "Microsoft Learn — Implement a DisposeAsync method: using async disposable", "url": "https://learn.microsoft.com/dotnet/standard/garbage-collection/implementing-disposeasync#using-async-disposable" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0032",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A job loops on await timer.WaitForNextTickAsync() with a PeriodicTimer of one minute. One run takes three and a half minutes. What happens next?",
+      "fr": "Un traitement boucle sur await timer.WaitForNextTickAsync() avec un PeriodicTimer d'une minute. Une exécution dure trois minutes et demie. Que se passe-t-il ensuite ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Three runs follow at once, one for each of the ticks that were missed",
+        "fr": "Trois exécutions suivent aussitôt, une pour chaque tick manqué entre-temps"
+      },
+      {
+        "key": "B",
+        "en": "The missed ticks start runs alongside the long one",
+        "fr": "Les ticks manqués lancent des exécutions en parallèle"
+      },
+      {
+        "key": "C",
+        "en": "The next wait ends at once, then the minute rhythm resumes",
+        "fr": "L'attente suivante finit aussitôt, puis le rythme reprend"
+      },
+      {
+        "key": "D",
+        "en": "The timer throws, because a tick was not consumed",
+        "fr": "Le minuteur lève une exception pour un tick non consommé"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A PeriodicTimer behaves like an auto-reset event: ticks that occur between two calls to WaitForNextTickAsync merge into one. After the long run, the next wait completes at once for the ticks missed, and the following one waits for the next tick of the one-minute schedule. Runs never overlap, since nothing starts until the loop calls the timer again, and a missed tick is not an error. A loop on await Task.Delay(1 minute) behaves differently: it waits a full minute after each run, so its period drifts by the length of every run.",
+      "fr": "Un PeriodicTimer se comporte comme un événement à réinitialisation automatique : les ticks survenus entre deux appels à WaitForNextTickAsync fusionnent en un seul. Après la longue exécution, l'attente suivante se termine aussitôt pour les ticks manqués, et la suivante attend le prochain tick du rythme d'une minute. Les exécutions ne se chevauchent jamais, puisque rien ne démarre avant que la boucle rappelle le minuteur, et un tick manqué n'est pas une erreur. Une boucle sur await Task.Delay(1 minute) se comporte autrement : elle attend une minute entière après chaque exécution, et sa période dérive de la durée de chaque exécution."
+    },
+    "source": { "title": "Microsoft Learn — PeriodicTimer.WaitForNextTickAsync(CancellationToken) Method", "url": "https://learn.microsoft.com/dotnet/api/system.threading.periodictimer.waitfornexttickasync" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0033",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In an async method, what is the difference between Thread.Sleep(1000) and await Task.Delay(1000)?",
+      "fr": "Dans une méthode async, quelle est la différence entre Thread.Sleep(1000) et await Task.Delay(1000) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "None: both pause the method and keep its thread busy",
+        "fr": "Aucune : les deux suspendent la méthode et occupent son thread"
+      },
+      {
+        "key": "B",
+        "en": "Sleep blocks the thread for a second; Delay frees it while waiting",
+        "fr": "Sleep bloque le thread une seconde ; Delay le libère pendant l'attente"
+      },
+      {
+        "key": "C",
+        "en": "Delay blocks the thread; Sleep frees it during the pause",
+        "fr": "Delay bloque le thread ; Sleep le libère pendant la pause"
+      },
+      {
+        "key": "D",
+        "en": "Sleep is more precise, so async code should prefer it",
+        "fr": "Sleep est plus précis, donc le code async doit le préférer"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Thread.Sleep suspends the current thread: for one second, that thread does nothing else, which in a web app wastes a thread of the pool that could serve other requests. Task.Delay returns a task that completes after the delay; awaiting it gives the thread back until then, and the method resumes afterwards. In async code, use await Task.Delay, which also accepts a CancellationToken. Neither is precise to the millisecond: both depend on the system timer.",
+      "fr": "Thread.Sleep suspend le thread courant : pendant une seconde, ce thread ne fait rien d'autre, ce qui, dans une application web, gaspille un thread du pool qui pourrait servir d'autres requêtes. Task.Delay renvoie une tâche qui se termine après le délai ; l'attendre rend le thread jusque-là, et la méthode reprend ensuite. Dans du code async, on utilise await Task.Delay, qui accepte aussi un CancellationToken. Aucun des deux n'est précis à la milliseconde : tous deux dépendent du minuteur du système."
+    },
+    "source": { "title": "Microsoft Learn — Task.Delay Method", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.task.delay" },
+    "status": "draft"
   }
 ]
