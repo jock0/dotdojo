@@ -25,7 +25,7 @@
 
 ## Fonctionnalités
 
-- **425 questions** .NET et Scrum PSM I, en quatre niveaux, chacune expliquée, en français et en anglais.
+- **435 questions** .NET et Scrum PSM I, en quatre niveaux, chacune expliquée, en français et en anglais.
 - **Katas** de 10 questions, corrigés à chaque réponse. Une question passée revient en fin de kata ; les questions
   ratées se rejouent d'un clic.
 - **Examen chronométré** : 90 secondes par question, correction à la fin. L'heure de fin est tenue par le serveur.
@@ -39,26 +39,9 @@
 ## Architecture
 
 Un monolithe modulaire .NET 10 : un seul processus, trois modules qui ne se parlent que par événements, une base
-SQL Server avec un schéma par module.
-
-```mermaid
-flowchart LR
-    subgraph web["dotdojo-web"]
-        ui["Interface Blazor"]
-        Q["Questions"]
-        S["Sessions"]
-        P["Progression"]
-    end
-    db[("SQL Server")]
-
-    ui --> Q & S & P
-    Q -- "QuestionPublished" --> S
-    S -- "QuestionAnswered<br/>QuizCompleted" --> P
-    Q & S & P --> db
-```
-
-Les événements passent par une outbox et une inbox : rien ne se perd, rien n'est traité deux fois. Des tests
-d'architecture vérifient qu'aucun module ne dépend d'un autre. Détails : [Architecture](docs/architecture.md).
+SQL Server avec un schéma par module. Les événements passent par une outbox et une inbox : rien ne se perd, rien
+n'est traité deux fois. Des tests d'architecture vérifient qu'aucun module ne dépend d'un autre. Détails :
+[Architecture](docs/architecture.md).
 
 ## Démarrage rapide
 
