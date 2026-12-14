@@ -36,7 +36,7 @@
     ],
     "explanation": {
       "en": "[Fact] is a test without parameters for one scenario; [Theory] is a parameterized test, run once per data set supplied by [InlineData], [MemberData] or [ClassData]. A theory is not ignored by default, a fact runs in any build configuration, and they are not aliases: one test versus one test per data set.",
-      "fr": "[Fact] est un test sans paramètres pour un scénario unique ; [Theory] est un test paramétré, exécuté une fois par jeu de données fourni par [InlineData], [MemberData] ou [ClassData]. Une théorie n'est pas ignorée par défaut, un fait s'exécute dans toute configuration de build, et ce ne sont pas des alias : un test contre un test par jeu de données."
+      "fr": "[Fact] est un test sans paramètres pour un scénario unique ; [Theory] est un test paramétré, exécuté une fois par jeu de données fourni par [InlineData], [MemberData] ou [ClassData]. Une théorie n'est pas ignorée par défaut, un fait s'exécute dans toute configuration de build, et ce ne sont pas des alias : l'un donne un seul test, l'autre un test par jeu de données."
     },
     "status": "published"
   },
@@ -117,7 +117,7 @@
       "D"
     ],
     "explanation": {
-      "en": "Verify checks an interaction: here, that Send was called exactly once, with any Mail as argument (It.IsAny<Mail>()). Setup configures behaviour, such as a return value or an exception; Verify asserts what happened. This line checks neither the return value of Send, nor an exception, nor whether the Mail is null.",
+      "en": "Verify checks an interaction: here, that Send was called exactly once, with any Mail as argument (It.IsAny<Mail>()). Setup configures behavior, such as a return value or an exception; Verify asserts what happened. This line checks neither the return value of Send, nor an exception, nor whether the Mail is null.",
       "fr": "Verify vérifie une interaction : ici, que Send a été appelé exactement une fois, avec n'importe quel Mail en argument (It.IsAny<Mail>()). Setup configure un comportement, comme une valeur de retour ou une exception ; Verify contrôle ce qui s'est passé. Cette ligne ne vérifie ni la valeur renvoyée par Send, ni une exception, ni si le Mail est null."
     },
     "status": "published"
@@ -199,8 +199,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Red, green, refactor: write a failing test (red), make it pass with the simplest code (green), then improve the design while the tests stay green. The test comes first, which is the whole point of TDD. Design, code then test, or code, test then deploy, put the test after the code, and 'test, deploy, fix' describes production firefighting, not TDD.",
-      "fr": "Rouge, vert, refactoring : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, puis test » ou « code, test, puis déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
+      "en": "The TDD cycle is red, green, refactor: write a failing test (red), make it pass with the simplest code (green), then improve the design while the tests stay green. The test comes first, which is the whole point of TDD. Design, code then test, or code, test then deploy, put the test after the code, and 'test, deploy, fix' describes production firefighting, not TDD.",
+      "fr": "Le cycle du TDD est rouge, vert, refactoring : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, puis test » ou « code, test, puis déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
     },
     "status": "published"
   },
@@ -352,8 +352,8 @@
     ],
     "correct": ["A"],
     "explanation": {
-      "en": "A collection fixture ([CollectionDefinition] and ICollectionFixture<T>) creates one instance for every class marked with the same [Collection], and disposes of it after their last test. The cost: xUnit runs the tests of one collection one after the other, so the twenty classes lose their parallelism. IClassFixture creates one instance per class; a static field exists once per class, not for the assembly, and xUnit never disposes of it; IAsyncLifetime only makes the setup asynchronous.",
-      "fr": "Une collection fixture ([CollectionDefinition] et ICollectionFixture<T>) crée une seule instance pour toutes les classes marquées du même [Collection], et la libère après leur dernier test. Le prix : xUnit exécute les tests d'une même collection l'un après l'autre, donc les vingt classes perdent leur parallélisme. IClassFixture crée une instance par classe ; un champ static existe une fois par classe, pas pour l'assembly, et xUnit ne le libère jamais ; IAsyncLifetime rend seulement l'initialisation asynchrone."
+      "en": "A collection fixture ([CollectionDefinition] and ICollectionFixture<T>) creates one instance for every class marked with the same [Collection], and disposes of it after their last test. The cost: xUnit runs the tests of one collection one after the other, so the twenty classes lose their parallelism. IClassFixture creates one instance per class; a static field exists once per class, not for the assembly, and xUnit never disposes of it; IAsyncLifetime only makes the setup asynchronous. xUnit v3 also offers assembly fixtures ([assembly: AssemblyFixture]), shared by every class without giving up parallelism.",
+      "fr": "Une collection fixture ([CollectionDefinition] et ICollectionFixture<T>) crée une seule instance pour toutes les classes marquées du même [Collection], et la libère après leur dernier test. Le prix : xUnit exécute les tests d'une même collection l'un après l'autre, donc les vingt classes perdent leur parallélisme. IClassFixture crée une instance par classe ; un champ static existe une fois par classe, pas pour l'assembly, et xUnit ne le libère jamais ; IAsyncLifetime rend seulement l'initialisation asynchrone. xUnit v3 propose aussi les fixtures d'assembly ([assembly: AssemblyFixture]), partagées par toutes les classes sans renoncer au parallélisme."
     },
     "source": { "title": "xUnit.net — Shared context between tests: collection fixtures", "url": "https://xunit.net/docs/shared-context" },
     "status": "published"

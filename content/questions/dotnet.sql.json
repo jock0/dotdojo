@@ -7,13 +7,13 @@
     "type": "single",
     "statement": {
       "en": "What is true about a clustered index in SQL Server?",
-      "fr": "Qu'est-ce qui est vrai pour un index clustered dans SQL Server ?"
+      "fr": "Qu'est-ce qui est vrai pour un index cluster dans SQL Server ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "At most one per table; its leaf level holds the rows in key order",
-        "fr": "Au plus un par table ; son niveau feuille contient les lignes, triées par clé"
+        "en": "A table has at most one; its leaf level holds rows in key order",
+        "fr": "Une table en a au plus un ; son niveau feuille range les lignes par clé"
       },
       {
         "key": "B",
@@ -35,8 +35,8 @@
       "A"
     ],
     "explanation": {
-      "en": "A table has at most one clustered index, because its leaf level is the table itself: the data rows stored in key order, and rows can be stored in only one order. Nonclustered indexes are separate structures that point to the clustered key, or to a row identifier on a heap. It is not stored apart from the data, and SQL Server does not create it on foreign keys: by default it goes with the primary key.",
-      "fr": "Une table a au plus un index cluster, parce que son niveau feuille est la table elle-même : les lignes rangées dans l'ordre de la clé, et des lignes ne se rangent que dans un seul ordre. Les index non cluster sont des structures séparées qui pointent vers la clé cluster, ou vers un identifiant de ligne sur un heap. Il n'est pas stocké à part des données, et SQL Server ne le crée pas sur les clés étrangères : par défaut, il accompagne la clé primaire."
+      "en": "A table has at most one clustered index, because its leaf level is the table itself: the data rows stored in key order, and rows can be stored in only one order. Nonclustered indexes are separate structures that point to the clustered key, or to a row identifier on a heap. A clustered index is not stored apart from the data, and SQL Server does not create it on foreign keys: by default it goes with the primary key.",
+      "fr": "Une table a au plus un index cluster, parce que son niveau feuille est la table elle-même : les lignes rangées dans l'ordre de la clé, et des lignes ne se rangent que dans un seul ordre. Les index non cluster sont des structures séparées qui pointent vers la clé cluster, ou vers un identifiant de ligne sur un heap. L'index cluster n'est pas stocké à part des données, et SQL Server ne le crée pas sur les clés étrangères : par défaut, il accompagne la clé primaire."
     },
     "status": "published"
   },
@@ -63,7 +63,7 @@
       },
       {
         "key": "C",
-        "en": "Rebuild statistics only, so the optimizer picks a better plan",
+        "en": "Update statistics only, so the optimizer picks a better plan",
         "fr": "Recalculer uniquement les statistiques, pour que l'optimiseur change de plan"
       },
       {
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.sql-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -117,8 +117,8 @@
       "A"
     ],
     "explanation": {
-      "en": "With READ_COMMITTED_SNAPSHOT on (Azure SQL default) readers use row versions instead of shared locks.",
-      "fr": "Avec READ_COMMITTED_SNAPSHOT actif (par défaut sur Azure SQL), les lectures utilisent des versions de lignes au lieu de verrous partagés."
+      "en": "READ COMMITTED is the default isolation level of the SQL Server Database Engine: a statement cannot read data that other transactions have modified but not yet committed. READ UNCOMMITTED allows those dirty reads and must be requested explicitly. SERIALIZABLE is the strictest level, not the default. SNAPSHOT must first be allowed on the database (ALLOW_SNAPSHOT_ISOLATION), then requested by the session. With READ_COMMITTED_SNAPSHOT on, the default in Azure SQL Database, the level is still READ COMMITTED, but readers use row versions instead of shared locks.",
+      "fr": "READ COMMITTED est le niveau d'isolation par défaut du moteur SQL Server : une instruction ne peut pas lire des données modifiées par d'autres transactions et pas encore validées. READ UNCOMMITTED autorise ces lectures sales et doit être demandé explicitement. SERIALIZABLE est le niveau le plus strict, pas celui par défaut. SNAPSHOT doit d'abord être autorisé sur la base (ALLOW_SNAPSHOT_ISOLATION), puis demandé par la session. Avec READ_COMMITTED_SNAPSHOT actif, par défaut sur Azure SQL Database, le niveau reste READ COMMITTED, mais les lectures utilisent des versions de lignes au lieu de verrous partagés."
     },
     "status": "published"
   },
@@ -240,8 +240,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Parameter sniffing: the plan is compiled and cached for the parameter values of the first call; when the data is skewed, the same plan is poor for other values. Remedies include OPTION (RECOMPILE), OPTIMIZE FOR, or splitting the query by case. A small connection pool slows every call alike, too many indexes slow writes rather than some reads, and stored procedures are compiled, which is the very cause here.",
-      "fr": "Le parameter sniffing : le plan est compilé et mis en cache pour les valeurs du premier appel ; quand les données sont déséquilibrées, ce même plan est mauvais pour d'autres valeurs. Remèdes : OPTION (RECOMPILE), OPTIMIZE FOR, ou découper la requête selon les cas. Un pool de connexions trop petit ralentit tous les appels de la même façon, trop d'index ralentissent les écritures plutôt que certaines lectures, et les procédures sont bien compilées : c'est même la cause ici."
+      "en": "This is parameter sniffing: the plan is compiled and cached for the parameter values of the first call; when the data is skewed, the same plan is poor for other values. Remedies include OPTION (RECOMPILE), OPTIMIZE FOR, or splitting the query by case. A small connection pool slows every call alike, too many indexes slow writes rather than some reads, and stored procedures are compiled, which is the very cause here.",
+      "fr": "C'est le parameter sniffing : le plan est compilé et mis en cache pour les valeurs du premier appel ; quand les données sont déséquilibrées, ce même plan est mauvais pour d'autres valeurs. Parmi les remèdes : OPTION (RECOMPILE), OPTIMIZE FOR, ou découper la requête selon les cas. Un pool de connexions trop petit ralentit tous les appels de la même façon, trop d'index ralentissent les écritures plutôt que certaines lectures, et les procédures sont bien compilées : c'est même la cause ici."
     },
     "status": "published"
   },
@@ -269,7 +269,7 @@
       {
         "key": "C",
         "en": "All left rows, with NULLs where no right row matches",
-        "fr": "Toutes les lignes de gauche, avec des NULL sans correspondance à droite"
+        "fr": "Toutes les lignes de gauche, NULL à droite faute de correspondance"
       },
       {
         "key": "D",
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only the rows that have a matching row in both tables is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the left rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
-      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui trouvent une correspondance dans les deux tables, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes de gauche sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
+      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Keeping only the rows that have a match in both tables is an INNER JOIN, keeping all rows of both tables is a FULL OUTER JOIN, and keeping only the left rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
+      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Ne garder que les lignes qui trouvent une correspondance dans les deux tables, c'est un INNER JOIN ; garder toutes les lignes des deux tables, un FULL OUTER JOIN ; ne garder que les lignes de gauche sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
     },
     "status": "published"
   },
@@ -334,8 +334,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Primary key versus unique constraint in SQL Server?",
-      "fr": "Clé primaire ou contrainte unique dans SQL Server ?"
+      "en": "What distinguishes a primary key from a unique constraint in SQL Server?",
+      "fr": "Qu'est-ce qui distingue une clé primaire d'une contrainte unique dans SQL Server ?"
     },
     "options": [
       {
@@ -355,8 +355,8 @@
       },
       {
         "key": "D",
-        "en": "One primary key per table, with no NULLs, but several unique constraints",
-        "fr": "Une seule clé primaire, sans NULL, mais plusieurs contraintes uniques possibles"
+        "en": "A table has one primary key, with no NULLs, but several unique constraints",
+        "fr": "Une table a une seule clé primaire, sans NULL, mais plusieurs contraintes uniques"
       }
     ],
     "correct": [
@@ -387,7 +387,7 @@
       {
         "key": "B",
         "en": "For read-heavy reporting, accepting redundancy and its sync costs",
-        "fr": "Pour du reporting très lu, en acceptant redondance et coût de synchronisation"
+        "fr": "Pour des rapports très lus, en acceptant redondance et coût de synchronisation"
       },
       {
         "key": "C",
@@ -405,7 +405,7 @@
     ],
     "explanation": {
       "en": "Normalize the transactional model; denormalize read models (CQRS, materialized views) where joins hurt, accepting the redundancy and the cost of keeping copies in sync. Normalization is not outdated: it still protects the integrity of the data that is written. Denormalizing duplicates data, so it uses more disk space, not less, and it does not remove the need for indexes.",
-      "fr": "Normaliser le modèle transactionnel ; dénormaliser les modèles de lecture (CQRS, vues matérialisées) là où les jointures pèsent, en acceptant la redondance et le coût de synchronisation des copies. La normalisation n'est pas dépassée : elle protège toujours l'intégrité des données écrites. Dénormaliser duplique les données : cela consomme plus d'espace disque, pas moins, et ne dispense pas des index."
+      "fr": "On normalise le modèle transactionnel et on dénormalise les modèles de lecture (CQRS, vues matérialisées) là où les jointures pèsent, en acceptant la redondance et le coût de synchronisation des copies. La normalisation n'est pas dépassée : elle protège toujours l'intégrité des données écrites. Dénormaliser duplique les données : cela consomme plus d'espace disque, pas moins, et ne dispense pas des index."
     },
     "status": "published"
   },
@@ -498,8 +498,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Partitioning versus sharding?",
-      "fr": "Partitionnement ou sharding ?"
+      "en": "What distinguishes partitioning from sharding?",
+      "fr": "Qu'est-ce qui distingue le partitionnement du sharding ?"
     },
     "options": [
       {
@@ -539,8 +539,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "Main caveat of a read replica?",
-      "fr": "Principale réserve sur un réplica en lecture ?"
+      "en": "What is the main caveat of a read replica?",
+      "fr": "Quelle est la principale réserve sur un réplica en lecture ?"
     },
     "options": [
       {
@@ -560,8 +560,8 @@
       },
       {
         "key": "D",
-        "en": "Replication lag: a read after a write may return stale data",
-        "fr": "Le retard de réplication : lire juste après écrire peut renvoyer une donnée périmée"
+        "en": "Its replication lag means a read after a write may return stale data",
+        "fr": "Son retard de réplication peut faire lire une donnée périmée juste après une écriture"
       }
     ],
     "correct": [
@@ -827,7 +827,7 @@
   },
   {
     "id": "dotnet.sql-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -848,8 +848,8 @@
       },
       {
         "key": "C",
-        "en": "Atomicity: either all the changes are applied, or none of them is",
-        "fr": "L'atomicité : soit toutes les modifications s'appliquent, soit aucune"
+        "en": "Atomicity, which applies either all of the changes or none of them",
+        "fr": "L'atomicité, qui applique soit toutes les modifications, soit aucune"
       },
       {
         "key": "D",

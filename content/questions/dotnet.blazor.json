@@ -6,8 +6,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Which are the render modes introduced in .NET 8 Blazor Web Apps?",
-      "fr": "Quels sont les modes de rendu introduits par les Blazor Web Apps en .NET 8 ?"
+      "en": "Which render modes did .NET 8 introduce for Blazor Web Apps?",
+      "fr": "Quels modes de rendu .NET 8 a-t-il introduits pour les Blazor Web Apps ?"
     },
     "options": [
       {

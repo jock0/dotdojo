@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.situations-0001",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -18,25 +18,25 @@
       {
         "key": "B",
         "en": "Explain to the manager that the Scrum Team is self-managing: its members decide who does what, when, and how",
-        "fr": "Expliquer au manager que la Scrum Team est autogérée : ses membres décident qui fait quoi, quand et comment"
+        "fr": "Expliquer au chef de projet que la Scrum Team est autogérée : ses membres décident qui fait quoi, quand et comment"
       },
       {
         "key": "C",
         "en": "Assign the items yourself so the manager does not have to",
-        "fr": "Attribuer toi-même les éléments pour que le manager n'ait pas à le faire"
+        "fr": "Attribuer toi-même les éléments pour que le chef de projet n'ait pas à le faire"
       },
       {
         "key": "D",
         "en": "Let the manager assign the work for this Sprint, then raise it at the Sprint Retrospective",
-        "fr": "Laisser le manager attribuer le travail pour ce Sprint, puis soulever le point à la Sprint Retrospective"
+        "fr": "Laisser le chef de projet attribuer le travail pour ce Sprint, puis soulever le point à la Sprint Retrospective"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Scrum has no project manager. The Scrum Master helps the organization understand Scrum; nobody assigns work to the Developers, not even the Scrum Master or the Product Owner.",
-      "fr": "Scrum ne connaît pas de chef de projet. Le Scrum Master aide l'organisation à comprendre Scrum ; personne n'attribue le travail aux Developers, pas même le Scrum Master ou le Product Owner."
+      "en": "Scrum has no project manager. The Scrum Master helps the organization understand Scrum; nobody assigns work to the Developers, not even the Scrum Master or the Product Owner. Letting the manager assign the work, even for one Sprint, undermines self-management right away: the Scrum Master addresses it now rather than at the Retrospective.",
+      "fr": "Scrum ne connaît pas de chef de projet. Le Scrum Master aide l'organisation à comprendre Scrum ; personne n'attribue le travail aux Developers, pas même le Scrum Master ou le Product Owner. Laisser le chef de projet attribuer le travail, même pour un seul Sprint, sape l'autogestion tout de suite : le Scrum Master traite le problème maintenant, pas à la Retrospective."
     },
     "status": "published"
   },
@@ -170,8 +170,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "The Product Owner attends every Daily Scrum and asks each Developer for a status update. The Developers now address the Product Owner instead of each other. What should the Scrum Master do?",
-      "fr": "Le Product Owner assiste à chaque Daily Scrum et demande un point d'avancement à chaque Developer. Les Developers s'adressent désormais au Product Owner plutôt qu'entre eux. Que doit faire le Scrum Master ?"
+      "en": "The Product Owner attends every Daily Scrum and asks each Developer for a status update. The Developers now address the Product Owner instead of each other. As Scrum Master, what do you do?",
+      "fr": "Le Product Owner assiste à chaque Daily Scrum et demande un point d'avancement à chaque Developer. Les Developers s'adressent désormais au Product Owner plutôt qu'entre eux. En tant que Scrum Master, que fais-tu ?"
     },
     "options": [
       {
@@ -211,8 +211,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Stakeholders complain that they cannot see how the product is progressing and ask the Scrum Master for a weekly status report. What is the best response?",
-      "fr": "Des parties prenantes se plaignent de ne pas voir l'avancement du produit et demandent au Scrum Master un rapport hebdomadaire. Quelle est la meilleure réponse ?"
+      "en": "Stakeholders complain that they cannot see how the product is progressing and ask you, their Scrum Master, for a weekly status report. What is the best response?",
+      "fr": "Des parties prenantes se plaignent de ne pas voir l'avancement du produit et te demandent, à toi le Scrum Master, un rapport hebdomadaire. Quelle est la meilleure réponse ?"
     },
     "options": [
       {
@@ -240,8 +240,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Transparency comes from the artifacts and the events. Scrum events are meant to minimize the need for meetings and reports not defined in Scrum.",
-      "fr": "La transparence vient des artefacts et des événements. Les événements Scrum visent à minimiser le besoin de réunions et de rapports non définis par Scrum."
+      "en": "Transparency comes from the artifacts and the events: a visible Product Backlog and the Sprint Review, where stakeholders inspect the Increment with the Scrum Team, show how the product progresses. Scrum events are meant to minimize the need for meetings and reports not defined in Scrum, so individual reports from the Developers or a weekly report written by the Scrum Master only add overhead. The Daily Scrum is the Developers' event to plan their day, not a session for stakeholders' questions.",
+      "fr": "La transparence vient des artefacts et des événements : un Product Backlog visible et la Sprint Review, où les parties prenantes inspectent l'Increment avec la Scrum Team, montrent l'avancement du produit. Les événements Scrum visent à réduire le besoin de réunions et de rapports non définis par Scrum : des rapports individuels des Developers ou un rapport hebdomadaire rédigé par le Scrum Master ne font qu'ajouter de la charge. Le Daily Scrum est l'événement où les Developers planifient leur journée, pas une séance de questions pour les parties prenantes."
     },
     "status": "published"
   },
@@ -268,8 +268,8 @@
       },
       {
         "key": "C",
-        "en": "Every Sprint, even the first, must produce a usable Increment; the architecture grows alongside it",
-        "fr": "Chaque Sprint, même le premier, doit produire un Increment utilisable ; l'architecture grandit avec lui"
+        "en": "This is not acceptable: every Sprint, even the first, must produce a usable Increment",
+        "fr": "Ce n'est pas acceptable : chaque Sprint, même le premier, doit produire un Increment utilisable"
       },
       {
         "key": "D",
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. The Guide knows no special Sprints: neither the Product Owner's approval nor the name Sprint 0 makes a Sprint without an Increment acceptable, and nothing requires the whole architecture to be finished before feature work starts.",
-      "fr": "Toute la Scrum Team est responsable de créer un Increment utile et de valeur à chaque Sprint. Le Guide ne connaît aucun Sprint spécial : ni l'accord du Product Owner ni le nom de Sprint 0 ne rendent acceptable un Sprint sans Increment, et rien n'exige que toute l'architecture soit finie avant le travail fonctionnel."
+      "en": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. The Guide knows no special Sprints: neither the Product Owner's approval nor the name Sprint 0 makes a Sprint without an Increment acceptable, and nothing requires the whole architecture to be finished before feature work starts: the architecture and the infrastructure grow alongside the Increments.",
+      "fr": "Toute la Scrum Team est responsable de créer un Increment utile et de valeur à chaque Sprint. Le Guide ne connaît aucun Sprint spécial : ni l'accord du Product Owner ni le nom de Sprint 0 ne rendent acceptable un Sprint sans Increment, et rien n'exige que toute l'architecture soit finie avant le travail fonctionnel : l'architecture et l'infrastructure grandissent avec les Increments."
     },
     "status": "published"
   },
@@ -334,13 +334,13 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "At the end of the Sprint an item is about 90% complete and does not meet the Definition of Done. The Product Owner would like to show it to the stakeholders anyway. What applies?",
-      "fr": "À la fin du Sprint, un élément est terminé à environ 90 % et ne satisfait pas à la Definition of Done. Le Product Owner aimerait quand même le montrer aux parties prenantes. Que faut-il appliquer ?"
+      "en": "At the end of the Sprint an item is about 90% complete and does not meet the Definition of Done. The Product Owner would like to show it to the stakeholders anyway. What happens to the item?",
+      "fr": "À la fin du Sprint, un élément est terminé à environ 90 % et ne satisfait pas à la Definition of Done. Le Product Owner aimerait quand même le montrer aux parties prenantes. Que devient l'élément ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "It is presented, clearly labelled as 90% done, with a note on the remaining work",
+        "en": "It is presented, clearly labeled as 90% done, with a note on the remaining work",
         "fr": "Il est présenté, clairement indiqué comme fini à 90 %, avec ce qu'il reste à faire"
       },
       {
@@ -376,7 +376,7 @@
     "type": "single",
     "statement": {
       "en": "A release date is near. The Product Owner asks the Developers to skip the performance tests required by the Definition of Done so that more items fit in the Sprint. What should the Developers do?",
-      "fr": "Une date de release approche. Le Product Owner demande aux Developers de sauter les tests de performance exigés par la Definition of Done pour faire entrer plus d'éléments dans le Sprint. Que doivent faire les Developers ?"
+      "fr": "Une date de livraison approche. Le Product Owner demande aux Developers de sauter les tests de performance exigés par la Definition of Done pour faire entrer plus d'éléments dans le Sprint. Que doivent faire les Developers ?"
     },
     "options": [
       {
@@ -404,8 +404,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The Developers are required to conform to the Definition of Done, and quality does not decrease during the Sprint. Scope is the variable.",
-      "fr": "Les Developers sont tenus de se conformer à la Definition of Done et la qualité ne baisse pas pendant le Sprint. La variable, c'est le périmètre."
+      "en": "The Developers are required to conform to the Definition of Done, and quality does not decrease during the Sprint: scope is what gets renegotiated with the Product Owner. Skipping the tests now and planning them later leaves items that are not Done; the Scrum Master has no power to grant an exception to the Definition of Done; and the Product Owner's accountability for value does not extend to lowering quality.",
+      "fr": "Les Developers sont tenus de se conformer à la Definition of Done et la qualité ne baisse pas pendant le Sprint : c'est le périmètre qui se renégocie avec le Product Owner. Sauter les tests et les planifier plus tard laisse des éléments qui ne sont pas Finis ; le Scrum Master n'a aucun pouvoir d'accorder une exception à la Definition of Done ; et la redevabilité du Product Owner sur la valeur ne s'étend pas à baisser la qualité."
     },
     "status": "published"
   },
@@ -698,13 +698,13 @@
   },
   {
     "id": "scrum.situations-0018",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "At the end of the Sprint, the Sprint Goal is met, but two of the eight selected Product Backlog items are not Done. How should this be seen?",
-      "fr": "À la fin du Sprint, l'Objectif de Sprint est atteint, mais deux des huit éléments sélectionnés ne sont pas Finis. Comment faut-il le considérer ?"
+      "en": "At the end of the Sprint, the Sprint Goal is met, but two of the eight selected Product Backlog items are not Done. How should the Scrum Team view this outcome?",
+      "fr": "À la fin du Sprint, l'Objectif de Sprint est atteint, mais deux des huit éléments sélectionnés ne sont pas Finis. Comment la Scrum Team doit-elle considérer ce résultat ?"
     },
     "options": [
       {
@@ -732,14 +732,14 @@
       "A"
     ],
     "explanation": {
-      "en": "The Sprint Goal is the commitment and gives flexibility in the exact work needed to achieve it. The selected items are a forecast.",
-      "fr": "L'Objectif de Sprint est l'engagement et laisse de la flexibilité sur le travail exact nécessaire. Les éléments sélectionnés sont une prévision."
+      "en": "The Sprint Goal is the commitment of the Sprint Backlog and gives flexibility in the exact work needed to achieve it; the selected items are a forecast. The goal is met, so the Sprint has not failed. The two unfinished items return to the Product Backlog, where the Product Owner orders them again: they are not automatically placed at the top of the next Sprint, and a Sprint is never extended to finish them.",
+      "fr": "L'Objectif de Sprint est l'engagement du Sprint Backlog et laisse de la souplesse sur le travail exact nécessaire ; les éléments sélectionnés sont une prévision. L'objectif est atteint : le Sprint n'a donc pas échoué. Les deux éléments inachevés retournent au Product Backlog, où le Product Owner les ordonne à nouveau : ils ne sont pas placés d'office en tête du prochain Sprint, et un Sprint n'est jamais prolongé pour les finir."
     },
     "status": "published"
   },
   {
     "id": "scrum.situations-0019",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -750,18 +750,18 @@
     "options": [
       {
         "key": "A",
-        "en": "That is fine for Sprints of two weeks or less",
-        "fr": "C'est acceptable pour des Sprints de deux semaines ou moins"
+        "en": "Twice a week is enough in Sprints of two weeks or less",
+        "fr": "Deux fois par semaine suffisent pour des Sprints de deux semaines ou moins"
       },
       {
         "key": "B",
-        "en": "That is fine, since the team is self-managing",
-        "fr": "C'est acceptable, puisque l'équipe est autogérée"
+        "en": "The team decides this, since it is self-managing",
+        "fr": "L'équipe en décide, puisqu'elle est autogérée"
       },
       {
         "key": "C",
-        "en": "That is fine if the Scrum Master approves",
-        "fr": "C'est acceptable si le Scrum Master l'approuve"
+        "en": "It is allowed if the Scrum Master approves it",
+        "fr": "C'est permis si le Scrum Master l'approuve"
       },
       {
         "key": "D",
@@ -773,8 +773,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Self-management applies to how the Developers run the Daily Scrum, not to whether it happens. The Scrum Master ensures all events take place.",
-      "fr": "L'autogestion porte sur la façon dont les Developers mènent le Daily Scrum, pas sur sa tenue. Le Scrum Master s'assure que tous les événements ont lieu."
+      "en": "The Daily Scrum is held every working day of the Sprint, whatever the Sprint length and even when the Developers sit together. Self-management applies to how the Developers run it, not to whether it happens. The Scrum Master ensures that all events take place, and has no power to approve skipping one.",
+      "fr": "Le Daily Scrum se tient chaque jour ouvré du Sprint, quelle que soit la durée du Sprint et même si les Developers sont dans la même pièce. L'autogestion porte sur la façon dont les Developers le mènent, pas sur sa tenue. Le Scrum Master s'assure que tous les événements ont lieu, et n'a aucun pouvoir d'autoriser à en sauter un."
     },
     "status": "published"
   },
@@ -786,7 +786,7 @@
     "type": "single",
     "statement": {
       "en": "The Sprint Review has become a slide presentation, after which the stakeholders leave without discussion. What should the Scrum Master help the Scrum Team do?",
-      "fr": "La Sprint Review est devenue une présentation de slides, après laquelle les parties prenantes partent sans discussion. Que doit aider à faire le Scrum Master ?"
+      "fr": "La Sprint Review est devenue une présentation de diapositives, après laquelle les parties prenantes partent sans discussion. À quoi le Scrum Master doit-il aider la Scrum Team ?"
     },
     "options": [
       {
@@ -802,12 +802,12 @@
       {
         "key": "C",
         "en": "Hold it only in the Sprints where a release is planned",
-        "fr": "Ne la tenir que pendant les Sprints où une release est prévue"
+        "fr": "Ne la tenir que pendant les Sprints où une livraison est prévue"
       },
       {
         "key": "D",
         "en": "Shorten it to the slides alone, since nobody asks questions and the stakeholders leave anyway",
-        "fr": "La réduire aux seules slides, puisque personne n'a de question et que les parties prenantes partent de toute façon"
+        "fr": "La réduire aux seules diapositives, puisque personne n'a de question et que les parties prenantes partent de toute façon"
       }
     ],
     "correct": [
@@ -856,7 +856,7 @@
     ],
     "explanation": {
       "en": "Product Backlog refinement is an ongoing activity: the Scrum Team refines items as needed during the current Sprint so that they are ready for a future Sprint Planning. Cancelling the Sprint is only possible when its Sprint Goal is obsolete, which is not the case. The Developers take part in refinement, since they size the items. Waiting until Sprint Planning leaves the team with vague work.",
-      "fr": "L'affinage du Product Backlog est une activité continue : la Scrum Team affine les éléments selon les besoins pendant le Sprint en cours, pour qu'ils soient prêts pour un prochain Sprint Planning. Annuler le Sprint n'est possible que si son Objectif est devenu obsolète, ce qui n'est pas le cas. Les Developers participent à l'affinage, puisqu'ils dimensionnent les éléments. Attendre le Sprint Planning laisserait l'équipe face à un travail flou."
+      "fr": "L'affinement du Product Backlog est une activité continue : la Scrum Team affine les éléments selon les besoins pendant le Sprint en cours, pour qu'ils soient prêts pour un prochain Sprint Planning. Annuler le Sprint n'est possible que si son Objectif est devenu obsolète, ce qui n'est pas le cas. Les Developers participent à l'affinement, puisqu'ils dimensionnent les éléments. Attendre le Sprint Planning laisserait l'équipe face à un travail flou."
     },
     "status": "published"
   },
@@ -934,12 +934,12 @@
   },
   {
     "id": "scrum.situations-0024",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "A department head wants to speed delivery up. Which actions are consistent with Scrum?",
+      "en": "A department head wants to speed up delivery. Which actions are consistent with Scrum?",
       "fr": "Un chef de département veut accélérer les livraisons. Quelles actions sont compatibles avec Scrum ?"
     },
     "options": [
@@ -974,8 +974,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Stakeholders influence the product through the Product Owner and the Sprint Review. The Developers select how much work they take, and quality does not decrease.",
-      "fr": "Les parties prenantes influencent le produit via le Product Owner et la Sprint Review. Les Developers choisissent la quantité de travail, et la qualité ne baisse pas."
+      "en": "Stakeholders influence the product through the Product Owner, who orders the Product Backlog, and at the Sprint Review, where they collaborate with the Scrum Team on what to do next. Relaxing the Definition of Done is excluded, since quality does not decrease. The Developers decide how they do their work and how much of it they select for a Sprint: neither a department head nor the Scrum Master sets their tasks or their number of items.",
+      "fr": "Les parties prenantes influencent le produit par le Product Owner, qui ordonne le Product Backlog, et à la Sprint Review, où elles collaborent avec la Scrum Team sur la suite. Assouplir la Definition of Done est exclu, car la qualité ne baisse pas. Les Developers décident de la façon de faire leur travail et de la quantité qu'ils sélectionnent pour un Sprint : ni un chef de département ni le Scrum Master ne fixent leurs tâches ou leur nombre d'éléments."
     },
     "status": "published"
   },
@@ -986,37 +986,37 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "At what point does one Developer become the sole owner of an item in the Sprint Backlog?",
-      "fr": "À quel moment un Developer devient-il l'unique propriétaire d'un élément du Sprint Backlog ?"
+      "en": "How is ownership of the items in the Sprint Backlog shared among the Developers?",
+      "fr": "Comment la propriété des éléments du Sprint Backlog se répartit-elle entre les Developers ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "At Sprint Planning, when the item is assigned to a named Developer",
-        "fr": "Au Sprint Planning, lorsque l'élément est attribué à un Developer nommé"
+        "en": "Each item is assigned to a named Developer at Sprint Planning",
+        "fr": "Chaque élément est attribué à un Developer nommé au Sprint Planning"
       },
       {
         "key": "B",
-        "en": "Never: the Developers own every item collectively",
-        "fr": "Jamais : chaque élément appartient collectivement aux Developers"
+        "en": "Each item is owned collectively by all the Developers",
+        "fr": "Chaque élément appartient à tous les Developers ensemble"
       },
       {
         "key": "C",
-        "en": "As soon as they have capacity to take on more work",
-        "fr": "Dès qu'il a de la capacité pour prendre en charge plus de travail"
+        "en": "Each item goes to whoever has spare capacity, who then owns it",
+        "fr": "Chaque élément revient à qui a de la capacité libre, et lui appartient"
       },
       {
         "key": "D",
-        "en": "At the Daily Scrum, when they pick it up to work on it",
-        "fr": "Au Daily Scrum, lorsqu'il prend l'élément en charge pour la journée"
+        "en": "Each item belongs to the Developer who picks it up at the Daily Scrum",
+        "fr": "Chaque élément appartient au Developer qui le prend en charge au Daily Scrum"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Individual ownership would block communication and collaboration. The Sprint Backlog is updated by the Developers throughout the Sprint. Neither an assignment at Sprint Planning, nor picking up an item at the Daily Scrum, nor spare capacity makes one Developer its sole owner.",
-      "fr": "Une propriété individuelle bloquerait la communication et la collaboration. Le Sprint Backlog est mis à jour par les Developers tout au long du Sprint. Ni une attribution au Sprint Planning, ni la prise en charge d'un élément au Daily Scrum, ni de la capacité disponible ne font d'un Developer son unique propriétaire."
+      "en": "The Sprint Backlog is a plan by and for the Developers, who own its items together and update it throughout the Sprint; individual ownership would block communication and collaboration. Neither an assignment at Sprint Planning, nor picking up an item at the Daily Scrum, nor spare capacity makes one Developer its sole owner.",
+      "fr": "Le Sprint Backlog est un plan des Developers, fait pour eux : ils en possèdent ensemble les éléments et le mettent à jour tout au long du Sprint ; une propriété individuelle bloquerait la communication et la collaboration. Ni une attribution au Sprint Planning, ni la prise en charge d'un élément au Daily Scrum, ni de la capacité disponible ne font d'un Developer son unique propriétaire."
     },
     "status": "published"
   },
@@ -1033,37 +1033,37 @@
     "options": [
       {
         "key": "A",
-        "en": "As the Product Owner deems most appropriate",
-        "fr": "Comme le Product Owner le juge le plus approprié"
+        "en": "By whatever criteria the Product Owner deems best",
+        "fr": "Selon les critères que le Product Owner juge bons"
       },
       {
         "key": "B",
-        "en": "Risk, with the safest items placed first",
-        "fr": "Le risque, en plaçant d'abord les éléments les plus sûrs"
+        "en": "By risk, with the safest items always placed first",
+        "fr": "Par le risque, en plaçant toujours d'abord les éléments les plus sûrs"
       },
       {
         "key": "C",
-        "en": "Size, with the smallest items placed first",
-        "fr": "La taille, en plaçant d'abord les plus petits éléments"
+        "en": "By size, with the smallest items placed first",
+        "fr": "Par la taille, en plaçant d'abord les plus petits éléments"
       },
       {
         "key": "D",
-        "en": "Value, with the least valuable items placed first",
-        "fr": "La valeur, en plaçant d'abord les éléments les moins utiles"
+        "en": "By value alone, as the Scrum Guide prescribes",
+        "fr": "Par la seule valeur métier, comme le prescrit le Guide Scrum"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "The Product Owner is accountable for Product Backlog management and orders it however they deem most appropriate: the Scrum Guide prescribes no ordering criterion. Value, risk, size and dependencies are all inputs to that decision, none is a fixed rule. Putting the safest, the smallest or the least valuable items first would be one arbitrary rule among others, and the last one makes little sense.",
-      "fr": "Le Product Owner est redevable de la gestion du Product Backlog et l'ordonne comme il le juge le plus approprié : le Guide Scrum n'impose aucun critère d'ordonnancement. Valeur, risque, taille et dépendances nourrissent cette décision, aucun n'est une règle fixe. Placer d'abord les éléments les moins risqués, les plus petits ou les moins utiles serait une règle arbitraire parmi d'autres, et la dernière n'aurait guère de sens."
+      "en": "The Product Owner is accountable for Product Backlog management and orders it however they deem most appropriate: the Scrum Guide prescribes no ordering criterion. Value, risk, size and dependencies are all inputs to that decision, none is a fixed rule. Putting the safest or the smallest items first would be one arbitrary rule among others, and the Guide does not prescribe ordering by value alone either.",
+      "fr": "Le Product Owner est redevable de la gestion du Product Backlog et l'ordonne comme il le juge le plus approprié : le Guide Scrum n'impose aucun critère d'ordonnancement. Valeur, risque, taille et dépendances nourrissent cette décision, aucun n'est une règle fixe. Placer d'abord les éléments les plus sûrs ou les plus petits serait une règle arbitraire parmi d'autres, et le Guide n'impose pas non plus d'ordonner par la seule valeur."
     },
     "status": "published"
   },
   {
     "id": "scrum.situations-0027",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -1097,20 +1097,20 @@
       "B"
     ],
     "explanation": {
-      "en": "Changing membership typically reduces cohesion and productivity in the short term, but membership can change.",
-      "fr": "Changer la composition réduit généralement la cohésion et la productivité à court terme, mais la composition peut changer."
+      "en": "The membership of a Scrum Team can change as needed, but a change usually reduces cohesion and productivity in the short term, while the team learns to work together again. Never replacing anyone ignores real needs, assuming a change costs nothing ignores that drop, and rotating Developers every Sprint would keep the team from ever settling.",
+      "fr": "La composition d'une Scrum Team peut changer selon les besoins, mais un changement réduit généralement la cohésion et la productivité à court terme, le temps que l'équipe réapprenne à travailler ensemble. Ne jamais remplacer personne ignore les besoins réels, supposer qu'un changement ne coûte rien ignore cette baisse, et faire tourner les Developers à chaque Sprint empêcherait l'équipe de jamais se stabiliser."
     },
     "status": "published"
   },
   {
     "id": "scrum.situations-0028",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "How much work must the Developers complete in a Sprint?",
-      "fr": "Quelle quantité de travail les Developers doivent-ils accomplir dans un Sprint ?"
+      "en": "How much work must the Developers do on each Product Backlog item they select for a Sprint?",
+      "fr": "Quelle quantité de travail les Developers doivent-ils fournir sur chaque élément du Product Backlog sélectionné pour un Sprint ?"
     },
     "options": [
       {
@@ -1125,8 +1125,8 @@
       },
       {
         "key": "C",
-        "en": "Enough for the Increment to meet the Definition of Done",
-        "fr": "Assez pour que l'Increment satisfasse à la Definition of Done"
+        "en": "Enough for the item to meet the Definition of Done",
+        "fr": "Assez pour que l'élément satisfasse à la Definition of Done"
       },
       {
         "key": "D",
@@ -1138,8 +1138,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The purpose of each Sprint is to deliver useful, valuable Increments that adhere to the current Definition of Done.",
-      "fr": "L'objectif de chaque Sprint est de livrer des Increments utiles et de valeur conformes à la Definition of Done en vigueur."
+      "en": "The purpose of each Sprint is to deliver useful, valuable Increments that adhere to the current Definition of Done, and an item becomes part of an Increment only once it meets it: that is the work required. Filling the Sprint is not the measure, some testing may fall short of the quality the Definition of Done demands, and a fixed list of activities says nothing about that quality.",
+      "fr": "L'objectif de chaque Sprint est de livrer des Increments utiles et de valeur conformes à la Definition of Done en vigueur, et un élément n'entre dans un Increment qu'une fois qu'il la satisfait : c'est le travail exigé. Remplir le Sprint n'est pas la mesure, quelques tests peuvent rester en deçà de la qualité qu'exige la Definition of Done, et une liste fixe d'activités ne dit rien de cette qualité."
     },
     "status": "published"
   },
@@ -1151,7 +1151,7 @@
     "type": "single",
     "statement": {
       "en": "Who should know the most about progress toward a business objective or a release, and be able to explain the alternatives most clearly?",
-      "fr": "Qui doit en savoir le plus sur la progression vers un objectif métier ou une release, et pouvoir expliquer le plus clairement les alternatives ?"
+      "fr": "Qui doit en savoir le plus sur la progression vers un objectif métier ou une livraison, et pouvoir expliquer le plus clairement les alternatives ?"
     },
     "options": [
       {
@@ -1179,14 +1179,14 @@
       "A"
     ],
     "explanation": {
-      "en": "The Product Owner develops and communicates the Product Goal and keeps the Product Backlog transparent, visible and understood.",
-      "fr": "Le Product Owner formule et communique l'Objectif de Produit et garde le Product Backlog transparent, visible et compris."
+      "en": "The Product Owner develops and communicates the Product Goal and keeps the Product Backlog transparent, visible and understood, so progress toward a goal or a release is theirs to explain. The Scrum Master serves the team and the organization without owning that direction, the Developers own the plan of the Sprint, and Scrum has no project manager.",
+      "fr": "Le Product Owner formule et communique l'Objectif de Produit et garde le Product Backlog transparent, visible et compris : c'est à lui d'expliquer la progression vers un objectif ou une livraison. Le Scrum Master sert l'équipe et l'organisation sans porter cette direction, les Developers portent le plan du Sprint, et Scrum n'a pas de chef de projet."
     },
     "status": "published"
   },
   {
     "id": "scrum.situations-0030",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1210,8 +1210,8 @@
       "B"
     ],
     "explanation": {
-      "en": "A Scrum Team has a Scrum Master, a Product Owner and Developers. As a whole they have all the controls needed.",
-      "fr": "Une Scrum Team comprend un Scrum Master, un Product Owner et des Developers. Ensemble, ils disposent de tous les leviers nécessaires."
+      "en": "False. A Scrum Team consists of one Scrum Master, one Product Owner and Developers, and Scrum defines no other accountability: there is no project manager. Together, the team has the skills and the authority it needs to manage its work.",
+      "fr": "Faux. Une Scrum Team se compose d'un Scrum Master, d'un Product Owner et de Developers, et Scrum ne définit aucune autre responsabilité : il n'y a pas de chef de projet. Ensemble, l'équipe dispose des compétences et de l'autorité nécessaires pour gérer son travail."
     },
     "status": "published"
   },
@@ -1251,8 +1251,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Never: the entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. Accountability is not handed to an individual Developer at Sprint Planning, at the Daily Scrum, or when they take on more work. Individual ownership of items would also hinder collaboration within the team.",
-      "fr": "Jamais : toute la Scrum Team est redevable de créer un Increment utile et de valeur à chaque Sprint. Cette responsabilité n'est confiée à un Developer en particulier ni au Sprint Planning, ni au Daily Scrum, ni quand il prend plus de travail. Une propriété individuelle des éléments nuirait d'ailleurs à la collaboration dans l'équipe."
+      "en": "No single Developer ever becomes accountable for it, because the entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. Accountability is not handed to an individual Developer at Sprint Planning, at the Daily Scrum, or when they take on more work. Individual ownership of items would also hinder collaboration within the team.",
+      "fr": "Aucun Developer n'en devient jamais redevable seul, car toute la Scrum Team est redevable de créer un Increment utile et de valeur à chaque Sprint. Cette responsabilité n'est confiée à un Developer en particulier ni au Sprint Planning, ni au Daily Scrum, ni quand il prend plus de travail. Une propriété individuelle des éléments nuirait d'ailleurs à la collaboration dans l'équipe."
     },
     "status": "published"
   },
@@ -1299,13 +1299,13 @@
   },
   {
     "id": "scrum.situations-0033",
-    "version": 4,
+    "version": 5,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "Which considerations are appropriate when choosing the length of a Sprint?",
-      "fr": "Quelles considérations sont pertinentes pour choisir la durée d'un Sprint ?"
+      "en": "What should guide the choice of a Sprint's length?",
+      "fr": "Qu'est-ce qui doit guider le choix de la durée d'un Sprint ?"
     },
     "options": [
       {
@@ -1423,7 +1423,7 @@
     ],
     "explanation": {
       "en": "The Scrum Guide gives management no accountability within the Scrum Team, which is self-managing; its function is to support the team's work with the rest of the organization. It helps the Product Owner, whose decisions the entire organization must respect, with insights into strategy and value. It helps the Scrum Master, who leads, trains and coaches the organization in its Scrum adoption and helps it enact an empirical approach to complex work, by carrying that change through. Following the Developers day by day, watching staffing levels or judging people on individual velocity runs against self-management.",
-      "fr": "Le Scrum Guide ne donne au management aucune redevabilité dans la Scrum Team, qui est autogérée ; sa fonction est de soutenir le travail de l'équipe avec le reste de l'organisation. Il aide le Product Owner, dont toute l'organisation doit respecter les décisions, par des informations sur la stratégie et la valeur. Il aide le Scrum Master, qui guide, forme et accompagne l'organisation dans son adoption de Scrum et l'aide à adopter une approche empirique du travail complexe, en portant ce changement. Suivre les Developers au jour le jour, surveiller les effectifs ou juger les personnes sur leur vélocité individuelle va à l'encontre de l'autogestion."
+      "fr": "Le Guide Scrum ne donne au management aucune redevabilité dans la Scrum Team, qui est autogérée ; sa fonction est de soutenir le travail de l'équipe avec le reste de l'organisation. Il aide le Product Owner, dont toute l'organisation doit respecter les décisions, par des informations sur la stratégie et la valeur. Il aide le Scrum Master, qui guide, forme et accompagne l'organisation dans son adoption de Scrum et l'aide à adopter une approche empirique du travail complexe, en portant ce changement. Suivre les Developers au jour le jour, surveiller les effectifs ou juger les personnes sur leur vélocité individuelle va à l'encontre de l'autogestion."
     },
     "status": "published"
   },
@@ -1455,8 +1455,8 @@
       },
       {
         "key": "D",
-        "en": "By starting and ending the meetings at the proper time",
-        "fr": "En ouvrant et clôturant les réunions à l'heure"
+        "en": "By chairing every event and deciding when it starts and ends",
+        "fr": "En présidant chaque événement et en décidant quand il commence et finit"
       },
       {
         "key": "E",
@@ -1469,8 +1469,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The Scrum Master serves the Scrum Team by causing the removal of impediments to its progress and by helping the Developers reach their own decisions. Keeping high-value items high in the Product Backlog is the Product Owner's accountability. Starting and ending meetings on time is not a service in itself: the Scrum Master makes sure events are positive, productive and kept within their timebox. Assigning tasks at the Daily Scrum would undermine the Developers' self-management: they plan their own work.",
-      "fr": "Le Scrum Master sert la Scrum Team en faisant lever les obstacles à sa progression et en aidant les Developers à prendre leurs propres décisions. Garder les éléments de forte valeur en haut du Product Backlog est la responsabilité du Product Owner. Commencer et finir les réunions à l'heure n'est pas un service en soi : le Scrum Master veille à ce que les événements soient positifs, productifs et tenus dans leur timebox. Attribuer les tâches au Daily Scrum saperait l'autogestion des Developers : ils planifient eux-mêmes leur travail."
+      "en": "The Scrum Master serves the Scrum Team by causing the removal of impediments to its progress and by helping the Developers reach their own decisions. Keeping high-value items high in the Product Backlog is the Product Owner's accountability. Chairing every event and deciding when it starts and ends is not the Scrum Master's job: the Scrum Master makes sure events take place and are positive, productive and kept within their timebox, but does not run them for the team, and the Daily Scrum belongs to the Developers. Assigning tasks at the Daily Scrum would undermine the Developers' self-management: they plan their own work.",
+      "fr": "Le Scrum Master sert la Scrum Team en faisant lever les obstacles à sa progression et en aidant les Developers à prendre leurs propres décisions. Garder les éléments de forte valeur en haut du Product Backlog est la responsabilité du Product Owner. Présider chaque événement et décider quand il commence et finit n'est pas le rôle du Scrum Master : il veille à ce que les événements aient lieu et soient positifs, productifs et tenus dans leur timebox, sans les mener à la place de l'équipe, et le Daily Scrum appartient aux Developers. Attribuer les tâches au Daily Scrum saperait l'autogestion des Developers : ils planifient eux-mêmes leur travail."
     },
     "status": "published"
   },
@@ -1528,8 +1528,8 @@
       },
       {
         "key": "C",
-        "en": "The most junior team member",
-        "fr": "Le plus junior de l'équipe"
+        "en": "The team's project manager",
+        "fr": "Le chef de projet de l'équipe"
       },
       {
         "key": "D",
@@ -1541,8 +1541,8 @@
       "D"
     ],
     "explanation": {
-      "en": "The Developers inspect progress toward the Sprint Goal at the Daily Scrum and adapt their plan each day; the Sprint Backlog is theirs. Neither the Product Owner, nor the Scrum Master, nor a single team member manages that progress for them.",
-      "fr": "Les Developers inspectent la progression vers l'Objectif de Sprint au Daily Scrum et adaptent leur plan chaque jour ; le Sprint Backlog leur appartient. Ni le Product Owner, ni le Scrum Master, ni un seul membre de l'équipe ne suit cet avancement à leur place."
+      "en": "The Developers inspect progress toward the Sprint Goal at the Daily Scrum and adapt their plan each day; the Sprint Backlog is theirs. Neither the Product Owner, nor the Scrum Master, nor a project manager, a role Scrum does not have, manages that progress for them.",
+      "fr": "Les Developers inspectent la progression vers l'Objectif de Sprint au Daily Scrum et adaptent leur plan chaque jour ; le Sprint Backlog leur appartient. Ni le Product Owner, ni le Scrum Master, ni un chef de projet, rôle que Scrum ne connaît pas, ne suit cet avancement à leur place."
     },
     "status": "published"
   },
@@ -1671,55 +1671,55 @@
       "A"
     ],
     "explanation": {
-      "en": "A timebox is a maximum duration. Nothing in the Guide requires a minimum: once the purpose is achieved, the event can end.",
-      "fr": "Une timebox est une durée maximale. Rien dans le Guide n'impose de minimum : une fois l'objectif atteint, l'événement peut se terminer."
+      "en": "A timebox is a maximum duration. Nothing in the Guide requires a minimum: once the purpose is achieved, the event can end. A timebox caps how long the event lasts; it does not set the time of day it happens or a deadline it must meet.",
+      "fr": "Une timebox est une durée maximale. Rien dans le Guide n'impose de minimum : une fois l'objectif atteint, l'événement peut se terminer. La timebox plafonne la durée de l'événement ; elle ne fixe ni l'heure à laquelle il a lieu ni une échéance à respecter."
     },
     "status": "published"
   },
   {
     "id": "scrum.situations-0042",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "Halfway through the Sprint, a merger makes the Sprint Goal pointless. The CEO tells the Scrum Master to cancel the Sprint at once. The Product Owner is on leave until tomorrow. Who can cancel the Sprint?",
-      "fr": "À mi-Sprint, une fusion rend le Sprint Goal sans objet. Le CEO demande au Scrum Master d'annuler le Sprint sur-le-champ. Le Product Owner est en congé jusqu'à demain. Qui peut annuler le Sprint ?"
+      "fr": "À mi-Sprint, une fusion rend l'Objectif de Sprint sans objet. Le CEO demande au Scrum Master d'annuler le Sprint sur-le-champ. Le Product Owner est en congé jusqu'à demain. Qui peut annuler le Sprint ?"
     },
     "options": [
       { "key": "A", "en": "The Scrum Master, since the CEO has the authority and the Product Owner is not available today.", "fr": "Le Scrum Master, puisque le CEO a l'autorité et que le Product Owner n'est pas disponible aujourd'hui." },
       { "key": "B", "en": "The Developers, by a majority vote, because they own the Sprint Backlog and the plan of the Sprint.", "fr": "Les Developers, par un vote à la majorité, car ils possèdent le Sprint Backlog et le plan du Sprint." },
-      { "key": "C", "en": "Only the Product Owner, who can decide it tomorrow, since the Sprint Goal has become obsolete.", "fr": "Seul le Product Owner, qui pourra le décider demain, puisque le Sprint Goal est devenu obsolète." },
+      { "key": "C", "en": "Only the Product Owner, who can decide it tomorrow, since the Sprint Goal has become obsolete.", "fr": "Seul le Product Owner, qui pourra trancher demain, l'Objectif de Sprint étant devenu obsolète." },
       { "key": "D", "en": "The CEO directly, because a decision taken at company level overrides the accountabilities of Scrum.", "fr": "Le CEO directement, car une décision prise au niveau de l'entreprise prime sur les responsabilités de Scrum." }
     ],
     "correct": ["C"],
     "explanation": {
       "en": "A Sprint could be cancelled if the Sprint Goal becomes obsolete, and only the Product Owner has the authority to cancel it. The CEO can ask for it, and the Scrum Master can help the Product Owner decide quickly, but neither of them, nor a vote of the Developers, can cancel the Sprint in the Product Owner's place.",
-      "fr": "Un Sprint peut être annulé si le Sprint Goal devient obsolète, et seul le Product Owner a l'autorité de l'annuler. Le CEO peut le demander, et le Scrum Master peut aider le Product Owner à décider vite, mais ni l'un ni l'autre, ni un vote des Developers, ne peut annuler le Sprint à la place du Product Owner."
+      "fr": "Un Sprint peut être annulé si l'Objectif de Sprint devient obsolète, et seul le Product Owner a l'autorité de l'annuler. Le CEO peut le demander, et le Scrum Master peut aider le Product Owner à décider vite, mais ni l'un ni l'autre, ni un vote des Developers, ne peut annuler le Sprint à la place du Product Owner."
     },
     "source": { "title": "Scrum Guide 2020 — The Sprint", "url": "https://scrumguides.org/scrum-guide.html#the-sprint" },
     "status": "published"
   },
   {
     "id": "scrum.situations-0043",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "On day four, the Developers find that one item of the Sprint Backlog hides twice the expected work. Finishing everything planned would put the Sprint Goal at risk. What should happen?",
-      "fr": "Au quatrième jour, les Developers découvrent qu'un élément du Sprint Backlog cache deux fois le travail prévu. Tout terminer mettrait le Sprint Goal en danger. Que doit-il se passer ?"
+      "fr": "Au quatrième jour, les Developers découvrent qu'un élément du Sprint Backlog cache deux fois le travail prévu. Tout terminer mettrait l'Objectif de Sprint en danger. Que doit-il se passer ?"
     },
     "options": [
       { "key": "A", "en": "The Scrum Master extends the Sprint by a few days, so that the whole forecast can still be delivered.", "fr": "Le Scrum Master prolonge le Sprint de quelques jours, pour que toute la prévision soit encore livrée." },
-      { "key": "B", "en": "The Developers and Product Owner renegotiate the Sprint Backlog scope, keeping the Sprint Goal.", "fr": "Les Developers et le Product Owner revoient le périmètre du Sprint Backlog, en gardant le Sprint Goal." },
-      { "key": "C", "en": "The Developers lower the Definition of Done for that item only, so that the Sprint still ends on time.", "fr": "Les Developers allègent la Definition of Done pour cet élément seulement, pour finir le Sprint à temps." },
-      { "key": "D", "en": "The Product Owner rewrites the Sprint Goal to match what the Developers can still finish in time.", "fr": "Le Product Owner réécrit le Sprint Goal pour qu'il colle à ce que les Developers peuvent encore finir." }
+      { "key": "B", "en": "The Developers and Product Owner renegotiate the Sprint Backlog scope, keeping the Sprint Goal.", "fr": "Les Developers et le Product Owner revoient le périmètre du Sprint Backlog, en gardant l'Objectif de Sprint." },
+      { "key": "C", "en": "The Developers lower the Definition of Done for that item only, so that the Sprint still ends on time.", "fr": "Les Developers allègent la Definition of Done pour cet élément seulement, afin que le Sprint finisse à temps." },
+      { "key": "D", "en": "The Product Owner rewrites the Sprint Goal to match what the Developers can still finish in time.", "fr": "Le Product Owner réécrit l'Objectif de Sprint pour l'ajuster à ce que les Developers peuvent finir." }
     ],
     "correct": ["B"],
     "explanation": {
-      "en": "If the work turns out to be different than expected, the Developers collaborate with the Product Owner to negotiate the scope of the Sprint Backlog within the Sprint, without affecting the Sprint Goal. The Sprint has a fixed length, quality does not decrease during the Sprint, and the Sprint Goal stays the commitment of the Sprint; if it became obsolete, only the Product Owner could cancel the Sprint.",
-      "fr": "Si le travail se révèle différent de ce qui était prévu, les Developers collaborent avec le Product Owner pour négocier le périmètre du Sprint Backlog pendant le Sprint, sans toucher au Sprint Goal. Le Sprint a une durée fixe, la qualité ne baisse pas pendant le Sprint, et le Sprint Goal reste l'engagement du Sprint ; s'il devenait obsolète, seul le Product Owner pourrait annuler le Sprint."
+      "en": "If the work turns out to be different than expected, the Developers collaborate with the Product Owner to negotiate the scope of the Sprint Backlog within the Sprint, without affecting the Sprint Goal. The Sprint has a fixed length, so the Scrum Master cannot extend it; quality does not decrease during the Sprint, so the Definition of Done is not lowered; and the Sprint Goal stays the commitment of the Sprint Backlog, so the Product Owner does not rewrite it to fit the work. If it became obsolete, only the Product Owner could cancel the Sprint.",
+      "fr": "Si le travail se révèle différent de ce qui était prévu, les Developers collaborent avec le Product Owner pour négocier le périmètre du Sprint Backlog pendant le Sprint, sans toucher à l'Objectif de Sprint. Le Sprint a une durée fixe, le Scrum Master ne peut donc pas le prolonger ; la qualité ne baisse pas pendant le Sprint, la Definition of Done n'est donc pas allégée ; et l'Objectif de Sprint reste l'engagement du Sprint Backlog, le Product Owner ne le réécrit donc pas pour l'ajuster au travail. S'il devenait obsolète, seul le Product Owner pourrait annuler le Sprint."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Sprint Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-sprint-goal" },
     "status": "published"

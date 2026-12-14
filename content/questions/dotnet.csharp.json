@@ -79,7 +79,7 @@
     "type": "single",
     "statement": {
       "en": "With <Nullable>enable</Nullable>, what happens when you assign null to a variable declared as 'string'?",
-      "fr": "Avec <Nullable>enable</Nullable>, que se passe-t-il si on affecte null à une variable déclarée 'string' ?"
+      "fr": "Avec <Nullable>enable</Nullable>, que se passe-t-il si tu affectes null à une variable déclarée 'string' ?"
     },
     "options": [
       {
@@ -330,8 +330,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "What is Span<T> mainly for?",
-      "fr": "À quoi sert principalement Span<T> ?"
+      "en": "Which description fits Span<T> best?",
+      "fr": "Quelle description convient le mieux à Span<T> ?"
     },
     "options": [
       {
@@ -453,8 +453,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "Correct way to create 'today 09:00 in Brussels' as an unambiguous point in time?",
-      "fr": "Bonne façon de créer « aujourd'hui 9 h à Bruxelles » comme instant non ambigu ?"
+      "en": "What is the correct way to create 'today 09:00 in Brussels' as an unambiguous point in time?",
+      "fr": "Quelle est la bonne façon de créer « aujourd'hui 9 h à Bruxelles » comme instant non ambigu ?"
     },
     "options": [
       {
@@ -535,8 +535,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Difference between AutoResetEvent and ManualResetEvent?",
-      "fr": "Différence entre AutoResetEvent et ManualResetEvent ?"
+      "en": "What is the difference between AutoResetEvent and ManualResetEvent?",
+      "fr": "Quelle est la différence entre AutoResetEvent et ManualResetEvent ?"
     },
     "options": [
       {
@@ -576,8 +576,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Difference between ref, out and in parameters?",
-      "fr": "Différence entre les paramètres ref, out et in ?"
+      "en": "What is the difference between ref, out and in parameters?",
+      "fr": "Quelle est la différence entre les paramètres ref, out et in ?"
     },
     "options": [
       {
@@ -617,8 +617,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Method overloading versus overriding?",
-      "fr": "Surcharge (overloading) ou redéfinition (overriding) ?"
+      "en": "What distinguishes method overloading from overriding in C#?",
+      "fr": "Qu'est-ce qui distingue la surcharge (overloading) de la redéfinition (overriding) en C# ?"
     },
     "options": [
       {
@@ -628,8 +628,8 @@
       },
       {
         "key": "B",
-        "en": "An overload changes the signature, resolved at compile time; an override, at runtime",
-        "fr": "Une surcharge change la signature, résolue à la compilation ; une redéfinition, à l'exécution"
+        "en": "An overload has its own signature and is chosen at compile time; an override is chosen at runtime",
+        "fr": "Une surcharge a sa propre signature et se choisit à la compilation ; une redéfinition, à l'exécution"
       },
       {
         "key": "C",
@@ -669,8 +669,8 @@
       },
       {
         "key": "B",
-        "en": "A record with only init properties of immutable types, such as string",
-        "fr": "Un record aux seules propriétés init de types immuables, comme string"
+        "en": "A record with only init properties, each of an immutable type",
+        "fr": "Un record aux seules propriétés init, chacune d'un type immuable"
       },
       {
         "key": "C",
@@ -740,8 +740,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Main benefit of immutable objects in a multi-threaded service?",
-      "fr": "Principal avantage des objets immuables dans un service multi-thread ?"
+      "en": "What is the main benefit of immutable objects in a multi-threaded service?",
+      "fr": "Quel est le principal avantage des objets immuables dans un service multi-thread ?"
     },
     "options": [
       {
@@ -792,8 +792,8 @@
       },
       {
         "key": "B",
-        "en": "A call through a base type runs the right derived implementation",
-        "fr": "Un appel via un type de base exécute la bonne implémentation dérivée"
+        "en": "Letting a call through a base type run the derived implementation",
+        "fr": "Exécuter l'implémentation dérivée lors d'un appel via un type de base"
       },
       {
         "key": "C",
@@ -822,8 +822,8 @@
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "Strongly typed IDs (e.g. readonly record struct OrderId(Guid Value)): which statements are correct?",
-      "fr": "IDs fortement typés (ex. readonly record struct OrderId(Guid Value)) : quelles affirmations sont correctes ?"
+      "en": "Which statements about strongly typed IDs, such as readonly record struct OrderId(Guid Value), are correct?",
+      "fr": "Quelles affirmations sur les identifiants fortement typés, comme readonly record struct OrderId(Guid Value), sont correctes ?"
     },
     "options": [
       {
@@ -833,8 +833,8 @@
       },
       {
         "key": "B",
-        "en": "EF Core needs a value converter (HasConversion) to store them",
-        "fr": "EF Core a besoin d'un value converter (HasConversion) pour les stocker"
+        "en": "EF Core needs a value converter to store them in a column",
+        "fr": "EF Core a besoin d'un convertisseur de valeur pour les stocker"
       },
       {
         "key": "C",
@@ -858,7 +858,7 @@
     ],
     "explanation": {
       "en": "Typed IDs remove 'primitive obsession' bugs: the compiler rejects an OrderId passed where a CustomerId is expected, so swapped Guid parameters no longer compile. A struct works fine: a readonly record struct gives value equality with no heap allocation, so typed IDs need neither a class nor an extra allocation. EF Core stores them through a value converter (HasConversion, or ConfigureConventions for all IDs), and the column stays a plain uniqueidentifier or int, not a custom SQL type.",
-      "fr": "Les IDs typés éliminent les bugs d'« obsession des primitives » : le compilateur refuse un OrderId passé là où un CustomerId est attendu, donc des paramètres Guid inversés ne compilent plus. Une struct convient très bien : une readonly record struct donne l'égalité par valeur sans allocation sur le tas, donc les IDs typés n'exigent ni classe ni allocation supplémentaire. EF Core les stocke grâce à un value converter (HasConversion, ou ConfigureConventions pour tous les IDs), et la colonne reste un simple uniqueidentifier ou int, pas un type SQL personnalisé."
+      "fr": "Les identifiants typés éliminent les bugs d'« obsession des primitives » : le compilateur refuse un OrderId passé là où un CustomerId est attendu, donc des paramètres Guid inversés ne compilent plus. Une struct convient très bien : une readonly record struct donne l'égalité par valeur sans allocation sur le tas, donc les identifiants typés n'exigent ni classe ni allocation supplémentaire. EF Core les stocke grâce à un convertisseur de valeur (HasConversion, ou ConfigureConventions pour tous les IDs), et la colonne reste un simple uniqueidentifier ou int, pas un type SQL personnalisé."
     },
     "status": "published"
   },
@@ -870,7 +870,7 @@
     "type": "single",
     "statement": {
       "en": "What is the main benefit of a discriminated union type (a value that is exactly one of a closed set of cases, e.g. Success | NotFound | ValidationError)?",
-      "fr": "Quel est le principal intérêt d'un type union discriminé (une valeur qui est exactement l'un d'un ensemble fermé de cas, ex. Success | NotFound | ValidationError) ?"
+      "fr": "Quel est le principal intérêt d'un type union discriminé (une valeur qui est exactement l'un d'un ensemble fermé de cas, par exemple Success | NotFound | ValidationError) ?"
     },
     "options": [
       {
@@ -898,20 +898,20 @@
       "B"
     ],
     "explanation": {
-      "en": "Unions model 'one of N' results explicitly (Result/OneOf libraries did it before native support, which C# 15 / .NET 11 introduces). Value: exhaustive pattern matching, so adding a case breaks compilation where it is not handled. A union does not speed up serialization, does not make the objects it holds immutable, and does not replace interfaces. Check the exact syntax in the current docs before quoting it in an interview.",
-      "fr": "Les unions modélisent explicitement un résultat « un parmi N » (les bibliothèques Result/OneOf le faisaient avant le support natif, introduit avec C# 15 / .NET 11). Intérêt : pattern matching exhaustif, donc ajouter un cas casse la compilation là où il n'est pas traité. Une union n'accélère pas la sérialisation, ne rend pas immuables les objets qu'elle contient et ne remplace pas les interfaces. Vérifie la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
+      "en": "Unions model 'one of N' results explicitly; Result and OneOf libraries did it before native support, which C# 15 brings with .NET 11. Their value is exhaustive pattern matching: adding a case breaks compilation wherever it is not handled. A union does not speed up serialization, does not make the objects it holds immutable, and does not replace interfaces. Check the exact syntax in the current docs before quoting it in an interview.",
+      "fr": "Les unions modélisent explicitement un résultat « un parmi N » ; les bibliothèques Result et OneOf le faisaient avant la prise en charge native, qu'apporte C# 15 avec .NET 11. Leur intérêt est le pattern matching exhaustif : ajouter un cas casse la compilation partout où il n'est pas traité. Une union n'accélère pas la sérialisation, ne rend pas immuables les objets qu'elle contient et ne remplace pas les interfaces. Vérifie la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
     },
     "status": "published"
   },
   {
     "id": "dotnet.csharp-0023",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "A mutable struct Meter has an int field _reads, a method Touch() that increments it, and a member declared public readonly int Read() that calls Touch() and then returns _reads. A new Meter is created, Read() is called once, then the result of a second call to Read() is printed. What is printed?",
-      "fr": "Une structure mutable Meter a un champ int _reads, une méthode Touch() qui l'incrémente, et un membre déclaré public readonly int Read() qui appelle Touch() puis renvoie _reads. On crée un Meter, on appelle Read() une fois, puis on affiche le résultat d'un second appel à Read(). Qu'est-ce qui s'affiche ?"
+      "fr": "Une structure mutable Meter a un champ int _reads, une méthode Touch() qui l'incrémente, et un membre déclaré public readonly int Read() qui appelle Touch() puis renvoie _reads. Tu crées un Meter, tu appelles Read() une fois, puis tu affiches le résultat d'un second appel à Read(). Qu'est-ce qui s'affiche ?"
     },
     "options": [
       { "key": "A", "en": "0: the readonly member runs Touch on a hidden copy, so the original field never changes.", "fr": "0 : le membre readonly exécute Touch sur une copie cachée, le champ d'origine ne change pas." },
@@ -953,24 +953,24 @@
   },
   {
     "id": "dotnet.csharp-0025",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "In a Debug build on .NET 6 or later, Debug.Assert(ok, $\"state: {Dump()}\") is called with ok set to true. Is Dump() called?",
-      "fr": "Dans un build Debug en .NET 6 ou plus, on appelle Debug.Assert(ok, $\"état : {Dump()}\") avec ok à true. Dump() est-il appelé ?"
+      "fr": "Dans un build Debug en .NET 6 ou plus, tu appelles Debug.Assert(ok, $\"état : {Dump()}\") avec ok à true. Dump() est-il appelé ?"
     },
     "options": [
       { "key": "A", "en": "No: the string handler of the assertion evaluates nothing when the condition is true", "fr": "Non : le gestionnaire de chaîne interpolée de l'assertion n'évalue rien si la condition est vraie" },
       { "key": "B", "en": "Yes: C# always evaluates every argument before it enters the method that is called", "fr": "Oui : C# évalue toujours tous les arguments avant d'entrer dans la méthode appelée" },
       { "key": "C", "en": "Yes, but the string is only allocated if the assertion then fails", "fr": "Oui, mais la chaîne n'est allouée que si l'assertion échoue ensuite" },
-      { "key": "D", "en": "Yes, unless Dump() returns a value type, which the JIT then caches", "fr": "Oui, sauf si Dump() renvoie un type valeur, que le JIT met alors en cache" }
+      { "key": "D", "en": "No: Debug.Assert is marked [Conditional], so the compiler drops the whole call", "fr": "Non : Debug.Assert porte [Conditional], donc le compilateur supprime tout l'appel" }
     ],
     "correct": ["A"],
     "explanation": {
-      "en": "Since C# 10 and .NET 6, Debug.Assert has an overload that takes a Debug.AssertInterpolatedStringHandler. The compiler creates the handler with the condition; when the handler says there is nothing to format, the expressions in the holes, Dump() included, are not evaluated. With ok set to true, Dump() is never called. The rule that every argument is evaluated before the call no longer holds for this parameter; more than the allocation is saved, and the return type changes nothing. The trap: a side effect written in the message only happens when the assertion fails.",
-      "fr": "Depuis C# 10 et .NET 6, Debug.Assert a une surcharge qui prend un Debug.AssertInterpolatedStringHandler. Le compilateur crée le gestionnaire avec la condition ; quand le gestionnaire indique qu'il n'y a rien à formater, les expressions des trous, Dump() compris, ne sont pas évaluées. Avec ok à true, Dump() n'est donc jamais appelé. La règle « tous les arguments sont évalués avant l'appel » ne vaut plus pour ce paramètre ; c'est plus que l'allocation qui est évitée, et le type de retour n'y change rien. Le piège : un effet de bord écrit dans le message n'a lieu que si l'assertion échoue."
+      "en": "Since C# 10 and .NET 6, Debug.Assert has an overload that takes a Debug.AssertInterpolatedStringHandler. The compiler creates the handler with the condition; when the handler says there is nothing to format, the expressions in the holes, Dump() included, are not evaluated. With ok set to true, Dump() is never called. The rule that every argument is evaluated before the call no longer holds for this parameter, and more than the allocation is saved. The [Conditional] attribute on Debug.Assert removes the call only when the DEBUG symbol is not defined, as in a Release build; in a Debug build the call stays. The trap: a side effect written in the message only happens when the assertion fails.",
+      "fr": "Depuis C# 10 et .NET 6, Debug.Assert a une surcharge qui prend un Debug.AssertInterpolatedStringHandler. Le compilateur crée le gestionnaire avec la condition ; quand le gestionnaire indique qu'il n'y a rien à formater, les expressions des trous, Dump() compris, ne sont pas évaluées. Avec ok à true, Dump() n'est donc jamais appelé. La règle « tous les arguments sont évalués avant l'appel » ne vaut plus pour ce paramètre, et c'est plus que l'allocation qui est évitée. L'attribut [Conditional] de Debug.Assert ne supprime l'appel que si le symbole DEBUG n'est pas défini, comme dans un build Release ; dans un build Debug, l'appel reste. Le piège : un effet de bord écrit dans le message n'a lieu que si l'assertion échoue."
     },
     "source": { "title": "Microsoft Learn — Debug.AssertInterpolatedStringHandler", "url": "https://learn.microsoft.com/dotnet/api/system.diagnostics.debug.assertinterpolatedstringhandler" },
     "status": "published"
@@ -1362,13 +1362,13 @@
   },
   {
     "id": "dotnet.csharp-0035",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
     "statement": {
       "en": "static int Sum(params int[] values) => values.Length; What does Sum() return when it is called with no argument at all?",
-      "fr": "static int Sum(params int[] values) => values.Length; Que renvoie Sum() quand on l'appelle sans aucun argument ?"
+      "fr": "static int Sum(params int[] values) => values.Length; Que renvoie Sum() quand tu l'appelles sans aucun argument ?"
     },
     "options": [
       {
@@ -1656,13 +1656,13 @@
   },
   {
     "id": "dotnet.csharp-0042",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
     "statement": {
       "en": "A variable is declared as Func<string, int, bool> check. Which method can be assigned to it?",
-      "fr": "Une variable est déclarée Func<string, int, bool> check. Quelle méthode peut-on lui affecter ?"
+      "fr": "Une variable est déclarée Func<string, int, bool> check. Quelle méthode peux-tu lui affecter ?"
     },
     "options": [
       {
@@ -1774,7 +1774,7 @@
       "B"
     ],
     "explanation": {
-      "en": "For non-constant expressions, the default context comes from the CheckForOverflowUnderflow option, which is unset by default, so integer arithmetic runs unchecked. In an unchecked context the high-order bits that do not fit are dropped, and int.MaxValue + 1 wraps around to int.MinValue, a large negative number. The OverflowException only comes inside checked, or when the project turns that option on. Integer types do not saturate; that behaviour belongs to float and double, which go to infinity. And the type of the sum is int: nothing is widened to long unless you convert an operand yourself.",
+      "en": "For non-constant expressions, the default context comes from the CheckForOverflowUnderflow option, which is unset by default, so integer arithmetic runs unchecked. In an unchecked context the high-order bits that do not fit are dropped, and int.MaxValue + 1 wraps around to int.MinValue, a large negative number. The OverflowException only comes inside checked, or when the project turns that option on. Integer types do not saturate; that behavior belongs to float and double, which go to infinity. And the type of the sum is int: nothing is widened to long unless you convert an operand yourself.",
       "fr": "Pour les expressions non constantes, le contexte par défaut vient de l'option CheckForOverflowUnderflow, non définie par défaut : l'arithmétique entière s'exécute donc en unchecked. Dans ce contexte, les bits de poids fort qui ne tiennent pas sont perdus, et int.MaxValue + 1 boucle sur int.MinValue, un grand nombre négatif. L'OverflowException n'arrive que dans un bloc checked, ou quand le projet active cette option. Les types entiers ne saturent pas ; ce comportement est celui de float et double, qui passent à l'infini. Et la somme est de type int : rien n'est élargi en long, sauf si tu convertis toi-même un opérande."
     },
     "source": { "title": "Microsoft Learn — checked and unchecked statements: default overflow-checking context", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked#default-overflow-checking-context" },
@@ -1913,8 +1913,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "An order API serializes with JsonSerializer.Serialize(order). It works under the debugger, but once published with Native AOT, serialization breaks in ways that are hard to predict. What is the sound fix?",
-      "fr": "Une API de commandes sérialise avec JsonSerializer.Serialize(order). Tout fonctionne sous le débogueur, mais une fois l'API publiée en Native AOT, la sérialisation casse de façon difficile à prévoir. Quelle est la bonne correction ?"
+      "en": "An order API serializes with JsonSerializer.Serialize(order). It works under the debugger, but once published with Native AOT, serialization fails at run time. What is the sound fix?",
+      "fr": "Une API de commandes sérialise avec JsonSerializer.Serialize(order). Tout fonctionne sous le débogueur, mais une fois l'API publiée en Native AOT, la sérialisation échoue à l'exécution. Quelle est la bonne correction ?"
     },
     "options": [
       {
@@ -2446,7 +2446,7 @@
       "A"
     ],
     "explanation": {
-      "en": "out T makes IEnumerable<T> covariant: a sequence of a more derived type can be used where a sequence of a less derived type is expected, so a List<string> converts to IEnumerable<object>. Variance in generic interfaces works for reference types only: int is a value type, so IEnumerable<int> does not convert to IEnumerable<object>, a common surprise. Classes stay invariant even when they implement a variant interface, so List<string> never becomes List<object>; otherwise you could add an int to a list of strings. Covariance only goes towards the base type: a sequence of objects may hold anything, so it cannot pass for a sequence of strings.",
+      "en": "out T makes IEnumerable<T> covariant: a sequence of a more derived type can be used where a sequence of a less derived type is expected, so a List<string> converts to IEnumerable<object>. Variance in generic interfaces works for reference types only: int is a value type, so IEnumerable<int> does not convert to IEnumerable<object>, a common surprise. Classes stay invariant even when they implement a variant interface, so List<string> never becomes List<object>; otherwise you could add an int to a list of strings. Covariance only goes toward the base type: a sequence of objects may hold anything, so it cannot pass for a sequence of strings.",
       "fr": "out T rend IEnumerable<T> covariante : une séquence d'un type plus dérivé peut servir là où l'on attend une séquence d'un type moins dérivé, donc une List<string> se convertit en IEnumerable<object>. La variance des interfaces génériques ne vaut que pour les types référence : int est un type valeur, donc IEnumerable<int> ne se convertit pas en IEnumerable<object>, une surprise fréquente. Les classes restent invariantes même quand elles implémentent une interface variante : List<string> ne devient jamais List<object>, sinon tu pourrais ajouter un int à une liste de chaînes. La covariance ne va que vers le type de base : une séquence d'objets peut tout contenir, elle ne peut donc pas passer pour une séquence de chaînes."
     },
     "source": { "title": "Microsoft Learn — Variance in generic interfaces (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/concepts/covariance-contravariance/variance-in-generic-interfaces" },
@@ -2783,14 +2783,14 @@
     ],
     "explanation": {
       "en": "A private constructor is an instance constructor that only the class itself, and the types nested in it, can call. When a class has private constructors and no public one, outside code cannot create instances. It is used for classes that hold only static members, or for a singleton or factory that controls creation. The class is not turned into a static class: it may still have instance members, built from inside. Running once at type load describes a static constructor, a different kind with no access modifier and no parameters. A private constructor blocks new from outside, so outside creation does not still work.",
-      "fr": "Un constructeur privé est un constructeur d'instance que seule la classe elle-même, et les types imbriqués dans elle, peuvent appeler. Quand une classe n'a que des constructeurs privés et aucun public, le code extérieur ne peut pas créer d'instance. On s'en sert pour une classe qui ne contient que des membres statiques, ou pour un singleton ou une fabrique qui contrôle la création. La classe ne devient pas une classe static : elle peut garder des membres d'instance, créés de l'intérieur. S'exécuter une fois au chargement du type décrit un constructeur statique, une autre sorte, sans modificateur d'accès ni paramètre. Un constructeur privé bloque new depuis l'extérieur : la création externe ne marche plus."
+      "fr": "Un constructeur privé est un constructeur d'instance que seule la classe elle-même, et les types imbriqués dans elle, peuvent appeler. Quand une classe n'a que des constructeurs privés et aucun public, le code extérieur ne peut pas créer d'instance. Tu t'en sers pour une classe qui ne contient que des membres statiques, ou pour un singleton ou une fabrique qui contrôle la création. La classe ne devient pas une classe static : elle peut garder des membres d'instance, créés de l'intérieur. S'exécuter une fois au chargement du type décrit un constructeur statique, une autre sorte, sans modificateur d'accès ni paramètre. Un constructeur privé bloque new depuis l'extérieur : la création externe ne marche plus."
     },
     "source": { "title": "Microsoft Learn — Private Constructors", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/private-constructors" },
     "status": "published"
   },
   {
     "id": "dotnet.csharp-0069",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2824,7 +2824,7 @@
       "B"
     ],
     "explanation": {
-      "en": "The base keyword gives a derived class access to members of its base class. Its typical use is exactly this one: calling the base class version of a method that the derived class overrides, to extend the behaviour instead of rewriting it. The other use is choosing which base constructor runs, with : base(...). A call through base is not dispatched virtually, so it does not come back to Employee's override and no infinite recursion occurs. Virtual dispatch to the most derived override is what a plain call does, not a call through base. Reaching overridden members is precisely what base is for. Note that base is only allowed in instance code, never in a static method.",
+      "en": "The base keyword gives a derived class access to members of its base class. Its typical use is exactly this one: calling the base class version of a method that the derived class overrides, to extend the behavior instead of rewriting it. The other use is choosing which base constructor runs, with : base(...). A call through base is not dispatched virtually, so it does not come back to Employee's override and no infinite recursion occurs. Virtual dispatch to the most derived override is what a plain call does, not a call through base. Reaching overridden members is precisely what base is for. Note that base is only allowed in instance code, never in a static method.",
       "fr": "Le mot-clé base donne à une classe dérivée l'accès aux membres de sa classe de base. Son usage typique est celui-ci : appeler la version de la classe de base d'une méthode que la classe dérivée redéfinit, pour étendre le comportement au lieu de le réécrire. L'autre usage est de choisir le constructeur de base qui s'exécute, avec : base(...). Un appel par base n'est pas réparti dynamiquement : il ne revient pas à la redéfinition d'Employee, et aucune récursion infinie ne se produit. La répartition vers la redéfinition la plus dérivée, c'est ce que fait un appel simple, pas un appel par base. Atteindre un membre redéfini est justement le rôle de base. base n'est permis que dans du code d'instance, jamais dans une méthode statique."
     },
     "source": { "title": "Microsoft Learn — The base keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/base" },
@@ -3053,8 +3053,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Turn it into a method, such as LoadBalance(), since callers expect a cheap read",
-        "fr": "En faire une méthode, comme LoadBalance() : l'appelant attend une lecture peu coûteuse"
+        "en": "Turn it into a method, because callers expect reading a property to be cheap",
+        "fr": "En faire une méthode, car l'appelant attend d'une propriété une lecture peu coûteuse"
       },
       {
         "key": "B",
@@ -3342,13 +3342,13 @@
   },
   {
     "id": "dotnet.csharp-0082",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "Your NuGet package exposes the public interface IExporter, implemented by classes in your customers' code. You need to add an export-to-stream feature without breaking those classes. Which changes are safe?",
-      "fr": "Ton paquet NuGet expose l'interface publique IExporter, implémentée par des classes dans le code de tes clients. Tu dois ajouter un export vers un flux sans casser ces classes. Quels changements sont sûrs ?"
+      "en": "Your NuGet package, which targets .NET 10, exposes the public interface IExporter, implemented by classes in your customers' code. You need to add an export-to-stream feature without breaking those classes. Which changes are safe?",
+      "fr": "Ton paquet NuGet, qui cible .NET 10, expose l'interface publique IExporter, implémentée par des classes dans le code de tes clients. Tu dois ajouter un export vers un flux sans casser ces classes. Quels changements sont sûrs ?"
     },
     "options": [
       {
@@ -3437,8 +3437,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "A team must run its web service in Linux containers. The service targets .NET Framework 4.8 today. Why does it need to move to .NET 8 or later?",
-      "fr": "Une équipe doit faire tourner son service web dans des conteneurs Linux. Le service cible aujourd'hui .NET Framework 4.8. Pourquoi doit-il passer à .NET 8 ou plus ?"
+      "en": "A team must run its web service in Linux containers. The service targets .NET Framework 4.8 today. Why does it need to move to modern .NET, such as .NET 10?",
+      "fr": "Une équipe doit faire tourner son service web dans des conteneurs Linux. Le service cible aujourd'hui .NET Framework 4.8. Pourquoi doit-il passer au .NET moderne, comme .NET 10 ?"
     },
     "options": [
       {
@@ -3448,7 +3448,7 @@
       },
       {
         "key": "B",
-        "en": ".NET Framework needs a paid licence to run inside a Linux container",
+        "en": ".NET Framework needs a paid license to run inside a Linux container",
         "fr": ".NET Framework exige une licence payante pour tourner dans un conteneur sous Linux"
       },
       {
@@ -3466,7 +3466,7 @@
       "D"
     ],
     "explanation": {
-      "en": ".NET Framework, the original implementation, versions 1.0 to 4.8, runs only on Windows. Modern .NET, the line that started as .NET Core and continues with .NET 5 and later, is free, open source and cross-platform: the same app runs on Windows, Linux and macOS, which is what Linux containers need. .NET Framework does not run on Linux at all, in 32-bit or 64-bit. Its licence is not the obstacle; it can even run in Windows containers. Containers accept framework-dependent apps as long as the image includes the runtime, which the official .NET images do.",
+      "en": ".NET Framework, the original implementation, versions 1.0 to 4.8, runs only on Windows. Modern .NET, the line that started as .NET Core and continues with .NET 5 and later, is free, open source and cross-platform: the same app runs on Windows, Linux and macOS, which is what Linux containers need. .NET Framework does not run on Linux at all, in 32-bit or 64-bit. Its license is not the obstacle; it can even run in Windows containers. Containers accept framework-dependent apps as long as the image includes the runtime, which the official .NET images do.",
       "fr": ".NET Framework, l'implémentation d'origine, versions 1.0 à 4.8, ne tourne que sous Windows. Le .NET moderne, la lignée née avec .NET Core et poursuivie par .NET 5 et suivants, est gratuit, open source et multiplateforme : la même application tourne sous Windows, Linux et macOS, ce qu'exigent des conteneurs Linux. .NET Framework ne tourne pas du tout sous Linux, ni en 32 ni en 64 bits. Sa licence n'est pas l'obstacle ; il tourne même dans des conteneurs Windows. Un conteneur accepte une application dépendante du framework tant que l'image contient le runtime, ce que font les images .NET officielles."
     },
     "source": { "title": "Microsoft Learn — .NET glossary: .NET Framework", "url": "https://learn.microsoft.com/dotnet/standard/glossary#net-framework" },

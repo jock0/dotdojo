@@ -77,7 +77,7 @@
     ],
     "explanation": {
       "en": "Objects of 85,000 bytes or more go to the LOH, which is collected only with gen 2 and is not compacted by default. It holds any large object, arrays of value types as well as strings and other reference types, and gen 0 collections leave it alone. Frequent large allocations cause fragmentation and expensive gen 2 collections: reuse buffers (ArrayPool).",
-      "fr": "Les objets de 85 000 octets ou plus vont dans le LOH, collecté seulement avec la gen 2 et non compacté par défaut. Il contient tout gros objet, tableaux de types valeur comme chaînes et autres types référence, et les collectes de gen 0 ne le touchent pas. Des grosses allocations fréquentes provoquent de la fragmentation et des collectes gen 2 coûteuses : réutiliser les buffers (ArrayPool)."
+      "fr": "Les objets de 85 000 octets ou plus vont dans le LOH, collecté seulement avec la gen 2 et non compacté par défaut. Il contient tout gros objet, tableaux de types valeur comme chaînes et autres types référence, et les collectes de gen 0 ne le touchent pas. Des grosses allocations fréquentes provoquent de la fragmentation et des collectes gen 2 coûteuses : réutiliser les tampons (ArrayPool)."
     },
     "status": "published"
   },
@@ -117,8 +117,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Boxing copies a value type into a new heap object. Generic collections such as List<int> avoid it; ArrayList or object parameters cause it.",
-      "fr": "Le boxing copie un type valeur dans un nouvel objet sur le tas. Les collections génériques comme List<int> l'évitent ; ArrayList ou un paramètre object le provoquent."
+      "en": "Boxing copies a value type into a new heap object, which is what assigning 42 to an object variable does. int count = 42 stores the value directly, long total = 42 is a plain numeric conversion, and List<int> keeps its ints unboxed: generic collections avoid boxing, whereas ArrayList or object parameters cause it.",
+      "fr": "Le boxing copie un type valeur dans un nouvel objet sur le tas : c'est ce que fait l'affectation de 42 à une variable object. int count = 42 stocke la valeur directement, long total = 42 n'est qu'une conversion numérique, et List<int> garde ses int sans boxing : les collections génériques l'évitent, alors qu'ArrayList ou un paramètre object le provoquent."
     },
     "status": "published"
   },
@@ -141,7 +141,7 @@
       {
         "key": "B",
         "en": "It forces an immediate garbage collection that frees the object's memory",
-        "fr": "Il force immédiatement un garbage collection qui libère toute la mémoire de l'objet"
+        "fr": "Il force immédiatement une collecte qui libère toute la mémoire de l'objet"
       },
       {
         "key": "C",
@@ -171,7 +171,7 @@
     "type": "single",
     "statement": {
       "en": "Which situation typically causes a memory leak in .NET?",
-      "fr": "Quelle situation provoque typiquement une fuite mémoire en .NET ?"
+      "fr": "Quelle situation provoque couramment une fuite mémoire en .NET ?"
     },
     "options": [
       {
@@ -200,7 +200,7 @@
     ],
     "explanation": {
       "en": "The publisher keeps a reference to the subscriber, and a static event lives as long as the application, so the subscriber is never collected. Other classics: static collections that grow, undisposed timers, caches without eviction. Many short-lived objects, locals declared in a loop and async/await add work for the GC or the JIT, but nothing keeps them reachable, so they do not leak.",
-      "fr": "L'émetteur garde une référence vers l'abonné, et un événement statique vit aussi longtemps que l'application : l'abonné n'est donc jamais collecté. Autres classiques : collections statiques qui grossissent, timers non libérés, caches sans éviction. Beaucoup d'objets éphémères, des variables locales dans une boucle et async/await donnent du travail au GC ou au JIT, mais rien ne les garde atteignables : ils ne fuient pas."
+      "fr": "L'émetteur garde une référence vers l'abonné, et un événement statique vit aussi longtemps que l'application : l'abonné n'est donc jamais collecté. Autres classiques : collections statiques qui grossissent, minuteurs non libérés, caches sans éviction. Beaucoup d'objets éphémères, des variables locales dans une boucle et async/await donnent du travail au GC ou au JIT, mais rien ne les garde atteignables : ils ne fuient pas."
     },
     "status": "published"
   },
@@ -212,7 +212,7 @@
     "type": "single",
     "statement": {
       "en": "You need to keep a slice of a buffer across an await. What do you use?",
-      "fr": "Tu dois conserver une portion de buffer au-delà d'un await. Qu'utilises-tu ?"
+      "fr": "Tu dois conserver une portion de tampon au-delà d'un await. Qu'utilises-tu ?"
     },
     "options": [
       {
@@ -376,8 +376,8 @@
       },
       {
         "key": "B",
-        "en": "Yes, because Task.Run offloads the hash to the GPU",
-        "fr": "Oui, car Task.Run déporte le hash sur le GPU"
+        "en": "No: awaiting Task.Run deadlocks on the request's synchronization context",
+        "fr": "Non : l'await de Task.Run interbloque la requête"
       },
       {
         "key": "C",
@@ -394,8 +394,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Task.Run only moves the hash to another thread-pool thread: the request still waits for it, the CPU still does the same work, so nothing is freed and nothing runs twice as fast or on the GPU. Async helps I/O-bound work, where the thread is released while waiting. CPU-bound work needs less work, caching, or offloading to a background queue; Task.Run is for keeping a UI thread responsive.",
-      "fr": "Task.Run ne fait que déplacer le hash sur un autre thread du pool : la requête l'attend toujours, le CPU fait le même travail, donc rien n'est libéré et rien ne va deux fois plus vite ni ne passe sur le GPU. L'async aide le travail lié aux E/S, où le thread est libéré pendant l'attente. Le travail CPU demande moins de calcul, du cache ou un déport vers une file en arrière-plan ; Task.Run sert à garder un thread d'UI réactif."
+      "en": "Task.Run only moves the hash to another thread-pool thread: the request still waits for it, the CPU still does the same work, so nothing is freed and nothing runs twice as fast. Awaiting it does not deadlock either: ASP.NET Core has no SynchronizationContext to capture, and await blocks no thread. Async helps I/O-bound work, where the thread is released while waiting. CPU-bound work needs less work, caching, or offloading to a background queue; Task.Run is for keeping a UI thread responsive.",
+      "fr": "Task.Run ne fait que déplacer le hash sur un autre thread du pool : la requête l'attend toujours, le CPU fait le même travail, donc rien n'est libéré et rien ne va deux fois plus vite. L'await ne provoque pas non plus d'interblocage : ASP.NET Core n'a pas de SynchronizationContext à capturer, et await ne bloque aucun thread. L'async aide le travail lié aux E/S, où le thread est libéré pendant l'attente. Le travail CPU demande moins de calcul, du cache ou un déport vers une file en arrière-plan ; Task.Run sert à garder un thread d'UI réactif."
     },
     "status": "published"
   },
@@ -642,8 +642,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Main trade-off of the dynamic type?",
-      "fr": "Principal compromis du type dynamic ?"
+      "en": "What is the main trade-off when you use the dynamic type?",
+      "fr": "Quel est le principal compromis quand tu utilises le type dynamic ?"
     },
     "options": [
       {
@@ -731,14 +731,14 @@
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "An object survives a Gen 0 collection. What happens to it, and why is the GC generational?",
-      "fr": "Un objet survit à une collecte de génération 0. Que lui arrive-t-il, et pourquoi le GC est-il générationnel ?"
+      "en": "An object survives a Gen 0 collection. What happens to it?",
+      "fr": "Un objet survit à une collecte de génération 0. Que lui arrive-t-il ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "It stays in Gen 0 until the next full GC, since only a full GC can promote it",
-        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, seul capable de le promouvoir en Gen 1"
+        "en": "It stays in Gen 0 until a full GC, the only one that can promote it",
+        "fr": "Il reste en Gen 0 jusqu'au GC complet, seul à pouvoir le promouvoir"
       },
       {
         "key": "B",
@@ -752,16 +752,16 @@
       },
       {
         "key": "D",
-        "en": "It is promoted to Gen 1; most objects die young, so collecting Gen 0 often is cheap",
-        "fr": "Il passe en Gen 1 ; la plupart des objets meurent jeunes, donc collecter souvent la Gen 0 coûte peu"
+        "en": "It is promoted to Gen 1, which the GC collects less often than Gen 0",
+        "fr": "Il est promu en Gen 1, que le GC collecte moins souvent que la Gen 0"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "A collection promotes its survivors to the next generation, up to Gen 2: an object that survives a Gen 0 collection moves to Gen 1, without waiting for a full GC. Since most objects die young, collecting the small Gen 0 often frees a lot for little work. Surviving does not trigger finalization, and the Large Object Heap is for objects of 85,000 bytes or more, not for survivors. A Gen 2 (full) collection also collects Gen 0 and 1 and is the expensive one. Medium-lived objects (caches that expire after minutes) are the worst case: they reach Gen 2 and then die there.",
-      "fr": "Une collecte promeut ses survivants dans la génération suivante, jusqu'à la Gen 2 : un objet qui survit à une collecte de Gen 0 passe en Gen 1, sans attendre un GC complet. Comme la plupart des objets meurent jeunes, collecter souvent la petite Gen 0 libère beaucoup pour peu de travail. Survivre ne déclenche pas la finalisation, et le Large Object Heap accueille les objets de 85 000 octets ou plus, pas les survivants. Une collecte Gen 2 (complète) collecte aussi Gen 0 et 1 et c'est la plus coûteuse. Les objets à durée de vie moyenne (caches qui expirent après quelques minutes) sont le pire cas : ils atteignent la Gen 2 puis y meurent."
+      "en": "A collection promotes its survivors to the next generation, up to Gen 2: an object that survives a Gen 0 collection moves to Gen 1, which is collected less often, without waiting for a full GC. Since most objects die young, collecting the small Gen 0 often frees a lot for little work. Surviving does not trigger finalization, and the Large Object Heap is for objects of 85,000 bytes or more, not for survivors. A Gen 2 (full) collection also collects Gen 0 and 1 and is the expensive one. Medium-lived objects (caches that expire after minutes) are the worst case: they reach Gen 2 and then die there.",
+      "fr": "Une collecte promeut ses survivants dans la génération suivante, jusqu'à la Gen 2 : un objet qui survit à une collecte de Gen 0 passe en Gen 1, collectée moins souvent, sans attendre un GC complet. Comme la plupart des objets meurent jeunes, collecter souvent la petite Gen 0 libère beaucoup pour peu de travail. Survivre ne déclenche pas la finalisation, et le Large Object Heap accueille les objets de 85 000 octets ou plus, pas les survivants. Une collecte Gen 2 (complète) collecte aussi Gen 0 et 1 et c'est la plus coûteuse. Les objets à durée de vie moyenne (caches qui expirent après quelques minutes) sont le pire cas : ils atteignent la Gen 2 puis y meurent."
     },
     "status": "published"
   },
@@ -773,7 +773,7 @@
     "type": "single",
     "statement": {
       "en": "Why can pinning many buffers for a long time (fixed, GCHandle.Alloc(..., Pinned)) hurt performance?",
-      "fr": "Pourquoi épingler beaucoup de buffers longtemps (fixed, GCHandle.Alloc(..., Pinned)) peut-il nuire aux performances ?"
+      "fr": "Pourquoi épingler beaucoup de tampons longtemps (fixed, GCHandle.Alloc(..., Pinned)) peut-il nuire aux performances ?"
     },
     "options": [
       {
@@ -802,13 +802,13 @@
     ],
     "explanation": {
       "en": "After marking, the GC frees unreachable objects and slides survivors together, updating references; a pinned object cannot move, so it leaves holes in the heap. Pinning triggers no collection by itself, copies nothing to native memory, and an unpinned object is collected normally. Keep pins short, or use the Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) for long-lived pinned buffers.",
-      "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références ; un objet épinglé ne peut pas bouger et laisse donc des trous dans le tas. L'épinglage ne déclenche aucune collecte par lui-même, ne copie rien en mémoire native, et un objet désépinglé est collecté normalement. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les buffers épinglés durablement."
+      "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références ; un objet épinglé ne peut pas bouger et laisse donc des trous dans le tas. L'épinglage ne déclenche aucune collecte par lui-même, ne copie rien en mémoire native, et un objet désépinglé est collecté normalement. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les tampons épinglés durablement."
     },
     "status": "published"
   },
   {
     "id": "dotnet.performance-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -842,8 +842,8 @@
       "C"
     ],
     "explanation": {
-      "en": "A FrozenDictionary is immutable and optimised for reading: it has a relatively high cost to create, because it prepares its internal layout for fast lookups, and in exchange each lookup is very fast. That trade pays off when the dictionary is created once, typically at startup, and read many times for the life of the application. Rebuilding it on every request for three lookups pays the construction cost each time and hardly uses the gain; a field initialised once, or a plain Dictionary, would do better. Nothing restricts when it can be built, only what it costs. Being immutable, it is safe for any number of concurrent readers.",
-      "fr": "Un FrozenDictionary est immuable et optimisé pour la lecture : sa création coûte relativement cher, car il prépare sa structure interne pour des recherches rapides, et en échange chaque recherche est très rapide. Ce compromis paie quand le dictionnaire est créé une fois, typiquement au démarrage, puis lu de nombreuses fois pendant toute la vie de l'application. Le reconstruire à chaque requête pour trois recherches paie le coût de construction à chaque fois et profite à peine du gain ; un champ initialisé une seule fois, ou un simple Dictionary, ferait mieux. Rien ne limite le moment où on peut le construire, seulement ce que cela coûte. Comme il est immuable, il supporte sans risque autant de lecteurs concurrents qu'on veut."
+      "en": "A FrozenDictionary is immutable and optimized for reading: it has a relatively high cost to create, because it prepares its internal layout for fast lookups, and in exchange each lookup is very fast. That trade pays off when the dictionary is created once, typically at startup, and read many times for the life of the application. Rebuilding it on every request for three lookups pays the construction cost each time and hardly uses the gain; a field initialized once, or a plain Dictionary, would do better. Nothing restricts when it can be built, only what it costs. Being immutable, it is safe for any number of concurrent readers.",
+      "fr": "Un FrozenDictionary est immuable et optimisé pour la lecture : sa création coûte relativement cher, car il prépare sa structure interne pour des recherches rapides, et en échange chaque recherche est très rapide. Ce compromis paie quand le dictionnaire est créé une fois, en général au démarrage, puis lu de nombreuses fois pendant toute la vie de l'application. Le reconstruire à chaque requête pour trois recherches paie le coût de construction à chaque fois et profite à peine du gain ; un champ initialisé une seule fois, ou un simple Dictionary, ferait mieux. Rien ne limite le moment où on peut le construire, seulement ce que cela coûte. Comme il est immuable, il supporte sans risque autant de lecteurs concurrents qu'on veut."
     },
     "source": { "title": "Microsoft Learn — FrozenDictionary<TKey,TValue> Class", "url": "https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2" },
     "status": "published"
@@ -892,7 +892,7 @@
   },
   {
     "id": "dotnet.performance-0023",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.performance",
     "level": "senior",
     "type": "multiple",
@@ -933,7 +933,7 @@
       "E"
     ],
     "explanation": {
-      "en": "The three tools work on a running process, with no restart and no IDE. dotnet-counters is meant for first-level investigation: it reads counters the runtime already publishes, such as GC heap size, allocation rate and CPU usage, so the app needs no extra package. dotnet-trace collects an EventPipe trace of the process, whose CPU samples show where the time goes. dotnet-dump captures a dump and analyses it with SOS commands, which can list heap objects by type to find what keeps growing, without any native debugger. It is not a native debugger itself, though: it cannot display native stack frames, so lldb or WinDbg remain needed for a native crash.",
+      "en": "The three tools work on a running process, with no restart and no IDE. dotnet-counters is meant for first-level investigation: it reads counters the runtime already publishes, such as GC heap size, allocation rate and CPU usage, so the app needs no extra package. dotnet-trace collects an EventPipe trace of the process, whose CPU samples show where the time goes. dotnet-dump captures a dump and analyzes it with SOS commands, which can list heap objects by type to find what keeps growing, without any native debugger. It is not a native debugger itself, though: it cannot display native stack frames, so lldb or WinDbg remain needed for a native crash.",
       "fr": "Les trois outils travaillent sur un processus en cours, sans redémarrage ni IDE. dotnet-counters sert à l'investigation de premier niveau : il lit les compteurs que le runtime publie déjà, comme la taille du tas GC, le débit d'allocation et l'usage CPU ; l'application n'a besoin d'aucun paquet. dotnet-trace collecte une trace EventPipe du processus, dont les échantillons CPU montrent où passe le temps. dotnet-dump capture un dump et l'analyse avec les commandes SOS, qui peuvent lister les objets du tas par type pour trouver ce qui grossit, sans aucun débogueur natif. Ce n'est pas lui-même un débogueur natif : il n'affiche pas les piles natives, et lldb ou WinDbg restent nécessaires pour un crash natif."
     },
     "source": { "title": "Microsoft Learn — .NET diagnostic tools overview", "url": "https://learn.microsoft.com/dotnet/core/diagnostics/tools-overview" },

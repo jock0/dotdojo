@@ -35,8 +35,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Dependency Inversion: high-level modules depend on abstractions, not on low-level details, and the details implement those abstractions. 'One reason to change' is the Single Responsibility Principle. The principle does not require an interface for every class, only at the boundaries that matter. Creating dependencies with 'new' is precisely what it avoids, by injecting them.",
-      "fr": "Inversion des dépendances : les modules de haut niveau dépendent d'abstractions, pas de détails de bas niveau, et ce sont les détails qui implémentent ces abstractions. « Une seule raison de changer » est le principe de responsabilité unique. Le principe n'exige pas une interface par classe, seulement aux frontières qui comptent. Créer ses dépendances avec « new » est justement ce qu'il évite, en les injectant."
+      "en": "The Dependency Inversion Principle states that high-level modules depend on abstractions, not on low-level details, and the details implement those abstractions. 'One reason to change' is the Single Responsibility Principle. The principle does not require an interface for every class, only at the boundaries that matter. Creating dependencies with 'new' is precisely what it avoids, by injecting them.",
+      "fr": "Le principe d'inversion des dépendances énonce que les modules de haut niveau dépendent d'abstractions, pas de détails de bas niveau, et ce sont les détails qui implémentent ces abstractions. « Une seule raison de changer » est le principe de responsabilité unique. Le principe n'exige pas une interface par classe, seulement aux frontières qui comptent. Créer ses dépendances avec « new » est justement ce qu'il évite, en les injectant."
     },
     "status": "published"
   },
@@ -89,7 +89,7 @@
     "type": "single",
     "statement": {
       "en": "Which pattern fits incremental modernization of a legacy system, replacing features one by one behind a single entry point?",
-      "fr": "Quel pattern convient à la modernisation progressive d'un système legacy, en remplaçant les fonctionnalités une à une derrière un point d'entrée unique ?"
+      "fr": "Quel pattern convient à la modernisation progressive d'un système existant, en remplaçant les fonctionnalités une à une derrière un point d'entrée unique ?"
     },
     "options": [
       {
@@ -118,7 +118,7 @@
     ],
     "explanation": {
       "en": "The strangler fig pattern puts a façade or gateway in front of the legacy system and routes each feature to the old or the new implementation, until the old system can be retired. A big-bang rewrite replaces everything at once, the opposite of an incremental migration. Active Record is a data access pattern and Abstract Factory a creation pattern: neither of them organizes a migration.",
-      "fr": "Le pattern Strangler fig (figuier étrangleur) place une façade ou une passerelle devant le système legacy et route chaque fonctionnalité vers l'ancienne ou la nouvelle implémentation, jusqu'au retrait de l'ancien système. Une refonte big bang remplace tout d'un coup, l'inverse d'une modernisation progressive. Active Record est un pattern d'accès aux données et Fabrique abstraite un pattern de création : aucun des deux n'organise une migration."
+      "fr": "Le pattern Strangler fig (figuier étrangleur) place une façade ou une passerelle devant l'ancien système et route chaque fonctionnalité vers l'ancienne ou la nouvelle implémentation, jusqu'au retrait de l'ancien système. Une refonte big bang remplace tout d'un coup, l'inverse d'une modernisation progressive. Active Record est un pattern d'accès aux données et Fabrique abstraite un pattern de création : aucun des deux n'organise une migration."
     },
     "status": "published"
   },
@@ -129,8 +129,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "You want to add caching to an IProductRepository without changing its implementation. Which pattern?",
-      "fr": "On veut ajouter un cache à un IProductRepository sans modifier son implémentation. Quel pattern ?"
+      "en": "You want to add caching to an IProductRepository without changing its implementation. Which pattern do you use?",
+      "fr": "Tu veux ajouter un cache à un IProductRepository sans modifier son implémentation. Quel pattern utilises-tu ?"
     },
     "options": [
       {
@@ -158,7 +158,7 @@
       "A"
     ],
     "explanation": {
-      "en": "A decorator implements IProductRepository and wraps the real repository: it serves from the cache and calls the inner one on a miss, without changing it. Decorators compose cross-cutting behaviour (cache, logging, retry) behind the same interface. A builder only assembles an object step by step and a factory only chooses which class to create: neither adds behaviour to the calls. An observer notifies subscribers after the fact; it does not let the cache answer in place of the repository.",
+      "en": "A decorator implements IProductRepository and wraps the real repository: it serves from the cache and calls the inner one on a miss, without changing it. Decorators compose cross-cutting behavior (cache, logging, retry) behind the same interface. A builder only assembles an object step by step and a factory only chooses which class to create: neither adds behavior to the calls. An observer notifies subscribers after the fact; it does not let the cache answer in place of the repository.",
       "fr": "Un décorateur implémente IProductRepository et enveloppe le vrai repository : il sert depuis le cache et appelle le repository interne en cas d'absence, sans le modifier. Les décorateurs composent des comportements transverses (cache, logs, nouvelle tentative) derrière la même interface. Un builder ne fait qu'assembler un objet étape par étape et une fabrique ne fait que choisir quelle classe créer : aucun des deux n'ajoute de comportement aux appels. Un observateur prévient des abonnés après coup ; il ne permet pas au cache de répondre à la place du repository."
     },
     "status": "published"
@@ -181,8 +181,8 @@
       },
       {
         "key": "B",
-        "en": "The write model (commands) from the read model (queries)",
-        "fr": "Le modèle d'écriture (commandes) du modèle de lecture (requêtes)"
+        "en": "The model that changes data from the model that reads it",
+        "fr": "Le modèle qui modifie les données du modèle qui les lit"
       },
       {
         "key": "C",
@@ -227,7 +227,7 @@
       },
       {
         "key": "C",
-        "en": "A subtype can replace its base type without breaking behaviour",
+        "en": "A subtype can replace its base type without breaking behavior",
         "fr": "Un sous-type doit pouvoir remplacer son type de base sans rien casser"
       },
       {
@@ -240,8 +240,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Liskov Substitution: a subtype must be usable wherever its base type is expected without breaking its behaviour, for example a subclass that throws on a method its base type supports breaks it. Small interfaces is Interface Segregation; open for extension, closed for modification is Open/Closed. No SOLID principle favours inheritance over composition; the usual advice is the reverse.",
-      "fr": "Substitution de Liskov : un sous-type doit pouvoir remplacer son type de base partout sans en casser le comportement ; une sous-classe qui lève une exception sur une méthode que la base supporte la viole, par exemple. Des interfaces petites relèvent de la ségrégation des interfaces ; ouvert à l'extension, fermé à la modification, du principe ouvert/fermé. Aucun principe SOLID ne préfère l'héritage à la composition ; le conseil habituel est l'inverse."
+      "en": "The Liskov Substitution Principle says that a subtype must be usable wherever its base type is expected without breaking its behavior; a subclass that throws on a method its base type supports, for example, breaks it. Small interfaces are Interface Segregation; open for extension, closed for modification is Open/Closed. No SOLID principle favors inheritance over composition; the usual advice is the reverse.",
+      "fr": "Le principe de substitution de Liskov veut qu'un sous-type puisse remplacer son type de base partout sans en casser le comportement ; une sous-classe qui lève une exception sur une méthode que la base prend en charge le viole, par exemple. Des interfaces petites relèvent de la ségrégation des interfaces ; ouvert à l'extension, fermé à la modification, du principe ouvert/fermé. Aucun principe SOLID ne préfère l'héritage à la composition ; le conseil habituel est l'inverse."
     },
     "status": "published"
   },
@@ -269,7 +269,7 @@
       {
         "key": "C",
         "en": "It stops calling a failing dependency for a while",
-        "fr": "Il cesse d'appeler un moment une dépendance défaillante"
+        "fr": "Il cesse pour un temps d'appeler une dépendance défaillante"
       },
       {
         "key": "D",
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "A circuit breaker stops calling a failing dependency for a while after repeated failures (open), then lets a test call through (half-open) and closes again if it succeeds: callers fail fast instead of piling up. In .NET, use Polly or Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). It does not encrypt calls or balance load, and retrying forever is the behaviour it prevents.",
-      "fr": "Un disjoncteur cesse d'appeler une dépendance défaillante pendant un temps après des échecs répétés (ouvert), puis laisse passer un appel de test (semi-ouvert) et se referme s'il réussit : les appelants échouent vite au lieu de s'empiler. En .NET : Polly ou Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). Il ne chiffre pas les appels et ne répartit pas la charge, et réessayer indéfiniment est justement ce qu'il empêche."
+      "en": "A circuit breaker stops calling a failing dependency for a while after repeated failures (open), then lets a test call through (half-open) and closes again if it succeeds: callers fail fast instead of piling up. In .NET, use Polly or Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). It does not encrypt calls or balance load, and retrying forever is the behavior it prevents.",
+      "fr": "Un disjoncteur cesse d'appeler une dépendance défaillante pendant un temps après des échecs répétés (ouvert), puis laisse passer un appel de test (semi-ouvert) et se referme s'il réussit : les appelants échouent vite au lieu de s'empiler. En .NET, on utilise Polly ou Microsoft.Extensions.Http.Resilience (AddStandardResilienceHandler). Il ne chiffre pas les appels et ne répartit pas la charge, et réessayer indéfiniment est justement ce qu'il empêche."
     },
     "status": "published"
   },
@@ -310,7 +310,7 @@
       {
         "key": "C",
         "en": "For transient faults on idempotent calls, with backoff and jitter",
-        "fr": "Pour une erreur transitoire d'un appel idempotent, avec backoff et jitter"
+        "fr": "Pour une erreur transitoire d'un appel idempotent, avec délai exponentiel et aléa"
       },
       {
         "key": "D",
@@ -356,7 +356,7 @@
       {
         "key": "D",
         "en": "A retry policy applied to every call",
-        "fr": "Une politique de retry appliquée à chaque appel"
+        "fr": "Une politique de nouvelle tentative appliquée à chaque appel"
       }
     ],
     "correct": [
@@ -375,8 +375,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Core idea of hexagonal architecture (ports and adapters)?",
-      "fr": "Idée centrale de l'architecture hexagonale (ports et adaptateurs) ?"
+      "en": "What is the core idea of hexagonal architecture (ports and adapters)?",
+      "fr": "Quelle est l'idée centrale de l'architecture hexagonale (ports et adaptateurs) ?"
     },
     "options": [
       {
@@ -446,7 +446,7 @@
     ],
     "explanation": {
       "en": "With event sourcing, the events are the source of truth and the current state is rebuilt by replaying them. It gives a full audit trail, at the cost of event versioning, snapshots and projections. Publishing events after saving the state is ordinary event-driven design, where the state remains the truth. It is not a synonym of CQRS, though the two are often combined, and an HTTP request log is not a model of the domain.",
-      "fr": "Avec l'event sourcing, les événements sont la source de vérité et l'état courant se reconstruit en les rejouant. On gagne un historique complet, au prix du versionnement des événements, des snapshots et des projections. Publier des événements après avoir sauvegardé l'état relève de l'architecture événementielle classique, où l'état reste la vérité. Ce n'est pas un synonyme de CQRS, même si les deux vont souvent ensemble, et un journal des requêtes HTTP n'est pas un modèle du domaine."
+      "fr": "Avec l'event sourcing, les événements sont la source de vérité et l'état courant se reconstruit en les rejouant. On gagne un historique complet, au prix du versionnement des événements, des instantanés et des projections. Publier des événements après avoir sauvegardé l'état relève de l'architecture événementielle classique, où l'état reste la vérité. Ce n'est pas un synonyme de CQRS, même si les deux vont souvent ensemble, et un journal des requêtes HTTP n'est pas un modèle du domaine."
     },
     "status": "published"
   },
@@ -580,8 +580,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Role of an API gateway?",
-      "fr": "Rôle d'une API gateway ?"
+      "en": "What is the role of an API gateway?",
+      "fr": "Quel est le rôle d'une passerelle d'API (API gateway) ?"
     },
     "options": [
       {
@@ -610,7 +610,7 @@
     ],
     "explanation": {
       "en": "An API gateway is the single entry point in front of the services: routing, authentication, rate limiting and sometimes aggregation of several calls. Examples are Azure API Management and YARP. Business logic stays out of it. It does not replace the message broker, which carries asynchronous messages between services, it compiles nothing, and each service keeps its own data.",
-      "fr": "Une API gateway est le point d'entrée unique devant les services : routage, authentification, limitation de débit et parfois agrégation de plusieurs appels. Exemples : Azure API Management, YARP. La logique métier reste en dehors. Elle ne remplace pas le broker de messages, qui transporte les messages asynchrones entre services, elle ne compile rien, et chaque service garde ses propres données."
+      "fr": "Une passerelle d'API est le point d'entrée unique devant les services : routage, authentification, limitation de débit et parfois agrégation de plusieurs appels. Exemples : Azure API Management, YARP. La logique métier reste en dehors. Elle ne remplace pas le broker de messages, qui transporte les messages asynchrones entre services, elle ne compile rien, et chaque service garde ses propres données."
     },
     "status": "published"
   },
@@ -622,7 +622,7 @@
     "type": "single",
     "statement": {
       "en": "In a system design interview, what should you do first?",
-      "fr": "Dans un entretien de system design, que faut-il faire en premier ?"
+      "fr": "Dans un entretien de conception de système (system design), que fais-tu en premier ?"
     },
     "options": [
       {
@@ -662,8 +662,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "A common criticism of a generic Repository on top of EF Core?",
-      "fr": "Critique courante d'un Repository générique au-dessus d'EF Core ?"
+      "en": "What is a common criticism of a generic repository on top of EF Core?",
+      "fr": "Quelle critique fait-on souvent à un repository générique au-dessus d'EF Core ?"
     },
     "options": [
       {
@@ -724,7 +724,7 @@
       },
       {
         "key": "D",
-        "en": "To add behaviour such as logging or caching around an existing object, without changing its class",
+        "en": "To add behavior such as logging or caching around an existing object, without changing its class",
         "fr": "Pour ajouter un comportement, comme des logs ou un cache, autour d'un objet existant sans modifier sa classe"
       }
     ],
@@ -732,7 +732,7 @@
       "A"
     ],
     "explanation": {
-      "en": "A factory creates the right concrete type when it depends on runtime data or configuration, and hides that choice behind an abstraction. In ASP.NET Core, a factory is often a Func<T> or an IXxxFactory registered in DI (IHttpClientFactory). Notifying several listeners of a state change is the Observer pattern, guaranteeing a single shared instance is the Singleton, and adding behaviour such as logging or caching around an existing object is the Decorator.",
+      "en": "A factory creates the right concrete type when it depends on runtime data or configuration, and hides that choice behind an abstraction. In ASP.NET Core, a factory is often a Func<T> or an IXxxFactory registered in DI (IHttpClientFactory). Notifying several listeners of a state change is the Observer pattern, guaranteeing a single shared instance is the Singleton, and adding behavior such as logging or caching around an existing object is the Decorator.",
       "fr": "Une fabrique crée le bon type concret quand il dépend de données ou de la configuration à l'exécution, et cache ce choix derrière une abstraction. En ASP.NET Core, une fabrique est souvent un Func<T> ou un IXxxFactory enregistré dans la DI (IHttpClientFactory). Notifier plusieurs écouteurs d'un changement d'état relève de l'Observateur, garantir une instance unique partagée du Singleton, et ajouter un comportement comme des logs ou un cache autour d'un objet existant du Décorateur."
     },
     "status": "published"
@@ -744,8 +744,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Thread-safe, lazy Singleton pattern in modern C# without a DI container?",
-      "fr": "Pattern Singleton thread-safe et paresseux en C# moderne, sans conteneur DI ?"
+      "en": "Without a DI container, how do you write a thread-safe, lazy Singleton in modern C#?",
+      "fr": "Sans conteneur DI, comment écris-tu un Singleton thread-safe et paresseux en C# moderne ?"
     },
     "options": [
       {
@@ -891,7 +891,7 @@
       },
       {
         "key": "B",
-        "en": "Serialize to JSON, then deserialize into the DTO to copy matching properties",
+        "en": "Serializing to JSON, then deserializing into the DTO to copy matching properties",
         "fr": "Sérialiser en JSON puis désérialiser dans le DTO, ce qui copie les propriétés de même nom"
       },
       {
@@ -1093,8 +1093,8 @@
       "C"
     ],
     "explanation": {
-      "en": "MassTransit is a messaging abstraction over a transport (in memory inside one process, RabbitMQ or Azure Service Bus between processes); migrations belong to EF Core. Polly is a resilience library (retry, circuit breaker, timeout), not a job scheduler. Cross-cutting infrastructure such as identity, cache, tracing and logs is shared, while business data stays inside each module.",
-      "fr": "MassTransit est une abstraction de messagerie au-dessus d'un transport (en mémoire dans un seul processus, RabbitMQ ou Azure Service Bus entre processus) ; les migrations relèvent d'EF Core. Polly est une bibliothèque de résilience (relance, disjoncteur, délai), pas un planificateur de tâches. L'infrastructure transverse (identité, cache, traçage, logs) est partagée, tandis que les données métier restent dans chaque module."
+      "en": "The three right pairings are shared, cross-cutting infrastructure: Keycloak authenticates users and issues the JWTs that the API validates, Redis is the distributed cache every instance shares, OpenTelemetry exports traces that Jaeger displays, and Seq stores and searches structured logs. Business data, by contrast, stays inside each module. MassTransit is a messaging abstraction over a transport (in memory inside one process, RabbitMQ or Azure Service Bus between processes); migrations belong to EF Core. Polly is a resilience library (retry, circuit breaker, timeout), not a job scheduler.",
+      "fr": "Les trois bonnes associations relèvent de l'infrastructure transverse et partagée : Keycloak authentifie les utilisateurs et émet les jetons JWT que l'API valide, Redis est le cache distribué que partagent toutes les instances, OpenTelemetry exporte les traces que Jaeger affiche, et Seq stocke les logs structurés et permet d'y chercher. Les données métier, elles, restent dans chaque module. MassTransit est une abstraction de messagerie au-dessus d'un transport (en mémoire dans un seul processus, RabbitMQ ou Azure Service Bus entre processus) ; les migrations relèvent d'EF Core. Polly est une bibliothèque de résilience (relance, disjoncteur, délai), pas un planificateur de tâches."
     },
     "status": "published"
   },
@@ -1116,8 +1116,8 @@
       },
       {
         "key": "B",
-        "en": "The Serializable isolation level on every request of the application, so all database transactions run one after another",
-        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application, pour que les transactions s'exécutent l'une après l'autre"
+        "en": "One transaction around the check and the insert, at the default Read Committed level, so the second request sees the first booking",
+        "fr": "Une transaction autour du contrôle et de l'insertion, au niveau Read Committed par défaut, pour que la seconde requête voie la première réservation"
       },
       {
         "key": "C",
@@ -1126,22 +1126,22 @@
       },
       {
         "key": "D",
-        "en": "Make both transactions update the same parent row under a row version: the second SaveChanges throws a concurrency exception",
-        "fr": "Faire mettre à jour la même ligne parente, protégée par une version de ligne : le second SaveChanges lève une exception de concurrence"
+        "en": "An update of the same parent row by both transactions, under a row version: the second SaveChanges then throws a concurrency exception",
+        "fr": "Une mise à jour de la même ligne parente par les deux transactions, sous une version de ligne : le second SaveChanges lève une exception de concurrence"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Inserting a booking alone creates no conflict, so the handler also updates the parent aggregate: both transactions now write the same row and optimistic concurrency lets only one of them commit. A lock only protects one process; a unique index on the start date misses overlapping ranges; Serializable everywhere blocks and deadlocks far beyond this case.",
-      "fr": "Insérer une réservation seule ne crée aucun conflit ; le handler met donc aussi à jour l'agrégat parent : les deux transactions écrivent la même ligne et la concurrence optimiste n'en laisse passer qu'une. Un lock ne protège qu'un processus ; un index unique sur la date de début rate les plages qui se chevauchent ; Serializable partout bloque et provoque des interblocages bien au-delà de ce cas."
+      "en": "Inserting a booking alone creates no conflict, so the handler also updates the parent aggregate, the apartment, under a row version: both transactions now write the same row, and optimistic concurrency lets only one of them commit; the other fails and can run its check again. A C# lock only protects one process, not two instances. A transaction at Read Committed does not stop both checks from running before either insert, so both still pass. A unique index on the start date misses bookings that overlap without starting on the same day.",
+      "fr": "Insérer une réservation seule ne crée aucun conflit ; le handler met donc aussi à jour l'agrégat parent, l'appartement, sous une version de ligne : les deux transactions écrivent la même ligne, et la concurrence optimiste n'en laisse passer qu'une ; l'autre échoue et peut refaire son contrôle. Un lock C# ne protège qu'un processus, pas deux instances. Une transaction en Read Committed n'empêche pas les deux contrôles de s'exécuter avant l'une ou l'autre insertion : ils passent toujours tous les deux. Un index unique sur la date de début rate les réservations qui se chevauchent sans commencer le même jour."
     },
     "status": "published"
   },
   {
     "id": "dotnet.architecture-0028",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1157,7 +1157,7 @@
     ],
     "correct": ["C"],
     "explanation": {
-      "en": "A timeout says nothing about the server: the payment may have been made and only the answer lost. Retrying a non-idempotent operation therefore repeats it. With an idempotency key, the server recognises the repeat and returns the stored result. Shorter timeouts only make the lost-answer case rarer, a circuit breaker stops retries during an outage but does not recognise a repeat, and a 500 can also follow a payment that went through, while dropping timeouts gives up the resilience the retries were for.",
+      "en": "A timeout says nothing about the server: the payment may have been made and only the answer lost. Retrying a non-idempotent operation therefore repeats it. With an idempotency key, the server recognizes the repeat and returns the stored result. Shorter timeouts only make the lost-answer case rarer, a circuit breaker stops retries during an outage but does not recognize a repeat, and a 500 can also follow a payment that went through, while dropping timeouts gives up the resilience the retries were for.",
       "fr": "Un dépassement de délai ne dit rien de l'état du serveur : le paiement a pu être fait et seule la réponse s'être perdue. Relancer une opération non idempotente la répète donc. Avec une clé d'idempotence, le serveur reconnaît la répétition et renvoie le résultat enregistré. Des délais plus courts rendent seulement la réponse perdue plus rare, un disjoncteur arrête les relances pendant une panne sans reconnaître une répétition, et une erreur 500 peut aussi suivre un paiement passé, tandis que renoncer aux délais dépassés abandonne la résilience que les relances apportaient."
     },
     "source": { "title": "Microsoft Learn — Retry pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/retry" },
@@ -1167,7 +1167,7 @@
     "id": "dotnet.architecture-0029",
     "version": 3,
     "theme": "dotnet.architecture",
-    "level": "expert",
+    "level": "medior",
     "type": "single",
     "statement": {
       "en": "Two microservices each own their database. Orders must show the customer name, which belongs to Customers. Which design respects database per service?",
@@ -1189,13 +1189,13 @@
   },
   {
     "id": "dotnet.architecture-0030",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "An event-sourced system adds a required Currency field to the OrderPlaced event. Millions of stored events lack it. What should be done?",
-      "fr": "Un système event-sourcé ajoute un champ obligatoire Devise à l'événement CommandePassée. Des millions d'événements stockés n'en ont pas. Que faire ?"
+      "en": "An event-sourced system adds a required Currency field to the OrderPlaced event. Millions of stored events lack it. What should you do?",
+      "fr": "Un système event-sourcé ajoute un champ obligatoire Devise à l'événement CommandePassée. Des millions d'événements stockés n'en ont pas. Que dois-tu faire ?"
     },
     "options": [
       { "key": "A", "en": "Rewrite every old event in the store to add the currency to it", "fr": "Réécrire chaque ancien événement du journal pour y ajouter la devise" },
@@ -1237,18 +1237,18 @@
   },
   {
     "id": "dotnet.architecture-0032",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "In the standard pipeline of Microsoft.Extensions.Http.Resilience (.NET 8 and later), the attempt timeout sits inside the retry and the total timeout outside it. Why this order?",
-      "fr": "Dans le pipeline standard de Microsoft.Extensions.Http.Resilience (.NET 8 et plus), le délai par tentative est à l'intérieur de la relance, le délai total à l'extérieur. Pourquoi cet ordre ?"
+      "en": "In the standard pipeline of Microsoft.Extensions.Http.Resilience (.NET 8 and later), the attempt timeout sits inside the retry and the total timeout outside it. Why are they placed in this order?",
+      "fr": "Dans le pipeline standard de Microsoft.Extensions.Http.Resilience (.NET 8 et plus), le délai par tentative est à l'intérieur de la relance, le délai total à l'extérieur. Pourquoi sont-ils placés dans cet ordre ?"
     },
     "options": [
       { "key": "A", "en": "So that every retry starts the total timeout of the call again from zero", "fr": "Pour que chaque relance remette à zéro le délai total de l'appel" },
-      { "key": "B", "en": "So that the circuit breaker counts one failure per call, retries included", "fr": "Pour que le disjoncteur ne compte qu'un échec par appel, relances comprises" },
-      { "key": "C", "en": "A slow attempt is cut off then retried, and the whole call stays bounded", "fr": "Une tentative lente est coupée puis relancée, et tout l'appel reste borné" },
+      { "key": "B", "en": "So that the circuit breaker counts only one failure per call, retries included", "fr": "Pour que le disjoncteur ne compte qu'un échec par appel, relances comprises" },
+      { "key": "C", "en": "So that a slow attempt is cut off and retried, and the call stays bounded", "fr": "Pour qu'une tentative lente soit coupée et relancée, dans un appel borné" },
       { "key": "D", "en": "The order has no effect: the timeout strategies run in parallel", "fr": "L'ordre est sans effet : les stratégies de délai s'appliquent en parallèle" }
     ],
     "correct": ["C"],
@@ -1387,7 +1387,7 @@
   },
   {
     "id": "dotnet.architecture-0036",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1421,7 +1421,7 @@
       "D"
     ],
     "explanation": {
-      "en": "The open/closed principle asks for code that is open for extension and closed for modification: you design an extension point so that new behaviour is added without editing existing logic. With an IDiscount interface, each new discount is a new class, and the calculator stays untouched and already tested. Sealing a class stops inheritance, not edits to its source, and it removes an extension point instead of creating one. The principle has nothing to do with release dates: editing a central switch for every new case is exactly what it aims to avoid. Copying the class duplicates the logic, so each fix must be applied to every copy.",
+      "en": "The open/closed principle asks for code that is open for extension and closed for modification: you design an extension point so that new behavior is added without editing existing logic. With an IDiscount interface, each new discount is a new class, and the calculator stays untouched and already tested. Sealing a class stops inheritance, not edits to its source, and it removes an extension point instead of creating one. The principle has nothing to do with release dates: editing a central switch for every new case is exactly what it aims to avoid. Copying the class duplicates the logic, so each fix must be applied to every copy.",
       "fr": "Le principe ouvert/fermé demande un code ouvert à l'extension et fermé à la modification : on prévoit un point d'extension pour ajouter un comportement sans retoucher la logique existante. Avec une interface IDiscount, chaque nouvelle remise est une nouvelle classe, et le calculateur reste intact et déjà testé. Marquer une classe sealed empêche l'héritage, pas la modification de son code, et supprime un point d'extension au lieu d'en créer un. Le principe n'a rien à voir avec une date de sortie : modifier un switch central à chaque nouveau cas, c'est justement ce qu'il veut éviter. Copier la classe duplique la logique : chaque correction doit alors être reportée dans toutes les copies."
     },
     "source": { "title": "Microsoft Learn — MSDN Magazine, Dangers of violating SOLID principles in C#: the open closed principle", "url": "https://learn.microsoft.com/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp#the-open-closed-principle" },
@@ -1471,13 +1471,13 @@
   },
   {
     "id": "dotnet.architecture-0039",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
     "statement": {
       "en": "An Order entity exposes public setters, and a handler writes order.Total = 0 and order.Lines.Add(line) directly. Business rules sometimes end up broken. What does DDD recommend?",
-      "fr": "Une entité Order expose des setters publics, et un handler écrit directement order.Total = 0 et order.Lines.Add(line). Les règles métier finissent parfois enfreintes. Que recommande le DDD ?"
+      "fr": "Une entité Order expose des setters publics, et un handler écrit directement order.Total = 0 et order.Lines.Add(line). Les règles métier se retrouvent parfois enfreintes. Que recommande le DDD ?"
     },
     "options": [
       {
@@ -1492,8 +1492,8 @@
       },
       {
         "key": "C",
-        "en": "Make setters private and change state via methods such as AddLine",
-        "fr": "Rendre les setters privés et changer l'état par des méthodes comme AddLine"
+        "en": "Make setters private and change state through the entity's methods",
+        "fr": "Rendre les setters privés et changer l'état par des méthodes de l'entité"
       },
       {
         "key": "D",
@@ -1505,8 +1505,8 @@
       "C"
     ],
     "explanation": {
-      "en": "DDD entities should not have public setters: setters are private or read-only from outside, and collections are exposed read-only, so every change goes through a method of the aggregate root, such as AddOrderItem, which checks the invariants before changing state. The rule lives in one place and cannot be bypassed. Validating in each handler spreads the rule and fails the day a new handler forgets it. Data annotations check field formats during model binding; they do not stop code from assigning an invalid total. A validator run by the data layer acts too late and still leaves the entity open to any assignment, which is the anemic model.",
-      "fr": "En DDD, une entité n'a pas de setters publics : ils sont privés ou en lecture seule vus de l'extérieur, et les collections sont exposées en lecture seule. Tout changement passe alors par une méthode de la racine d'agrégat, comme AddOrderItem, qui vérifie les invariants avant de modifier l'état. La règle vit à un seul endroit et ne peut pas être contournée. Valider dans chaque handler disperse la règle et échoue le jour où un nouveau handler l'oublie. Les annotations vérifient le format des champs pendant la liaison de modèle ; elles n'empêchent pas le code d'affecter un total invalide. Un validateur lancé par la couche de données agit trop tard et laisse l'entité ouverte à toute affectation : c'est le modèle anémique."
+      "en": "DDD entities should not have public setters: setters are private or read-only from outside, and collections are exposed read-only, so every change goes through a method of the aggregate root, such as AddLine, which checks the invariants before changing state. The rule lives in one place and cannot be bypassed. Validating in each handler spreads the rule and fails the day a new handler forgets it. Data annotations check field formats during model binding; they do not stop code from assigning an invalid total. A validator run by the data layer acts too late and still leaves the entity open to any assignment, which is the anemic model.",
+      "fr": "En DDD, une entité n'a pas de setters publics : ils sont privés ou en lecture seule vus de l'extérieur, et les collections sont exposées en lecture seule. Tout changement passe alors par une méthode de la racine d'agrégat, comme AddLine, qui vérifie les invariants avant de modifier l'état. La règle vit à un seul endroit et ne peut pas être contournée. Valider dans chaque handler disperse la règle et échoue le jour où un nouveau handler l'oublie. Les annotations vérifient le format des champs pendant la liaison de modèle ; elles n'empêchent pas le code d'affecter un total invalide. Un validateur lancé par la couche de données agit trop tard et laisse l'entité ouverte à toute affectation : c'est le modèle anémique."
     },
     "source": { "title": "Microsoft Learn — Implementing a microservice domain model with .NET", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model" },
     "status": "published"
@@ -1547,7 +1547,7 @@
       "D"
     ],
     "explanation": {
-      "en": "The interface segregation principle says that a client should not depend on members it does not use. The .NET options pattern documentation names it directly: when settings are split by scenario into separate classes, each class depends only on the settings it uses, and the parts of the app stay decoupled. Liskov substitution is about subtypes replacing their base type without breaking callers, and the options classes are not subtypes of AppSettings. Open/closed is about adding behaviour without modifying existing code, not about narrowing a dependency. Dependency inversion makes high-level code depend on abstractions; it does not make settings depend on services.",
+      "en": "The interface segregation principle says that a client should not depend on members it does not use. The .NET options pattern documentation names it directly: when settings are split by scenario into separate classes, each class depends only on the settings it uses, and the parts of the app stay decoupled. Liskov substitution is about subtypes replacing their base type without breaking callers, and the options classes are not subtypes of AppSettings. Open/closed is about adding behavior without modifying existing code, not about narrowing a dependency. Dependency inversion makes high-level code depend on abstractions; it does not make settings depend on services.",
       "fr": "Le principe de ségrégation des interfaces dit qu'un client ne doit pas dépendre de membres qu'il n'utilise pas. La documentation du pattern options de .NET le nomme directement : quand les réglages sont répartis par scénario dans des classes séparées, chaque classe ne dépend que des réglages qu'elle utilise, et les parties de l'application restent découplées. La substitution de Liskov concerne des sous-types qui remplacent leur type de base sans casser les appelants, et les classes d'options ne sont pas des sous-types d'AppSettings. Ouvert/fermé vise l'ajout de comportement sans modifier le code existant, pas la réduction d'une dépendance. L'inversion des dépendances fait dépendre le code de haut niveau d'abstractions ; elle ne fait pas dépendre les réglages des services."
     },
     "source": { "title": "Microsoft Learn — Options pattern in .NET", "url": "https://learn.microsoft.com/dotnet/core/extensions/options" },

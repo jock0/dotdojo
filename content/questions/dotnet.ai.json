@@ -47,8 +47,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Effect of lowering the temperature parameter?",
-      "fr": "Effet d'une baisse du paramètre température ?"
+      "en": "What is the effect of lowering the temperature parameter?",
+      "fr": "Quel est l'effet d'une baisse du paramètre température ?"
     },
     "options": [
       {
@@ -263,8 +263,8 @@
       },
       {
         "key": "B",
-        "en": "Never, every .NET AI app always requires it",
-        "fr": "Jamais, toute appli IA .NET en a toujours besoin"
+        "en": "Never, every .NET AI application requires it",
+        "fr": "Jamais, toute application IA .NET en a toujours besoin"
       },
       {
         "key": "C",
@@ -274,7 +274,7 @@
       {
         "key": "D",
         "en": "For enterprise AI workflows that need filters, plugins and DI",
-        "fr": "Pour des workflows IA d'entreprise qui ont besoin de filtres, plugins et DI"
+        "fr": "Pour des flux IA d'entreprise qui ont besoin de filtres, plugins et DI"
       }
     ],
     "correct": [
@@ -309,7 +309,7 @@
       },
       {
         "key": "C",
-        "en": "Microsoft's licence for using and sharing AI models",
+        "en": "Microsoft's license for using and sharing AI models",
         "fr": "La licence de Microsoft pour utiliser et partager des modèles d'IA"
       },
       {
@@ -322,7 +322,7 @@
       "B"
     ],
     "explanation": {
-      "en": "The Model Context Protocol is an open protocol: MCP servers expose tools, resources and prompts, and the MCP client of an AI application uses them through one standard interface instead of one-off integrations. An official C# SDK exists. It is not a format for training data, not a Microsoft licence, and not a vector database that stores context.",
+      "en": "The Model Context Protocol is an open protocol: MCP servers expose tools, resources and prompts, and the MCP client of an AI application uses them through one standard interface instead of one-off integrations. An official C# SDK exists. It is not a format for training data, not a Microsoft license, and not a vector database that stores context.",
       "fr": "Le Model Context Protocol est un protocole ouvert : des serveurs MCP exposent des outils, des ressources et des prompts, que le client MCP d'une application d'IA utilise par une interface standard au lieu d'intégrations au cas par cas. Un SDK C# officiel existe. Ce n'est ni un format de données d'entraînement, ni une licence de Microsoft, ni une base vectorielle qui garde le contexte."
     },
     "status": "published"
@@ -334,13 +334,13 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Your application already runs on PostgreSQL and needs modest semantic search. Natural choice?",
-      "fr": "Ton application tourne déjà sur PostgreSQL et a besoin d'une recherche sémantique modeste. Choix naturel ?"
+      "en": "Your application already runs on PostgreSQL and needs modest semantic search. What is the natural choice?",
+      "fr": "Ton application tourne déjà sur PostgreSQL et a besoin d'une recherche sémantique modeste. Quel est le choix naturel ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "Storing embeddings in Redis strings",
+        "en": "Storing embeddings as plain Redis strings",
         "fr": "Stocker les embeddings dans des chaînes Redis"
       },
       {
@@ -350,13 +350,13 @@
       },
       {
         "key": "C",
-        "en": "The PostgreSQL pgvector extension",
-        "fr": "L'extension PostgreSQL pgvector"
+        "en": "The pgvector extension in that database",
+        "fr": "L'extension pgvector de la base"
       },
       {
         "key": "D",
-        "en": "Full-text search with LIKE",
-        "fr": "Une recherche plein texte avec LIKE"
+        "en": "Keyword matching with LIKE",
+        "fr": "Une recherche par mots-clés avec LIKE"
       }
     ],
     "correct": [
@@ -396,8 +396,8 @@
       },
       {
         "key": "D",
-        "en": "It is prompt injection: treat it as data and keep secrets out of the prompt",
-        "fr": "Une injection de prompt : on le traite comme une donnée, sans secret dans le prompt"
+        "en": "Treat it as injected data, never as an instruction, and keep secrets out of the prompt",
+        "fr": "Le traiter comme une donnée, jamais comme une consigne, et garder les secrets hors du prompt"
       }
     ],
     "correct": [
@@ -505,7 +505,7 @@
     "type": "single",
     "statement": {
       "en": "Why stream an LLM answer to the user?",
-      "fr": "Pourquoi streamer la réponse d'un LLM vers l'utilisateur ?"
+      "fr": "Pourquoi envoyer la réponse d'un LLM en streaming à l'utilisateur ?"
     },
     "options": [
       {
@@ -556,8 +556,8 @@
       },
       {
         "key": "B",
-        "en": "Ask for the exact format politely in the prompt",
-        "fr": "Demander poliment le format exact dans le prompt"
+        "en": "A polite request for the exact format in the prompt",
+        "fr": "Une demande polie du format exact dans le prompt"
       },
       {
         "key": "C",

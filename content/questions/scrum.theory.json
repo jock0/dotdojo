@@ -35,7 +35,7 @@
       "D"
     ],
     "explanation": {
-      "en": "Scrum is founded on empiricism (knowledge comes from experience, decisions from what is observed) and lean thinking (reduce waste, focus on essentials). Predictive planning and control is the opposite of empiricism. Short iterations and velocity are practices, not foundations, and velocity is not even part of Scrum. Agile values and DevOps practices are neighbouring ideas the Scrum Guide does not name as its basis.",
+      "en": "Scrum is founded on empiricism (knowledge comes from experience, decisions from what is observed) and lean thinking (reduce waste, focus on essentials). Predictive planning and control is the opposite of empiricism. Short iterations and velocity are practices, not foundations, and velocity is not even part of Scrum. Agile values and DevOps practices are neighboring ideas the Scrum Guide does not name as its basis.",
       "fr": "Scrum repose sur l'empirisme (la connaissance vient de l'expérience, les décisions de l'observation) et sur la pensée Lean (réduire le gaspillage, se concentrer sur l'essentiel). La planification prédictive et le contrôle sont l'opposé de l'empirisme. Les itérations courtes et la vélocité sont des pratiques, pas des fondements, et la vélocité ne fait même pas partie de Scrum. Les valeurs agiles et les pratiques DevOps sont des idées voisines que le Guide Scrum ne présente pas comme sa base."
     },
     "status": "published"
@@ -220,7 +220,7 @@
       {
         "key": "B",
         "en": "A valid form of reporting",
-        "fr": "Une forme valable de reporting"
+        "fr": "Une forme valable de compte rendu"
       },
       {
         "key": "C",
@@ -238,7 +238,7 @@
     ],
     "explanation": {
       "en": "Inspection enables adaptation: inspection without adaptation is considered pointless, since nothing changes as a result. 'Misleading and wasteful' is what the Scrum Guide says of inspection without transparency. Inspection is not reporting, and meeting the Sprint Goal does not make adaptation unnecessary.",
-      "fr": "L'inspection permet l'adaptation : une inspection sans adaptation est considérée comme infructueuse, puisque rien ne change à la suite. « Trompeuse et source de gaspillage » est ce que le Guide Scrum dit de l'inspection sans transparence. L'inspection n'est pas du reporting, et atteindre l'Objectif de Sprint ne rend pas l'adaptation inutile."
+      "fr": "L'inspection permet l'adaptation : une inspection sans adaptation est considérée comme infructueuse, puisque rien ne change à la suite. « Trompeuse et source de gaspillage » est ce que le Guide Scrum dit de l'inspection sans transparence. L'inspection n'est pas un compte rendu, et atteindre l'Objectif de Sprint ne rend pas l'adaptation inutile."
     },
     "status": "published"
   },
@@ -285,7 +285,7 @@
   },
   {
     "id": "scrum.theory-0008",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -309,8 +309,8 @@
       "B"
     ],
     "explanation": {
-      "en": "End Note: implementing only parts of Scrum is possible, but the result is not Scrum. Scrum exists only in its entirety.",
-      "fr": "Note de fin : mettre en œuvre certaines parties de Scrum est possible, mais le résultat n'est pas du Scrum. Scrum n'existe que dans sa totalité."
+      "en": "The End Note of the Scrum Guide says that implementing only parts of Scrum is possible, but the result is not Scrum. Scrum exists only in its entirety, and the Product Owner is one of its accountabilities.",
+      "fr": "La note de fin du Guide Scrum dit que mettre en œuvre certaines parties de Scrum est possible, mais que le résultat n'est pas du Scrum. Scrum n'existe que dans sa totalité, et le Product Owner fait partie de ses responsabilités."
     },
     "status": "published"
   },
@@ -350,20 +350,20 @@
       "C"
     ],
     "explanation": {
-      "en": "Scrum Definition: various processes, techniques and methods can be employed within the framework; Scrum wraps around existing practices or renders them unnecessary. So it does not replace them all with its own rules, does not forbid practices the Guide does not name, and does not make them depend on the Scrum Master's approval.",
-      "fr": "Définition de Scrum : divers processus, techniques et méthodes peuvent être employés dans le cadre ; Scrum englobe les pratiques existantes ou les rend inutiles. Il ne les remplace donc pas toutes par ses propres règles, n'interdit pas les pratiques que le Guide ne cite pas, et ne les soumet pas à l'approbation du Scrum Master."
+      "en": "The Scrum Definition section of the Guide says that various processes, techniques and methods can be employed within the framework; Scrum wraps around existing practices or renders them unnecessary. So it does not replace them all with its own rules, does not forbid practices the Guide does not name, and does not make them depend on the Scrum Master's approval.",
+      "fr": "La section « Définition de Scrum » du Guide dit que divers processus, techniques et méthodes peuvent être employés dans le cadre ; Scrum englobe les pratiques existantes ou les rend inutiles. Il ne les remplace donc pas toutes par ses propres règles, n'interdit pas les pratiques que le Guide ne cite pas, et ne les soumet pas à l'approbation du Scrum Master."
     },
     "status": "published"
   },
   {
     "id": "scrum.theory-0010",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Adaptation becomes more difficult when the people involved are:",
-      "fr": "L'adaptation devient plus difficile lorsque les personnes impliquées sont :"
+      "en": "According to the Scrum Guide, adaptation becomes more difficult when the people involved are:",
+      "fr": "Selon le Guide Scrum, l'adaptation devient plus difficile lorsque les personnes impliquées sont :"
     },
     "options": [
       {
@@ -493,7 +493,7 @@
     "type": "single",
     "statement": {
       "en": "When the Scrum Values are embodied by the Scrum Team and the people they work with, the pillars come to life, building:",
-      "fr": "Lorsque les valeurs Scrum sont incarnées par la Scrum Team et les personnes avec lesquelles elle travaille, les piliers émergent en consolidant :"
+      "fr": "Lorsque les valeurs Scrum sont incarnées par la Scrum Team et les personnes avec lesquelles elle travaille, les piliers prennent vie et construisent :"
     },
     "options": [
       {
@@ -647,12 +647,12 @@
   },
   {
     "id": "scrum.theory-0017",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "When a Sprint is cancelled, the Scrum Guide requires that all incomplete Product Backlog items be re-estimated and put back on the Product Backlog.",
+      "en": "When a Sprint is canceled, the Scrum Guide requires that all incomplete Product Backlog items be re-estimated and put back on the Product Backlog.",
       "fr": "Lorsqu'un Sprint est annulé, le Guide Scrum exige que tous les éléments non terminés soient réestimés et remis dans le Product Backlog."
     },
     "options": [
@@ -671,7 +671,7 @@
       "B"
     ],
     "explanation": {
-      "en": "That procedure was in the 2017 Guide. The 2020 Guide only states that a Sprint could be cancelled if the Sprint Goal becomes obsolete and that only the Product Owner has that authority.",
+      "en": "That procedure was in the 2017 Guide. The 2020 Guide only states that a Sprint could be canceled if the Sprint Goal becomes obsolete and that only the Product Owner has that authority.",
       "fr": "Cette procédure figurait dans le Guide 2017. Le Guide 2020 indique seulement qu'un Sprint peut être annulé si l'Objectif de Sprint devient obsolète et que seul le Product Owner en a le pouvoir."
     },
     "status": "published"
@@ -832,7 +832,7 @@
   },
   {
     "id": "scrum.theory-0022",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -866,14 +866,14 @@
       "C"
     ],
     "explanation": {
-      "en": "'Product marketplace expert' and 'lead facilitator of stakeholder involvement' come from training material, not from the Guide. Facilitating events is a Scrum Master service.",
-      "fr": "« Expert du marché du produit » et « facilitateur principal de l'implication des parties prenantes » viennent de supports de formation, pas du Guide. Faciliter les événements est un service du Scrum Master."
+      "en": "The Scrum Guide lists developing and explicitly communicating the Product Goal among the Product Owner's accountabilities. 'Product marketplace expert' comes from training material, not from the Guide. Facilitating Scrum events is a service of the Scrum Master, not of the Product Owner. The Guide never has the Product Owner accept the Increment on behalf of the stakeholders: an Increment is born as soon as an item meets the Definition of Done.",
+      "fr": "Le Guide Scrum range la formulation et la communication explicite de l'Objectif de Produit parmi les responsabilités du Product Owner. « Expert du marché du produit » vient de supports de formation, pas du Guide. Faciliter les événements Scrum est un service du Scrum Master, pas du Product Owner. Le Guide ne demande jamais au Product Owner d'accepter l'Increment au nom des parties prenantes : un Increment naît dès qu'un élément satisfait à la Definition of Done."
     },
     "status": "published"
   },
   {
     "id": "scrum.theory-0023",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -897,8 +897,8 @@
       "B"
     ],
     "explanation": {
-      "en": "2017 wording. The 2020 Guide says the Developers plan the work needed to create an Increment that meets the Definition of Done, at their sole discretion, and uses the term self-managing.",
-      "fr": "Formulation de 2017. Le Guide 2020 dit que les Developers planifient le travail nécessaire pour créer un Increment conforme à la Definition of Done, à leur seule discrétion, et emploie le terme autogéré."
+      "en": "This is 2017 wording. The 2020 Guide says the Developers plan the work needed to create an Increment that meets the Definition of Done, at their sole discretion, and uses the term self-managing.",
+      "fr": "C'est une formulation de 2017. Le Guide 2020 dit que les Developers planifient le travail nécessaire pour créer un Increment conforme à la Definition of Done, à leur seule discrétion, et emploie le terme autogéré."
     },
     "status": "published"
   },
@@ -1068,7 +1068,7 @@
   },
   {
     "id": "scrum.theory-0028",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -1090,7 +1090,7 @@
       {
         "key": "C",
         "en": "The release plan",
-        "fr": "Le plan de release"
+        "fr": "Le plan de livraison"
       },
       {
         "key": "D",
@@ -1102,8 +1102,8 @@
       "A"
     ],
     "explanation": {
-      "en": "2020 attached a commitment to each artifact: Product Goal for the Product Backlog (new), Sprint Goal for the Sprint Backlog, Definition of Done for the Increment.",
-      "fr": "Le Guide 2020 a rattaché un engagement à chaque artefact : l'Objectif de Produit pour le Product Backlog (nouveau), l'Objectif de Sprint pour le Sprint Backlog, la Definition of Done pour l'Increment."
+      "en": "The 2020 Guide attached a commitment to each artifact: the Product Goal for the Product Backlog (new), the Sprint Goal for the Sprint Backlog and the Definition of Done for the Increment. The Sprint Goal and the Definition of Done therefore belong to the other two artifacts, and a release plan is not a commitment in the Guide.",
+      "fr": "Le Guide 2020 a rattaché un engagement à chaque artefact : l'Objectif de Produit pour le Product Backlog (nouveau), l'Objectif de Sprint pour le Sprint Backlog et la Definition of Done pour l'Increment. L'Objectif de Sprint et la Definition of Done appartiennent donc aux deux autres artefacts, et un plan de livraison n'est pas un engagement dans le Guide."
     },
     "status": "published"
   },
@@ -1115,7 +1115,7 @@
     "type": "single",
     "statement": {
       "en": "A company holds Sprints, Sprint Planning, Daily Scrums and Sprint Reviews, adds pair programming and story points, but has replaced the Sprint Retrospective with a yearly survey. It calls this Scrum. What does the Scrum Guide say?",
-      "fr": "Une entreprise tient des Sprints, des Sprint Planning, des Daily Scrums et des Sprint Reviews, ajoute la programmation en binôme et les story points, mais a remplacé la Sprint Retrospective par une enquête annuelle. Elle appelle cela Scrum. Que dit le Scrum Guide ?"
+      "fr": "Une entreprise tient des Sprints, des Sprint Planning, des Daily Scrums et des Sprint Reviews, ajoute la programmation en binôme et les story points, mais a remplacé la Sprint Retrospective par une enquête annuelle. Elle appelle cela Scrum. Que dit le Guide Scrum ?"
     },
     "options": [
       {
@@ -1151,13 +1151,13 @@
   },
   {
     "id": "scrum.theory-0030",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "A director wants to fix the release date now, by extending the burn-down chart of the first two Sprints to the end of the Product Backlog. What does the Scrum Guide say about such forecasts?",
-      "fr": "Un directeur veut fixer dès maintenant la date de sortie, en prolongeant jusqu'au bout du Product Backlog la courbe burn-down des deux premiers Sprints. Que dit le Scrum Guide de ces prévisions ?"
+      "fr": "Un directeur veut fixer dès maintenant la date de sortie, en prolongeant jusqu'au bout du Product Backlog la courbe burn-down des deux premiers Sprints. Que dit le Guide Scrum de ces prévisions ?"
     },
     "options": [
       {
@@ -1193,13 +1193,13 @@
   },
   {
     "id": "scrum.theory-0031",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "A team builds the company's internal payment API, used only by other teams. A manager says Scrum does not fit: there is no product, only a technical component. What does the Scrum Guide say?",
-      "fr": "Une équipe construit l'API de paiement interne de l'entreprise, utilisée seulement par d'autres équipes. Un manager dit que Scrum ne convient pas : il n'y a pas de produit, juste un composant technique. Que dit le Scrum Guide ?"
+      "fr": "Une équipe construit l'API de paiement interne de l'entreprise, utilisée seulement par d'autres équipes. Un manager dit que Scrum ne convient pas : il n'y a pas de produit, juste un composant technique. Que dit le Guide Scrum ?"
     },
     "options": [
       {
@@ -1227,8 +1227,8 @@
       "A"
     ],
     "explanation": {
-      "en": "The Guide: “A product is a vehicle to deliver value. It has a clear boundary, known stakeholders, well-defined users or customers. A product could be a service, a physical product, or something more abstract.” An internal API with its own boundary, the teams that consume it and the people who fund it fits that definition: it can have a Product Owner, a Product Goal and a Product Backlog. Nothing in the Guide requires a sale, a user interface, or a Product Goal already reached.",
-      "fr": "Le Guide : « Un produit est un vecteur de valeur. Il a une limite claire, des parties prenantes connues, des utilisateurs ou des clients bien définis. Un produit peut être un service, un produit physique ou quelque chose plus abstrait. » Une API interne, avec sa limite, les équipes qui la consomment et ceux qui la financent, répond à cette définition : elle peut avoir un Product Owner, un Objectif de Produit et un Product Backlog. Rien dans le Guide n'exige une vente, une interface ou un Objectif de Produit déjà atteint."
+      "en": "The Guide says: “A product is a vehicle to deliver value. It has a clear boundary, known stakeholders, well-defined users or customers. A product could be a service, a physical product, or something more abstract.” An internal API with its own boundary, the teams that consume it and the people who fund it fits that definition: it can have a Product Owner, a Product Goal and a Product Backlog. Nothing in the Guide requires a sale, a user interface, or a Product Goal already reached.",
+      "fr": "Le Guide dit : « Un produit est un vecteur de valeur. Il a une limite claire, des parties prenantes connues, des utilisateurs ou des clients bien définis. Un produit peut être un service, un produit physique ou quelque chose de plus abstrait. » Une API interne, avec sa limite, les équipes qui la consomment et ceux qui la financent, répond à cette définition : elle peut avoir un Product Owner, un Objectif de Produit et un Product Backlog. Rien dans le Guide n'exige une vente, une interface ou un Objectif de Produit déjà atteint."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
     "status": "published"

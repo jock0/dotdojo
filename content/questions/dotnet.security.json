@@ -6,7 +6,7 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "What is the right defence against SQL injection in .NET?",
+      "en": "What is the right defense against SQL injection in .NET?",
       "fr": "Quelle est la bonne défense contre l'injection SQL en .NET ?"
     },
     "options": [
@@ -17,13 +17,13 @@
       },
       {
         "key": "B",
-        "en": "Parameterized queries (SqlParameter, Dapper parameters, EF Core)",
-        "fr": "Des requêtes paramétrées (SqlParameter, paramètres Dapper, EF Core)"
+        "en": "Passing the input as parameters, never inside the SQL text",
+        "fr": "Passer la saisie en paramètres, jamais dans le texte SQL"
       },
       {
         "key": "C",
         "en": "Using stored procedures that build dynamic SQL by concatenating the input",
-        "fr": "Des procédures stockées qui construisent du SQL dynamique en concaténant la saisie"
+        "fr": "Utiliser des procédures stockées qui construisent du SQL dynamique en concaténant la saisie"
       },
       {
         "key": "D",
@@ -35,8 +35,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Parameterized queries (SqlParameter, Dapper parameters, EF Core) send values apart from the SQL text, so input can never change the query. Hiding error messages only makes an attack harder to see. A stored procedure that concatenates dynamic SQL is just as injectable. Escaping quotes by hand is fragile and misses edge cases.",
-      "fr": "Les requêtes paramétrées (SqlParameter, paramètres Dapper, EF Core) envoient les valeurs à part du texte SQL : une saisie ne peut jamais modifier la requête. Masquer les messages d'erreur rend seulement l'attaque moins visible. Une procédure stockée qui concatène du SQL dynamique reste tout aussi injectable. Échapper les apostrophes à la main est fragile et rate des cas limites."
+      "en": "Parameterized queries, with SqlParameter, Dapper parameters or EF Core, send the input apart from the SQL text, so it can never change the query. Hiding error messages only makes an attack harder to see. A stored procedure that concatenates dynamic SQL is just as injectable. Escaping quotes by hand is fragile and misses edge cases.",
+      "fr": "Les requêtes paramétrées, avec SqlParameter, les paramètres Dapper ou EF Core, envoient la saisie à part du texte SQL : elle ne peut jamais modifier la requête. Masquer les messages d'erreur rend seulement l'attaque moins visible. Une procédure stockée qui concatène du SQL dynamique reste tout aussi injectable. Échapper les apostrophes à la main est fragile et rate des cas limites."
     },
     "status": "published"
   },
@@ -160,8 +160,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "OAuth 2.0 versus OpenID Connect?",
-      "fr": "OAuth 2.0 ou OpenID Connect ?"
+      "en": "What distinguishes OAuth 2.0 from OpenID Connect?",
+      "fr": "Qu'est-ce qui distingue OAuth 2.0 d'OpenID Connect ?"
     },
     "options": [
       {
@@ -230,7 +230,7 @@
       "D"
     ],
     "explanation": {
-      "en": "CSRF abuses credentials the browser sends automatically: an application authenticated by cookies is exposed, since a malicious page can make the browser send a request with those cookies. Defences are antiforgery tokens (built into Razor forms and Blazor) and SameSite cookies. A bearer token in the Authorization header is not added automatically, and a console application or a server-to-server service has no browser to abuse.",
+      "en": "CSRF abuses credentials the browser sends automatically: an application authenticated by cookies is exposed, since a malicious page can make the browser send a request with those cookies. Defenses are antiforgery tokens (built into Razor forms and Blazor) and SameSite cookies. A bearer token in the Authorization header is not added automatically, and a console application or a server-to-server service has no browser to abuse.",
       "fr": "Le CSRF détourne des identifiants que le navigateur envoie automatiquement : une application authentifiée par cookies est exposée, car une page malveillante peut faire envoyer au navigateur une requête avec ces cookies. Les défenses sont les jetons antiforgery (intégrés aux formulaires Razor et à Blazor) et les cookies SameSite. Un bearer token dans l'en-tête Authorization n'est pas ajouté automatiquement, et une application console ou un service entre serveurs n'a pas de navigateur à détourner."
     },
     "status": "published"
@@ -290,7 +290,7 @@
       {
         "key": "A",
         "en": "Disable retries on the client, so that a payment request can never be sent twice",
-        "fr": "Désactiver les retries côté client, pour qu'un paiement ne puisse jamais partir deux fois"
+        "fr": "Couper les nouvelles tentatives du client, pour qu'un paiement ne parte jamais deux fois"
       },
       {
         "key": "B",
@@ -406,8 +406,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Role-based versus policy-based authorization in ASP.NET Core?",
-      "fr": "Autorisation par rôles ou par policies dans ASP.NET Core ?"
+      "en": "What distinguishes role-based from policy-based authorization in ASP.NET Core?",
+      "fr": "Qu'est-ce qui distingue l'autorisation par rôles de l'autorisation par policies dans ASP.NET Core ?"
     },
     "options": [
       {
@@ -805,7 +805,7 @@
       {
         "key": "C",
         "en": "Several apps share one sign-in, and partner apps call the API",
-        "fr": "Plusieurs applis partagent la connexion, des partenaires appellent l'API"
+        "fr": "Des applications partagent la connexion, des partenaires appellent l'API"
       },
       {
         "key": "D",
@@ -859,7 +859,7 @@
       "B"
     ],
     "explanation": {
-      "en": "HttpOnly tells the browser not to let scripts reach the cookie through document.cookie, so injected script cannot read the session identifier and send it elsewhere. It does not fix the XSS flaw, which can still act within the user's session from the page, but it prevents the theft of the session cookie itself. Secure only makes the cookie travel over encrypted HTTPS connections, which protects it on the network, not from script in the page. SameSite controls whether the cookie goes with cross-site requests, a defence against CSRF; script running on the site itself is same-site. Domain decides which hosts receive the cookie and has no effect on script access.",
+      "en": "HttpOnly tells the browser not to let scripts reach the cookie through document.cookie, so injected script cannot read the session identifier and send it elsewhere. It does not fix the XSS flaw, which can still act within the user's session from the page, but it prevents the theft of the session cookie itself. Secure only makes the cookie travel over encrypted HTTPS connections, which protects it on the network, not from script in the page. SameSite controls whether the cookie goes with cross-site requests, a defense against CSRF; script running on the site itself is same-site. Domain decides which hosts receive the cookie and has no effect on script access.",
       "fr": "HttpOnly demande au navigateur d'interdire aux scripts l'accès au cookie par document.cookie : un script injecté ne peut donc pas lire l'identifiant de session pour l'envoyer ailleurs. Il ne corrige pas la faille XSS, qui peut toujours agir dans la session de l'utilisateur depuis la page, mais il empêche le vol du cookie de session lui-même. Secure fait seulement voyager le cookie sur des connexions HTTPS chiffrées, ce qui le protège sur le réseau, pas d'un script dans la page. SameSite décide si le cookie accompagne les requêtes intersites, une défense contre le CSRF ; un script qui tourne sur le site même est de même site. Domain choisit les hôtes qui reçoivent le cookie et n'a aucun effet sur l'accès des scripts."
     },
     "source": { "title": "OWASP — Session Management Cheat Sheet: HttpOnly attribute", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#httponly-attribute" },

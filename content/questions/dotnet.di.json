@@ -35,8 +35,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Transient: new instance per resolution. Singleton: one for the app. Scoped: one per scope, and ASP.NET Core creates a scope per request.",
-      "fr": "Transient : une instance par résolution. Singleton : une pour l'application. Scoped : une par scope, et ASP.NET Core crée un scope par requête."
+      "en": "A Scoped service has one instance per scope, and ASP.NET Core creates a scope for each HTTP request. One new instance per resolution is Transient, one instance for the whole application is Singleton, and no built-in lifetime is tied to a thread.",
+      "fr": "Un service Scoped a une instance par scope, et ASP.NET Core crée un scope pour chaque requête HTTP. Une nouvelle instance par résolution, c'est Transient ; une instance pour toute l'application, c'est Singleton ; et aucune durée de vie intégrée n'est liée à un thread."
     },
     "status": "published"
   },
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "The scoped instance lives as long as the singleton (captive dependency)",
-        "fr": "L'instance scoped vit aussi longtemps que le singleton (dépendance captive)"
+        "en": "The scoped instance is captured and lives as long as the singleton",
+        "fr": "L'instance scoped est capturée et vit aussi longtemps que le singleton"
       },
       {
         "key": "D",
@@ -252,8 +252,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Best lifetime for a lightweight stateless formatter (for example EmailFormatter)?",
-      "fr": "Meilleure durée de vie pour un formateur léger et sans état (par exemple EmailFormatter) ?"
+      "en": "You register a lightweight, stateless EmailFormatter that has no dependencies. Which lifetime fits?",
+      "fr": "Tu enregistres un EmailFormatter léger, sans état et sans dépendance. Quelle durée de vie convient ?"
     },
     "options": [
       {
@@ -268,8 +268,8 @@
       },
       {
         "key": "C",
-        "en": "Transient, or Singleton since it is stateless",
-        "fr": "Transient, ou Singleton puisqu'il est sans état"
+        "en": "Transient or Singleton: either one is fine",
+        "fr": "Transient ou Singleton : les deux conviennent"
       },
       {
         "key": "D",
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "What matters is state and dependencies: a stateless service without scoped dependencies can be Transient or Singleton. Scoped is not required, a static class cannot be registered or injected, and a stateless class is injected like any other.",
-      "fr": "Ce qui compte, c'est l'état et les dépendances : un service sans état et sans dépendance scoped peut être Transient ou Singleton. Scoped n'est pas obligatoire, une classe statique ne peut être ni enregistrée ni injectée, et une classe sans état s'injecte comme toute autre."
+      "en": "What matters is state and dependencies: a service with no state and no scoped dependencies holds nothing that callers could share by mistake, so Transient and Singleton both work, Singleton sparing an allocation per resolution. Scoped is not required, a static class cannot be registered or injected, and a stateless class is injected like any other.",
+      "fr": "Ce qui compte, c'est l'état et les dépendances : un service sans état et sans dépendance scoped ne porte rien que des appelants pourraient partager par erreur : Transient et Singleton conviennent tous deux, Singleton économisant une allocation par résolution. Scoped n'est pas obligatoire, une classe statique ne peut être ni enregistrée ni injectée, et une classe sans état s'injecte comme toute autre."
     },
     "status": "published"
   },
@@ -365,8 +365,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Two implementations of INotifier (email and SMS) must be injected by name. What does the built-in container offer?",
-      "fr": "Deux implémentations d'INotifier (e-mail et SMS) doivent être injectées par nom. Que propose le conteneur intégré ?"
+      "en": "Two implementations of INotifier (email and SMS) must be injected by name. How do you do that with the built-in container?",
+      "fr": "Deux implémentations d'INotifier (e-mail et SMS) doivent être injectées par nom. Comment fais-tu avec le conteneur intégré ?"
     },
     "options": [
       {
@@ -386,8 +386,8 @@
       },
       {
         "key": "D",
-        "en": "Keyed services, registered with AddKeyedScoped and injected with [FromKeyedServices]",
-        "fr": "Les keyed services, enregistrés avec AddKeyedScoped et injectés avec [FromKeyedServices]"
+        "en": "Use keyed services, registered with AddKeyedScoped and injected with [FromKeyedServices]",
+        "fr": "Utiliser des services à clé, enregistrés avec AddKeyedScoped et injectés avec [FromKeyedServices]"
       }
     ],
     "correct": [
@@ -395,7 +395,7 @@
     ],
     "explanation": {
       "en": "Since .NET 8, the built-in container supports keyed services: register each implementation with a key, for example AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), and inject it with [FromKeyedServices(\"sms\")]. No third-party container is needed. Without keys, a single INotifier gives the last one registered, but injecting IEnumerable<INotifier> gives all registrations, so the last one is not the only choice. Static fields bypass the container and its lifetimes.",
-      "fr": "Depuis .NET 8, le conteneur intégré prend en charge les keyed services : on enregistre chaque implémentation avec une clé, par exemple AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), et on l'injecte avec [FromKeyedServices(\"sms\")]. Aucun conteneur tiers n'est nécessaire. Sans clé, un INotifier seul donne la dernière enregistrée, mais injecter IEnumerable<INotifier> donne toutes les implémentations : la dernière n'est donc pas le seul choix. Des champs statiques contournent le conteneur et ses durées de vie."
+      "fr": "Depuis .NET 8, le conteneur intégré prend en charge les services à clé (keyed services) : on enregistre chaque implémentation avec une clé, par exemple AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), et on l'injecte avec [FromKeyedServices(\"sms\")]. Aucun conteneur tiers n'est nécessaire. Sans clé, un INotifier seul donne la dernière enregistrée, mais injecter IEnumerable<INotifier> donne toutes les implémentations : la dernière n'est donc pas le seul choix. Des champs statiques contournent le conteneur et ses durées de vie."
     },
     "status": "published"
   },

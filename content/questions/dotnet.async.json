@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.async-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -77,7 +77,7 @@
     ],
     "explanation": {
       "en": "async void is acceptable only for event handlers, whose signature imposes void. The caller cannot await such a method, and its exceptions are raised on the synchronization context and can crash the process instead of reaching the caller. It does compile, which is what makes it dangerous. Controller actions and fire-and-forget work should return a Task, or use a background service for real fire-and-forget.",
-      "fr": "async void n'est acceptable que pour les gestionnaires d'événements, dont la signature impose void. L'appelant ne peut pas attendre une telle méthode, et ses exceptions sont levées sur le contexte de synchronisation et peuvent faire tomber le processus au lieu de remonter à l'appelant. Elle compile bien, c'est ce qui la rend dangereuse. Les actions de contrôleur et le travail « lancé sans attendre » doivent renvoyer une Task, ou passer par un service d'arrière-plan pour un vrai fire-and-forget."
+      "fr": "async void n'est acceptable que pour les gestionnaires d'événements, dont la signature impose void. L'appelant ne peut pas attendre une telle méthode, et ses exceptions sont levées sur le contexte de synchronisation et peuvent faire tomber le processus au lieu de remonter à l'appelant. Elle compile bien, c'est ce qui la rend dangereuse. Les actions de contrôleur et le travail « lancé sans attendre » doivent renvoyer une Task, ou passer par un service d'arrière-plan pour un vrai traitement lancé sans attendre."
     },
     "status": "published"
   },
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "It waits for both and observes every failure; both forms run concurrently",
-        "fr": "Il attend les deux et observe toutes les erreurs ; les deux formes tournent en parallèle"
+        "en": "It waits for both tasks and observes the failure of each, even if both fail",
+        "fr": "Il attend les deux tâches et observe l'erreur de chacune, même si les deux échouent"
       },
       {
         "key": "D",
@@ -395,7 +395,7 @@
     ],
     "explanation": {
       "en": "await foreach reads an IAsyncEnumerable<T> item by item, and WithCancellation(token) passes it a token. An async iterator (async method with yield return) produces it; the producer receives the token through [EnumeratorCancellation]. Collecting everything into a list is not the only way and loses the streaming. Task.WhenAll takes tasks, not an async sequence, and a plain foreach does not compile on an IAsyncEnumerable<T>, whose items are not tasks.",
-      "fr": "await foreach lit un IAsyncEnumerable<T> élément par élément, et WithCancellation(token) lui passe un token. Un itérateur async (méthode async avec yield return) le produit ; le producteur reçoit le token via [EnumeratorCancellation]. Tout rassembler dans une liste n'est pas la seule façon et perd le streaming. Task.WhenAll prend des tâches, pas une séquence async, et un foreach classique ne compile pas sur un IAsyncEnumerable<T>, dont les éléments ne sont pas des tâches."
+      "fr": "await foreach lit un IAsyncEnumerable<T> élément par élément, et WithCancellation(token) lui passe un token. Un itérateur async (méthode async avec yield return) le produit ; le producteur reçoit le token via [EnumeratorCancellation]. Tout rassembler dans une liste n'est pas la seule façon et perd la lecture au fil de l'eau. Task.WhenAll prend des tâches, pas une séquence async, et un foreach classique ne compile pas sur un IAsyncEnumerable<T>, dont les éléments ne sont pas des tâches."
     },
     "status": "published"
   },
@@ -447,8 +447,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Simplest way to add a 5-second timeout to an awaited operation (.NET 6+)?",
-      "fr": "Façon la plus simple d'ajouter un délai de 5 secondes à une opération attendue (.NET 6+) ?"
+      "en": "In .NET 6 or later, what is the simplest way to add a 5-second timeout to an awaited operation?",
+      "fr": "En .NET 6 ou plus récent, quelle est la façon la plus simple d'ajouter un délai d'expiration de 5 secondes à une opération attendue ?"
     },
     "options": [
       {
@@ -488,8 +488,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Typical use of Task.WhenAny?",
-      "fr": "Usage typique de Task.WhenAny ?"
+      "en": "What is a typical use of Task.WhenAny?",
+      "fr": "Quel est un usage courant de Task.WhenAny ?"
     },
     "options": [
       {
@@ -601,8 +601,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Making a slow I/O endpoint async mainly improves…",
-      "fr": "Rendre async un endpoint d'E/S lent améliore surtout…"
+      "en": "You make a slow I/O-bound endpoint async. What does that mainly improve?",
+      "fr": "Tu rends async un endpoint d'E/S lent. Qu'est-ce que cela améliore surtout ?"
     },
     "options": [
       {
@@ -771,7 +771,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Task is removed everywhere in favour of ValueTask",
+        "en": "Task is removed everywhere in favor of ValueTask",
         "fr": "Task est supprimé partout au profit de ValueTask"
       },
       {
@@ -794,8 +794,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Microsoft describes it as a step toward replacing compiler-generated state machines with runtime-managed suspension and resumption: cleaner stack traces, better debugging, lower overhead. Source code is unchanged: async, await and Task stay, so there is no new keyword and nothing to migrate, Task is not removed, and methods do not get a thread of their own.",
-      "fr": "Microsoft le décrit comme une étape vers le remplacement des machines à états du compilateur par une suspension et une reprise gérées par le runtime : piles d'appels plus lisibles, meilleur débogage, moins de surcoût. Le code source ne change pas : async, await et Task restent, il n'y a donc ni nouveau mot-clé ni migration, Task n'est pas supprimé, et les méthodes n'obtiennent pas de thread propre."
+      "en": "Microsoft describes it as a step toward replacing compiler-generated state machines with runtime-managed suspension and resumption: cleaner stack traces, better debugging, lower overhead. Source code is unchanged: async, await and Task stay, so there is no new keyword and nothing to migrate, Task is not removed, and methods do not get a thread of their own. In .NET 11 it is still a preview: the base libraries are built with it, and your own code opts in with a project setting; it is expected on by default in .NET 12.",
+      "fr": "Microsoft le décrit comme une étape vers le remplacement des machines à états du compilateur par une suspension et une reprise gérées par le runtime : piles d'appels plus lisibles, meilleur débogage, moins de surcoût. Le code source ne change pas : async, await et Task restent, il n'y a donc ni nouveau mot-clé ni migration, Task n'est pas supprimé, et les méthodes n'obtiennent pas de thread propre. Dans .NET 11, c'est encore une préversion : les bibliothèques de base sont compilées avec, et ton propre code l'active par un réglage du projet ; l'activation par défaut est attendue dans .NET 12."
     },
     "status": "published"
   },
@@ -858,16 +858,16 @@
       },
       {
         "key": "D",
-        "en": "Yes, but only in ASP.NET Core applications",
-        "fr": "Oui, mais seulement dans les applications ASP.NET Core"
+        "en": "No, except in ASP.NET Core, where .Result no longer blocks",
+        "fr": "Non, sauf dans ASP.NET Core, où .Result ne bloque plus"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "It changes how suspension is implemented, not the semantics of blocking a thread: .Result still blocks, the runtime does not detect or break deadlocks, and this holds in ASP.NET Core as everywhere else. The rule stays: async all the way.",
-      "fr": "Il change la façon dont la suspension est implémentée, pas ce que signifie bloquer un thread : .Result bloque toujours, le runtime ne détecte ni ne casse les interblocages, et c'est vrai dans ASP.NET Core comme ailleurs. La règle reste : async de bout en bout."
+      "en": "It changes how suspension is implemented, not the semantics of blocking a thread: .Result still blocks, in ASP.NET Core as everywhere else, and the runtime does not detect or break deadlocks. The rule stays: async all the way.",
+      "fr": "Il change la façon dont la suspension est implémentée, pas ce que signifie bloquer un thread : .Result bloque toujours, dans ASP.NET Core comme ailleurs, et le runtime ne détecte ni ne casse les interblocages. La règle reste : async de bout en bout."
     },
     "status": "published"
   },
@@ -878,14 +878,14 @@
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "Moving to .NET 11 Runtime Async, must you rewrite your Task-returning methods as ValueTask?",
+      "en": "When you move to Runtime Async in .NET 11, must you rewrite your Task-returning methods as ValueTask?",
       "fr": "En passant à Runtime Async de .NET 11, faut-il réécrire les méthodes qui renvoient Task en ValueTask ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "Only for the public methods exposed by a library",
-        "fr": "Seulement pour les méthodes publiques d'une bibliothèque"
+        "en": "No, except for the public methods exposed by a library",
+        "fr": "Non, sauf pour les méthodes publiques d'une bibliothèque"
       },
       {
         "key": "B",
@@ -907,8 +907,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The change is in how the compiler and runtime lower async methods, not in their signatures: Runtime Async applies without any rewrite, public methods included, and Task is not obsolete. ValueTask is still for hot paths that often complete synchronously.",
-      "fr": "Le changement porte sur la façon dont le compilateur et le runtime traduisent les méthodes async, pas sur leurs signatures : Runtime Async s'applique sans réécriture, méthodes publiques comprises, et Task n'est pas obsolète. ValueTask reste réservé aux chemins très sollicités qui se terminent souvent de façon synchrone."
+      "en": "The change is in how the compiler and runtime lower async methods, not in their signatures: once enabled for the project (a preview setting in .NET 11), Runtime Async applies without any rewrite, public methods included, and Task is not obsolete. ValueTask is still for hot paths that often complete synchronously.",
+      "fr": "Le changement porte sur la façon dont le compilateur et le runtime traduisent les méthodes async, pas sur leurs signatures : une fois activé pour le projet (un réglage en préversion dans .NET 11), Runtime Async s'applique sans réécriture, méthodes publiques comprises, et Task n'est pas obsolète. ValueTask reste réservé aux chemins très sollicités qui se terminent souvent de façon synchrone."
     },
     "status": "published"
   },
@@ -919,14 +919,14 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "In December 2026, a client starts a project that must stay supported for three years. .NET 10 or .NET 11?",
-      "fr": "En décembre 2026, un client démarre un projet qui doit rester supporté trois ans. .NET 10 ou .NET 11 ?"
+      "en": "In December 2026, a client starts a project that must stay supported for three years. Which release should it start on, .NET 10 or .NET 11?",
+      "fr": "En décembre 2026, un client démarre un projet qui doit rester supporté trois ans. Sur quelle version doit-il partir, .NET 10 ou .NET 11 ?"
     },
     "options": [
       {
         "key": "A",
-        "en": ".NET 10 (LTS), with a planned move to .NET 12 LTS before November 2028",
-        "fr": ".NET 10 (LTS), avec un passage prévu à .NET 12 LTS avant novembre 2028"
+        "en": ".NET 10, the current LTS, then a move to .NET 12 before November 2028",
+        "fr": ".NET 10, la LTS en cours, puis un passage à .NET 12 avant novembre 2028"
       },
       {
         "key": "B",
@@ -1108,8 +1108,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "A Lazy<PriceClient> is built with a factory that reads a remote setting. On first access, the setting service is down for a moment and the factory throws. A minute later, the service is back. What does Value do now?",
-      "fr": "Un Lazy<PriceClient> est construit avec une fabrique qui lit un réglage distant. Au premier accès, le service de réglages est brièvement indisponible et la fabrique lève une exception. Une minute plus tard, le service est revenu. Que fait Value maintenant ?"
+      "en": "A field holds new Lazy<PriceClient>(CreateClient), with the default thread-safety mode, and the CreateClient factory reads a remote setting. On first access, the setting service is down for a moment and the factory throws. A minute later, the service is back. What does Value do now?",
+      "fr": "Un champ contient new Lazy<PriceClient>(CreateClient), avec le mode de sécurité des threads par défaut, et la fabrique CreateClient lit un réglage distant. Au premier accès, le service de réglages est brièvement indisponible et la fabrique lève une exception. Une minute plus tard, le service est revenu. Que fait Value maintenant ?"
     },
     "options": [
       {
@@ -1137,8 +1137,8 @@
       "C"
     ],
     "explanation": {
-      "en": "With any constructor that takes a factory, Lazy<T> caches exceptions: if the factory throws on the first access to Value, every later access throws that same exception, even once the cause is gone. The instance stays broken for the life of the process, which surprises when the Lazy is a static field or a singleton. LazyThreadSafetyMode.PublicationOnly does not cache exceptions, so a later access tries again; otherwise, catch the failure and replace the Lazy, or use a cache with an expiry. Lazy never returns null for a failure, and never retries in the background.",
-      "fr": "Avec tout constructeur qui prend une fabrique, Lazy<T> met les exceptions en cache : si la fabrique lève une exception au premier accès à Value, chaque accès suivant relève cette même exception, même une fois la cause disparue. L'instance reste cassée pour toute la vie du processus, ce qui surprend quand le Lazy est un champ statique ou un singleton. LazyThreadSafetyMode.PublicationOnly ne met pas les exceptions en cache : un accès suivant retente ; sinon, il faut intercepter l'échec et remplacer le Lazy, ou passer par un cache avec expiration. Lazy ne renvoie jamais null après un échec, et ne retente jamais en arrière-plan."
+      "en": "With a factory and the default mode, ExecutionAndPublication, Lazy<T> caches exceptions: if the factory throws on the first access to Value, every later access throws that same exception, even once the cause is gone. The instance stays broken for the life of the process, which surprises when the Lazy is a static field or a singleton. Only LazyThreadSafetyMode.PublicationOnly, which the statement rules out, would call the factory again on a later access; with the default mode, catch the failure and replace the Lazy, or use a cache with an expiry. Lazy never returns null for a failure, and never retries in the background.",
+      "fr": "Avec une fabrique et le mode par défaut, ExecutionAndPublication, Lazy<T> met les exceptions en cache : si la fabrique lève une exception au premier accès à Value, chaque accès suivant relève cette même exception, même une fois la cause disparue. L'instance reste cassée pour toute la vie du processus, ce qui surprend quand le Lazy est un champ statique ou un singleton. Seul LazyThreadSafetyMode.PublicationOnly, que l'énoncé exclut, rappellerait la fabrique à un accès suivant ; avec le mode par défaut, il faut intercepter l'échec et remplacer le Lazy, ou passer par un cache avec expiration. Lazy ne renvoie jamais null après un échec, et ne retente jamais en arrière-plan."
     },
     "source": { "title": "Microsoft Learn — Lazy initialization: exceptions in lazy objects", "url": "https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#exceptions-in-lazy-objects" },
     "status": "published"
@@ -1347,7 +1347,7 @@
       "A"
     ],
     "explanation": {
-      "en": "Execution blocks process one message at a time by default: MaxDegreeOfParallelism is 1, which keeps things simple and race-free but serialises the downloads. Setting it, for example to 8, in the ExecutionDataflowBlockOptions of the TransformBlock lets several downloads run together, and the block still emits results in input order by default. BoundedCapacity limits how many messages a block may buffer, which gives backpressure, not concurrency. Dataflow blocks accept Task-returning delegates: a message counts as processed when its task completes, so the async lambda really runs asynchronously. LinkTo only propagates outputs; the source does not wait for the target to finish each item, only for room in its buffer.",
+      "en": "Execution blocks process one message at a time by default: MaxDegreeOfParallelism is 1, which keeps things simple and race-free but serializes the downloads. Setting it, for example to 8, in the ExecutionDataflowBlockOptions of the TransformBlock lets several downloads run together, and the block still emits results in input order by default. BoundedCapacity limits how many messages a block may buffer, which gives backpressure, not concurrency. Dataflow blocks accept Task-returning delegates: a message counts as processed when its task completes, so the async lambda really runs asynchronously. LinkTo only propagates outputs; the source does not wait for the target to finish each item, only for room in its buffer.",
       "fr": "Les blocs d'exécution traitent un message à la fois par défaut : MaxDegreeOfParallelism vaut 1, ce qui reste simple et sans concurrence, mais sérialise les téléchargements. Le régler, par exemple à 8, dans les ExecutionDataflowBlockOptions du TransformBlock permet plusieurs téléchargements simultanés, et le bloc rend toujours ses résultats dans l'ordre d'entrée par défaut. BoundedCapacity limite le nombre de messages qu'un bloc peut garder en tampon : c'est de la contre-pression, pas du parallélisme. Les blocs dataflow acceptent des délégués qui renvoient une Task : un message est traité quand sa tâche se termine, donc la lambda async s'exécute bien de façon asynchrone. LinkTo ne fait que propager les sorties ; la source n'attend pas que la cible ait fini chaque élément, seulement qu'il y ait de la place dans son tampon."
     },
     "source": { "title": "Microsoft Learn — Dataflow (Task Parallel Library): specifying the degree of parallelism", "url": "https://learn.microsoft.com/dotnet/standard/parallel-programming/dataflow-task-parallel-library#specifying-the-degree-of-parallelism" },

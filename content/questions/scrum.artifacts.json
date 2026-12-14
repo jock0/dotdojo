@@ -61,7 +61,7 @@
       {
         "key": "A",
         "en": "The product's release plan",
-        "fr": "Le plan de release du produit"
+        "fr": "Le plan de livraison du produit"
       },
       {
         "key": "B",
@@ -84,7 +84,7 @@
     ],
     "explanation": {
       "en": "Each artifact has its commitment: the Product Goal for the Product Backlog, the Sprint Goal for the Sprint Backlog, and the Definition of Done for the Increment, which states the quality a Done Increment meets. A release plan is not part of Scrum. The Product Goal and the Sprint Goal belong to the two other artifacts.",
-      "fr": "Chaque artefact a son engagement : l'Objectif de Produit pour le Product Backlog, l'Objectif de Sprint pour le Sprint Backlog, et la Definition of Done pour l'Increment, qui fixe la qualité qu'un Increment terminé respecte. Un plan de release ne fait pas partie de Scrum. L'Objectif de Produit et l'Objectif de Sprint appartiennent aux deux autres artefacts."
+      "fr": "Chaque artefact a son engagement : l'Objectif de Produit pour le Product Backlog, l'Objectif de Sprint pour le Sprint Backlog, et la Definition of Done pour l'Increment, qui fixe la qualité qu'un Increment terminé respecte. Un plan de livraison ne fait pas partie de Scrum. L'Objectif de Produit et l'Objectif de Sprint appartiennent aux deux autres artefacts."
     },
     "status": "published"
   },
@@ -131,7 +131,7 @@
   },
   {
     "id": "scrum.artifacts-0004",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -165,8 +165,8 @@
       "A"
     ],
     "explanation": {
-      "en": "The Product Goal is in the Product Backlog. The rest of the Product Backlog emerges to define what will fulfill it.",
-      "fr": "L'Objectif de Produit est dans le Product Backlog. Le reste du Product Backlog émerge pour définir ce qui permettra de l'atteindre."
+      "en": "The Product Goal is in the Product Backlog, whose commitment it is; the rest of the Product Backlog emerges to define what will fulfill it. The Sprint Backlog holds the Sprint Goal, the Definition of Done is the commitment of the Increment, and Scrum defines no product vision document.",
+      "fr": "L'Objectif de Produit est dans le Product Backlog, dont il est l'engagement ; le reste du Product Backlog émerge pour définir ce qui permettra de l'atteindre. Le Sprint Backlog porte l'Objectif de Sprint, la Definition of Done est l'engagement de l'Increment, et Scrum ne définit aucun document de vision produit."
     },
     "status": "published"
   },
@@ -238,13 +238,13 @@
     ],
     "explanation": {
       "en": "The Product Backlog is an emergent, ordered list of what is needed to improve the product, and the single source of work undertaken by the Scrum Team. The tasks of the Sprint belong to the Sprint Backlog. It is never complete or agreed once and for all before the first Sprint: it evolves. The Product Owner orders it; stakeholders influence it but do not maintain it jointly.",
-      "fr": "Le Product Backlog est une liste émergente et ordonnée de ce qui est nécessaire pour améliorer le produit, et l'unique source du travail de la Scrum Team. Les tâches du Sprint relèvent du Sprint Backlog. Il n'est jamais complet ni figé avant le premier Sprint : il évolue. Le Product Owner l'ordonne ; les parties prenantes l'influencent, sans le tenir ensemble."
+      "fr": "Le Product Backlog est une liste émergente et ordonnée de ce qui est nécessaire pour améliorer le produit, et l'unique source du travail de la Scrum Team. Les tâches du Sprint relèvent du Sprint Backlog. Il n'est jamais complet ni figé avant le premier Sprint : il évolue. Le Product Owner l'ordonne ; les parties prenantes l'influencent, sans le tenir conjointement."
     },
     "status": "published"
   },
   {
     "id": "scrum.artifacts-0007",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -270,16 +270,16 @@
       },
       {
         "key": "D",
-        "en": "An ongoing activity, carried out as needed",
-        "fr": "Une activité continue, menée selon les besoins"
+        "en": "On an ongoing basis, whenever it is needed",
+        "fr": "En continu, chaque fois que c'est nécessaire"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Refinement is an ongoing activity, not one of the five events. During the Sprint, the Product Backlog is refined as needed.",
-      "fr": "L'affinement est une activité continue, pas l'un des cinq événements. Durant le Sprint, le Product Backlog est affiné si nécessaire."
+      "en": "Refinement is an ongoing activity, not one of the five events, so there is no dedicated refinement event. It is not limited to the time between Sprints or to Sprint Planning either: the Product Backlog is refined as needed, throughout the Sprint.",
+      "fr": "L'affinement est une activité continue, pas l'un des cinq événements : il n'existe donc pas d'événement d'affinement dédié. Il ne se limite pas non plus à l'intervalle entre deux Sprints ni au Sprint Planning : le Product Backlog est affiné selon les besoins, tout au long du Sprint."
     },
     "status": "published"
   },
@@ -319,14 +319,14 @@
       "A"
     ],
     "explanation": {
-      "en": "The Sprint Backlog holds the why (the Sprint Goal), the what (the Product Backlog items selected for the Sprint) and the how (an actionable plan for delivering the Increment). It does not contain every ready item of the Product Backlog, only the selected ones. Leaving out the Sprint Goal drops its commitment, and the Definition of Done belongs to the Increment, not to the Sprint Backlog.",
-      "fr": "Le Sprint Backlog contient le pourquoi (l'Objectif de Sprint), le quoi (les éléments du Product Backlog sélectionnés pour le Sprint) et le comment (un plan d'action pour livrer l'Increment). Il ne contient pas tous les éléments prêts du Product Backlog, seulement ceux sélectionnés. Omettre l'Objectif de Sprint retire son engagement, et la Definition of Done appartient à l'Increment, pas au Sprint Backlog."
+      "en": "The Sprint Backlog holds the why (the Sprint Goal), the what (the Product Backlog items selected for the Sprint) and the how (an actionable plan for delivering the Increment). It does not contain every ready item of the Product Backlog, only the selected ones. The selected items and their tasks leave out the Sprint Goal, the commitment of the Sprint Backlog, and the Definition of Done belongs to the Increment, not to the Sprint Backlog.",
+      "fr": "Le Sprint Backlog contient le pourquoi (l'Objectif de Sprint), le quoi (les éléments du Product Backlog sélectionnés pour le Sprint) et le comment (un plan d'action pour livrer l'Increment). Il ne contient pas tous les éléments prêts du Product Backlog, seulement ceux sélectionnés. Les éléments choisis et leurs tâches omettent l'Objectif de Sprint, l'engagement du Sprint Backlog, et la Definition of Done appartient à l'Increment, pas au Sprint Backlog."
     },
     "status": "published"
   },
   {
     "id": "scrum.artifacts-0009",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -360,8 +360,8 @@
       "A"
     ],
     "explanation": {
-      "en": "The Sprint Backlog is a highly visible, real-time picture of the work, updated throughout the Sprint as more is learned.",
-      "fr": "Le Sprint Backlog est une image très visible et en temps réel du travail, mise à jour tout au long du Sprint selon ce qu'on en apprend."
+      "en": "The Sprint Backlog is a highly visible, real-time picture of the work, updated throughout the Sprint as more is learned, not only at the Daily Scrum or at Sprint Planning. It is a plan by and for the Developers: they update it themselves, without asking the Product Owner for approval.",
+      "fr": "Le Sprint Backlog est une image très visible et en temps réel du travail, mise à jour tout au long du Sprint selon ce qu'on en apprend, pas seulement au Daily Scrum ou au Sprint Planning. C'est un plan des Developers, fait pour eux : ils le mettent à jour eux-mêmes, sans demander l'accord du Product Owner."
     },
     "status": "published"
   },
@@ -408,7 +408,7 @@
   },
   {
     "id": "scrum.artifacts-0011",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -432,8 +432,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Increment: multiple Increments may be created within a Sprint. Their sum is presented at the Sprint Review.",
-      "fr": "Increment : plusieurs Increments peuvent être créés durant un Sprint. Leur somme est présentée lors de la Sprint Review."
+      "en": "True. The Scrum Guide states that multiple Increments may be created within a Sprint, each one as soon as an item meets the Definition of Done. Their sum is presented at the Sprint Review.",
+      "fr": "Vrai. Le Guide Scrum indique que plusieurs Increments peuvent être créés durant un Sprint, chacun dès qu'un élément satisfait à la Definition of Done. Leur somme est présentée lors de la Sprint Review."
     },
     "status": "published"
   },
@@ -475,8 +475,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "In order to provide value, the Increment must be:",
-      "fr": "Afin de fournir de la valeur, l'Increment doit être :"
+      "en": "What must the Increment be in order to provide value?",
+      "fr": "Que doit être l'Increment pour fournir de la valeur ?"
     },
     "options": [
       {
@@ -486,8 +486,8 @@
       },
       {
         "key": "B",
-        "en": "Usable, even if it is not released yet",
-        "fr": "Utilisable, même s'il n'est pas livré"
+        "en": "Usable by the people it is meant for",
+        "fr": "Utilisable par ceux qu'il doit servir"
       },
       {
         "key": "C",
@@ -504,8 +504,8 @@
       "B"
     ],
     "explanation": {
-      "en": "In order to provide value, the Increment must be usable. Releasing it to production is a separate decision. An Increment does not need the Product Owner's approval, and it is a step toward the Product Goal, not the completion of it.",
-      "fr": "Afin de fournir de la valeur, l'Increment doit être utilisable. Sa mise en production est une décision distincte. Un Increment n'a pas à être approuvé par le Product Owner, et il est une étape vers l'Objectif de Produit, pas son achèvement."
+      "en": "In order to provide value, the Increment must be usable. Releasing it to production is a separate decision, so a usable Increment may wait for its release. An Increment does not need the Product Owner's approval, and it is a step toward the Product Goal, not the completion of it.",
+      "fr": "Afin de fournir de la valeur, l'Increment doit être utilisable. Sa mise en production est une décision distincte : un Increment utilisable peut attendre sa livraison. Un Increment n'a pas à être approuvé par le Product Owner, et il est une étape vers l'Objectif de Produit, pas son achèvement."
     },
     "status": "published"
   },
@@ -552,7 +552,7 @@
   },
   {
     "id": "scrum.artifacts-0015",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -586,8 +586,8 @@
       "B"
     ],
     "explanation": {
-      "en": "If it is not an organizational standard, the Scrum Team must create a Definition of Done appropriate for the product. 'The Development Team' is the 2017 answer.",
-      "fr": "Si elle ne fait pas partie des standards de l'organisation, la Scrum Team doit créer sa propre Definition of Done. « La Development Team » est la réponse de 2017."
+      "en": "If it is not an organizational standard, the Scrum Team must create a Definition of Done appropriate for the product. Neither the Product Owner nor the Scrum Master creates it alone, and the Developers no longer do so on their own: 'the Development Team' was the answer of the 2017 Guide.",
+      "fr": "Si elle ne fait pas partie des standards de l'organisation, la Scrum Team doit créer une Definition of Done adaptée au produit. Ni le Product Owner ni le Scrum Master ne la créent seuls, et les Developers ne le font plus de leur côté : « la Development Team » était la réponse du Guide 2017."
     },
     "status": "published"
   },
@@ -722,7 +722,7 @@
     "type": "single",
     "statement": {
       "en": "Three Scrum Teams build one product. The team in charge of the reporting module wants a lighter Definition of Done for its items, since its code is never deployed on its own. The organization has no Definition of Done of its own. What does the Scrum Guide require?",
-      "fr": "Trois Scrum Teams construisent un même produit. L'équipe du module de rapports veut une Definition of Done allégée pour ses éléments, car son code n'est jamais déployé seul. L'organisation n'a pas de Definition of Done à elle. Qu'exige le Scrum Guide ?"
+      "fr": "Trois Scrum Teams construisent un même produit. L'équipe du module de rapports veut une Definition of Done allégée pour ses éléments, car son code n'est jamais déployé seul. L'organisation n'a pas de Definition of Done à elle. Qu'exige le Guide Scrum ?"
     },
     "options": [
       { "key": "A", "en": "Each team may keep its own Definition of Done, as long as every one of them is written down and visible.", "fr": "Chaque équipe peut garder sa propre Definition of Done, du moment que chacune est écrite et visible." },
@@ -740,24 +740,24 @@
   },
   {
     "id": "scrum.artifacts-0020",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "The Product Owner wants to pursue two Product Goals in parallel this quarter: one for the retail market, one for wholesale. The Product Backlog would hold the items of both. What does the Scrum Guide say?",
-      "fr": "Le Product Owner veut poursuivre deux Product Goals en parallèle ce trimestre : l'un pour le commerce de détail, l'autre pour le commerce de gros. Le Product Backlog contiendrait les éléments des deux. Que dit le Scrum Guide ?"
+      "en": "The Product Owner wants to pursue two Product Goals in parallel this quarter: one for the retail market, one for wholesale. The Product Backlog would hold the items of both. What does the Scrum Guide say about this plan?",
+      "fr": "Le Product Owner veut poursuivre deux Objectifs de Produit en parallèle ce trimestre : l'un pour le commerce de détail, l'autre pour le commerce de gros. Le Product Backlog contiendrait les éléments des deux. Que dit le Guide Scrum de ce plan ?"
     },
     "options": [
-      { "key": "A", "en": "Allowed if each Sprint Goal names the Product Goal it serves, so that the Sprint Review inspects both.", "fr": "Permis si chaque Sprint Goal nomme le Product Goal qu'il sert, pour que la Sprint Review inspecte les deux." },
-      { "key": "B", "en": "Allowed if each goal gets its own Product Backlog, ordered by the Product Owner and refined apart.", "fr": "Permis si chaque objectif a son propre Product Backlog, ordonné par le Product Owner et affiné à part." },
-      { "key": "C", "en": "Only once the stakeholders have approved it, at a Sprint Review held before the second goal starts.", "fr": "Seulement avec l'accord des parties prenantes, donné en Sprint Review avant le début du second objectif." },
-      { "key": "D", "en": "Not allowed: the team must fulfil or abandon one Product Goal before it takes on the next one.", "fr": "Non : l'équipe doit atteindre ou abandonner un Product Goal avant de passer au suivant." }
+      { "key": "A", "en": "Each Sprint Goal must name the Product Goal it serves, so that the Sprint Review inspects both.", "fr": "Chaque Objectif de Sprint doit nommer l'Objectif de Produit qu'il sert, pour que la Sprint Review inspecte les deux." },
+      { "key": "B", "en": "Each goal must get its own Product Backlog, ordered by the Product Owner and refined apart.", "fr": "Chaque objectif doit avoir son propre Product Backlog, ordonné par le Product Owner et affiné à part." },
+      { "key": "C", "en": "The stakeholders must first approve the second goal, at a Sprint Review held before it starts.", "fr": "Les parties prenantes doivent d'abord approuver le second objectif, en Sprint Review, avant son début." },
+      { "key": "D", "en": "The team must fulfill or abandon one Product Goal before it takes on the next one.", "fr": "L'équipe doit atteindre ou abandonner un Objectif de Produit avant de passer au suivant." }
     ],
     "correct": ["D"],
     "explanation": {
-      "en": "The Product Goal is the long-term objective of the Scrum Team, and the Guide asks the team to fulfil or abandon one objective before taking on the next. A product has one Product Backlog, and the Product Goal is in it. Two markets can be served by a broader goal that covers both, not by two goals at once. Naming the goal in each Sprint Goal, a second backlog or the approval of the stakeholders does not change that rule.",
-      "fr": "Le Product Goal est l'objectif à long terme de la Scrum Team, et le Guide demande d'atteindre ou d'abandonner un objectif avant de passer au suivant. Un produit a un seul Product Backlog, et le Product Goal s'y trouve. Deux marchés peuvent être servis par un objectif plus large qui couvre les deux, pas par deux objectifs à la fois. Nommer l'objectif dans chaque Sprint Goal, ouvrir un second backlog ou obtenir l'accord des parties prenantes ne change pas cette règle."
+      "en": "The Product Goal is the long-term objective of the Scrum Team, and the Guide asks the team to fulfill or abandon one objective before taking on the next: the plan is not allowed. A product has one Product Backlog, and the Product Goal is in it. Two markets can be served by a broader goal that covers both, not by two goals at once. The Guide requires neither naming the Product Goal in each Sprint Goal, nor a second backlog, nor the approval of the stakeholders, and none of them would make two goals at once acceptable.",
+      "fr": "L'Objectif de Produit est l'objectif à long terme de la Scrum Team, et le Guide demande d'atteindre ou d'abandonner un objectif avant de passer au suivant : le plan n'est pas permis. Un produit a un seul Product Backlog, et l'Objectif de Produit s'y trouve. Deux marchés peuvent être servis par un objectif plus large qui couvre les deux, pas par deux objectifs à la fois. Le Guide n'exige ni de nommer l'Objectif de Produit dans chaque Objectif de Sprint, ni un second backlog, ni l'accord des parties prenantes, et aucun des trois ne rendrait acceptables deux objectifs à la fois."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
     "status": "published"
@@ -770,7 +770,7 @@
     "type": "single",
     "statement": {
       "en": "Three Scrum Teams work on one product. Each team's work meets the Definition of Done, but the three parts have never run together: integration is planned for the last Sprint before the release. What does the Scrum Guide say?",
-      "fr": "Trois Scrum Teams travaillent sur un même produit. Le travail de chaque équipe satisfait la Definition of Done, mais les trois parties n'ont jamais tourné ensemble : l'intégration est prévue au dernier Sprint avant la sortie. Que dit le Scrum Guide ?"
+      "fr": "Trois Scrum Teams travaillent sur un même produit. Le travail de chaque équipe satisfait la Definition of Done, mais les trois parties n'ont jamais tourné ensemble : l'intégration est prévue au dernier Sprint avant la sortie. Que dit le Guide Scrum ?"
     },
     "options": [
       {
@@ -798,21 +798,21 @@
       "B"
     ],
     "explanation": {
-      "en": "The Guide: “Each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together. In order to provide value, the Increment must be usable.” Three parts that have never run together are not verified as one whole: there is no usable Increment of the product, whatever the checks of each team say. Scrum has no integration or hardening Sprint: integration belongs in every Sprint. The Scrum Master does not integrate the work, and the Sprint Review inspects an Increment, it does not build one.",
-      "fr": "Le Guide : « Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, ce qui garantit que tous les Increments fonctionnent ensemble. Afin de fournir une valeur, l'Increment doit être utilisable. » Trois parties qui n'ont jamais tourné ensemble ne sont pas vérifiées comme un tout : il n'y a pas d'Increment utilisable du produit, quels que soient les contrôles de chaque équipe. Scrum n'a pas de Sprint d'intégration ou de stabilisation : l'intégration se fait à chaque Sprint. Le Scrum Master n'intègre pas le travail, et la Sprint Review inspecte un Increment, elle ne le construit pas."
+      "en": "The Guide states: “Each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together. In order to provide value, the Increment must be usable.” Three parts that have never run together are not verified as one whole: there is no usable Increment of the product, whatever the checks of each team say. Scrum has no integration or hardening Sprint: integration belongs in every Sprint. The Scrum Master does not integrate the work, and the Sprint Review inspects an Increment, it does not build one.",
+      "fr": "Le Guide l'énonce ainsi : « Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, ce qui garantit que tous les Increments fonctionnent ensemble. Afin de fournir une valeur, l'Increment doit être utilisable. » Trois parties qui n'ont jamais tourné ensemble ne sont pas vérifiées comme un tout : il n'y a pas d'Increment utilisable du produit, quels que soient les contrôles de chaque équipe. Scrum n'a pas de Sprint d'intégration ou de stabilisation : l'intégration se fait à chaque Sprint. Le Scrum Master n'intègre pas le travail, et la Sprint Review inspecte un Increment, elle ne le construit pas."
     },
     "source": { "title": "Scrum Guide 2020 — Increment", "url": "https://scrumguides.org/scrum-guide.html#increment" },
     "status": "published"
   },
   {
     "id": "scrum.artifacts-0022",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "A team adopts a Definition of Ready of twelve criteria: no item enters Sprint Planning unless it meets all twelve. What does the Scrum Guide say about when an item is ready?",
-      "fr": "Une équipe adopte une Definition of Ready de douze critères : aucun élément n'entre en Sprint Planning sans les remplir tous. Que dit le Scrum Guide du moment où un élément est prêt ?"
+      "en": "A team adopts a Definition of Ready of twelve criteria: no item enters Sprint Planning unless it meets all twelve. What does the Scrum Guide say about this practice?",
+      "fr": "Une équipe adopte une Definition of Ready de douze critères : aucun élément n'entre en Sprint Planning sans les remplir tous. Que dit le Guide Scrum de cette pratique ?"
     },
     "options": [
       {
@@ -833,7 +833,7 @@
       {
         "key": "D",
         "en": "An item is ready when the team can make it Done within one Sprint",
-        "fr": "Un élément est prêt quand l'équipe peut le rendre Done en un Sprint"
+        "fr": "Un élément est prêt quand l'équipe peut le finir en un seul Sprint"
       }
     ],
     "correct": [
@@ -841,7 +841,7 @@
     ],
     "explanation": {
       "en": "The Guide has no Definition of Ready. It says: “Product Backlog items that can be Done by the Scrum Team within one Sprint are deemed ready for selection in a Sprint Planning event. They usually acquire this degree of transparency after refining activities.” A team may use a checklist as a practice, but a rigid gate of twelve criteria can hold back valuable items that could be Done. The commitment of the Product Backlog is the Product Goal, and the Scrum Master sets no such rule for the organization.",
-      "fr": "Le Guide n'a pas de Definition of Ready. Il dit : « Les éléments du Product Backlog qui sont susceptibles d'être réalisés dans un seul Sprint par la Scrum Team sont considérés comme prêts à être traités en Sprint Planning. Ils acquièrent généralement ce degré de transparence après avoir été affinés. » Une équipe peut se servir d'une liste de contrôle comme pratique, mais une barrière rigide de douze critères peut retenir des éléments de valeur qui pourraient être Done. L'engagement du Product Backlog est l'Objectif de Produit, et le Scrum Master ne fixe pas une telle règle pour l'organisation."
+      "fr": "Le Guide n'a pas de Definition of Ready. Il dit : « Les éléments du Product Backlog qui sont susceptibles d'être réalisés dans un seul Sprint par la Scrum Team sont considérés comme prêts à être traités en Sprint Planning. Ils acquièrent généralement ce degré de transparence après avoir été affinés. » Une équipe peut se servir d'une liste de contrôle comme pratique, mais une barrière rigide de douze critères peut retenir des éléments de valeur qui pourraient être finis. L'engagement du Product Backlog est l'Objectif de Produit, et le Scrum Master ne fixe pas une telle règle pour l'organisation."
     },
     "source": { "title": "Scrum Guide 2020 — Product Backlog", "url": "https://scrumguides.org/scrum-guide.html#product-backlog" },
     "status": "published"

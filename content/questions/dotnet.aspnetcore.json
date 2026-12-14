@@ -6,8 +6,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "In which order should these middlewares be registered?",
-      "fr": "Dans quel ordre faut-il enregistrer ces middlewares ?"
+      "en": "In which order should the routing, authentication and authorization middlewares be registered?",
+      "fr": "Dans quel ordre faut-il enregistrer les middlewares de routage, d'authentification et d'autorisation ?"
     },
     "options": [
       {
@@ -607,8 +607,8 @@
       },
       {
         "key": "D",
-        "en": "Method injection: the service is resolved for that action only",
-        "fr": "Injection par méthode : le service n'est résolu que pour cette action"
+        "en": "It resolves the service from the container for that action only",
+        "fr": "Il résout le service depuis le conteneur pour cette action seulement"
       }
     ],
     "correct": [
@@ -624,11 +624,11 @@
     "id": "dotnet.aspnetcore-0016",
     "version": 2,
     "theme": "dotnet.aspnetcore",
-    "level": "senior",
+    "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Best way to return a 2 GB file from an API endpoint?",
-      "fr": "Meilleure façon de renvoyer un fichier de 2 Go depuis un endpoint d'API ?"
+      "en": "An API endpoint must return a 2 GB file. Which approach should you use?",
+      "fr": "Un endpoint d'API doit renvoyer un fichier de 2 Go. Quelle approche choisis-tu ?"
     },
     "options": [
       {
@@ -668,8 +668,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Difference between a liveness and a readiness health check?",
-      "fr": "Différence entre un health check de liveness et de readiness ?"
+      "en": "What is the difference between a liveness and a readiness health check?",
+      "fr": "Quelle est la différence entre un health check de liveness et un health check de readiness ?"
     },
     "options": [
       {
@@ -709,19 +709,19 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Quickest way to add retries, timeout and circuit breaker to an HttpClient in .NET 8+?",
-      "fr": "Façon la plus rapide d'ajouter retries, délai et circuit breaker à un HttpClient en .NET 8+ ?"
+      "en": "In .NET 8 or later, what is the quickest way to add retries, a timeout and a circuit breaker to an HttpClient?",
+      "fr": "En .NET 8 ou plus, quelle est la façon la plus rapide d'ajouter de nouvelles tentatives, un délai et un circuit breaker à un HttpClient ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "AddHttpClient<TClient>().AddStandardResilienceHandler()",
-        "fr": "AddHttpClient<TClient>().AddStandardResilienceHandler()"
+        "en": "Call AddStandardResilienceHandler() on AddHttpClient<TClient>()",
+        "fr": "Appeler AddStandardResilienceHandler() sur AddHttpClient<TClient>()"
       },
       {
         "key": "B",
         "en": "Create a new HttpClient per retry",
-        "fr": "Créer un nouveau HttpClient à chaque retry"
+        "fr": "Créer un nouveau HttpClient à chaque nouvelle tentative"
       },
       {
         "key": "C",
@@ -739,7 +739,7 @@
     ],
     "explanation": {
       "en": "AddStandardResilienceHandler, from Microsoft.Extensions.Http.Resilience, is built on Polly v8 and adds a standard pipeline: rate limiter, total timeout, retry, circuit breaker, attempt timeout. A new HttpClient per retry risks exhausting sockets, a try/catch loop with Thread.Sleep blocks threads and has no circuit breaker, and an infinite timeout lets a call hang forever.",
-      "fr": "AddStandardResilienceHandler, de Microsoft.Extensions.Http.Resilience, s'appuie sur Polly v8 et ajoute un pipeline standard : rate limiter, délai total, retry, circuit breaker, délai par tentative. Un nouveau HttpClient à chaque retry risque d'épuiser les sockets, une boucle try/catch avec Thread.Sleep bloque des threads et n'a pas de circuit breaker, et un délai infini laisse un appel bloqué indéfiniment."
+      "fr": "AddStandardResilienceHandler, de Microsoft.Extensions.Http.Resilience, s'appuie sur Polly v8 et ajoute un pipeline standard : limiteur de débit, délai total, nouvelles tentatives, circuit breaker, délai par tentative. Un nouveau HttpClient à chaque nouvelle tentative risque d'épuiser les sockets, une boucle try/catch avec Thread.Sleep bloque des threads et n'a pas de circuit breaker, et un délai infini laisse un appel bloqué indéfiniment."
     },
     "status": "published"
   },
@@ -767,7 +767,7 @@
       {
         "key": "C",
         "en": "In a secret store like Key Vault, or none at all with a managed identity",
-        "fr": "Dans un coffre comme Azure Key Vault, ou aucun grâce à une managed identity"
+        "fr": "Dans un coffre comme Azure Key Vault, ou nulle part grâce à une identité managée"
       },
       {
         "key": "D",
@@ -780,7 +780,7 @@
     ],
     "explanation": {
       "en": "A production password belongs in a secret store such as Azure Key Vault, or better, disappears altogether with a managed identity. Locally, use dotnet user-secrets. appsettings.json committed to Git, the README and a code constant all put the secret in the repository and its history, where anyone with access can read it. Never log configuration values either.",
-      "fr": "Un mot de passe de production va dans un coffre de secrets comme Azure Key Vault, ou mieux, disparaît grâce à une identité managée. En local, on utilise dotnet user-secrets. Un appsettings.json commité dans Git, le README ou une constante dans le code mettent tous le secret dans le dépôt et son historique, lisible par quiconque y a accès. On ne journalise jamais non plus les valeurs de configuration."
+      "fr": "Un mot de passe de production va dans un coffre de secrets comme Azure Key Vault, ou mieux, disparaît grâce à une identité managée. En local, on utilise dotnet user-secrets. Un appsettings.json versionné dans Git, le README ou une constante dans le code mettent tous le secret dans le dépôt et son historique, lisible par quiconque y a accès. On ne journalise jamais non plus les valeurs de configuration."
     },
     "status": "published"
   },
@@ -791,8 +791,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Difference between app.Use, app.Run and app.Map?",
-      "fr": "Différence entre app.Use, app.Run et app.Map ?"
+      "en": "What is the difference between app.Use, app.Run and app.Map?",
+      "fr": "Quelle est la différence entre app.Use, app.Run et app.Map ?"
     },
     "options": [
       {
@@ -851,7 +851,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0022",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -863,7 +863,7 @@
       { "key": "A", "en": "Socket exhaustion: the shared HttpClient opens a new connection for every call and runs out of local ports.", "fr": "L'épuisement des sockets : le HttpClient partagé ouvre une connexion par appel et manque de ports locaux." },
       { "key": "B", "en": "Kestrel's default limit of 100 concurrent connections: the other requests wait in its accept queue.", "fr": "La limite par défaut de Kestrel à 100 connexions simultanées : les autres requêtes attendent dans sa file." },
       { "key": "C", "en": "Workstation garbage collection, which pauses every thread of the process while it scans the heap.", "fr": "Le ramasse-miettes en mode station de travail, qui met en pause tous les threads du processus à chaque passage." },
-      { "key": "D", "en": "Thread pool starvation: each request blocks a thread on .Result, and new threads are injected too slowly.", "fr": "La famine du pool de threads : chaque requête bloque un thread sur .Result, et les threads arrivent trop lentement." }
+      { "key": "D", "en": "Thread pool starvation: each request blocks a thread on .Result, and new threads are injected too slowly.", "fr": "La famine du pool de threads : chaque requête bloque un thread sur .Result, et le pool ajoute des threads trop lentement." }
     ],
     "correct": ["D"],
     "explanation": {
@@ -1883,7 +1883,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0047",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -1917,7 +1917,7 @@
       "B"
     ],
     "explanation": {
-      "en": "SOAP is a messaging protocol standardised by the W3C: every message is an XML envelope, with an optional header and a body, and a binding framework lets it travel over HTTP or over other transports. REST, by contrast, is an architectural style, not a protocol: it is organised around resources named by URIs and the standard HTTP verbs, and it imposes no format. Resources, URIs and verbs are therefore REST's vocabulary, not SOAP's. SOAP messages are XML, never JSON, and SOAP over HTTP usually relies on POST. gRPC encodes its messages with Protocol Buffers, a binary format unrelated to SOAP.",
+      "en": "SOAP is a messaging protocol standardized by the W3C: every message is an XML envelope, with an optional header and a body, and a binding framework lets it travel over HTTP or over other transports. REST, by contrast, is an architectural style, not a protocol: it is organized around resources named by URIs and the standard HTTP verbs, and it imposes no format. Resources, URIs and verbs are therefore REST's vocabulary, not SOAP's. SOAP messages are XML, never JSON, and SOAP over HTTP usually relies on POST. gRPC encodes its messages with Protocol Buffers, a binary format unrelated to SOAP.",
       "fr": "SOAP est un protocole de messagerie normalisé par le W3C : chaque message est une enveloppe XML, avec un en-tête facultatif et un corps, et un cadre de liaison lui permet de circuler sur HTTP ou sur d'autres transports. REST, à l'inverse, est un style d'architecture, pas un protocole : il s'organise autour de ressources nommées par des URI et des verbes HTTP standard, et n'impose aucun format. Ressources, URI et verbes sont donc le vocabulaire de REST, pas celui de SOAP. Les messages SOAP sont en XML, jamais en JSON, et SOAP sur HTTP passe en général par POST. gRPC encode ses messages avec Protocol Buffers, un format binaire sans lien avec SOAP."
     },
     "source": { "title": "W3C — SOAP Version 1.2 Part 1: Messaging Framework", "url": "https://www.w3.org/TR/soap12-part1/" },
@@ -1960,7 +1960,7 @@
     ],
     "explanation": {
       "en": "REST APIs use a stateless request model: requests are independent, may arrive in any order, and each one carries what the server needs to process it. Keeping the client's position in one server's memory breaks this and ties the client to that server, which defeats scaling out behind a load balancer. The position belongs in the request, for example as a page parameter or a link to the next page. A uniform interface concerns how resources are identified and handled through standard verbs, and it is not what fails here. A layered system lets intermediaries such as load balancers sit between client and server; it does not forbid them. Cacheability means responses state whether they may be cached, not that clients must store them all.",
-      "fr": "Les API REST suivent un modèle de requêtes sans état : les requêtes sont indépendantes, peuvent arriver dans n'importe quel ordre, et chacune porte ce dont le serveur a besoin pour la traiter. Garder la position du client dans la mémoire d'un serveur enfreint cette règle et lie le client à ce serveur, ce qui ruine la montée en charge derrière un répartiteur. La position doit voyager dans la requête, par exemple en paramètre de page. L'interface uniforme porte sur l'identification des ressources et leurs verbes standard : elle n'est pas en défaut ici. Un système en couches autorise des intermédiaires comme un répartiteur ; il ne les interdit pas. La mise en cache veut dire que les réponses indiquent si elles peuvent être cachées, pas que le client doit toutes les garder."
+      "fr": "Les API REST suivent un modèle de requêtes sans état : les requêtes sont indépendantes, peuvent arriver dans n'importe quel ordre, et chacune porte ce dont le serveur a besoin pour la traiter. Garder la position du client dans la mémoire d'un serveur enfreint cette règle et lie le client à ce serveur, ce qui ruine la montée en charge derrière un répartiteur. La position doit voyager dans la requête, par exemple en paramètre de page. L'interface uniforme porte sur l'identification des ressources et leurs verbes standard : elle n'est pas en défaut ici. Un système en couches autorise des intermédiaires comme un répartiteur ; il ne les interdit pas. La mise en cache veut dire que les réponses indiquent si elles peuvent être mises en cache, pas que le client doit toutes les garder."
     },
     "source": { "title": "Microsoft Learn — Best practices for RESTful web API design", "url": "https://learn.microsoft.com/azure/architecture/best-practices/api-design" },
     "status": "published"
@@ -2001,7 +2001,7 @@
       "A"
     ],
     "explanation": {
-      "en": "In ASP.NET Core, MVC and web API share one framework. ControllerBase provides what an API needs: helpers such as Ok, NotFound and CreatedAtAction, access to the request, and model binding. Controller derives from ControllerBase and adds view support, such as View() and ViewBag, which a JSON API never uses; that is why API controllers should derive from ControllerBase. Model binding works with both classes, since it belongs to the shared framework. [ApiController] is an attribute that adds API behaviours such as automatic 400 responses, not a base class. PageModel belongs to Razor Pages, which render HTML pages, not API endpoints.",
+      "en": "In ASP.NET Core, MVC and web API share one framework. ControllerBase provides what an API needs: helpers such as Ok, NotFound and CreatedAtAction, access to the request, and model binding. Controller derives from ControllerBase and adds view support, such as View() and ViewBag, which a JSON API never uses; that is why API controllers should derive from ControllerBase. Model binding works with both classes, since it belongs to the shared framework. [ApiController] is an attribute that adds API behaviors such as automatic 400 responses, not a base class. PageModel belongs to Razor Pages, which render HTML pages, not API endpoints.",
       "fr": "Dans ASP.NET Core, MVC et web API partagent un même framework. ControllerBase fournit ce dont une API a besoin : des méthodes comme Ok, NotFound et CreatedAtAction, l'accès à la requête et la liaison de modèle. Controller dérive de ControllerBase et ajoute la gestion des vues, comme View() et ViewBag, dont une API JSON ne se sert jamais ; c'est pourquoi un contrôleur d'API dérive de ControllerBase. La liaison de modèle marche avec les deux classes, puisqu'elle appartient au framework commun. [ApiController] est un attribut qui ajoute des comportements d'API, comme les réponses 400 automatiques, pas une classe de base. PageModel appartient à Razor Pages, qui produit des pages HTML, pas des endpoints d'API."
     },
     "source": { "title": "Microsoft Learn — Create web APIs with ASP.NET Core: ControllerBase class", "url": "https://learn.microsoft.com/aspnet/core/web-api/" },

@@ -6,8 +6,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "What is the typical size of a Scrum Team?",
-      "fr": "Quelle est la taille habituelle d'une Scrum Team ?"
+      "en": "What size does the Scrum Guide give for a Scrum Team?",
+      "fr": "Quelle taille le Guide Scrum indique-t-il pour une Scrum Team ?"
     },
     "options": [
       {
@@ -35,8 +35,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Scrum Team: small enough to remain nimble, large enough to complete significant work, typically 10 or fewer people. So the Scrum Guide does give guidance on size, and it sets no fixed figure such as 7 plus or minus 2. '3 to 9 Developers' is the 2017 wording.",
-      "fr": "Scrum Team : assez petite pour rester réactive, assez grande pour un travail significatif, habituellement dix personnes au plus. Le Guide Scrum donne donc bien une indication de taille, sans imposer de chiffre fixe comme 7 plus ou moins 2. « 3 à 9 Developers » est la formulation de 2017."
+      "en": "The Scrum Guide says a Scrum Team is small enough to remain nimble and large enough to complete significant work within a Sprint, typically 10 or fewer people. So it does give guidance on size, and it sets no fixed figure such as 7 plus or minus 2. '3 to 9 Developers' is the 2017 wording.",
+      "fr": "Selon le Guide Scrum, une Scrum Team est assez petite pour rester réactive et assez grande pour accomplir un travail significatif en un Sprint, habituellement dix personnes au plus. Le Guide donne donc bien une indication de taille, sans imposer de chiffre fixe comme 7 plus ou moins 2. « 3 à 9 Developers » est la formulation de 2017."
     },
     "status": "published"
   },
@@ -231,7 +231,7 @@
     ],
     "explanation": {
       "en": "The entire Scrum Team is accountable for creating a valuable, useful Increment every Sprint. 'Only the Development Team creates the Increment' is the 2017 answer still found in older quizzes.",
-      "fr": "Toute la Scrum Team est responsable de la création d'un Increment utile et de valeur à chaque Sprint. « Seule la Development Team crée l'Increment » est la réponse 2017 encore présente dans les anciens quiz."
+      "fr": "Toute la Scrum Team est redevable de la création d'un Increment utile et de valeur à chaque Sprint. « Seule la Development Team crée l'Increment » est la réponse du Guide 2017 encore présente dans les anciens quiz."
     },
     "status": "published"
   },
@@ -272,13 +272,13 @@
     ],
     "explanation": {
       "en": "The Scrum Team is responsible for all product-related activities: stakeholder collaboration, verification, maintenance, operation, experimentation, research and development. These do not fall to the Product Owner alone, nor to a separate quality assurance team or operations department.",
-      "fr": "La Scrum Team est responsable de toutes les activités liées au produit : collaboration des parties prenantes, vérification, maintenance, exploitation, expérimentation, recherche et développement. Elles ne reviennent ni au Product Owner seul, ni à une équipe d'assurance qualité ou à un département d'exploitation distincts."
+      "fr": "La Scrum Team est responsable de toutes les activités liées au produit : collaboration avec les parties prenantes, vérification, maintenance, exploitation, expérimentation, recherche et développement. Elles ne reviennent ni au Product Owner seul, ni à une équipe d'assurance qualité ou à un département d'exploitation distincts."
     },
     "status": "published"
   },
   {
     "id": "scrum.roles-0008",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -302,14 +302,14 @@
       "A"
     ],
     "explanation": {
-      "en": "Daily Scrum: if the Product Owner or Scrum Master are actively working on items in the Sprint Backlog, they participate as Developers.",
-      "fr": "Daily Scrum : si le Product Owner ou le Scrum Master travaillent activement sur des éléments du Sprint Backlog, ils participent en tant que Developers."
+      "en": "True. The Scrum Guide states that if the Product Owner or Scrum Master are actively working on items in the Sprint Backlog, they participate in the Daily Scrum as Developers.",
+      "fr": "Vrai. Le Guide Scrum précise que si le Product Owner ou le Scrum Master travaillent activement sur des éléments du Sprint Backlog, ils participent au Daily Scrum en tant que Developers."
     },
     "status": "published"
   },
   {
     "id": "scrum.roles-0009",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -343,8 +343,8 @@
       "A"
     ],
     "explanation": {
-      "en": "The 2020 Guide removed the 'Development Team' as a team within the team: one Scrum Team, three accountabilities.",
-      "fr": "Le Guide 2020 a supprimé la « Development Team » comme équipe dans l'équipe : une seule Scrum Team, trois responsabilités."
+      "en": "A Scrum Team consists of one Scrum Master, one Product Owner and Developers: one team, three accountabilities. The 2020 Guide removed the 'Development Team' as a team within the team, and testers are Developers, not a separate group. Scrum has no project manager, and the team has no line manager inside it: there are no hierarchies within a Scrum Team.",
+      "fr": "Une Scrum Team se compose d'un Scrum Master, d'un Product Owner et de Developers : une seule équipe, trois responsabilités. Le Guide 2020 a supprimé la « Development Team » comme équipe dans l'équipe, et les testeurs sont des Developers, pas un groupe à part. Scrum ne prévoit pas de chef de projet, et l'équipe n'a pas de responsable hiérarchique en son sein : il n'y a aucune hiérarchie dans une Scrum Team."
     },
     "status": "published"
   },
@@ -576,7 +576,7 @@
   },
   {
     "id": "scrum.roles-0016",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -588,7 +588,7 @@
       {
         "key": "A",
         "en": "By asking the Developers during the Daily Scrum",
-        "fr": "En le demandant aux Developers pendant le Daily Scrum"
+        "fr": "En la demandant aux Developers pendant le Daily Scrum"
       },
       {
         "key": "B",
@@ -617,7 +617,7 @@
   },
   {
     "id": "scrum.roles-0017",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -651,8 +651,8 @@
       "A"
     ],
     "explanation": {
-      "en": "The Product Owner is one person and may represent the needs of many stakeholders in the Product Backlog.",
-      "fr": "Le Product Owner est une personne ; il peut représenter les besoins de nombreuses parties prenantes dans le Product Backlog."
+      "en": "The Product Owner is one person, not a committee, and may represent the needs of many stakeholders in the Product Backlog. So many stakeholders do not justify a committee, a unanimous vote does not make one acceptable, and the Scrum Master has no say in this choice: those who want to change the Product Backlog do so by convincing the Product Owner.",
+      "fr": "Le Product Owner est une personne, pas un comité ; il peut représenter les besoins de nombreuses parties prenantes dans le Product Backlog. De nombreuses parties prenantes ne justifient donc pas un comité, un vote à l'unanimité ne le rend pas acceptable, et le Scrum Master n'a pas à trancher ce choix : qui veut changer le Product Backlog doit convaincre le Product Owner."
     },
     "status": "published"
   },
@@ -809,7 +809,7 @@
       {
         "key": "C",
         "en": "Inform the Product Owner so they can work with the manager",
-        "fr": "Informer le Product Owner, qui verra la demande avec le manager"
+        "fr": "Informer le Product Owner, qui verra la demande avec ce cadre"
       },
       {
         "key": "D",
@@ -991,8 +991,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Sprint Planning, Topic Three: no one else tells the Developers how to turn Product Backlog items into Increments of value. Not the Product Owner, who decides what is most valuable but not how to build it, not the Scrum Master, who coaches without deciding, and not an architecture board outside the team.",
-      "fr": "Sprint Planning, thème 3 : personne d'autre ne dit aux Developers comment transformer les éléments du Product Backlog en Increments de valeur. Ni le Product Owner, qui décide de ce qui a le plus de valeur mais pas de la façon de le construire, ni le Scrum Master, qui accompagne sans décider, ni un comité d'architecture extérieur à l'équipe."
+      "en": "For Topic Three of Sprint Planning, the Scrum Guide says that no one else tells the Developers how to turn Product Backlog items into Increments of value. Not the Product Owner, who decides what is most valuable but not how to build it, not the Scrum Master, who coaches without deciding, and not an architecture board outside the team.",
+      "fr": "Pour le troisième thème du Sprint Planning, le Guide Scrum précise que personne d'autre ne dit aux Developers comment transformer les éléments du Product Backlog en Increments de valeur. Ni le Product Owner, qui décide de ce qui a le plus de valeur mais pas de la façon de le construire, ni le Scrum Master, qui accompagne sans décider, ni un comité d'architecture extérieur à l'équipe."
     },
     "status": "published"
   },
@@ -1032,8 +1032,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Sprint Planning, Topic Two: through discussion with the Product Owner, the Developers select items from the Product Backlog to include in the current Sprint. The Product Owner does not choose them and then inform the Developers, the Scrum Master does not pick them from past velocity, and stakeholders, when invited, only provide advice.",
-      "fr": "Sprint Planning, thème 2 : en discutant avec le Product Owner, les Developers sélectionnent les éléments du Product Backlog à inclure dans le Sprint en cours. Le Product Owner ne les choisit pas pour en informer ensuite les Developers, le Scrum Master ne les retient pas d'après la vélocité passée, et les parties prenantes, si elles sont invitées, ne font que conseiller."
+      "en": "For Topic Two of Sprint Planning, the Scrum Guide says that, through discussion with the Product Owner, the Developers select items from the Product Backlog to include in the current Sprint. The Product Owner does not choose them and then inform the Developers, the Scrum Master does not pick them from past velocity, and stakeholders, when invited, only provide advice.",
+      "fr": "Pour le deuxième thème du Sprint Planning, le Guide Scrum précise qu'en discutant avec le Product Owner, les Developers sélectionnent les éléments du Product Backlog à inclure dans le Sprint en cours. Le Product Owner ne les choisit pas pour en informer ensuite les Developers, le Scrum Master ne les retient pas d'après la vélocité passée, et les parties prenantes, si elles sont invitées, ne font que conseiller."
     },
     "status": "published"
   },
@@ -1080,13 +1080,13 @@
   },
   {
     "id": "scrum.roles-0028",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "The Scrum Master also writes the code of two items of the Sprint Backlog. Before the Daily Scrum, the team asks in what capacity the Scrum Master should take part in it. What does the Scrum Guide say?",
-      "fr": "Le Scrum Master écrit aussi le code de deux éléments du Sprint Backlog. Avant le Daily Scrum, l'équipe demande à quel titre le Scrum Master doit y prendre part. Que dit le Scrum Guide ?"
+      "fr": "Le Scrum Master écrit aussi le code de deux éléments du Sprint Backlog. Avant le Daily Scrum, l'équipe demande à quel titre le Scrum Master doit y prendre part. Que dit le Guide Scrum ?"
     },
     "options": [
       { "key": "A", "en": "As a Developer: whoever is working on Sprint Backlog items takes part in the Daily Scrum as a Developer.", "fr": "Comme Developer : qui travaille sur des éléments du Sprint Backlog prend part au Daily Scrum comme Developer." },

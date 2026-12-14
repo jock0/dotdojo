@@ -353,8 +353,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Sprint Planning, Topic One: the Product Owner proposes how the product could increase its value; the whole Scrum Team then collaborates to define the Sprint Goal, during Sprint Planning. Neither the Scrum Master, nor the Developers, nor the Product Owner sets it alone.",
-      "fr": "Sprint Planning, thème 1 : le Product Owner propose comment augmenter la valeur du produit ; toute la Scrum Team collabore ensuite à définir l'Objectif de Sprint, pendant le Sprint Planning. Ni le Scrum Master, ni les Developers, ni le Product Owner ne le fixent seuls."
+      "en": "In Topic One of Sprint Planning, the Product Owner proposes how the product could increase its value; the whole Scrum Team then collaborates to define the Sprint Goal, during the event. Neither the Scrum Master, nor the Developers, nor the Product Owner sets it alone.",
+      "fr": "Dans le thème 1 du Sprint Planning, le Product Owner propose comment augmenter la valeur du produit ; toute la Scrum Team collabore ensuite à définir l'Objectif de Sprint, pendant l'événement. Ni le Scrum Master, ni les Developers, ni le Product Owner ne le fixent seuls."
     },
     "status": "published"
   },
@@ -586,7 +586,7 @@
   },
   {
     "id": "scrum.events-0016",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -610,8 +610,8 @@
       "B"
     ],
     "explanation": {
-      "en": "False. The Sprint Review is a working session: the Scrum Team and the stakeholders review what was accomplished and what changed, and discuss what to do next. The Scrum Team should avoid limiting it to a presentation. No sign-off is required, since an Increment may be delivered to stakeholders before the end of the Sprint.",
-      "fr": "Faux. La Sprint Review est une session de travail : la Scrum Team et les parties prenantes examinent ce qui a été accompli et ce qui a changé, puis discutent de la suite. La Scrum Team doit éviter de la limiter à une présentation. Aucune validation formelle n'est requise, puisqu'un Increment peut être livré aux parties prenantes avant la fin du Sprint."
+      "en": "The Sprint Review is a working session: the Scrum Team and the stakeholders review what was accomplished and what changed, and discuss what to do next. The Scrum Team should avoid limiting it to a presentation. No sign-off is required, since an Increment may be delivered to stakeholders before the end of the Sprint.",
+      "fr": "La Sprint Review est une session de travail : la Scrum Team et les parties prenantes examinent ce qui a été accompli et ce qui a changé, puis discutent de la suite. La Scrum Team doit éviter de la limiter à une présentation. Aucune validation formelle n'est requise, puisqu'un Increment peut être livré aux parties prenantes avant la fin du Sprint."
     },
     "status": "published"
   },
@@ -924,7 +924,7 @@
       "B"
     ],
     "explanation": {
-      "en": "Not a Scrum Guide term: each Increment is thoroughly verified and must be usable, and quality does not decrease during the Sprint, so there is nothing left to harden. Neither a major release, a fixed cycle of Sprints nor a request from the Product Owner calls for a separate stabilization Sprint.",
+      "en": "The Scrum Guide has no such Sprint: each Increment is thoroughly verified and must be usable, and quality does not decrease during the Sprint, so there is nothing left to harden. Neither a major release, a fixed cycle of Sprints nor a request from the Product Owner calls for a separate stabilization Sprint.",
       "fr": "Ce terme n'existe pas dans le Guide Scrum : chaque Increment fait l'objet d'une vérification approfondie et doit être utilisable, et la qualité ne baisse pas pendant le Sprint, il n'y a donc rien à stabiliser. Ni une version majeure, ni un cycle fixe de Sprints, ni une demande du Product Owner ne justifient un Sprint de stabilisation à part."
     },
     "status": "published"
@@ -972,7 +972,7 @@
   },
   {
     "id": "scrum.events-0026",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -996,8 +996,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Sprint Planning: the Scrum Team may also invite other people to attend Sprint Planning to provide advice.",
-      "fr": "Sprint Planning : la Scrum Team peut également inviter d'autres personnes à participer au Sprint Planning pour donner des conseils."
+      "en": "The Scrum Guide says so in its section on Sprint Planning: the Scrum Team may also invite other people to attend it to provide advice.",
+      "fr": "Le Guide Scrum le dit dans sa section sur le Sprint Planning : la Scrum Team peut également inviter d'autres personnes à y participer pour donner des conseils."
     },
     "status": "published"
   },
@@ -1049,8 +1049,8 @@
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "In which Scrum events may people from outside the Scrum Team take part?",
-      "fr": "À quels événements Scrum des personnes extérieures à la Scrum Team peuvent-elles participer ?"
+      "en": "Which events does the Scrum Guide explicitly open to people outside the Scrum Team?",
+      "fr": "Quels événements le Guide Scrum ouvre-t-il explicitement à des personnes extérieures à la Scrum Team ?"
     },
     "options": [
       {
@@ -1075,8 +1075,8 @@
       },
       {
         "key": "E",
-        "en": "None: all Scrum events are closed to outsiders",
-        "fr": "Aucun : tous les événements Scrum sont fermés aux personnes extérieures"
+        "en": "None: the Guide reserves every event for the Scrum Team",
+        "fr": "Aucun : le Guide réserve tous les événements à la Scrum Team"
       }
     ],
     "correct": [
@@ -1084,14 +1084,14 @@
       "C"
     ],
     "explanation": {
-      "en": "The Scrum Team may invite others to Sprint Planning for advice, and the Sprint Review brings in key stakeholders, so the events are not all closed to outsiders. The Daily Scrum is for the Developers, not for following their progress from outside, and the Retrospective is for the Scrum Team only.",
-      "fr": "La Scrum Team peut inviter d'autres personnes au Sprint Planning pour des conseils, et la Sprint Review réunit les principales parties prenantes : les événements ne sont donc pas tous fermés aux personnes extérieures. Le Daily Scrum est pour les Developers, pas pour suivre leur avancement de l'extérieur, et la Retrospective est réservée à la Scrum Team."
+      "en": "The Guide names outsiders for two events only: the Scrum Team may invite other people to Sprint Planning to provide advice, and at the Sprint Review it presents its work to key stakeholders. So it does not reserve every event for the Scrum Team. It names no one from outside for the Daily Scrum, an event for the Developers to inspect their progress toward the Sprint Goal, not a place to report it to others, nor for the Sprint Retrospective, where the Scrum Team inspects its own way of working. The Guide does not forbid observers at these two events either: it simply does not open them.",
+      "fr": "Le Guide ne cite des personnes extérieures que pour deux événements : la Scrum Team peut inviter d'autres personnes au Sprint Planning pour donner des conseils, et à la Sprint Review elle présente son travail aux principales parties prenantes. Il ne réserve donc pas tous les événements à la Scrum Team. Il ne cite personne d'extérieur pour le Daily Scrum, un événement où les Developers inspectent leur progression vers l'Objectif de Sprint, pas un lieu où en rendre compte à d'autres, ni pour la Sprint Retrospective, où la Scrum Team inspecte sa propre façon de travailler. Le Guide n'interdit pas non plus des observateurs à ces deux événements : il ne les ouvre simplement pas."
     },
     "status": "published"
   },
   {
     "id": "scrum.events-0029",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -1116,7 +1116,7 @@
     ],
     "explanation": {
       "en": "The Developers plan the work needed; this is often done by decomposing items into smaller work items of one day or less, but the Guide does not require the whole Sprint to be decomposed.",
-      "fr": "Les Developers planifient le travail nécessaire ; souvent en décomposant les éléments en tâches d'un jour ou moins, mais le Guide n'exige pas que tout le Sprint soit décomposé."
+      "fr": "Les Developers planifient le travail nécessaire, souvent en décomposant les éléments en tâches d'un jour ou moins, mais le Guide n'exige pas que tout le Sprint soit décomposé."
     },
     "status": "published"
   },
@@ -1146,13 +1146,13 @@
   },
   {
     "id": "scrum.events-0031",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "At the Sprint Retrospective, the team picks its most useful improvement. A new Scrum Master insists that, under the current Scrum Guide, at least one improvement must be put in the next Sprint Backlog. Is that right?",
-      "fr": "À la Sprint Retrospective, l'équipe choisit son amélioration la plus utile. Un nouveau Scrum Master affirme que, selon le Scrum Guide actuel, au moins une amélioration doit entrer dans le Sprint Backlog suivant. Est-ce exact ?"
+      "fr": "À la Sprint Retrospective, l'équipe choisit son amélioration la plus utile. Un nouveau Scrum Master affirme que, selon le Guide Scrum actuel, au moins une amélioration doit entrer dans le Sprint Backlog suivant. Est-ce exact ?"
     },
     "options": [
       { "key": "A", "en": "Yes: every Retrospective must place at least one improvement in the Sprint Backlog of the next Sprint.", "fr": "Oui : chaque Retrospective doit placer au moins une amélioration dans le Sprint Backlog suivant." },
@@ -1170,13 +1170,13 @@
   },
   {
     "id": "scrum.events-0032",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "At the Sprint Retrospective, the team lists what went wrong: an API delivered late, two failed deployments. In the next Sprint, the same problems come back. Which part of the Retrospective, as the Scrum Guide describes it, did the team skip?",
-      "fr": "À la Sprint Retrospective, l'équipe liste ce qui a mal tourné : une API livrée en retard, deux déploiements ratés. Au Sprint suivant, les mêmes problèmes reviennent. Quelle partie de la Retrospective, telle que la décrit le Scrum Guide, l'équipe a-t-elle sautée ?"
+      "fr": "À la Sprint Retrospective, l'équipe liste ce qui a mal tourné : une API livrée en retard, deux déploiements ratés. Au Sprint suivant, les mêmes problèmes reviennent. Quelle partie de la Retrospective, telle que la décrit le Guide Scrum, l'équipe a-t-elle sautée ?"
     },
     "options": [
       {
@@ -1204,21 +1204,21 @@
       "C"
     ],
     "explanation": {
-      "en": "The Guide: “The Scrum Team inspects how the last Sprint went with regards to individuals, interactions, processes, tools, and their Definition of Done. […] Assumptions that led them astray are identified and their origins explored.” A list of symptoms, with no search for why they happened, leaves the causes in place, and the problems return. The team then identifies the most helpful changes to improve its effectiveness. Blaming a person, an approval by the Product Owner or a decision by management have no place in the event: the Scrum Team improves itself.",
-      "fr": "Le Guide : « La Scrum Team inspecte le déroulement du dernier Sprint en ce qui concerne les individus, les interactions, les processus, les outils et leur Definition of Done. […] Les hypothèses qui les ont fait dévier sont identifiées et leurs origines explorées. » Une liste de symptômes, sans chercher pourquoi ils sont survenus, laisse les causes en place, et les problèmes reviennent. L'équipe identifie ensuite les changements les plus utiles pour améliorer son efficacité. Désigner un coupable, faire approuver par le Product Owner ou laisser décider la direction n'ont pas leur place dans l'événement : la Scrum Team s'améliore elle-même."
+      "en": "The Guide says: “The Scrum Team inspects how the last Sprint went with regards to individuals, interactions, processes, tools, and their Definition of Done. […] Assumptions that led them astray are identified and their origins explored.” A list of symptoms, with no search for why they happened, leaves the causes in place, and the problems return. The team then identifies the most helpful changes to improve its effectiveness. Blaming a person, an approval by the Product Owner or a decision by management have no place in the event: the Scrum Team improves itself.",
+      "fr": "Le Guide dit : « La Scrum Team inspecte le déroulement du dernier Sprint en ce qui concerne les individus, les interactions, les processus, les outils et leur Definition of Done. […] Les hypothèses qui les ont fait dévier sont identifiées et leurs origines explorées. » Une liste de symptômes, sans chercher pourquoi ils sont survenus, laisse les causes en place, et les problèmes reviennent. L'équipe identifie ensuite les changements les plus utiles pour améliorer son efficacité. Désigner un coupable, faire approuver par le Product Owner ou laisser décider la direction n'ont pas leur place dans l'événement : la Scrum Team s'améliore elle-même."
     },
     "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
     "status": "published"
   },
   {
     "id": "scrum.events-0033",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
     "statement": {
       "en": "After each Daily Scrum, a manager holds a 30-minute status meeting where every Developer reports on their tasks. The Developers find it useful, since the Daily Scrum feels too short to them. What does the Scrum Guide point to?",
-      "fr": "Après chaque Daily Scrum, un manager tient une réunion d'avancement de 30 minutes où chaque Developer rend compte de ses tâches. Les Developers la trouvent utile, car le Daily Scrum leur semble trop court. Vers quoi pointe le Scrum Guide ?"
+      "fr": "Après chaque Daily Scrum, un manager tient une réunion d'avancement de 30 minutes où chaque Developer rend compte de ses tâches. Les Developers la trouvent utile, car le Daily Scrum leur semble trop court. Vers quoi pointe le Guide Scrum ?"
     },
     "options": [
       {
@@ -1246,8 +1246,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The Guide: “Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.” A status meeting the Developers find necessary is a sign that their Daily Scrum does not do this job, and the Scrum Master helps the team find out why. The Daily Scrum stays a 15-minute event for the Developers, focused on progress toward the Sprint Goal; it is not a report to a manager, before or after. The Guide also says that the events are used to minimize the need for meetings not defined in Scrum.",
-      "fr": "Le Guide : « Les Daily Scrums améliorent la communication, aident à identifier les obstacles, favorisent la prise de décision rapide et, par conséquent, éliminent la nécessité de faire d'autres réunions. » Une réunion d'avancement que les Developers jugent nécessaire est le signe que leur Daily Scrum ne remplit pas ce rôle, et le Scrum Master aide l'équipe à comprendre pourquoi. Le Daily Scrum reste un événement de 15 minutes pour les Developers, centré sur la progression vers l'Objectif de Sprint ; ce n'est pas un compte rendu à un manager, ni avant ni après. Le Guide dit aussi que les événements servent à réduire le besoin de réunions non définies par Scrum."
+      "en": "The Guide says: “Daily Scrums improve communications, identify impediments, promote quick decision-making, and consequently eliminate the need for other meetings.” A status meeting the Developers find necessary is a sign that their Daily Scrum does not do this job, and the Scrum Master helps the team find out why. The Daily Scrum stays a 15-minute event for the Developers, focused on progress toward the Sprint Goal; it is not a report to a manager, before or after. The Guide also says that the events are used to minimize the need for meetings not defined in Scrum.",
+      "fr": "Le Guide dit : « Les Daily Scrums améliorent la communication, aident à identifier les obstacles, favorisent la prise de décision rapide et, par conséquent, éliminent la nécessité de faire d'autres réunions. » Une réunion d'avancement que les Developers jugent nécessaire est le signe que leur Daily Scrum ne remplit pas ce rôle, et le Scrum Master aide l'équipe à comprendre pourquoi. Le Daily Scrum reste un événement de 15 minutes pour les Developers, centré sur la progression vers l'Objectif de Sprint ; ce n'est pas un compte rendu à un manager, ni avant ni après. Le Guide dit aussi que les événements servent à réduire le besoin de réunions non définies par Scrum."
     },
     "source": { "title": "Scrum Guide 2020 — Daily Scrum", "url": "https://scrumguides.org/scrum-guide.html#daily-scrum" },
     "status": "published"

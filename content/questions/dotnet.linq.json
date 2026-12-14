@@ -27,16 +27,16 @@
       },
       {
         "key": "D",
-        "en": "It depends on the size of the list",
-        "fr": "Cela dépend de la taille de la liste"
+        "en": "Yes, but only if the list does not have to grow",
+        "fr": "Oui, mais seulement si la liste n'a pas à s'agrandir"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Yes: Where is deferred, so the query runs when Count() enumerates it, after the 5 was added. Where does not copy the list when it is called, and the list is not modified during an enumeration here, so nothing throws. The size of the list changes nothing. ToList(), Count(), First() and similar operators are what force execution.",
-      "fr": "Oui : Where est différé, la requête s'exécute quand Count() l'énumère, après l'ajout du 5. Where ne copie pas la liste au moment de l'appel, et la liste n'est pas modifiée pendant une énumération ici, donc rien ne lève d'exception. La taille de la liste n'y change rien. Ce sont ToList(), Count(), First() et apparentés qui forcent l'exécution."
+      "en": "Yes: Where is deferred, so the query runs when Count() enumerates it, after the 5 was added. Where does not copy the list when it is called, and the list is not modified during an enumeration here, so nothing throws. Whether the list has to grow its internal array changes nothing: the query reads the list as it is when Count() runs. ToList(), Count(), First() and similar operators are what force execution.",
+      "fr": "Oui : Where est différé, la requête s'exécute quand Count() l'énumère, après l'ajout du 5. Where ne copie pas la liste au moment de l'appel, et la liste n'est pas modifiée pendant une énumération ici, donc rien ne lève d'exception. Que la liste doive agrandir son tableau interne n'y change rien : la requête lit la liste telle qu'elle est quand Count() s'exécute. Ce sont ToList(), Count(), First() et apparentés qui forcent l'exécution."
     },
     "status": "published"
   },
@@ -89,7 +89,7 @@
     "type": "single",
     "statement": {
       "en": "A method returns an IEnumerable from a database query. You call .Count() and then loop over it. What happens?",
-      "fr": "Une méthode renvoie un IEnumerable issu d'une requête en base. On appelle .Count() puis on boucle dessus. Que se passe-t-il ?"
+      "fr": "Une méthode renvoie un IEnumerable issu d'une requête en base. Tu appelles .Count() puis tu boucles dessus. Que se passe-t-il ?"
     },
     "options": [
       {
@@ -118,7 +118,7 @@
     ],
     "explanation": {
       "en": "A deferred IEnumerable runs its query again at each enumeration: Count() runs it once, the loop runs it a second time, and the data may even differ between the two. Materialize it once with ToList(). Nothing is cached automatically, the second enumeration does not throw, and Count() runs the query itself, so it returns the real number of rows.",
-      "fr": "Un IEnumerable différé réexécute sa requête à chaque énumération : Count() l'exécute une fois, la boucle une seconde fois, et les données peuvent même différer entre les deux. On le matérialise une fois avec ToList(). Rien n'est mis en cache automatiquement, la seconde énumération ne lève pas d'exception, et Count() exécute lui-même la requête : il renvoie le vrai nombre de lignes."
+      "fr": "Un IEnumerable différé réexécute sa requête à chaque énumération : Count() l'exécute une fois, la boucle une seconde fois, et les données peuvent même différer entre les deux. Matérialise-le une fois avec ToList(). Rien n'est mis en cache automatiquement, la seconde énumération ne lève pas d'exception, et Count() exécute lui-même la requête : il renvoie le vrai nombre de lignes."
     },
     "status": "published"
   },
@@ -159,7 +159,7 @@
     ],
     "explanation": {
       "en": "Single() asserts that the sequence contains exactly one element and throws when there are more, or none. First(x => x.Id > 0) returns the first matching element and FirstOrDefault() the first element: both ignore the rest; FirstOrDefault returns the default value on an empty sequence. Take(1).ToList() returns a list of at most one element and never throws.",
-      "fr": "Single() affirme que la séquence contient exactement un élément et lève une exception s'il y en a plusieurs, ou aucun. First(x => x.Id > 0) renvoie le premier élément qui correspond et FirstOrDefault() le premier élément : tous deux ignorent la suite ; FirstOrDefault renvoie la valeur par défaut sur une séquence vide. Take(1).ToList() renvoie une liste d'au plus un élément et ne lève jamais d'exception."
+      "fr": "Single() exige que la séquence contient exactement un élément et lève une exception s'il y en a plusieurs, ou aucun. First(x => x.Id > 0) renvoie le premier élément qui correspond et FirstOrDefault() le premier élément : tous deux ignorent la suite ; FirstOrDefault renvoie la valeur par défaut sur une séquence vide. Take(1).ToList() renvoie une liste d'au plus un élément et ne lève jamais d'exception."
     },
     "status": "published"
   },
@@ -223,7 +223,7 @@
       {
         "key": "B",
         "en": "Count() is not supported by EF Core",
-        "fr": "Count() n'est pas supporté par EF Core"
+        "fr": "Count() n'est pas pris en charge par EF Core"
       },
       {
         "key": "C",
@@ -241,7 +241,7 @@
     ],
     "explanation": {
       "en": "Any() translates to EXISTS, which can stop at the first matching row; Count() > 0 translates to COUNT, which has to go through every matching row, so the generated SQL does differ. Both stay in the database: Any() loads no row into memory. Count() is supported by EF Core, it is simply more work than needed to test existence.",
-      "fr": "Any() se traduit en EXISTS, qui peut s'arrêter à la première ligne trouvée ; Count() > 0 se traduit en COUNT, qui doit parcourir toutes les lignes correspondantes : le SQL généré diffère donc bien. Les deux restent en base : Any() ne charge aucune ligne en mémoire. Count() est bien supporté par EF Core, il fait simplement plus de travail que nécessaire pour tester l'existence."
+      "fr": "Any() se traduit en EXISTS, qui peut s'arrêter à la première ligne trouvée ; Count() > 0 se traduit en COUNT, qui doit parcourir toutes les lignes correspondantes : le SQL généré diffère donc bien. Les deux restent en base : Any() ne charge aucune ligne en mémoire. Count() est bien pris en charge par EF Core, il fait simplement plus de travail que nécessaire pour tester l'existence."
     },
     "status": "published"
   },
@@ -252,8 +252,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "How do you write a LEFT JOIN in LINQ (query syntax, before .NET 10)?",
-      "fr": "Comment écrire un LEFT JOIN en LINQ (syntaxe de requête, avant .NET 10) ?"
+      "en": "How do you write a LEFT JOIN in LINQ query syntax?",
+      "fr": "Comment écris-tu un LEFT JOIN en LINQ, en syntaxe de requête ?"
     },
     "options": [
       {
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "In query syntax, a left join is a group join followed by DefaultIfEmpty: join … into g, then from x in g.DefaultIfEmpty(). In method syntax it is GroupJoin then SelectMany with DefaultIfEmpty, and .NET 10 adds a LeftJoin operator. A plain join … on … equals … is an inner join. Union combines two sequences and removes duplicates, which is not a join, and the left join is entirely possible in query syntax, as shown above.",
-      "fr": "En syntaxe de requête, une jointure gauche est une jointure groupée suivie de DefaultIfEmpty : join … into g, puis from x in g.DefaultIfEmpty(). En syntaxe de méthodes, c'est GroupJoin puis SelectMany avec DefaultIfEmpty, et .NET 10 ajoute un opérateur LeftJoin. Un simple join … on … equals … est une jointure interne. Union combine deux séquences en supprimant les doublons, ce qui n'est pas une jointure, et la jointure gauche est tout à fait possible en syntaxe de requête, comme ci-dessus."
+      "en": "In query syntax, a left join is a group join followed by DefaultIfEmpty: join … into g, then from x in g.DefaultIfEmpty(). In method syntax it is GroupJoin then SelectMany with DefaultIfEmpty, and .NET 10 adds a LeftJoin method, which query syntax has no keyword for. A plain join … on … equals … is an inner join. Union combines two sequences and removes duplicates, which is not a join, and the left join is entirely possible in query syntax, as shown above.",
+      "fr": "En syntaxe de requête, une jointure gauche est une jointure groupée suivie de DefaultIfEmpty : join … into g, puis from x in g.DefaultIfEmpty(). En syntaxe de méthodes, c'est GroupJoin puis SelectMany avec DefaultIfEmpty, et .NET 10 ajoute une méthode LeftJoin, sans mot-clé en syntaxe de requête. Un simple join … on … equals … est une jointure interne. Union combine deux séquences en supprimant les doublons, ce qui n'est pas une jointure, et la jointure gauche est tout à fait possible en syntaxe de requête, comme ci-dessus."
     },
     "status": "published"
   },
@@ -323,7 +323,7 @@
     ],
     "explanation": {
       "en": "An Expression<Func<T,bool>> is an expression tree: data that the provider can inspect and translate into SQL. A Func is compiled code that can only run in memory: passing it to Where on an IQueryable selects Enumerable.Where, so all rows are loaded, then filtered in memory. The two forms are therefore not interchangeable. The point is translation to SQL, not compile speed, and expression trees do not run on the GPU.",
-      "fr": "Un Expression<Func<T,bool>> est un arbre d'expressions : une donnée que le provider peut examiner et traduire en SQL. Un Func est du code compilé qui ne peut s'exécuter qu'en mémoire : le passer à Where sur un IQueryable sélectionne Enumerable.Where, et toutes les lignes sont chargées puis filtrées en mémoire. Les deux formes ne sont donc pas interchangeables. L'enjeu est la traduction en SQL, pas la vitesse de compilation, et les arbres d'expressions ne s'exécutent pas sur le GPU."
+      "fr": "Un Expression<Func<T,bool>> est un arbre d'expressions : une donnée que le fournisseur peut examiner et traduire en SQL. Un Func est du code compilé qui ne peut s'exécuter qu'en mémoire : le passer à Where sur un IQueryable sélectionne Enumerable.Where, et toutes les lignes sont chargées puis filtrées en mémoire. Les deux formes ne sont donc pas interchangeables. L'enjeu est la traduction en SQL, pas la vitesse de compilation, et les arbres d'expressions ne s'exécutent pas sur le GPU."
     },
     "status": "published"
   },
@@ -413,7 +413,7 @@
   },
   {
     "id": "dotnet.linq-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -439,8 +439,8 @@
       },
       {
         "key": "D",
-        "en": "Declarative queries in the language, alike for lists, XML or databases",
-        "fr": "Des requêtes déclaratives dans le langage, pour listes, XML ou bases"
+        "en": "Declarative queries in C#, written the same for lists, XML or databases",
+        "fr": "Des requêtes déclaratives en C#, les mêmes pour listes, XML ou bases"
       }
     ],
     "correct": [
@@ -455,7 +455,7 @@
   },
   {
     "id": "dotnet.linq-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -489,7 +489,7 @@
       "A"
     ],
     "explanation": {
-      "en": "db.Orders is an IQueryable, so Where receives an expression tree rather than compiled code. EF Core processes that tree and passes it to the database provider, which translates it into the database's query language, here SQL with WHERE Total > 100; only the matching rows come back and are materialised as Order objects. Filtering in memory happens only for parts that cannot be translated, or after a switch to IEnumerable with AsEnumerable. No stored procedure is created: the SQL is sent as an ordinary command, and its translation is cached for later runs. The query is deferred only until ToList, which iterates the results and sends it to the database at once, so big is already a filled list.",
+      "en": "db.Orders is an IQueryable, so Where receives an expression tree rather than compiled code. EF Core processes that tree and passes it to the database provider, which translates it into the database's query language, here SQL with WHERE Total > 100; only the matching rows come back and are materialized as Order objects. Filtering in memory happens only for parts that cannot be translated, or after a switch to IEnumerable with AsEnumerable. No stored procedure is created: the SQL is sent as an ordinary command, and its translation is cached for later runs. The query is deferred only until ToList, which iterates the results and sends it to the database at once, so big is already a filled list.",
       "fr": "db.Orders est un IQueryable : Where reçoit un arbre d'expression plutôt que du code compilé. EF Core traite cet arbre et le passe au fournisseur de base de données, qui le traduit dans le langage de requête de la base, ici du SQL avec WHERE Total > 100 ; seules les lignes qui correspondent reviennent et sont matérialisées en objets Order. Le filtrage en mémoire n'a lieu que pour les parties intraduisibles, ou après un passage à IEnumerable par AsEnumerable. Aucune procédure stockée n'est créée : le SQL part comme une commande ordinaire, et sa traduction est mise en cache pour les exécutions suivantes. La requête n'est différée que jusqu'à ToList, qui parcourt les résultats et l'envoie aussitôt à la base : big est déjà une liste remplie."
     },
     "source": { "title": "Microsoft Learn — How queries work (EF Core)", "url": "https://learn.microsoft.com/ef/core/querying/how-query-works" },

@@ -362,17 +362,17 @@
       {
         "key": "A",
         "en": "A split query",
-        "fr": "La requête séparée (split query)"
+        "fr": "Le fractionnement des requêtes"
       },
       {
         "key": "B",
         "en": "Eager loading via Include",
-        "fr": "Le chargement anticipé (eager)"
+        "fr": "Le chargement anticipé par Include"
       },
       {
         "key": "C",
         "en": "Proxy-based lazy loading",
-        "fr": "Le chargement différé (lazy)"
+        "fr": "Le chargement différé par proxy"
       },
       {
         "key": "D",
@@ -385,7 +385,7 @@
     ],
     "explanation": {
       "en": "Explicit loading loads a navigation later, when you ask for it, with a call such as Entry(order).Collection(o => o.Lines).LoadAsync(). Eager loading uses Include in the original query. Lazy loading loads on property access through proxies, without an explicit call, with an N+1 risk. A split query is a way to run eager loading as several queries, not a later load.",
-      "fr": "Le chargement explicite charge une navigation plus tard, quand on le demande, avec un appel comme Entry(order).Collection(o => o.Lines).LoadAsync(). Le chargement anticipé utilise Include dans la requête d'origine. Le chargement différé (lazy) charge à l'accès à la propriété, via des proxies et sans appel explicite, avec un risque de N+1. Une requête séparée (split query) exécute un chargement anticipé en plusieurs requêtes, ce n'est pas un chargement ultérieur."
+      "fr": "Le chargement explicite charge une navigation plus tard, quand on le demande, avec un appel comme Entry(order).Collection(o => o.Lines).LoadAsync(). Le chargement anticipé utilise Include dans la requête d'origine. Le chargement différé (lazy loading) charge à l'accès à la propriété, via des proxies et sans appel explicite, avec un risque de N+1. Le fractionnement des requêtes (split query) exécute un chargement anticipé en plusieurs requêtes, ce n'est pas un chargement ultérieur."
     },
     "status": "published"
   },
@@ -426,7 +426,7 @@
     ],
     "explanation": {
       "en": "A shadow property exists in the EF Core model and in the table but not in the CLR class; you read it with EF.Property<T>(entity, name). Typical uses are audit columns and foreign keys you do not want to expose. An ignored property is the opposite: it is in the class but not in the model. A computed column is computed by the database, and a never-loaded navigation is unrelated.",
-      "fr": "Une propriété fantôme (shadow property) existe dans le modèle EF Core et dans la table, mais pas dans la classe C# ; on la lit avec EF.Property<T>(entity, name). Usages typiques : colonnes d'audit et clés étrangères qu'on ne veut pas exposer. Une propriété ignorée est l'inverse : présente dans la classe, absente du modèle. Une colonne calculée l'est par la base, et une navigation jamais chargée est un autre sujet."
+      "fr": "Une propriété fantôme (shadow property) existe dans le modèle EF Core et dans la table, mais pas dans la classe C# ; on la lit avec EF.Property<T>(entity, name). On s'en sert souvent pour des colonnes d'audit ou des clés étrangères qu'on ne veut pas exposer. Une propriété ignorée est l'inverse : présente dans la classe, absente du modèle. Une colonne calculée l'est par la base, et une navigation jamais chargée est un autre sujet."
     },
     "status": "published"
   },
@@ -437,8 +437,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Where are global query filters typically used?",
-      "fr": "Où utilise-t-on typiquement les global query filters ?"
+      "en": "What are global query filters (HasQueryFilter) generally used for?",
+      "fr": "Où utilise-t-on en général les filtres de requête globaux (HasQueryFilter) ?"
     },
     "options": [
       {
@@ -458,16 +458,16 @@
       },
       {
         "key": "D",
-        "en": "Soft delete and multi-tenancy; IgnoreQueryFilters() bypasses them",
-        "fr": "Soft delete et multi-tenant ; IgnoreQueryFilters() les contourne"
+        "en": "To hide soft-deleted rows or other tenants' rows from every query",
+        "fr": "Pour masquer les lignes supprimées ou d'autres locataires"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "A global query filter, declared with HasQueryFilter(e => !e.IsDeleted), adds its predicate to every query on the entity: it fits soft delete and multi-tenancy, and IgnoreQueryFilters() bypasses it when needed. It does not validate data before SaveChanges, does not log SQL, and does not speed queries up: it only adds a WHERE clause.",
-      "fr": "Un filtre de requête global, déclaré avec HasQueryFilter(e => !e.IsDeleted), ajoute son prédicat à toutes les requêtes sur l'entité : il convient à la suppression logique et au multi-locataire, et IgnoreQueryFilters() le contourne au besoin. Il ne valide pas les données avant SaveChanges, ne journalise pas le SQL et n'accélère pas les requêtes : il ajoute seulement une clause WHERE."
+      "en": "A global query filter, declared with HasQueryFilter(e => !e.IsDeleted), adds its predicate to every query on the entity: it hides soft-deleted rows or the rows of other tenants, and IgnoreQueryFilters() bypasses it when needed. It does not validate data before SaveChanges, does not log SQL, and does not speed queries up: it only adds a WHERE clause.",
+      "fr": "Un filtre de requête global, déclaré avec HasQueryFilter(e => !e.IsDeleted), ajoute son prédicat à toutes les requêtes sur l'entité : il masque les lignes supprimées logiquement ou celles des autres locataires, et IgnoreQueryFilters() le contourne au besoin. Il ne valide pas les données avant SaveChanges, ne journalise pas le SQL et n'accélère pas les requêtes : il ajoute seulement une clause WHERE."
     },
     "status": "published"
   },
@@ -485,7 +485,7 @@
       {
         "key": "A",
         "en": "A global query filter declared on the Customer entity",
-        "fr": "Un query filter global déclaré sur l'entité Customer"
+        "fr": "Un filtre de requête global déclaré sur l'entité Customer"
       },
       {
         "key": "B",
@@ -508,7 +508,7 @@
     ],
     "explanation": {
       "en": "An owned type, mapped with OwnsOne, has no key of its own in the model (EF Core gives it a shadow key taken from its owner) and is stored in its owner's table, here Customer; complex types (EF 8+) are the newer alternative for value objects. A separate entity with its own key and table would give Address an identity it should not have. A query filter restricts the rows a query returns, and a shadow property is a single column absent from the class: neither maps a value object.",
-      "fr": "Un owned type, mappé avec OwnsOne, n'a pas de clé propre dans le modèle (EF Core lui donne une shadow key reprise de son propriétaire) et est stocké dans la table de son propriétaire, ici Customer ; les complex types (EF 8+) sont l'alternative récente pour les value objects. Une entité séparée, avec sa propre clé et sa propre table, donnerait à Address une identité qu'il ne doit pas avoir. Un query filter restreint les lignes que renvoie une requête, et une shadow property est une seule colonne absente de la classe : aucun des deux ne mappe un value object."
+      "fr": "Un owned type, mappé avec OwnsOne, n'a pas de clé propre dans le modèle (EF Core lui donne une shadow key reprise de son propriétaire) et est stocké dans la table de son propriétaire, ici Customer ; les complex types (EF 8+) sont l'alternative récente pour les value objects. Une entité séparée, avec sa propre clé et sa propre table, donnerait à Address une identité qu'il ne doit pas avoir. Un filtre de requête restreint les lignes que renvoie une requête, et une shadow property est une seule colonne absente de la classe : aucun des deux ne mappe un value object."
     },
     "status": "published"
   },
@@ -560,7 +560,7 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "What does EF.CompileAsyncQuery bring?",
+      "en": "What benefit does EF.CompileAsyncQuery bring?",
       "fr": "Qu'apporte EF.CompileAsyncQuery ?"
     },
     "options": [
@@ -576,8 +576,8 @@
       },
       {
         "key": "C",
-        "en": "Each call skips the processing of the LINQ expression tree",
-        "fr": "Chaque appel évite le traitement de l'arbre d'expressions LINQ"
+        "en": "It lets each call skip the processing of the LINQ expression tree",
+        "fr": "Il évite à chaque appel le traitement de l'arbre d'expressions LINQ"
       },
       {
         "key": "D",
@@ -642,8 +642,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "Default delete behaviour for an OPTIONAL relationship in EF Core?",
-      "fr": "Comportement de suppression par défaut pour une relation OPTIONNELLE dans EF Core ?"
+      "en": "What is EF Core's default delete behavior for an optional relationship?",
+      "fr": "Quel est le comportement de suppression par défaut d'EF Core pour une relation optionnelle ?"
     },
     "options": [
       {
@@ -658,8 +658,8 @@
       },
       {
         "key": "C",
-        "en": "ClientSetNull: EF nulls the FK of tracked dependents",
-        "fr": "ClientSetNull : EF met à null la FK des dépendants suivis"
+        "en": "ClientSetNull, which nulls the FK of tracked dependents",
+        "fr": "ClientSetNull, qui met à null la FK des dépendants suivis"
       },
       {
         "key": "D",
@@ -704,8 +704,8 @@
       },
       {
         "key": "D",
-        "en": "DetectChanges compares tracked entities with their snapshots",
-        "fr": "DetectChanges compare les entités suivies à leurs instantanés"
+        "en": "It calls DetectChanges, comparing entities with their snapshots",
+        "fr": "Il lance DetectChanges pour comparer entités et instantanés"
       }
     ],
     "correct": [
@@ -724,8 +724,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "You must insert 500,000 rows. Best approach?",
-      "fr": "Tu dois insérer 500 000 lignes. Meilleure approche ?"
+      "en": "You must insert 500,000 rows into a SQL Server table. Which approach should you use?",
+      "fr": "Tu dois insérer 500 000 lignes dans une table SQL Server. Quelle approche choisis-tu ?"
     },
     "options": [
       {
@@ -736,12 +736,12 @@
       {
         "key": "B",
         "en": "SqlBulkCopy or a bulk insert library",
-        "fr": "SqlBulkCopy ou une bibliothèque de bulk insert"
+        "fr": "SqlBulkCopy ou une bibliothèque d'insertion en masse"
       },
       {
         "key": "C",
         "en": "Lazy loading enabled, so the rows are written on demand",
-        "fr": "Le lazy loading activé, pour écrire les lignes à la demande"
+        "fr": "Le chargement différé activé, pour écrire les lignes à la demande"
       },
       {
         "key": "D",
@@ -754,7 +754,7 @@
     ],
     "explanation": {
       "en": "For very large volumes, SqlBulkCopy or a bulk library is orders of magnitude faster than SaveChanges; for a few thousand rows, AddRange plus one SaveChanges (batched) is enough. One SaveChanges per row makes 500,000 round trips. AsNoTracking only affects queries, and lazy loading loads navigations when they are read: neither writes rows faster.",
-      "fr": "Pour de très gros volumes, SqlBulkCopy ou une bibliothèque de bulk est des ordres de grandeur plus rapide que SaveChanges ; pour quelques milliers de lignes, AddRange plus un seul SaveChanges (en lots) suffit. Un SaveChanges par ligne fait 500 000 allers-retours. AsNoTracking ne concerne que les requêtes, et le lazy loading charge les navigations quand on les lit : aucun des deux n'écrit les lignes plus vite."
+      "fr": "Pour de très gros volumes, SqlBulkCopy ou une bibliothèque d'insertion en masse est des ordres de grandeur plus rapide que SaveChanges ; pour quelques milliers de lignes, AddRange plus un seul SaveChanges (en lots) suffit. Un SaveChanges par ligne fait 500 000 allers-retours. AsNoTracking ne concerne que les requêtes, et le chargement différé charge les navigations quand on les lit : aucun des deux n'écrit les lignes plus vite."
     },
     "status": "published"
   },
@@ -776,8 +776,8 @@
       },
       {
         "key": "B",
-        "en": "Log the SQL (LogTo) or use a profiler; count queries per request",
-        "fr": "Logger le SQL (LogTo) ou utiliser un profiler, et compter les requêtes par appel"
+        "en": "Log the generated SQL or use a profiler, and count queries per request",
+        "fr": "Journaliser le SQL généré ou utiliser un profileur, et compter les requêtes par appel"
       },
       {
         "key": "C",
@@ -806,8 +806,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "An EF Core query is fast on the developer's database and slow in production. First step?",
-      "fr": "Une requête EF Core est rapide sur la base du développeur et lente en production. Première étape ?"
+      "en": "An EF Core query is fast on the developer's database and slow in production. What is your first step?",
+      "fr": "Une requête EF Core est rapide sur la base du développeur et lente en production. Quelle est ta première étape ?"
     },
     "options": [
       {
@@ -847,14 +847,14 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Cleanest way to fill CreatedAt / ModifiedBy on every saved entity?",
-      "fr": "Façon la plus propre de renseigner CreatedAt / ModifiedBy sur chaque entité enregistrée ?"
+      "en": "What is the cleanest way to fill CreatedAt and ModifiedBy on every saved entity?",
+      "fr": "Quelle est la façon la plus propre de renseigner CreatedAt et ModifiedBy sur chaque entité enregistrée ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "A global query filter on every entity type",
-        "fr": "Un global query filter sur chaque type d'entité"
+        "en": "A global query filter declared on every entity type",
+        "fr": "Un filtre de requête global sur chaque type d'entité"
       },
       {
         "key": "B",
@@ -863,8 +863,8 @@
       },
       {
         "key": "C",
-        "en": "A database trigger only, invisible to the application and blind to the current user",
-        "fr": "Un trigger en base seulement, invisible pour l'application et aveugle à l'utilisateur courant"
+        "en": "A database trigger on each table that fills the audit columns on every INSERT and UPDATE",
+        "fr": "Un déclencheur en base sur chaque table, qui remplit les colonnes d'audit à chaque INSERT et UPDATE"
       },
       {
         "key": "D",
@@ -876,8 +876,8 @@
       "B"
     ],
     "explanation": {
-      "en": "A SaveChangesInterceptor sees every save: it walks the ChangeTracker entries in the Added and Modified states and fills the audit fields in one place. Register it with AddInterceptors; it can take injected services (current user, TimeProvider). A query filter only restricts reads, setting the values in every controller repeats the code and is easily forgotten, and a trigger alone does not know the application's current user.",
-      "fr": "Un SaveChangesInterceptor voit chaque enregistrement : il parcourt les entrées Added et Modified du ChangeTracker et renseigne les champs d'audit à un seul endroit. On l'enregistre avec AddInterceptors ; il peut recevoir des services injectés (utilisateur courant, TimeProvider). Un query filter ne fait que restreindre les lectures, renseigner les valeurs dans chaque contrôleur répète le code et s'oublie facilement, et un trigger seul ne connaît pas l'utilisateur courant de l'application."
+      "en": "A SaveChangesInterceptor sees every save: it walks the ChangeTracker entries in the Added and Modified states and fills the audit fields in one place. Register it with AddInterceptors; it can take injected services (current user, TimeProvider). A query filter only restricts reads, setting the values in every controller repeats the code and is easily forgotten, and a database trigger does not know the application's current user, so it cannot fill ModifiedBy.",
+      "fr": "Un SaveChangesInterceptor voit chaque enregistrement : il parcourt les entrées Added et Modified du ChangeTracker et renseigne les champs d'audit à un seul endroit. On l'enregistre avec AddInterceptors ; il peut recevoir des services injectés (utilisateur courant, TimeProvider). Un filtre de requête ne fait que restreindre les lectures, renseigner les valeurs dans chaque contrôleur répète le code et s'oublie facilement, et un déclencheur en base ne connaît pas l'utilisateur courant de l'application : il ne peut pas renseigner ModifiedBy."
     },
     "status": "published"
   },
@@ -899,13 +899,13 @@
       },
       {
         "key": "B",
-        "en": "Distinct before Skip, so that no row appears twice",
-        "fr": "Distinct avant Skip, pour qu'aucune ligne n'apparaisse deux fois"
+        "en": "Distinct before Skip; a larger page size for the deep pages",
+        "fr": "Distinct avant Skip ; des pages plus grandes pour aller loin"
       },
       {
         "key": "C",
-        "en": "Load every row once, then page through them in memory",
-        "fr": "Tout charger une fois, puis paginer en mémoire"
+        "en": "AsNoTracking on the query; a cached total count for deep pages",
+        "fr": "AsNoTracking sur la requête ; un total mis en cache pour aller loin"
       },
       {
         "key": "D",
@@ -917,8 +917,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Without a deterministic order, Skip/Take can return a row twice or skip one between pages: the OrderBy must end on a unique key, as a tiebreaker. OFFSET still scans the skipped rows, so page 10,000 gets slow; keyset pagination (WHERE Id > lastId) seeks directly with an index. Distinct does not make the order stable, and loading every row to page in memory does not scale.",
-      "fr": "Sans ordre déterministe, Skip/Take peut renvoyer une ligne deux fois ou en sauter une d'une page à l'autre : l'OrderBy doit finir par une clé unique, qui départage. OFFSET parcourt quand même les lignes sautées, donc la page 10 000 devient lente ; la pagination par clé (WHERE Id > dernierId) fait un seek direct grâce à un index. Distinct ne rend pas l'ordre stable, et tout charger pour paginer en mémoire ne tient pas la charge."
+      "en": "Without a deterministic order, Skip/Take can return a row twice or skip one between pages: the OrderBy must end on a unique key, as a tiebreaker. OFFSET still scans the skipped rows, so page 10,000 gets slow; keyset pagination (WHERE Id > lastId) seeks directly with an index. Distinct does not make the order stable, and larger pages leave the cost of OFFSET for a given row unchanged. AsNoTracking changes neither the order nor the rows scanned, and caching the total count only saves the COUNT query.",
+      "fr": "Sans ordre déterministe, Skip/Take peut renvoyer une ligne deux fois ou en sauter une d'une page à l'autre : l'OrderBy doit finir par une clé unique, qui départage. OFFSET parcourt quand même les lignes sautées, donc la page 10 000 devient lente ; la pagination par clé (WHERE Id > dernierId) fait un seek direct grâce à un index. Distinct ne rend pas l'ordre stable, et des pages plus grandes laissent inchangé le coût d'OFFSET pour une ligne donnée. AsNoTracking ne change ni l'ordre ni les lignes parcourues, et mettre le total en cache n'économise que la requête COUNT."
     },
     "status": "published"
   },
@@ -959,7 +959,7 @@
     ],
     "explanation": {
       "en": "dotnet ef migrations add <Name> generates the migration from the model changes; dotnet ef database update applies it to the database. Review the generated migration before committing it. EnsureCreated creates the schema without migrations and cannot evolve it. Building and running the application applies nothing. dotnet ef dbcontext scaffold reverse-engineers an existing database into classes.",
-      "fr": "dotnet ef migrations add <Nom> génère la migration à partir des changements du modèle ; dotnet ef database update l'applique à la base. On relit la migration générée avant de la commiter. EnsureCreated crée le schéma sans migrations et ne peut pas le faire évoluer. Compiler et lancer l'application n'applique rien. dotnet ef dbcontext scaffold fait l'inverse : il génère des classes à partir d'une base existante."
+      "fr": "dotnet ef migrations add <Nom> génère la migration à partir des changements du modèle ; dotnet ef database update l'applique à la base. On relit la migration générée avant de la versionner. EnsureCreated crée le schéma sans migrations et ne peut pas le faire évoluer. Compiler et lancer l'application n'applique rien. dotnet ef dbcontext scaffold fait l'inverse : il génère des classes à partir d'une base existante."
     },
     "status": "published"
   },
@@ -1087,8 +1087,8 @@
       "C"
     ],
     "explanation": {
-      "en": "IApplicationDbContext exposes DbSet<>, which couples Application to EF Core: in exchange, the read side gets typed LINQ queries and needs no repository. Those queries are EF Core queries, so switching ORM means rewriting them; a 'pragmatic' Clean Architecture accepts this dependency when the team never plans to change ORM. The interface does not remove the unit of work: SaveChanges remains it. Dapper gives full control of the SQL, but a misspelled column name only shows up at run time. Both options keep CQRS: writes still go through the domain and the repositories with EF Core, only the read side changes, so Dapper for reads does not force raw SQL for writes.",
-      "fr": "IApplicationDbContext expose des DbSet<>, ce qui lie Application à EF Core : en échange, le côté lecture obtient des requêtes LINQ typées et se passe de repository. Ces requêtes sont des requêtes EF Core : changer d'ORM oblige à les réécrire ; une Clean Architecture « pragmatique » accepte cette dépendance quand l'équipe n'envisage pas de changer d'ORM. L'interface ne supprime pas l'unité de travail : SaveChanges la joue toujours. Dapper donne tout le contrôle du SQL, mais un nom de colonne mal orthographié ne se voit qu'à l'exécution. Les deux options gardent CQRS : les écritures passent toujours par le domaine et les repositories avec EF Core, seul le côté lecture change, donc Dapper en lecture n'impose pas le SQL brut pour les écritures."
+      "en": "IApplicationDbContext exposes DbSet<>, which couples Application to EF Core: in exchange, the read side gets typed LINQ queries and needs no repository. Those queries are EF Core queries, so switching ORM means rewriting them; a 'pragmatic' Clean Architecture accepts this dependency when the team never plans to change ORM. The interface does not remove the unit of work: SaveChanges still plays that role. Dapper gives full control of the SQL, but a misspelled column name only shows up at run time. Both options keep CQRS: writes still go through the domain and the repositories with EF Core, only the read side changes, so Dapper for reads does not force raw SQL for writes.",
+      "fr": "IApplicationDbContext expose des DbSet<>, ce qui lie Application à EF Core : en échange, le côté lecture obtient des requêtes LINQ typées et se passe de repository. Ces requêtes sont des requêtes EF Core : changer d'ORM oblige à les réécrire ; une Clean Architecture « pragmatique » accepte cette dépendance quand l'équipe n'envisage pas de changer d'ORM. L'interface ne supprime pas l'unité de travail : SaveChanges en tient toujours lieu. Dapper donne tout le contrôle du SQL, mais un nom de colonne mal orthographié ne se voit qu'à l'exécution. Les deux options gardent CQRS : les écritures passent toujours par le domaine et les repositories avec EF Core, seul le côté lecture change, donc Dapper en lecture n'impose pas le SQL brut pour les écritures."
     },
     "status": "published"
   },
@@ -1216,7 +1216,7 @@
       "B"
     ],
     "explanation": {
-      "en": "OnModelCreating runs once per context type: EF Core caches the model and reuses it for every instance. The lambda captured the local variable of that first run, so every context filters on the first tenant. The filter must refer to a member of the context, such as a _tenantId field set in its constructor: EF Core then reads that member on each instance, at query time. With AddDbContextPool, the constructor runs only once per pooled instance, so the field must be set again for each request. Filters apply to LINQ queries; the plan cache holds a parameterised query, not the value; and tracking does not choose which rows the database returns.",
+      "en": "OnModelCreating runs once per context type: EF Core caches the model and reuses it for every instance. The lambda captured the local variable of that first run, so every context filters on the first tenant. The filter must refer to a member of the context, such as a _tenantId field set in its constructor: EF Core then reads that member on each instance, at query time. With AddDbContextPool, the constructor runs only once per pooled instance, so the field must be set again for each request. Filters apply to LINQ queries; the plan cache holds a parameterized query, not the value; and tracking does not choose which rows the database returns.",
       "fr": "OnModelCreating ne s'exécute qu'une fois par type de contexte : EF Core met le modèle en cache et le réutilise pour chaque instance. La lambda a capturé la variable locale de cette première exécution : tous les contextes filtrent donc sur le premier locataire. Le filtre doit faire référence à un membre du contexte, par exemple un champ _tenantId fixé dans son constructeur : EF Core lit alors ce membre sur chaque instance, au moment de la requête. Avec AddDbContextPool, le constructeur ne s'exécute qu'une fois par instance du pool : le champ doit donc être refixé à chaque requête. Les filtres s'appliquent aux requêtes LINQ ; le cache de plans garde une requête paramétrée, pas la valeur ; et le suivi ne choisit pas les lignes que renvoie la base."
     },
     "source": { "title": "Microsoft Learn — Multi-tenancy with EF Core", "url": "https://learn.microsoft.com/ef/core/miscellaneous/multitenancy" },
@@ -1434,7 +1434,7 @@
   },
   {
     "id": "dotnet.efcore-0036",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -1461,7 +1461,7 @@
       {
         "key": "D",
         "en": "It only runs queries; saving changes needs a separate repository",
-        "fr": "Il ne fait qu'exécuter des requêtes ; sauver exige un dépôt à part"
+        "fr": "Il ne fait qu'exécuter des requêtes ; enregistrer exige un dépôt à part"
       }
     ],
     "correct": [
@@ -1476,7 +1476,7 @@
   },
   {
     "id": "dotnet.efcore-0037",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "junior",
     "type": "single",
@@ -1503,7 +1503,7 @@
       {
         "key": "D",
         "en": "A way to query products with LINQ and to add new ones to save",
-        "fr": "Un moyen d'interroger les produits en LINQ et d'en ajouter à sauver"
+        "fr": "Un moyen de lire les produits en LINQ et d'en ajouter à enregistrer"
       }
     ],
     "correct": [

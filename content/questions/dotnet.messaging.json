@@ -150,8 +150,8 @@
       },
       {
         "key": "D",
-        "en": "A command goes to one endpoint (Send); an event is published to any number of subscribers (Publish)",
-        "fr": "Une commande va à un seul endpoint (Send) ; un événement est publié vers un nombre quelconque d'abonnés (Publish)"
+        "en": "A command is sent to the one endpoint that owns it; an event is published to any number of subscribers",
+        "fr": "Une commande est envoyée au seul endpoint qui en est responsable ; un événement est publié vers un nombre quelconque d'abonnés"
       }
     ],
     "correct": [
@@ -187,7 +187,7 @@
       {
         "key": "C",
         "en": "A retry policy that replays failed messages with increasing delays",
-        "fr": "Une politique de retry qui rejoue les messages en échec avec des délais croissants"
+        "fr": "Une politique de nouvelles tentatives qui rejoue les messages en échec avec des délais croissants"
       },
       {
         "key": "D",
@@ -241,35 +241,35 @@
     ],
     "explanation": {
       "en": "The outbox saves the outgoing messages in the same transaction as the data, and a relay sends them after the commit. Without it you can commit data and fail to send, or send and roll back (ghost messages). NServiceBus has a built-in outbox. It does not encrypt, compress or order messages.",
-      "fr": "L'outbox enregistre les messages sortants dans la même transaction que les données, et un relais les envoie après la validation. Sans lui, on peut valider les données sans envoyer, ou envoyer puis annuler (messages fantômes). NServiceBus a un outbox intégré. Il ne chiffre, ne compresse ni n'ordonne les messages."
+      "fr": "L'outbox enregistre les messages sortants dans la même transaction que les données, et un relais les envoie après la validation. Sans elle, on peut valider les données sans envoyer, ou envoyer puis annuler (messages fantômes). NServiceBus a une outbox intégrée. Il ne chiffre, ne compresse ni n'ordonne les messages."
     },
     "status": "published"
   },
   {
     "id": "dotnet.messaging-0007",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.messaging",
     "level": "medior",
     "type": "single",
     "statement": {
       "en": "In NServiceBus recoverability, what happens to a message whose handler keeps failing?",
-      "fr": "Dans la récupération NServiceBus, que devient un message dont le handler échoue à chaque fois ?"
+      "fr": "Avec la recoverability de NServiceBus, que devient un message dont le handler échoue à chaque fois ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "It is deleted after the first failure and the handler logs an error",
-        "fr": "Il est supprimé au premier échec, et le handler journalise une erreur"
+        "en": "It is deleted after the first failure, and the handler only logs an error",
+        "fr": "Il est supprimé dès le premier échec, et le handler se contente de journaliser une erreur"
       },
       {
         "key": "B",
         "en": "It is retried forever until the handler finally succeeds",
-        "fr": "Il est réessayé indéfiniment, jusqu'à ce que le handler réussisse"
+        "fr": "Il est réessayé indéfiniment, jusqu'à ce que le handler finisse par réussir"
       },
       {
         "key": "C",
-        "en": "Immediate retries, then delayed retries, then the error queue",
-        "fr": "Retries immédiats, puis retries différés, puis la error queue"
+        "en": "It is retried at once, then after delays, then moved to the error queue",
+        "fr": "Il est réessayé aussitôt, puis plus tard, puis mis en file d'erreurs"
       },
       {
         "key": "D",
@@ -309,8 +309,8 @@
       },
       {
         "key": "C",
-        "en": "Sessions: messages with the same SessionId go in order to one receiver",
-        "fr": "Les sessions : les messages de même SessionId vont dans l'ordre à un seul récepteur"
+        "en": "Use sessions: messages sharing a SessionId go to one receiver, in order",
+        "fr": "Utiliser les sessions : un même SessionId va dans l'ordre à un seul récepteur"
       },
       {
         "key": "D",
@@ -434,12 +434,12 @@
       {
         "key": "B",
         "en": "Publish the event first, then save the order once the broker has confirmed it",
-        "fr": "Publier d'abord l'événement, puis enregistrer la commande une fois confirmé par le broker"
+        "fr": "Publier d'abord l'événement, puis enregistrer la commande une fois la publication confirmée par le broker"
       },
       {
         "key": "C",
         "en": "Increase the broker's retry count so the publish is attempted more times",
-        "fr": "Augmenter le nombre de retries du broker pour que la publication soit retentée plus souvent"
+        "fr": "Augmenter le nombre de tentatives du broker pour que la publication soit relancée plus souvent"
       },
       {
         "key": "D",
@@ -452,7 +452,7 @@
     ],
     "explanation": {
       "en": "The database and the broker cannot share a transaction (no distributed transaction in practice), so a TransactionScope cannot commit both together. The outbox makes the write atomic with the business data; the relay retries until published, so delivery is at-least-once. MassTransit, NServiceBus and Wolverine all ship an outbox. Publishing first can announce an order that is never saved, and more broker retries do nothing once the process has crashed.",
-      "fr": "La base et le broker ne partagent pas de transaction (pas de transaction distribuée en pratique) : un TransactionScope ne peut pas valider les deux ensemble. L'outbox rend l'écriture atomique avec les données métier ; le relais réessaie jusqu'à publication, d'où une livraison au moins une fois. MassTransit, NServiceBus et Wolverine fournissent tous une outbox. Publier d'abord peut annoncer une commande jamais enregistrée, et plus de retries côté broker ne servent à rien une fois le processus tombé."
+      "fr": "La base et le broker ne partagent pas de transaction (pas de transaction distribuée en pratique) : un TransactionScope ne peut pas valider les deux ensemble. L'outbox rend l'écriture atomique avec les données métier ; le relais réessaie jusqu'à publication, d'où une livraison au moins une fois. MassTransit, NServiceBus et Wolverine fournissent tous une outbox. Publier d'abord peut annoncer une commande jamais enregistrée, et plus de tentatives côté broker ne servent à rien une fois le processus tombé."
     },
     "status": "published"
   },
@@ -485,7 +485,7 @@
       {
         "key": "D",
         "en": "Disable retries on the receiver so a failed message is never delivered again",
-        "fr": "Désactiver les retries côté récepteur pour qu'un message en échec ne soit jamais relivré"
+        "fr": "Désactiver les nouvelles tentatives côté récepteur pour qu'un message en échec ne soit jamais relivré"
       }
     ],
     "correct": [
@@ -493,7 +493,7 @@
     ],
     "explanation": {
       "en": "Recording each handled ID in the same transaction as the side effects (an inbox) makes the consumer idempotent: a duplicate finds its ID and is skipped. With the outbox (no loss), it is the standard pair. Broker-side 'exactly once' is limited (e.g. duplicate detection windows) and never covers your own side effects. A shorter lock only makes the broker redeliver sooner, and disabling retries trades duplicates for lost messages.",
-      "fr": "Enregistrer l'ID de chaque message traité dans la même transaction que ses effets (une inbox) rend le consommateur idempotent : un doublon retrouve son ID et est ignoré. Avec l'outbox (pas de perte), c'est la paire standard. Le « exactement une fois » côté broker est limité (par exemple, des fenêtres de détection des doublons) et ne couvre jamais tes propres effets. Un verrou plus court ne fait que relivrer plus tôt, et désactiver les retries échange les doublons contre des pertes."
+      "fr": "Enregistrer l'ID de chaque message traité dans la même transaction que ses effets (une inbox) rend le consommateur idempotent : un doublon retrouve son ID et est ignoré. Avec l'outbox (pas de perte), c'est la paire standard. Le « exactement une fois » côté broker est limité (par exemple, des fenêtres de détection des doublons) et ne couvre jamais tes propres effets. Un verrou plus court ne fait que relivrer plus tôt, et désactiver les nouvelles tentatives échange les doublons contre des pertes."
     },
     "status": "published"
   },
@@ -545,8 +545,8 @@
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "An outbox processor runs as a Quartz job marked [DisallowConcurrentExecution] and locks its batch of rows when reading it (FOR UPDATE in PostgreSQL, WITH (UPDLOCK, READPAST) in SQL Server). Why both?",
-      "fr": "Un processeur d'outbox tourne comme job Quartz marqué [DisallowConcurrentExecution] et verrouille son lot de lignes à la lecture (FOR UPDATE en PostgreSQL, WITH (UPDLOCK, READPAST) en SQL Server). Pourquoi les deux ?"
+      "en": "Each instance of an application runs an outbox processor as a Quartz job, on its own non-clustered scheduler. The job is marked [DisallowConcurrentExecution] and locks its batch of rows when reading it (FOR UPDATE in PostgreSQL, WITH (UPDLOCK, READPAST) in SQL Server). Why does the processor need both?",
+      "fr": "Chaque instance d'une application fait tourner un processeur d'outbox comme job Quartz, sur son propre scheduler non clusterisé. Le job est marqué [DisallowConcurrentExecution] et verrouille son lot de lignes à la lecture (FOR UPDATE en PostgreSQL, WITH (UPDLOCK, READPAST) en SQL Server). Pourquoi le processeur a-t-il besoin des deux ?"
     },
     "options": [
       {
@@ -598,18 +598,18 @@
     "options": [
       {
         "key": "A",
-        "en": "A message can have several handlers; on replay, the ones that succeeded are skipped, the failed one runs",
-        "fr": "Un message peut avoir plusieurs handlers ; au rejeu, ceux qui ont réussi sont sautés et seul celui en échec repart"
+        "en": "Because a message can have several handlers: on replay, the successful ones are skipped and the failed one runs",
+        "fr": "Parce qu'un message peut avoir plusieurs handlers : au rejeu, ceux qui ont réussi sont sautés et seul celui en échec repart"
       },
       {
         "key": "B",
-        "en": "To route the message to the right module when it is replayed",
-        "fr": "Pour router le message vers le bon module au moment où il est rejoué"
+        "en": "Because the name routes the message to the right module when it is replayed",
+        "fr": "Parce que le nom sert à router le message vers le bon module au moment du rejeu"
       },
       {
         "key": "C",
-        "en": "For logging only, to know which handler wrote the row",
-        "fr": "Uniquement pour les logs, pour savoir quel handler a écrit la ligne"
+        "en": "Because the name only serves the logs, to know which handler wrote the row",
+        "fr": "Parce que le nom ne sert qu'aux journaux, pour savoir quel handler a écrit la ligne"
       },
       {
         "key": "D",
@@ -621,8 +621,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Idempotency at handler level, not message level: a flag per message would either skip the failed handler forever or run the successful ones again. It is the decorator pattern applied to reliability, and the same design works on the inbox side. Routing is the broker's job, message ids are unique by design, and the name is part of the key, not just a detail for the logs.",
-      "fr": "Idempotence au niveau du handler, pas du message : un indicateur par message sauterait pour toujours le handler en échec ou réexécuterait ceux qui ont réussi. C'est le pattern décorateur appliqué à la fiabilité, et le même design vaut côté inbox. Le routage relève du broker, les ids de message sont uniques par construction, et le nom fait partie de la clé, ce n'est pas un simple détail pour les logs."
+      "en": "Idempotency is tracked per handler, not per message, because a message can have several handlers and one of them can fail alone: a flag per message would either skip the failed handler forever or run the successful ones again. It is the decorator pattern applied to reliability, and the same design works on the inbox side. Routing is the broker's job, message ids are unique by design, and the name is part of the key, not just a detail for the logs.",
+      "fr": "L'idempotence se suit par handler et non par message, car un message peut avoir plusieurs handlers et l'un d'eux peut échouer seul : un indicateur par message sauterait pour toujours le handler en échec ou réexécuterait ceux qui ont réussi. C'est le pattern décorateur appliqué à la fiabilité, et le même design vaut côté inbox. Le routage relève du broker, les ids de message sont uniques par construction, et le nom fait partie de la clé, ce n'est pas un simple détail pour les journaux."
     },
     "status": "published"
   },
@@ -691,7 +691,7 @@
       {
         "key": "C",
         "en": "A unique business key, such as InspectionRequestId, enforced when processing",
-        "fr": "Une clé métier unique (ex. InspectionRequestId), imposée au traitement"
+        "fr": "Une clé métier unique, comme InspectionRequestId, imposée au traitement"
       },
       {
         "key": "D",

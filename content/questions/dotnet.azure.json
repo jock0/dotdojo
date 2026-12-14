@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A gateway in front of APIs, applying policies such as rate limits",
-        "fr": "Une passerelle devant les API, qui applique des politiques comme les quotas"
+        "en": "Putting a gateway with policies such as rate limits in front of APIs",
+        "fr": "Placer devant les API une passerelle qui applique des limites de débit"
       },
       {
         "key": "B",
@@ -89,7 +89,7 @@
     "type": "single",
     "statement": {
       "en": "What does a managed identity give an Azure-hosted app?",
-      "fr": "Qu'apporte une managed identity à une application hébergée sur Azure ?"
+      "fr": "Qu'apporte une identité managée à une application hébergée sur Azure ?"
     },
     "options": [
       {
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "A free SSL certificate for the app's domain",
-        "fr": "Un certificat SSL gratuit pour le domaine de l'application"
+        "en": "A free TLS certificate for the app's domain",
+        "fr": "Un certificat TLS gratuit pour le domaine de l'application"
       },
       {
         "key": "D",
@@ -130,13 +130,13 @@
     "type": "single",
     "statement": {
       "en": "Why use a multi-stage Dockerfile for a .NET app?",
-      "fr": "Pourquoi un Dockerfile multi-stage pour une application .NET ?"
+      "fr": "Pourquoi utiliser un Dockerfile multi-étapes pour une application .NET ?"
     },
     "options": [
       {
         "key": "A",
-        "en": "Build with the SDK, then copy the output into a smaller runtime image",
-        "fr": "Compiler avec le SDK, puis copier le résultat dans une image runtime allégée"
+        "en": "To build with the SDK, then copy the output into a smaller runtime image",
+        "fr": "Pour compiler avec le SDK, puis copier le résultat dans une image runtime allégée"
       },
       {
         "key": "B",

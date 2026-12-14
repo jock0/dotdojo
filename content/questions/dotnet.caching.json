@@ -47,8 +47,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Write-through versus write-behind?",
-      "fr": "Write-through ou write-behind ?"
+      "en": "What distinguishes write-through caching from write-behind caching?",
+      "fr": "Qu'est-ce qui distingue un cache en write-through d'un cache en write-behind ?"
     },
     "options": [
       {
@@ -129,8 +129,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "Requests for ids that do not exist always miss the cache and hit the database. What is it called, and the fix?",
-      "fr": "Des requêtes sur des identifiants inexistants ratent toujours le cache et frappent la base. Comment cela s'appelle-t-il, et quelle parade ?"
+      "en": "Requests for ids that do not exist always miss the cache and hit the database. What is this problem called, and what fixes it?",
+      "fr": "Des requêtes sur des identifiants inexistants ratent toujours le cache et frappent la base. Comment s'appelle ce problème, et quelle parade lui opposer ?"
     },
     "options": [
       {
@@ -158,8 +158,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Cache penetration: requests for ids that do not exist are never cached, so every one reaches the database. Cache the negative result for a short time, or put a Bloom filter in front, and validate inputs early, since random ids are a common attack. Cache warming preloads data and does not help with missing ids. A stampede is about a hot key expiring, and an avalanche about many keys expiring at once.",
-      "fr": "La pénétration du cache : les requêtes sur des identifiants inexistants ne sont jamais mises en cache, donc chacune atteint la base. On met en cache le résultat négatif pour une courte durée, ou on place un filtre de Bloom en amont, et on valide les entrées au plus tôt, car des identifiants aléatoires sont une attaque courante. Le préchauffage charge des données à l'avance et n'aide pas pour des identifiants absents. La ruée concerne une clé très demandée qui expire, l'avalanche de nombreuses clés qui expirent en même temps."
+      "en": "This is cache penetration: requests for ids that do not exist are never cached, so every one reaches the database. Cache the negative result for a short time, or put a Bloom filter in front, and validate inputs early, since random ids are a common attack. Cache warming preloads data and does not help with missing ids. A stampede is about a hot key expiring, and an avalanche about many keys expiring at once.",
+      "fr": "C'est la pénétration du cache (cache penetration) : les requêtes sur des identifiants inexistants ne sont jamais mises en cache, donc chacune atteint la base. On met en cache le résultat négatif pour une courte durée, ou on place un filtre de Bloom en amont, et on valide les entrées au plus tôt, car des identifiants aléatoires sont une attaque courante. Le préchauffage charge des données à l'avance et n'aide pas pour des identifiants absents. La ruée concerne une clé très demandée qui expire, l'avalanche de nombreuses clés qui expirent en même temps."
     },
     "status": "published"
   },
@@ -191,8 +191,8 @@
       },
       {
         "key": "D",
-        "en": "Add random jitter to the TTLs (cache avalanche)",
-        "fr": "Ajouter une variation aléatoire aux TTL (cache avalanche)"
+        "en": "Add random jitter to the TTLs to spread expirations",
+        "fr": "Ajouter un aléa aux TTL afin d'étaler leurs expirations"
       }
     ],
     "correct": [
@@ -268,7 +268,7 @@
       },
       {
         "key": "C",
-        "en": "Product catalogue pages read by every visitor",
+        "en": "Product catalog pages read by every visitor",
         "fr": "Les pages du catalogue produits lues par tous"
       },
       {
@@ -287,7 +287,7 @@
       "D"
     ],
     "explanation": {
-      "en": "Connection strings, secrets and access tokens should not sit in a shared cache as they are: anyone with access to the cache can read them. Data that must be strictly consistent at the moment of use, such as a balance checked before a payment, cannot tolerate a stale copy. Reference lists, catalogue pages and results that are expensive to compute are typical good candidates. Also beware of per-user data stored under keys that do not include the user id.",
+      "en": "Connection strings, secrets and access tokens should not sit in a shared cache as they are: anyone with access to the cache can read them. Data that must be strictly consistent at the moment of use, such as a balance checked before a payment, cannot tolerate a stale copy. Reference lists, catalog pages and results that are expensive to compute are typical good candidates. Also beware of per-user data stored under keys that do not include the user id.",
       "fr": "Les chaînes de connexion, les secrets et les jetons d'accès ne doivent pas aller tels quels dans un cache partagé : quiconque accède au cache peut les lire. Les données qui doivent être strictement cohérentes au moment de leur usage, comme un solde vérifié avant un paiement, ne supportent pas une copie périmée. Les listes de référence, les pages de catalogue et les résultats coûteux à calculer sont au contraire de bons candidats. Attention aussi aux données propres à un utilisateur rangées sous des clés qui n'incluent pas son identifiant."
     },
     "status": "published"
@@ -328,8 +328,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Caching becomes a cross-cutting concern that each query opts into. The catch: nothing invalidates the entry on write, so the data can be stale until it expires unless the commands remove the key. It works at the application layer, not on HTTP headers, and EF Core has no built-in second-level cache.",
-      "fr": "Le cache devient une préoccupation transverse que chaque requête active. Le piège : rien n'invalide l'entrée à l'écriture, donc la donnée peut rester périmée jusqu'à son expiration si les commandes ne suppriment pas la clé. Le mécanisme agit dans la couche application, pas sur les en-têtes HTTP, et EF Core n'a pas de cache de second niveau intégré."
+      "en": "The behavior looks up CacheKey and returns the cached value on a hit; on a miss, it runs the handler and caches the result for Expiration, so caching becomes a cross-cutting concern that each query opts into. Nothing watches the data, though: no entry is invalidated on write, so the data can stay stale until it expires unless the commands remove the key. The behavior works at the application layer and adds no HTTP headers, and EF Core has no built-in second-level cache to turn on.",
+      "fr": "Le behavior cherche CacheKey dans le cache et renvoie la valeur si elle y est ; sinon, il exécute le handler et met le résultat en cache pour Expiration : le cache devient une préoccupation transverse que chaque requête active. Rien ne surveille la donnée, en revanche : aucune entrée n'est invalidée à l'écriture, donc la donnée peut rester périmée jusqu'à son expiration si les commandes ne suppriment pas la clé. Le behavior agit dans la couche application et n'ajoute aucun en-tête HTTP, et EF Core n'a pas de cache de second niveau intégré à activer."
     },
     "status": "published"
   },
@@ -377,13 +377,13 @@
   },
   {
     "id": "dotnet.caching-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "An endpoint has [ResponseCache(Duration = 60)] and the response caching middleware is on. Tested by reloading the page in Chrome, every request still reaches the controller. Why, and what would output caching change?",
-      "fr": "Un endpoint porte [ResponseCache(Duration = 60)] et le middleware de mise en cache des réponses est actif. Testé en rechargeant la page dans Chrome, chaque requête atteint quand même le contrôleur. Pourquoi, et que changerait le cache de sortie ?"
+      "en": "An endpoint has [ResponseCache(Duration = 60)] and the response caching middleware is on. When you test it by reloading the page in Chrome, every request still reaches the controller. Why, and what would output caching change?",
+      "fr": "Un endpoint porte [ResponseCache(Duration = 60)] et le middleware de mise en cache des réponses est actif. Quand tu le testes en rechargeant la page dans Chrome, chaque requête atteint quand même le contrôleur. Pourquoi, et que changerait le cache de sortie ?"
     },
     "options": [
       {
@@ -419,7 +419,7 @@
   },
   {
     "id": "dotnet.caching-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.caching",
     "level": "junior",
     "type": "single",
@@ -454,7 +454,7 @@
     ],
     "explanation": {
       "en": "A sliding expiration counts from the last access: an entry that is not read for 5 minutes is removed, and every read starts the 5 minutes again. An entry read more often than that never expires, which is why the documentation advises combining it with an absolute expiration, such as AbsoluteExpirationRelativeToNow, to bound its age. A fixed lifetime from the moment of adding is the absolute expiration. IMemoryCache never refreshes values by itself: it removes them, and the next miss loads them again. Restarts and memory pressure also empty the cache, but they are not the expiration.",
-      "fr": "Une expiration glissante compte depuis le dernier accès : une entrée qui n'est pas lue pendant 5 minutes est retirée, et chaque lecture relance les 5 minutes. Une entrée lue plus souvent n'expire jamais : c'est pourquoi la documentation conseille de la combiner à une expiration absolue, comme AbsoluteExpirationRelativeToNow, pour borner son âge. Une durée fixe depuis l'ajout, c'est l'expiration absolue. IMemoryCache ne rafraîchit jamais une valeur de lui-même : il la retire, et le prochain échec la recharge. Un redémarrage ou un manque de mémoire vident aussi le cache, mais ce n'est pas l'expiration."
+      "fr": "Une expiration glissante compte depuis le dernier accès : une entrée qui n'est pas lue pendant 5 minutes est retirée, et chaque lecture relance les 5 minutes. Une entrée lue plus souvent n'expire jamais : c'est pourquoi la documentation conseille de la combiner à une expiration absolue, comme AbsoluteExpirationRelativeToNow, pour borner son âge. Une durée fixe depuis l'ajout, c'est l'expiration absolue. IMemoryCache ne rafraîchit jamais une valeur de lui-même : il la retire, et la prochaine lecture manquée la recharge. Un redémarrage ou un manque de mémoire vident aussi le cache, mais ce n'est pas l'expiration."
     },
     "source": { "title": "Microsoft Learn — Cache in-memory in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/memory" },
     "status": "published"

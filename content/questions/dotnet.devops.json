@@ -48,8 +48,8 @@
     "level": "expert",
     "type": "single",
     "statement": {
-      "en": "An ASP.NET Core app on .NET 8 runs in Kubernetes with the default settings. Some requests take up to 45 seconds, and each deployment cuts them off. What must change for them to finish?",
-      "fr": "Une application ASP.NET Core en .NET 8 tourne dans Kubernetes avec les réglages par défaut. Certaines requêtes durent jusqu'à 45 secondes, et chaque déploiement les coupe. Que faut-il changer pour qu'elles se terminent ?"
+      "en": "An ASP.NET Core app on .NET 10 runs in Kubernetes with the default settings. Some requests take up to 45 seconds, and each deployment cuts them off. What must change for them to finish?",
+      "fr": "Une application ASP.NET Core en .NET 10 tourne dans Kubernetes avec les réglages par défaut. Certaines requêtes durent jusqu'à 45 secondes, et chaque déploiement les coupe. Que faut-il changer pour qu'elles se terminent ?"
     },
     "options": [
       {
@@ -85,7 +85,7 @@
   },
   {
     "id": "dotnet.devops-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.devops",
     "level": "junior",
     "type": "single",
@@ -119,8 +119,8 @@
       "B"
     ],
     "explanation": {
-      "en": "A framework-dependent publish holds the app's compiled code and its dependencies, but not the .NET runtime: the machine that runs it must already have a runtime the app can use, for example the .NET 9 runtime for an app that targets .NET 9. The output is smaller, and the app rolls forward to the latest security patch of the runtime installed on the machine. A self-contained publish copies the runtime into the folder instead: nothing to install, but a larger output tied to one platform. Neither needs the SDK or Visual Studio to run: the code is already compiled to IL, which the runtime's JIT compiler turns into machine code.",
-      "fr": "Une publication dépendante du framework contient le code compilé de l'application et ses dépendances, mais pas le runtime .NET : la machine qui l'exécute doit déjà avoir un runtime utilisable, par exemple le runtime .NET 9 pour une application qui cible .NET 9. La sortie est plus petite, et l'application passe d'elle-même au dernier correctif de sécurité du runtime installé sur la machine. Une publication autonome copie au contraire le runtime dans le dossier : rien à installer, mais une sortie plus lourde, liée à une plateforme. Aucune des deux n'a besoin du SDK ni de Visual Studio pour tourner : le code est déjà compilé en IL, que le compilateur JIT du runtime traduit en code machine."
+      "en": "A framework-dependent publish holds the app's compiled code and its dependencies, but not the .NET runtime: the machine that runs it must already have a runtime the app can use, for example the .NET 10 runtime for an app that targets .NET 10. The output is smaller, and the app rolls forward to the latest security patch of the runtime installed on the machine. A self-contained publish copies the runtime into the folder instead: nothing to install, but a larger output tied to one platform. Neither needs the SDK or Visual Studio to run: the code is already compiled to IL, which the runtime's JIT compiler turns into machine code.",
+      "fr": "Une publication dépendante du framework contient le code compilé de l'application et ses dépendances, mais pas le runtime .NET : la machine qui l'exécute doit déjà avoir un runtime utilisable, par exemple le runtime .NET 10 pour une application qui cible .NET 10. La sortie est plus petite, et l'application passe d'elle-même au dernier correctif de sécurité du runtime installé sur la machine. Une publication autonome copie au contraire le runtime dans le dossier : rien à installer, mais une sortie plus lourde, liée à une plateforme. Aucune des deux n'a besoin du SDK ni de Visual Studio pour tourner : le code est déjà compilé en IL, que le compilateur JIT du runtime traduit en code machine."
     },
     "source": { "title": "Microsoft Learn — .NET application publishing overview: publish as framework-dependent", "url": "https://learn.microsoft.com/dotnet/core/deploying/#publish-as-framework-dependent" },
     "status": "published"
@@ -139,7 +139,7 @@
       {
         "key": "A",
         "en": "Remove the database check: a health check never calls a dependency",
-        "fr": "Retirer la vérification de la base : une sonde de santé n'appelle jamais une dépendance"
+        "fr": "Retirer la vérification de la base : une vérification de santé n'appelle jamais une dépendance"
       },
       {
         "key": "B",
@@ -161,7 +161,7 @@
       "D"
     ],
     "explanation": {
-      "en": "Liveness tells whether the app has crashed and must be restarted; readiness tells whether it can take requests. A database outage does not break the app, and restarting it fixes nothing: the pods should only stop receiving traffic until the database is back. ASP.NET Core separates the two with tags and the Predicate option of MapHealthChecks: the database check gets a \"ready\" tag, the readiness endpoint runs the checks with that tag, and the liveness endpoint runs none of them. A longer timeout only delays the restarts. Checking a dependency is useful, at the right probe. A probe that restarts the database turns a check into an action with wide side effects.",
+      "en": "Liveness tells whether the app has crashed and must be restarted; readiness tells whether it can take requests. A database outage does not break the app, and restarting it fixes nothing: the pods should only stop receiving traffic until the database is back. ASP.NET Core separates the two with tags and the Predicate option of MapHealthChecks: the database check gets a \"ready\" tag, the readiness endpoint runs the checks with that tag, and the liveness endpoint runs none of them. A longer timeout only delays the restarts. Checking a dependency is useful, in the right probe. A probe that restarts the database turns a check into an action with wide side effects.",
       "fr": "La vivacité dit si l'application a planté et doit redémarrer ; la disponibilité dit si elle peut recevoir des requêtes. Une panne de la base ne casse pas l'application, et la redémarrer ne répare rien : les pods doivent seulement cesser de recevoir du trafic jusqu'au retour de la base. ASP.NET Core sépare les deux par des étiquettes et l'option Predicate de MapHealthChecks : la vérification de la base reçoit l'étiquette « ready », l'endpoint de disponibilité exécute les vérifications qui la portent, et celui de vivacité n'en exécute aucune. Un délai plus long ne fait que retarder les redémarrages. Vérifier une dépendance est utile, dans la bonne sonde. Une sonde qui redémarre la base transforme une vérification en action aux effets étendus."
     },
     "source": { "title": "Microsoft Learn — Health checks in ASP.NET Core: separate readiness and liveness probes", "url": "https://learn.microsoft.com/aspnet/core/host-and-deploy/health-checks#separate-readiness-and-liveness-probes" },
