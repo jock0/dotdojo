@@ -88,8 +88,9 @@ public class ExamTests : BaseTest
         exam.IsCompleted.Should().BeTrue();
         exam.CompletedOnUtc.Should().Be(Now.AddMinutes(2));
         AssertDomainEventWasPublished<QuestionAnsweredDomainEvent>(exam).QuestionId.Should().Be(First.Id);
-        AssertDomainEventWasPublished<QuizCompletedDomainEvent>(exam).SessionId.Should().Be(exam.Id);
+        AssertDomainEventWasPublished<GradeExamCompletedDomainEvent>(exam).SessionId.Should().Be(exam.Id);
         exam.CorrectCount.Should().Be(1, "the unanswered question counts as a miss");
+        exam.Passed.Should().BeFalse("1 of 2 is under the 85 % of the black belt");
     }
 
     [Fact]
