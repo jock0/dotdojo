@@ -2,7 +2,8 @@
 
 Les questions de DotDojo sont écrites pour DotDojo : énoncés, options et explications sont originaux, sous
 CC BY-SA 4.0 (`content/LICENSE.md`). La source citée dans chaque question (`source`) est une documentation officielle :
-Microsoft Learn, docs .NET, Scrum Guide 2020, documentation de RabbitMQ, de MassTransit ou de xUnit.
+Microsoft Learn, docs .NET, règles d'API REST de Microsoft, Scrum Guide 2020, documentation de RabbitMQ, de MassTransit
+ou de xUnit, OWASP Cheat Sheet Series, lignes directrices du PCI Security Standards Council.
 
 ## Inspiration de sujets
 
