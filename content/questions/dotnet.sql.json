@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.sql-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.sql-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.sql-0004",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.sql-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.sql-0006",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.sql-0007",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.sql-0008",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.sql-0009",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.sql-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -411,7 +411,7 @@
   },
   {
     "id": "dotnet.sql-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.sql-0012",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.sql",
     "level": "expert",
     "type": "single",
@@ -493,7 +493,7 @@
   },
   {
     "id": "dotnet.sql-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "medior",
     "type": "single",
@@ -534,7 +534,7 @@
   },
   {
     "id": "dotnet.sql-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",

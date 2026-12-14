@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.architecture-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.architecture-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.architecture-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.architecture-0004",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.architecture-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.architecture-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.architecture-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.architecture-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.architecture-0009",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.architecture-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -411,7 +411,7 @@
   },
   {
     "id": "dotnet.architecture-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.architecture-0012",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -493,7 +493,7 @@
   },
   {
     "id": "dotnet.architecture-0013",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -534,7 +534,7 @@
   },
   {
     "id": "dotnet.architecture-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -575,7 +575,7 @@
   },
   {
     "id": "dotnet.architecture-0015",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -616,7 +616,7 @@
   },
   {
     "id": "dotnet.architecture-0016",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -657,7 +657,7 @@
   },
   {
     "id": "dotnet.architecture-0017",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -698,7 +698,7 @@
   },
   {
     "id": "dotnet.architecture-0018",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -739,7 +739,7 @@
   },
   {
     "id": "dotnet.architecture-0019",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -780,7 +780,7 @@
   },
   {
     "id": "dotnet.architecture-0020",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
@@ -828,7 +828,7 @@
   },
   {
     "id": "dotnet.architecture-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
@@ -875,7 +875,7 @@
   },
   {
     "id": "dotnet.architecture-0022",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -916,7 +916,7 @@
   },
   {
     "id": "dotnet.architecture-0023",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "multiple",
@@ -964,7 +964,7 @@
   },
   {
     "id": "dotnet.architecture-0024",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
@@ -1011,7 +1011,7 @@
   },
   {
     "id": "dotnet.architecture-0025",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1052,7 +1052,7 @@
   },
   {
     "id": "dotnet.architecture-0026",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
@@ -1100,7 +1100,7 @@
   },
   {
     "id": "dotnet.architecture-0027",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "single",
@@ -1165,7 +1165,7 @@
   },
   {
     "id": "dotnet.architecture-0029",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
@@ -1513,7 +1513,7 @@
   },
   {
     "id": "dotnet.architecture-0040",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1555,7 +1555,7 @@
   },
   {
     "id": "dotnet.architecture-0041",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -1597,7 +1597,7 @@
   },
   {
     "id": "dotnet.architecture-0043",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",

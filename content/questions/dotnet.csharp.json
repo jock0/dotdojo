@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.csharp-0001",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -73,7 +73,7 @@
   },
   {
     "id": "dotnet.csharp-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -155,7 +155,7 @@
   },
   {
     "id": "dotnet.csharp-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -196,7 +196,7 @@
   },
   {
     "id": "dotnet.csharp-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -278,7 +278,7 @@
   },
   {
     "id": "dotnet.csharp-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "multiple",
@@ -325,7 +325,7 @@
   },
   {
     "id": "dotnet.csharp-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -366,7 +366,7 @@
   },
   {
     "id": "dotnet.csharp-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -407,7 +407,7 @@
   },
   {
     "id": "dotnet.csharp-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -448,7 +448,7 @@
   },
   {
     "id": "dotnet.csharp-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -489,7 +489,7 @@
   },
   {
     "id": "dotnet.csharp-0013",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
@@ -530,7 +530,7 @@
   },
   {
     "id": "dotnet.csharp-0014",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -571,7 +571,7 @@
   },
   {
     "id": "dotnet.csharp-0015",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -612,7 +612,7 @@
   },
   {
     "id": "dotnet.csharp-0016",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -653,7 +653,7 @@
   },
   {
     "id": "dotnet.csharp-0017",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -694,7 +694,7 @@
   },
   {
     "id": "dotnet.csharp-0018",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -735,7 +735,7 @@
   },
   {
     "id": "dotnet.csharp-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -776,7 +776,7 @@
   },
   {
     "id": "dotnet.csharp-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -817,7 +817,7 @@
   },
   {
     "id": "dotnet.csharp-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "multiple",
@@ -864,7 +864,7 @@
   },
   {
     "id": "dotnet.csharp-0022",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -1068,7 +1068,7 @@
   },
   {
     "id": "dotnet.csharp-0028",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1236,7 +1236,7 @@
   },
   {
     "id": "dotnet.csharp-0032",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -1278,7 +1278,7 @@
   },
   {
     "id": "dotnet.csharp-0033",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1530,7 +1530,7 @@
   },
   {
     "id": "dotnet.csharp-0039",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -1572,7 +1572,7 @@
   },
   {
     "id": "dotnet.csharp-0040",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1614,7 +1614,7 @@
   },
   {
     "id": "dotnet.csharp-0041",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1698,7 +1698,7 @@
   },
   {
     "id": "dotnet.csharp-0043",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1740,7 +1740,7 @@
   },
   {
     "id": "dotnet.csharp-0044",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1824,7 +1824,7 @@
   },
   {
     "id": "dotnet.csharp-0046",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -1908,7 +1908,7 @@
   },
   {
     "id": "dotnet.csharp-0048",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -2034,7 +2034,7 @@
   },
   {
     "id": "dotnet.csharp-0051",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2118,7 +2118,7 @@
   },
   {
     "id": "dotnet.csharp-0053",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2202,7 +2202,7 @@
   },
   {
     "id": "dotnet.csharp-0055",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -2244,7 +2244,7 @@
   },
   {
     "id": "dotnet.csharp-0056",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -2412,7 +2412,7 @@
   },
   {
     "id": "dotnet.csharp-0060",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "single",
@@ -2496,7 +2496,7 @@
   },
   {
     "id": "dotnet.csharp-0062",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2622,7 +2622,7 @@
   },
   {
     "id": "dotnet.csharp-0065",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2706,7 +2706,7 @@
   },
   {
     "id": "dotnet.csharp-0067",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2748,7 +2748,7 @@
   },
   {
     "id": "dotnet.csharp-0068",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2832,7 +2832,7 @@
   },
   {
     "id": "dotnet.csharp-0070",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -2916,7 +2916,7 @@
   },
   {
     "id": "dotnet.csharp-0072",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3000,7 +3000,7 @@
   },
   {
     "id": "dotnet.csharp-0074",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -3042,7 +3042,7 @@
   },
   {
     "id": "dotnet.csharp-0075",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3084,7 +3084,7 @@
   },
   {
     "id": "dotnet.csharp-0076",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3168,7 +3168,7 @@
   },
   {
     "id": "dotnet.csharp-0078",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3300,7 +3300,7 @@
   },
   {
     "id": "dotnet.csharp-0081",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "single",
@@ -3432,7 +3432,7 @@
   },
   {
     "id": "dotnet.csharp-0084",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",
@@ -3474,7 +3474,7 @@
   },
   {
     "id": "dotnet.csharp-0085",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.csharp",
     "level": "junior",
     "type": "single",

@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.aspnetcore-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0004",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0005",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0009",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -411,7 +411,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -493,7 +493,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -534,7 +534,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "multiple",
@@ -581,7 +581,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -622,7 +622,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0016",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "senior",
     "type": "single",
@@ -663,7 +663,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -704,7 +704,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0018",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -745,7 +745,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0019",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -786,7 +786,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -827,7 +827,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0021",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -875,7 +875,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0023",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -959,7 +959,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0025",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -1001,7 +1001,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0026",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -1169,7 +1169,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0030",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1337,7 +1337,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0034",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -1379,7 +1379,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0035",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1421,7 +1421,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0036",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1547,7 +1547,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0039",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1589,7 +1589,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0040",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -1715,7 +1715,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0043",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "medior",
     "type": "single",
@@ -1925,7 +1925,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0048",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",
@@ -1967,7 +1967,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0049",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.aspnetcore",
     "level": "junior",
     "type": "single",

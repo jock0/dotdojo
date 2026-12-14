@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.events-0001",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "scrum.events-0002",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "scrum.events-0004",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "scrum.events-0005",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -278,7 +278,7 @@
   },
   {
     "id": "scrum.events-0008",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -319,7 +319,7 @@
   },
   {
     "id": "scrum.events-0009",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -401,7 +401,7 @@
   },
   {
     "id": "scrum.events-0011",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -473,7 +473,7 @@
   },
   {
     "id": "scrum.events-0013",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -545,7 +545,7 @@
   },
   {
     "id": "scrum.events-0015",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -617,7 +617,7 @@
   },
   {
     "id": "scrum.events-0017",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -658,7 +658,7 @@
   },
   {
     "id": "scrum.events-0018",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -699,7 +699,7 @@
   },
   {
     "id": "scrum.events-0019",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -740,7 +740,7 @@
   },
   {
     "id": "scrum.events-0020",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.events",
     "level": "medior",
     "type": "multiple",
@@ -818,7 +818,7 @@
   },
   {
     "id": "scrum.events-0022",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -890,7 +890,7 @@
   },
   {
     "id": "scrum.events-0024",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "single",
@@ -1003,7 +1003,7 @@
   },
   {
     "id": "scrum.events-0027",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "junior",
     "type": "single",
@@ -1044,7 +1044,7 @@
   },
   {
     "id": "scrum.events-0028",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.events",
     "level": "medior",
     "type": "multiple",

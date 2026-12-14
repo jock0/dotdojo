@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.async-0001",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.async-0003",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.async-0004",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.async-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -237,7 +237,7 @@
   },
   {
     "id": "dotnet.async-0007",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -278,7 +278,7 @@
   },
   {
     "id": "dotnet.async-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -319,7 +319,7 @@
   },
   {
     "id": "dotnet.async-0009",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -360,7 +360,7 @@
   },
   {
     "id": "dotnet.async-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "junior",
     "type": "single",
@@ -401,7 +401,7 @@
   },
   {
     "id": "dotnet.async-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -442,7 +442,7 @@
   },
   {
     "id": "dotnet.async-0012",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -483,7 +483,7 @@
   },
   {
     "id": "dotnet.async-0013",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -524,7 +524,7 @@
   },
   {
     "id": "dotnet.async-0014",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -596,7 +596,7 @@
   },
   {
     "id": "dotnet.async-0016",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -637,7 +637,7 @@
   },
   {
     "id": "dotnet.async-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -678,7 +678,7 @@
   },
   {
     "id": "dotnet.async-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "junior",
     "type": "single",
@@ -719,7 +719,7 @@
   },
   {
     "id": "dotnet.async-0019",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -760,7 +760,7 @@
   },
   {
     "id": "dotnet.async-0020",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "expert",
     "type": "single",
@@ -832,7 +832,7 @@
   },
   {
     "id": "dotnet.async-0022",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -873,7 +873,7 @@
   },
   {
     "id": "dotnet.async-0023",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "expert",
     "type": "single",
@@ -914,7 +914,7 @@
   },
   {
     "id": "dotnet.async-0024",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -955,7 +955,7 @@
   },
   {
     "id": "dotnet.async-0025",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -996,7 +996,7 @@
   },
   {
     "id": "dotnet.async-0026",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1061,7 +1061,7 @@
   },
   {
     "id": "dotnet.async-0028",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1103,7 +1103,7 @@
   },
   {
     "id": "dotnet.async-0029",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1145,7 +1145,7 @@
   },
   {
     "id": "dotnet.async-0030",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1187,7 +1187,7 @@
   },
   {
     "id": "dotnet.async-0031",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1229,7 +1229,7 @@
   },
   {
     "id": "dotnet.async-0032",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1313,7 +1313,7 @@
   },
   {
     "id": "dotnet.async-0034",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1355,7 +1355,7 @@
   },
   {
     "id": "dotnet.async-0035",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",

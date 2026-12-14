@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.linq-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.linq-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.linq-0003",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.linq-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.linq-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.linq-0006",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.linq-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "medior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.linq-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.linq",
     "level": "senior",
     "type": "single",

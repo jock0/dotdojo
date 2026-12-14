@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.security-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.security-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -114,7 +114,7 @@
   },
   {
     "id": "dotnet.security-0004",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -155,7 +155,7 @@
   },
   {
     "id": "dotnet.security-0005",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -196,7 +196,7 @@
   },
   {
     "id": "dotnet.security-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -237,7 +237,7 @@
   },
   {
     "id": "dotnet.security-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -278,7 +278,7 @@
   },
   {
     "id": "dotnet.security-0008",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -319,7 +319,7 @@
   },
   {
     "id": "dotnet.security-0009",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -360,7 +360,7 @@
   },
   {
     "id": "dotnet.security-0010",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -401,7 +401,7 @@
   },
   {
     "id": "dotnet.security-0011",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -442,7 +442,7 @@
   },
   {
     "id": "dotnet.security-0012",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "senior",
     "type": "single",
@@ -531,7 +531,7 @@
   },
   {
     "id": "dotnet.security-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "expert",
     "type": "single",
@@ -657,7 +657,7 @@
   },
   {
     "id": "dotnet.security-0018",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -699,7 +699,7 @@
   },
   {
     "id": "dotnet.security-0019",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -741,7 +741,7 @@
   },
   {
     "id": "dotnet.security-0020",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -783,7 +783,7 @@
   },
   {
     "id": "dotnet.security-0021",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -825,7 +825,7 @@
   },
   {
     "id": "dotnet.security-0022",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",

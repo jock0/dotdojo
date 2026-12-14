@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.roles-0001",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -73,7 +73,7 @@
   },
   {
     "id": "scrum.roles-0003",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -114,7 +114,7 @@
   },
   {
     "id": "scrum.roles-0004",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -155,7 +155,7 @@
   },
   {
     "id": "scrum.roles-0005",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -196,7 +196,7 @@
   },
   {
     "id": "scrum.roles-0006",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -237,7 +237,7 @@
   },
   {
     "id": "scrum.roles-0007",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -350,7 +350,7 @@
   },
   {
     "id": "scrum.roles-0010",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -391,7 +391,7 @@
   },
   {
     "id": "scrum.roles-0011",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -432,7 +432,7 @@
   },
   {
     "id": "scrum.roles-0012",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -658,7 +658,7 @@
   },
   {
     "id": "scrum.roles-0018",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -699,7 +699,7 @@
   },
   {
     "id": "scrum.roles-0019",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -740,7 +740,7 @@
   },
   {
     "id": "scrum.roles-0020",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "multiple",
@@ -787,7 +787,7 @@
   },
   {
     "id": "scrum.roles-0021",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",
@@ -828,7 +828,7 @@
   },
   {
     "id": "scrum.roles-0022",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "multiple",
@@ -875,7 +875,7 @@
   },
   {
     "id": "scrum.roles-0023",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -916,7 +916,7 @@
   },
   {
     "id": "scrum.roles-0024",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -957,7 +957,7 @@
   },
   {
     "id": "scrum.roles-0025",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -998,7 +998,7 @@
   },
   {
     "id": "scrum.roles-0026",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.roles",
     "level": "junior",
     "type": "single",
@@ -1039,7 +1039,7 @@
   },
   {
     "id": "scrum.roles-0027",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "medior",
     "type": "single",

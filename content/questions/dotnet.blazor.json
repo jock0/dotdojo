@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.blazor-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.blazor",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.blazor-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "medior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.blazor-0003",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.blazor",
     "level": "junior",
     "type": "single",
@@ -155,7 +155,7 @@
   },
   {
     "id": "dotnet.blazor-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "expert",
     "type": "single",
@@ -179,7 +179,7 @@
   },
   {
     "id": "dotnet.blazor-0006",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "medior",
     "type": "single",
@@ -263,7 +263,7 @@
   },
   {
     "id": "dotnet.blazor-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.blazor",
     "level": "medior",
     "type": "single",

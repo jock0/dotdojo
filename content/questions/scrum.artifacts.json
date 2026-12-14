@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.artifacts-0001",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "multiple",
@@ -49,7 +49,7 @@
   },
   {
     "id": "scrum.artifacts-0002",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -203,7 +203,7 @@
   },
   {
     "id": "scrum.artifacts-0006",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -285,7 +285,7 @@
   },
   {
     "id": "scrum.artifacts-0008",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -367,7 +367,7 @@
   },
   {
     "id": "scrum.artifacts-0010",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -470,7 +470,7 @@
   },
   {
     "id": "scrum.artifacts-0013",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -511,7 +511,7 @@
   },
   {
     "id": "scrum.artifacts-0014",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -593,7 +593,7 @@
   },
   {
     "id": "scrum.artifacts-0016",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -634,7 +634,7 @@
   },
   {
     "id": "scrum.artifacts-0017",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "single",
@@ -675,7 +675,7 @@
   },
   {
     "id": "scrum.artifacts-0018",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "medior",
     "type": "single",
@@ -716,7 +716,7 @@
   },
   {
     "id": "scrum.artifacts-0019",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
@@ -764,7 +764,7 @@
   },
   {
     "id": "scrum.artifacts-0021",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",

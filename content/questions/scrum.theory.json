@@ -1,7 +1,7 @@
 [
   {
     "id": "scrum.theory-0001",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "scrum.theory-0002",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "multiple",
@@ -121,7 +121,7 @@
   },
   {
     "id": "scrum.theory-0004",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -162,7 +162,7 @@
   },
   {
     "id": "scrum.theory-0005",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -203,7 +203,7 @@
   },
   {
     "id": "scrum.theory-0006",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -316,7 +316,7 @@
   },
   {
     "id": "scrum.theory-0009",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -398,7 +398,7 @@
   },
   {
     "id": "scrum.theory-0011",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "multiple",
@@ -487,7 +487,7 @@
   },
   {
     "id": "scrum.theory-0013",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -559,7 +559,7 @@
   },
   {
     "id": "scrum.theory-0015",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -600,7 +600,7 @@
   },
   {
     "id": "scrum.theory-0016",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "multiple",
@@ -678,7 +678,7 @@
   },
   {
     "id": "scrum.theory-0018",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -719,7 +719,7 @@
   },
   {
     "id": "scrum.theory-0019",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -760,7 +760,7 @@
   },
   {
     "id": "scrum.theory-0020",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "senior",
     "type": "single",
@@ -904,7 +904,7 @@
   },
   {
     "id": "scrum.theory-0024",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -945,7 +945,7 @@
   },
   {
     "id": "scrum.theory-0025",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -986,7 +986,7 @@
   },
   {
     "id": "scrum.theory-0026",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "medior",
     "type": "single",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": "scrum.theory-0027",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "single",
@@ -1109,7 +1109,7 @@
   },
   {
     "id": "scrum.theory-0029",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",

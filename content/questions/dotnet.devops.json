@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.devops-0001",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.devops",
     "level": "expert",
     "type": "single",
@@ -43,7 +43,7 @@
   },
   {
     "id": "dotnet.devops-0002",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.devops",
     "level": "expert",
     "type": "single",
@@ -127,7 +127,7 @@
   },
   {
     "id": "dotnet.devops-0004",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.devops",
     "level": "medior",
     "type": "single",

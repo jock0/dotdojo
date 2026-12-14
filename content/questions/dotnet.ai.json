@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.ai-0001",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -42,7 +42,7 @@
   },
   {
     "id": "dotnet.ai-0002",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "dotnet.ai-0003",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "dotnet.ai-0004",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "dotnet.ai-0005",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "dotnet.ai-0006",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.ai-0007",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.ai-0008",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -329,7 +329,7 @@
   },
   {
     "id": "dotnet.ai-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -370,7 +370,7 @@
   },
   {
     "id": "dotnet.ai-0010",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "senior",
     "type": "single",
@@ -411,7 +411,7 @@
   },
   {
     "id": "dotnet.ai-0011",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -452,7 +452,7 @@
   },
   {
     "id": "dotnet.ai-0012",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "multiple",
@@ -499,7 +499,7 @@
   },
   {
     "id": "dotnet.ai-0013",
-    "version": 3,
+    "version": 4,
     "theme": "dotnet.ai",
     "level": "junior",
     "type": "single",
@@ -540,7 +540,7 @@
   },
   {
     "id": "dotnet.ai-0014",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "medior",
     "type": "single",
@@ -581,7 +581,7 @@
   },
   {
     "id": "dotnet.ai-0015",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.ai",
     "level": "senior",
     "type": "single",

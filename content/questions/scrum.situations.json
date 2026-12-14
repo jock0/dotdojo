@@ -42,7 +42,7 @@
   },
   {
     "id": "scrum.situations-0002",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -83,7 +83,7 @@
   },
   {
     "id": "scrum.situations-0003",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -124,7 +124,7 @@
   },
   {
     "id": "scrum.situations-0004",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -165,7 +165,7 @@
   },
   {
     "id": "scrum.situations-0005",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -206,7 +206,7 @@
   },
   {
     "id": "scrum.situations-0006",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -247,7 +247,7 @@
   },
   {
     "id": "scrum.situations-0007",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -288,7 +288,7 @@
   },
   {
     "id": "scrum.situations-0008",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -329,7 +329,7 @@
   },
   {
     "id": "scrum.situations-0009",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -370,7 +370,7 @@
   },
   {
     "id": "scrum.situations-0010",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -411,7 +411,7 @@
   },
   {
     "id": "scrum.situations-0011",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -452,7 +452,7 @@
   },
   {
     "id": "scrum.situations-0012",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -493,7 +493,7 @@
   },
   {
     "id": "scrum.situations-0013",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -534,7 +534,7 @@
   },
   {
     "id": "scrum.situations-0014",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -575,7 +575,7 @@
   },
   {
     "id": "scrum.situations-0015",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -616,7 +616,7 @@
   },
   {
     "id": "scrum.situations-0016",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -657,7 +657,7 @@
   },
   {
     "id": "scrum.situations-0017",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -780,7 +780,7 @@
   },
   {
     "id": "scrum.situations-0020",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -821,7 +821,7 @@
   },
   {
     "id": "scrum.situations-0021",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -862,7 +862,7 @@
   },
   {
     "id": "scrum.situations-0022",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -981,7 +981,7 @@
   },
   {
     "id": "scrum.situations-0025",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1022,7 +1022,7 @@
   },
   {
     "id": "scrum.situations-0026",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
@@ -1145,7 +1145,7 @@
   },
   {
     "id": "scrum.situations-0029",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
@@ -1217,7 +1217,7 @@
   },
   {
     "id": "scrum.situations-0031",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1258,7 +1258,7 @@
   },
   {
     "id": "scrum.situations-0032",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "single",
@@ -1340,7 +1340,7 @@
   },
   {
     "id": "scrum.situations-0034",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
@@ -1388,7 +1388,7 @@
   },
   {
     "id": "scrum.situations-0035",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "single",
@@ -1429,7 +1429,7 @@
   },
   {
     "id": "scrum.situations-0036",
-    "version": 3,
+    "version": 4,
     "theme": "scrum.situations",
     "level": "medior",
     "type": "multiple",
@@ -1507,7 +1507,7 @@
   },
   {
     "id": "scrum.situations-0038",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
@@ -1548,7 +1548,7 @@
   },
   {
     "id": "scrum.situations-0039",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "senior",
     "type": "multiple",
@@ -1596,7 +1596,7 @@
   },
   {
     "id": "scrum.situations-0040",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
@@ -1637,7 +1637,7 @@
   },
   {
     "id": "scrum.situations-0041",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.situations",
     "level": "junior",
     "type": "single",
