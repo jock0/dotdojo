@@ -68,6 +68,14 @@
     background: var(--rouge-c);
 }
 
+/* The statement in the summary: long words break on a phone, code keeps its "=>" (no contextual ligature). */
+.correction-item summary > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
+}
+
 .correction-item details[open] summary {
     margin-bottom: 20px;
 }

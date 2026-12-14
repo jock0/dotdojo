@@ -2,6 +2,19 @@
     margin-bottom: 8px;
 }
 
+/* Statements and options hold code: no contextual ligature of Inter ("=>" drawn as an arrow), and a word wider than
+   the phone (a generic type, a URL) breaks rather than scroll the page. */
+.statement,
+.option-text {
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+}
+
+.option-text {
+    min-width: 0;
+}
+
 .statement {
     font-size: 24px;
     font-weight: 800;

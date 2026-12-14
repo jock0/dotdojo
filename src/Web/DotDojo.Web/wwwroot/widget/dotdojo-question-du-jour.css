@@ -3,7 +3,9 @@
  * A stylesheet file rather than an inline <style>: a host page with a strict Content-Security-Policy only has to
  * allow this origin in style-src, never 'unsafe-inline'.
  */
-:host { display: block; max-width: 380px; font: 15px/1.45 Inter, system-ui, sans-serif; color: #292721; }
+/* No contextual ligatures: Inter would draw the "=>" of a lambda as an arrow. Set after the font shorthand. */
+:host { display: block; max-width: 380px; font: 15px/1.45 Inter, system-ui, sans-serif; font-feature-settings: "calt" 0;
+  font-variant-ligatures: none; color: #292721; }
 .card { border: 3px solid #292721; border-radius: 16px; background: #fff; box-shadow: 6px 6px 0 #292721; overflow: hidden; }
 header { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #D9D8B8; border-bottom: 3px solid #292721; }
 header img { width: 28px; height: 28px; }
@@ -24,3 +26,5 @@ button.option[aria-pressed="true"] { background: #BCDBE7; }
 .explanation { font-size: 13px; margin: 0 0 10px; }
 a { color: #117EAB; font-weight: 700; font-size: 13px; text-decoration: none; }
 button:disabled { cursor: default; color: inherit; }
+/* A word wider than the card (a generic type, a URL) breaks rather than overflow it. */
+.statement, .explanation, button.option > span:last-child { min-width: 0; overflow-wrap: anywhere; }

@@ -13,7 +13,7 @@
 
 .layout {
     display: grid;
-    grid-template-columns: 400px 1fr;
+    grid-template-columns: 400px minmax(0, 1fr);
     gap: 48px;
     align-items: start;
 }
@@ -35,6 +35,6 @@
 
 @media (max-width: 700px) {
     .layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -11,3 +11,10 @@
     font-weight: 800;
     margin-bottom: 6px;
 }
+
+/* The explanation holds code: no contextual ligature ("=>" drawn as an arrow), long words break. */
+.explanation {
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+}

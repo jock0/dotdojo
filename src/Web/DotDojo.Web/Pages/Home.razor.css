@@ -26,9 +26,10 @@
     height: auto;
 }
 
+/* The card keeps the writing of its family (--sur-famille, app.css): the ink of the page is not readable on every
+   tint. */
 .family {
     box-shadow: 4px 4px 0 var(--encre);
-    color: var(--encre);
 }
 
 .family:hover {

@@ -45,13 +45,15 @@
     opacity: 0.85;
 }
 
-/* A level above the belt (Dojo mode): visible, dashed, with a padlock, and not a link. */
+/* A level above the belt (Dojo mode): visible, dashed, with a padlock, and not a link. On paper instead of ink, not
+   faded: its words keep their contrast. */
 .padlock {
     display: none;
 }
 
 .level.lock {
-    opacity: 0.45;
+    background: var(--blanc);
+    color: var(--encre);
     border-style: dashed;
     cursor: not-allowed;
 }
@@ -99,7 +101,6 @@
     display: block;
     margin-top: 2px;
     font-size: 11px;
-    opacity: 0.85;
     overflow-wrap: anywhere;
 }
 

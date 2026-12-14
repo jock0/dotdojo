@@ -24,7 +24,7 @@
 
 .exam-body {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 40px;
     align-items: start;
 }
@@ -95,7 +95,7 @@
 
 @media (max-width: 700px) {
     .exam-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .timer {

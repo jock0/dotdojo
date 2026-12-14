@@ -17,9 +17,14 @@
     --fond: #F8FAFC;
     --point: #D5DBE3;
     --puce: #EEF2F6;
-    --accent: #E11D48;
-    --cta: #E0661B;
-    --bleu: #117EAB;
+    /* The ground of an inset note inside a card: coloured words keep 4.5:1 on it. */
+    --encart: #F3F6F9;
+    /* Accent, call to action and blue a shade deeper than the brand values (#E11D48, #E0661B, #117EAB): as text on the
+       page, and under white writing, they reach 4.5:1. --sur-cta writes on the call to action. */
+    --accent: #C8163F;
+    --cta: #B04F12;
+    --sur-cta: #FFFFFF;
+    --bleu: #0F75A0;
     --bleu-c: #BCDBE7;
     --vert: #00A388;
     --vert-c: #B8E5DE;
@@ -27,18 +32,19 @@
     --jaune-c: #F6E6B8;
     --rouge: #B8253D;
     --rouge-c: #EBC2C9;
-    /* Families of themes: no belt colour (white, yellow, green, blue, brown, black; ADR 0011). */
-    --fam-langage: #C2619A;
-    --fam-donnees: #5E9E5E;
-    --fam-architecture: #DB6A1F;
-    --fam-pratiques: #D0302A;
-    --fam-scrum: #3E8A97;
-    /* The same hues as text on the paper of cards (links on hover): 4.5:1 at least, darkened where the tint is not. */
-    --fam-langage-texte: #BA4D8D;
-    --fam-donnees-texte: #4D814D;
-    --fam-architecture-texte: #B95A1A;
-    --fam-pratiques-texte: #D0302A;
-    --fam-scrum-texte: #397E8A;
+    /* Families of themes: no belt colour (white, yellow, green, blue, brown, black; ADR 0011). Deep enough for their
+       writing (--sur-famille) to reach 4.5:1. */
+    --fam-langage: #A8457F;
+    --fam-donnees: #3F7D3F;
+    --fam-architecture: #B4520F;
+    --fam-pratiques: #C0282A;
+    --fam-scrum: #2F7380;
+    /* The same hues as text on the paper of cards, on the page and in inset notes (links on hover): 4.5:1 at least. */
+    --fam-langage-texte: #A8457F;
+    --fam-donnees-texte: #3F7D3F;
+    --fam-architecture-texte: #B4520F;
+    --fam-pratiques-texte: #C0282A;
+    --fam-scrum-texte: #2F7380;
     --sur-famille: #FFFFFF;
     /* Levels of questions, in greys from the lightest (junior) to the darkest (expert): never a belt colour. */
     --niveau-junior: #E2E8F0;
@@ -62,8 +68,10 @@
     --fond: #FBF1C7;
     --point: #E6D7AC;
     --puce: #EBDBB2;
+    --encart: #F2E5BC;
     --accent: #9D0006;
     --cta: #AF3A03;
+    --sur-cta: #FFFFFF;
     --bleu: #076678;
     --bleu-c: #D7E0C8;
     --vert: #79740E;
@@ -72,16 +80,18 @@
     --jaune-c: #F2DFA9;
     --rouge: #9D0006;
     --rouge-c: #F2D0C4;
+    /* The faded colours of Gruvbox, olive and aqua deepened: the light paper writes on each at 4.5:1. */
     --fam-langage: #8F3F71;
-    --fam-donnees: #79740E;
+    --fam-donnees: #5F5B0A;
     --fam-architecture: #AF3A03;
     --fam-pratiques: #9D0006;
-    --fam-scrum: #427B58;
+    --fam-scrum: #356648;
+    --sur-famille: #F9F5D7;
     --fam-langage-texte: #8F3F71;
-    --fam-donnees-texte: #74700D;
+    --fam-donnees-texte: #5F5B0A;
     --fam-architecture-texte: #AF3A03;
     --fam-pratiques-texte: #9D0006;
-    --fam-scrum-texte: #427B58;
+    --fam-scrum-texte: #356648;
     --niveau-junior: #EBDBB2;
     --niveau-medior: #A89984;
     --niveau-senior: #665C54;
@@ -92,7 +102,7 @@
     --sur-niveau-expert: #FBF1C7;
     --creme: #F2E5BC;
     --encre: #3C3836;
-    --gris: #7C6F64;
+    --gris: #665C54;
     --blanc: #F9F5D7;
 }
 
@@ -100,8 +110,12 @@
     --fond: #282828;
     --point: #3C3836;
     --puce: #504945;
-    --accent: #FB4934;
-    --cta: #D65D0E;
+    /* Coloured words do not hold 4.5:1 on the grey chip: an inset note sits on the page ground. */
+    --encart: #282828;
+    /* The red lightened to 4.5:1 on the page and on the cards; the bright orange of Gruvbox carries dark writing. */
+    --accent: #FD7A6A;
+    --cta: #FE8019;
+    --sur-cta: #1D2021;
     --bleu: #83A598;
     --bleu-c: #2B3A38;
     --vert: #B8BB26;
@@ -110,11 +124,13 @@
     --jaune-c: #4A3F1C;
     --rouge: #FB4934;
     --rouge-c: #4A2422;
-    --fam-langage: #B16286;
-    --fam-donnees: #98971A;
-    --fam-architecture: #D65D0E;
-    --fam-pratiques: #CC241D;
-    --fam-scrum: #689D6A;
+    /* The bright colours of Gruvbox, written on in the darkest ground (bg0_h): 4.5:1 on each. */
+    --fam-langage: #D3869B;
+    --fam-donnees: #B8BB26;
+    --fam-architecture: #FE8019;
+    --fam-pratiques: #FB4934;
+    --fam-scrum: #8EC07C;
+    --sur-famille: #1D2021;
     /* Lightened: on the dark paper the tints fall under 4.5:1. */
     --fam-langage-texte: #C489A4;
     --fam-donnees-texte: #A1A01B;
@@ -140,8 +156,11 @@
     --fond: #282A36;
     --point: #363948;
     --puce: #44475A;
+    --encart: #282A36;
     --accent: #FF79C6;
+    /* The purple of Dracula carries the dark background, not white. */
     --cta: #BD93F9;
+    --sur-cta: #282A36;
     --bleu: #8BE9FD;
     --bleu-c: #2A3E4A;
     --vert: #50FA7B;
@@ -150,11 +169,13 @@
     --jaune-c: #45462C;
     --rouge: #FF5555;
     --rouge-c: #4A2530;
-    --fam-langage: #C561A8;
-    --fam-donnees: #3FA65A;
-    --fam-architecture: #E08A3C;
-    --fam-pratiques: #E04848;
-    --fam-scrum: #3BA7BF;
+    /* The colours of Dracula (pink, green, orange, red lightened, cyan), written on in its background: 4.5:1 on each. */
+    --fam-langage: #FF79C6;
+    --fam-donnees: #50FA7B;
+    --fam-architecture: #FFB86C;
+    --fam-pratiques: #FF6E6E;
+    --fam-scrum: #8BE9FD;
+    --sur-famille: #282A36;
     --fam-langage-texte: #D284BC;
     --fam-donnees-texte: #44B361;
     --fam-architecture-texte: #E08A3C;
@@ -212,8 +233,13 @@ h1:focus {
     outline: none;
 }
 
-code {
+/* Code keeps the characters typed: no contextual ligature turns "=>" into an arrow (question texts do the same in their
+   components). */
+code,
+pre {
     font-family: var(--mono);
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
 }
 
 h1, h2, h3 {
@@ -326,9 +352,10 @@ a.pill:hover {
     gap: 24px;
 }
 
-.g2 { grid-template-columns: repeat(2, 1fr); }
-.g3 { grid-template-columns: repeat(3, 1fr); }
-.g5 { grid-template-columns: repeat(5, 1fr); }
+/* minmax(0, 1fr): a long word in a cell never widens its column past the page. */
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .muted { color: var(--gris); }
 .small { font-size: 13px; }
@@ -395,7 +422,8 @@ a.pill:hover {
     font-weight: 700;
 }
 
-/* Theme families (after .card and .pill so that the tint wins): strong tints, white writing. */
+/* Theme families (after .card and .pill so that the tint wins): strong tints, written on in --sur-famille at 4.5:1 or
+   more (white on the light themes, the darkest ground on the dark ones). */
 .family-language { background: var(--fam-langage); color: var(--sur-famille); }
 .family-data { background: var(--fam-donnees); color: var(--sur-famille); }
 .family-architecture { background: var(--fam-architecture); color: var(--sur-famille); }
@@ -406,6 +434,14 @@ a.pill:hover {
 .grade-exam { background: var(--creme); }
 .grade-exam .exam-head img { flex: none; }
 .grade-sensei { display: block; margin: 0 auto 12px; }
+
+/* The mascot is drawn in black (dotdojo-ceinture-*.svg, every belt; wwwroot/sensei.js swaps the file): on the dark
+   themes a thin outline and a soft halo in the light ink keep it off the background. Light themes show it as drawn. */
+:root[data-theme="gruvbox-dark"] img[src*="dotdojo-ceinture-"],
+:root[data-theme="dracula"] img[src*="dotdojo-ceinture-"] {
+    filter: drop-shadow(0 0 1px var(--encre)) drop-shadow(0 0 1px var(--encre))
+        drop-shadow(0 0 10px color-mix(in srgb, var(--encre) 40%, transparent));
+}
 
 /* The hidden attribute wins over a display set by a class (.btn): the exam button of the home page waits hidden. */
 [hidden] {
@@ -423,6 +459,6 @@ a.pill:hover {
 
 @media (max-width: 700px) {
     .stair { font-size: 40px; }
-    .g2, .g3, .g5 { grid-template-columns: 1fr; }
+    .g2, .g3, .g5 { grid-template-columns: minmax(0, 1fr); }
     .wrap { padding-left: 16px; padding-right: 16px; }
 }

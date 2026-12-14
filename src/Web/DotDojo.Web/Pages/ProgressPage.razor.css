@@ -143,13 +143,22 @@ h2:first-child {
     }
 }
 
+/* Label then bar on one line; the label wraps rather than squeezing the bar under a minimum width. */
 .readiness {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, max-content) minmax(120px, 1fr);
     gap: 12px;
     align-items: center;
     margin-top: 12px;
     font-weight: 700;
+}
+
+/* On a phone the bar goes under its label, the full width of the card. */
+@media (max-width: 640px) {
+    .readiness {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
 }
 
 .review-title {
@@ -170,4 +179,12 @@ h2:first-child {
     border-radius: 12px;
     padding: 12px 16px;
     font-weight: 600;
+}
+
+/* The statement to review: long words break on a phone, code keeps its "=>" (no contextual ligature of Inter). */
+.review > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
 }

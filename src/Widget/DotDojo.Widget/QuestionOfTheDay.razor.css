@@ -2,6 +2,10 @@
 .dd-card {
     max-width: 380px;
     font: 15px/1.45 Inter, system-ui, sans-serif;
+    /* No contextual ligatures: Inter would draw the "=>" of a lambda as an arrow. After the font shorthand. */
+    font-feature-settings: "calt" 0;
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
     color: #292721;
     border: 3px solid #292721;
     border-radius: 16px;
