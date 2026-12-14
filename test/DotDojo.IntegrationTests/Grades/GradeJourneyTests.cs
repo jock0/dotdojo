@@ -39,7 +39,7 @@ public sealed class GradeJourneyTests(IntegrationTestWebAppFactory factory) : Ba
 
         // Language and Architecture right, 5 answers each: 25 + 25 = 50 %, still under 70 %.
         await PlayRightAsync(learnerId, [.. Language, .. Architecture]);
-        await ShouldReachAsync("progression.answers", 10);
+        await WaitForAnswersAsync(learnerId, 10);
         yellow = await NextGradeAsync(learnerId);
         yellow["readinessPercent"]!.GetValue<int>().Should().Be(50);
         yellow["ready"]!.GetValue<bool>().Should().BeFalse();
@@ -48,7 +48,7 @@ public sealed class GradeJourneyTests(IntegrationTestWebAppFactory factory) : Ba
 
         // Every family right: 100 %, the button appears.
         await PlayRightAsync(learnerId, Others);
-        await ShouldReachAsync("progression.answers", 25);
+        await WaitForAnswersAsync(learnerId, 25);
         yellow = await NextGradeAsync(learnerId);
         yellow["readinessPercent"]!.GetValue<int>().Should().Be(100);
         yellow["ready"]!.GetValue<bool>().Should().BeTrue();
@@ -80,10 +80,34 @@ public sealed class GradeJourneyTests(IntegrationTestWebAppFactory factory) : Ba
         done["correctCount"]!.GetValue<int>().Should().Be(20);
         done["questions"]!.AsArray().Should().AllSatisfy(q => q!["correction"]!["isCorrect"]!.GetValue<bool>().Should().BeTrue());
 
-        await ShouldReachAsync("progression.grades", 1);
-        JsonNode progress = (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/progress"))!;
-        progress["belt"]!.GetValue<string>().Should().Be("Yellow");
+        (await WaitForAsync(learnerId, p => p["belt"]!.GetValue<string>() == "Yellow"))
+            .Should().BeTrue("the passed exam gives the yellow belt");
         (await NextGradeAsync(learnerId))["grade"]!.GetValue<string>().Should().Be("Green");
+    }
+
+    // This learner's answers, not a count of the whole database: an event of the previous test may still be on its way.
+    private async Task WaitForAnswersAsync(Guid learnerId, int answers) =>
+        (await WaitForAsync(learnerId, p => p["themes"]!.AsArray().Sum(t => t!["answered"]!.GetValue<int>()) == answers))
+            .Should().BeTrue("{0} answers should reach Progression", answers);
+
+    private async Task<bool> WaitForAsync(Guid learnerId, Func<JsonNode, bool> reached)
+    {
+        DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+        while (true)
+        {
+            JsonNode progress = (await Client.GetFromJsonAsync<JsonNode>($"api/learners/{learnerId}/progress"))!;
+            if (reached(progress))
+            {
+                return true;
+            }
+
+            if (DateTime.UtcNow > deadline)
+            {
+                return false;
+            }
+
+            await Task.Delay(TimeSpan.FromMilliseconds(500));
+        }
     }
 
     private static JsonNode Family(JsonNode grade, string family) =>

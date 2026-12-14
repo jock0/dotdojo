@@ -351,6 +351,11 @@ a.pill:hover {
 .grade-exam .exam-head img { flex: none; }
 .grade-sensei { display: block; margin: 0 auto 12px; }
 
+/* The hidden attribute wins over a display set by a class (.btn): the exam button of the home page waits hidden. */
+[hidden] {
+    display: none !important;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
