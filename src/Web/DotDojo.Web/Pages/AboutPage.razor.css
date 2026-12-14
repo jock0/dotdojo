@@ -1,54 +1,375 @@
-.hero {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    align-items: center;
-    gap: 40px;
+/* The rules of the dojo: model in design/maquette-katas/regles.dc.html. Colours come from the theme (app.css). */
+.rules {
+    position: relative;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    max-width: 1080px;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-.intro {
+.watermark {
+    position: absolute;
+    right: 24px;
+    top: -10px;
+    font-family: var(--titre);
+    font-size: 200px;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.07;
+    pointer-events: none;
+    user-select: none;
+}
+
+h1 {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 26px;
+    margin: 44px 0 12px;
+}
+
+h3 {
     font-size: 18px;
-    margin-top: 28px;
+    font-weight: 800;
+    margin-bottom: 6px;
 }
 
-.mascot {
-    justify-self: center;
-    max-width: 100%;
-    height: auto;
+.summary {
+    font-size: 19px;
+    max-width: 720px;
+    margin-bottom: 30px;
 }
 
-.card {
+.cta {
+    color: var(--cta);
+}
+
+.num {
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.num.big {
+    font-size: 20px;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 0 9px;
+    margin-right: 4px;
+    border-radius: 999px;
+    border: 2px solid var(--encre);
+    background: var(--puce);
+}
+
+.tip {
+    border-left: 4px solid var(--cta);
+    background: var(--puce);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    margin-top: 16px;
+}
+
+.note {
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.card p + p {
+    margin-top: 12px;
+}
+
+/* Families as text: the text tints keep 4.5:1 on the paper of cards. */
+.fam {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fam-language { color: var(--fam-langage-texte); }
+.fam-architecture { color: var(--fam-architecture-texte); }
+.fam-data { color: var(--fam-donnees-texte); }
+.fam-scrum { color: var(--fam-scrum-texte); }
+.fam-practices { color: var(--fam-pratiques-texte); }
+
+/* The path in four steps. */
+.path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 26px 20px 18px;
+}
+
+.step {
+    flex: 1;
+    min-width: 150px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
 }
 
-.rules-list {
+.step + .step::before {
+    content: "→";
+    position: absolute;
+    margin-left: -24px;
+    margin-top: 12px;
+    font-size: 26px;
+    color: var(--gris);
+}
+
+.step {
+    position: relative;
+}
+
+.step + .step::before {
+    left: 0;
+}
+
+.bubble {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid var(--encre);
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 18px;
-    margin-top: 20px;
+    place-items: center;
+    font-size: 26px;
+    background: var(--blanc);
+    box-shadow: 3px 3px 0 var(--encre);
 }
 
-.rules-list .card {
-    gap: 8px;
+.step-text {
+    font-size: 14px;
+    color: var(--gris);
 }
 
-.rules-list dt {
+/* Tables are CSS grids; on a phone each row folds into a small card with its labels. */
+.table {
+    display: grid;
+    font-size: 15px;
+    margin: 8px 0 22px;
+}
+
+.row {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    border-top: 1.5px solid var(--puce);
+}
+
+.row.head {
+    border-top: none;
+    padding-top: 0;
+    padding-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris);
+}
+
+.example .row {
+    grid-template-columns: 1.6fr 1.6fr 1fr 1fr;
+}
+
+.example .row.total {
+    grid-template-columns: 4.2fr 1fr;
+    font-weight: 700;
+}
+
+.example .row.total > :first-child {
+    text-align: right;
+}
+
+.exams .row {
+    grid-template-columns: 1fr 0.7fr 1.6fr 1.7fr 1.6fr;
+}
+
+.extra {
+    font-size: 14px;
+}
+
+.example-title {
+    font-size: 16px;
+    margin-top: 18px;
+}
+
+/* The gauge of the example (SVG, sizes in per cent). */
+.gauge {
+    display: block;
+    margin-top: 8px;
+    overflow: visible;
+}
+
+.gauge-track { fill: var(--puce); }
+.gauge-frame { fill: none; stroke: var(--encre); stroke-width: 2; }
+.gauge-mark { fill: var(--encre); }
+
+.gauge-line-label {
+    font-size: 12px;
+    font-weight: 700;
+    fill: var(--encre);
+}
+
+.gauge-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+.fill-language { fill: var(--fam-langage); }
+.fill-architecture { fill: var(--fam-architecture); }
+.fill-data { fill: var(--fam-donnees); }
+.fill-scrum { fill: var(--fam-scrum); }
+.fill-practices { fill: var(--fam-pratiques); }
+
+/* The pass marks, one card per belt. */
+.lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+}
+
+.line {
+    flex: 1;
+    min-width: 150px;
+    padding: 14px 18px;
+    text-align: center;
+    box-shadow: 4px 4px 0 var(--encre);
+}
+
+.line-value {
+    display: block;
+    font-family: var(--titre);
+    font-size: 30px;
     font-weight: 800;
-    font-size: 17px;
+    margin-top: 4px;
 }
 
-.rules-list dd {
-    line-height: 1.55;
+/* Levels: greys of the theme, never the colours of the belts. */
+.level-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+    white-space: nowrap;
+}
+
+.swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1.5px solid var(--encre);
+}
+
+.swatch.level-junior { background: var(--niveau-junior); }
+.swatch.level-medior { background: var(--niveau-medior); }
+.swatch.level-senior { background: var(--niveau-senior); }
+.swatch.level-expert { background: var(--niveau-expert); }
+
+.mix {
+    display: block;
+    min-width: 160px;
+    max-width: 260px;
+}
+
+.mix rect.level-junior { fill: var(--niveau-junior); }
+.mix rect.level-medior { fill: var(--niveau-medior); }
+.mix rect.level-senior { fill: var(--niveau-senior); }
+.mix rect.level-expert { fill: var(--niveau-expert); }
+
+.mix text {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.mix .on-level-junior { fill: var(--sur-niveau-junior); }
+.mix .on-level-medior { fill: var(--sur-niveau-medior); }
+.mix .on-level-senior { fill: var(--sur-niveau-senior); }
+.mix .on-level-expert { fill: var(--sur-niveau-expert); }
+
+.mix-frame { fill: none; stroke: var(--encre); stroke-width: 1.5; }
+
+/* Good to know. */
+.good {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.good .card {
+    box-shadow: 4px 4px 0 var(--encre);
+}
+
+.unlocks {
+    list-style: none;
+}
+
+.arrow-inline {
+    color: var(--gris);
 }
 
 @media (max-width: 700px) {
-    .hero {
-        grid-template-columns: 1fr;
+    h1 {
+        font-size: 34px;
     }
 
-    .mascot {
-        width: 160px;
+    .watermark {
+        font-size: 120px;
+        right: 8px;
+    }
+
+    .step + .step::before {
+        content: none;
+    }
+
+    .row.head {
+        display: none;
+    }
+
+    .example .row,
+    .exams .row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        border: 2px solid var(--puce);
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .example .row.total {
+        grid-template-columns: 1fr auto;
+    }
+
+    .example .row.total > :first-child {
+        text-align: left;
+    }
+
+    [data-label]::before {
+        content: attr(data-label);
+        color: var(--gris);
+        font-size: 13px;
+    }
+
+    .mix {
+        max-width: none;
+    }
+
+    /* A belt without anything more shows no empty line in its card. */
+    .extra:empty {
+        display: none;
+    }
+
+    .good {
+        grid-template-columns: 1fr;
     }
 }

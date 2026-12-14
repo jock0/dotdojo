@@ -94,7 +94,10 @@ marron et noire attendent environ 30 questions expert et 4 senior.
   visiteur voit moins de niveaux qu'il n'en a, jamais plus que la règle n'en ouvre ; le serveur tranche de toute
   façon.
 - Les règles (katas, maîtrise, préparation, seuils, grilles, repassage, déblocage, mode libre) sont écrites pour les
-  visiteurs dans la page À propos, section « Les règles », liée depuis « Comment ça marche » sur l'accueil.
+  visiteurs dans la page À propos, « Les règles du dojo », liée depuis « Comment ça marche » sur l'accueil. Chaque
+  nombre de cette page vient des constantes de `Common.Domain.Grades` (`GradeExams`, `ThemeFamilies`,
+  `GradeReadiness`) : le projet Web référence ce domaine partagé, jamais un module, et la page suit toute
+  modification des grilles, des poids ou de la préparation.
 - Écarté : la page Progression grisée sous un bandeau en mode libre. Une page qui ne compte rien n'a rien à montrer.
 
 ### Qui fait quoi

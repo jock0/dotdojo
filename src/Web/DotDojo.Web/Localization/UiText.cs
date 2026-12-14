@@ -300,7 +300,7 @@ internal static class UiText
             : $"{mastered} questions maîtrisées sur {questions}");
 
     /// <summary>Les réponses qu'il faut à une famille, aux niveaux de l'examen, avant que sa préparation compte (ADR 0011).</summary>
-    public const int ReadinessMinimumAnswers = 5;
+    public const int ReadinessMinimumAnswers = DotDojo.Common.Domain.Grades.GradeReadiness.MinimumAnswers;
 
     public static readonly Text Readiness = new("Readiness", "Préparation");
 
@@ -409,64 +409,6 @@ internal static class UiText
         "Pas encore de kata. Ta progression est gardée dans ce navigateur, sans compte.");
 
     public static readonly Text KatasCompleted = new("Katas completed", "Katas terminés");
-
-    // About.
-    public static readonly Text AboutTitle = new("A dojo open to all.", "Un dojo ouvert à tous.");
-
-    public static readonly Text AboutIntro = new(
-        "DotDojo is free, without ads and without a mandatory account. The questions are original and reviewed; the code is public.",
-        "DotDojo est gratuit, sans publicité et sans compte obligatoire. Les questions sont originales et relues ; le code est public.");
-
-    public static readonly Text OpenCode = new("The code is open", "Le code est ouvert");
-
-    public static readonly Text OpenCodeText = new(
-        ".NET 10 modular monolith, EF Core, Dapper, messaging with outbox/inbox, Blazor. Every choice is explained in an ADR.",
-        "Monolithe modulaire .NET 10, EF Core, Dapper, messagerie avec outbox/inbox, Blazor. Chaque choix est expliqué dans un ADR.");
-
-    public static readonly Text SeeTheCode = new("See the code", "Voir le code");
-
-    public static readonly Text OpenDocs = new("So is the documentation", "La documentation aussi");
-
-    public static readonly Text OpenDocsText = new(
-        "The architecture, the modules and the decisions, with diagrams.",
-        "L'architecture, les modules et les décisions, avec des schémas.");
-
-    public static readonly Text ReadTheDocs = new("Read the docs", "Lire la doc");
-
-    public static readonly Text WhoIsBehind = new("Who is behind it?", "Qui est derrière ?");
-
-    public static readonly Text WhoIsBehindText = new(
-        "M.A CONSULT SRL, .NET architecture and development.",
-        "M.A CONSULT SRL, architecture et développement .NET.");
-
-    /// <summary>Les règles du dojo (ADR 0011), dans l'ordre de la section « Les règles » : un titre, un texte.</summary>
-    public static IReadOnlyList<(Text Title, Text Body)> Rules { get; } =
-    [
-        (new("Katas", "Katas"), new(
-            "A kata is up to 10 questions on one theme, each answer corrected and explained at once. You choose the level, then the theme. Katas have no effect on your belt.",
-            "Un kata, c'est jusqu'à 10 questions sur un thème, chaque réponse corrigée et expliquée aussitôt. Tu choisis le niveau, puis le thème. Les katas n'ont aucun effet sur ta ceinture.")),
-        (new("Mastery", "Maîtrise"), new(
-            "A question is worth the points of its level: junior 1, medior 2, senior 3, expert 4. It counts when your last answer to it is right. Mastery measures how much of the bank you cover; it does not open the exam.",
-            "Une question vaut les points de son niveau : junior 1, medior 2, senior 3, expert 4. Elle compte quand ta dernière réponse est juste. La maîtrise mesure ce que tu couvres de la banque ; elle n'ouvre pas l'examen.")),
-        (new("Readiness", "Préparation"), new(
-            "In each family, the success rate of your last 20 answers at the levels of the next exam; a family with fewer than 5 answers counts 0 %. Then the mean weighted by family: C# and the language 25 %, Architecture and web 25 %, Data 20 %, Scrum 20 %, Practices 10 %.",
-            "Dans chaque famille, le taux de réussite de tes 20 dernières réponses aux niveaux de l'examen visé ; une famille qui en a moins de 5 compte 0 %. Puis la moyenne pondérée par famille : C# et langage 25 %, Architecture et web 25 %, Données 20 %, Scrum 20 %, Pratiques 10 %.")),
-        (new("Pass marks", "Seuils"), new(
-            "The exam button appears when your readiness reaches the pass mark of the exam: 70 % for yellow, 75 % for green and blue, 80 % for brown, 85 % for black.",
-            "Le bouton de l'examen apparaît quand ta préparation atteint le seuil de réussite de l'examen : 70 % pour la jaune, 75 % pour la verte et la bleue, 80 % pour la marron, 85 % pour la noire.")),
-        (new("Exam grids", "Grilles d'examen"), new(
-            "Yellow: 20 questions, 70 % junior and 30 % medior. Green: 25 questions, 40 % junior and 60 % medior. Blue: 30 questions, half medior, half senior. Brown: 35 questions, 80 % senior and 20 % expert. Black: 40 questions, half senior, half expert, 90 seconds per question, and 70 % needed in every family of at least 4 questions. Every exam mixes the five families with the weights of readiness.",
-            "Jaune : 20 questions, 70 % junior et 30 % medior. Verte : 25 questions, 40 % junior et 60 % medior. Bleue : 30 questions, moitié medior, moitié senior. Marron : 35 questions, 80 % senior et 20 % expert. Noire : 40 questions, moitié senior, moitié expert, 90 secondes par question, et 70 % exigés dans chaque famille d'au moins 4 questions. Chaque examen mélange les cinq familles avec les poids de la préparation.")),
-        (new("Retake", "Repassage"), new(
-            "A failed exam can be taken again after 24 hours. A belt once earned is never lost.",
-            "Un examen raté se repasse après 24 heures. Une ceinture acquise ne se perd jamais.")),
-        (new("Levels unlocked", "Déblocage des niveaux"), new(
-            "In Dojo mode, katas offer the levels of the next exam and the levels below: Junior and Medior at the white and yellow belts, Senior as well from the green belt, Expert as well from the blue belt.",
-            "En Mode Dojo, les katas proposent les niveaux de l'examen visé et les niveaux inférieurs : Junior et Medior en ceinture blanche et jaune, Senior en plus dès la verte, Expert en plus dès la bleue.")),
-        (new("Free mode", "Mode libre"), new(
-            "Every level is open, but nothing is counted: no readiness, no mastery, no questions to review, no exam. Answers given in free mode are not taken back when you return to Dojo mode.",
-            "Tous les niveaux sont ouverts, mais rien n'est compté : ni préparation, ni maîtrise, ni questions à revoir, ni examen. Les réponses données en mode libre ne sont pas reprises quand tu repasses en Mode Dojo."))
-    ];
 
     // Privacy.
     public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");

@@ -1,62 +1,225 @@
 @page "/a-propos"
 @page "/en/a-propos"
 @inject NavigationManager Navigation
-@inject IOptions<SiteLinks> Links
 
-<PageTitle>DotDojo — @UiText.About.In(language)</PageTitle>
+<PageTitle>DotDojo — @RulesText.Title.In(language)</PageTitle>
 
-<section class="bandeau">
-    <div class="wrap section hero">
-        <div>
-            <h1 class="stair">@UiText.AboutTitle.In(language)</h1>
-            <p class="intro">@UiText.AboutIntro.In(language)</p>
-        </div>
-        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-bleue.svg" alt="" width="260" height="260" />
-    </div>
-</section>
+@* The rules of the dojo (ADR 0011), written for someone who is not a developer. Every number comes from DojoRules, so
+   from the constants of the domain; every colour from the variables of the theme. *@
+<div class="wrap rules" id="regles">
+    <span class="watermark" aria-hidden="true">道</span>
 
-<section class="wrap section">
-    <div class="grid g3">
-        <div class="card">
-            <h3>@UiText.OpenCode.In(language)</h3>
-            <p>@UiText.OpenCodeText.In(language)</p>
-            @if (!string.IsNullOrEmpty(Links.Value.SourceCodeUrl))
+    <h1>@RulesText.Title.In(language)</h1>
+    <p class="summary">
+        @RulesText.SummaryLead.In(language)<b>@RulesText.SummaryTrain.In(language)</b>@RulesText.SummaryMiddle.In(language)<b>@RulesText.SummaryExam.In(language)</b>@RulesText.SummaryTail.In(language)
+    </p>
+
+    <ol class="card path" aria-label="@RulesText.PathLabel.In(language)">
+        <li class="step">
+            <span class="bubble" aria-hidden="true">🥋</span>
+            <b>@RulesText.StepTrain.In(language)</b>
+            <span class="step-text">@RulesText.StepTrainText(DojoRules.KataQuestions).In(language)</span>
+        </li>
+        <li class="step">
+            <span class="bubble" aria-hidden="true">📈</span>
+            <b>@RulesText.StepGauge.In(language)</b>
+            <span class="step-text">@RulesText.StepGaugeLead.In(language)<b class="cta">@RulesText.Readiness.In(language)</b></span>
+        </li>
+        <li class="step">
+            <span class="bubble" aria-hidden="true">🔓</span>
+            <b>@RulesText.StepOpen.In(language)</b>
+            <span class="step-text">@RulesText.StepOpenText.In(language)</span>
+        </li>
+        <li class="step">
+            <span class="bubble" aria-hidden="true">🏅</span>
+            <b>@RulesText.StepBelt.In(language)</b>
+            <span class="step-text">@RulesText.StepBeltText.In(language)</span>
+        </li>
+    </ol>
+
+    <section class="block" aria-labelledby="rules-belts">
+        <h2 id="rules-belts">@RulesText.BeltsTitle(DojoRules.Belts.Count).In(language)</h2>
+        <p data-belts>
+            @RulesText.BeltsStart.In(language)<BeltName Grade="@DojoRules.Belts[0]" Language="@language" />@RulesText.BeltsThen.In(language)
+            @for (int i = 1; i < DojoRules.Belts.Count; i++)
             {
-                <a class="btn sec" href="@Links.Value.SourceCodeUrl">@UiText.SeeTheCode.In(language)</a>
+                <BeltName Grade="@DojoRules.Belts[i]" Language="@language" />
+                @if (i < DojoRules.Belts.Count - 1)
+                {
+                    <span class="arrow-inline" aria-hidden="true"> → </span>
+                }
             }
-        </div>
-        <div class="card">
-            <h3>@UiText.OpenDocs.In(language)</h3>
-            <p>@UiText.OpenDocsText.In(language)</p>
-            @if (!string.IsNullOrEmpty(Links.Value.DocumentationUrl))
-            {
-                <a class="btn sec" href="@Links.Value.DocumentationUrl">@UiText.ReadTheDocs.In(language)</a>
-            }
-        </div>
-        <div class="card">
-            <h3>@UiText.WhoIsBehind.In(language)</h3>
-            <p>@UiText.WhoIsBehindText.In(language)</p>
-            <a class="btn sec" href="@Links.Value.CompanyUrl">maconsult.ltd</a>
-        </div>
-    </div>
-</section>
+            @RulesText.BeltsEachLead.In(language)<b>@RulesText.BeltsOneExam.In(language)</b>@RulesText.BeltsEachTail.In(language)
+        </p>
+    </section>
 
-@* The rules of the dojo (ADR 0011), linked from "How it works" on the home page. *@
-<section class="wrap section rules" id="regles">
-    <h2>@UiText.SeeTheRules.In(language)</h2>
-    <dl class="rules-list">
-        @foreach ((Text title, Text body) in UiText.Rules)
-        {
-            <div class="card">
-                <dt>@title.In(language)</dt>
-                <dd>@body.In(language)</dd>
+    <section class="block" aria-labelledby="rules-readiness">
+        <h2 id="rules-readiness"><span class="cta">@RulesText.ReadinessTitle.In(language)</span>@RulesText.ReadinessQuestion.In(language)</h2>
+        <div class="card">
+            <p>@RulesText.GaugeLead.In(language)<b>@RulesText.GaugeRange.In(language)</b>@RulesText.GaugeTail.In(language)</p>
+            <p class="stage">
+                <span class="tag" aria-hidden="true">1</span>
+                <b>@RulesText.MarkTitle.In(language)</b>@RulesText.MarkLead.In(language)<span class="num" data-window>@RulesText.LatestAnswers(DojoRules.Window).In(language)</span>@RulesText.MarkTail.In(language)@RulesText.MarkExample(DojoRules.ExampleRows[0].Correct, DojoRules.Window).In(language)<span class="num">@DojoRules.ExampleRows[0].Percent %</span>.
+            </p>
+            <p class="stage">
+                <span class="tag" aria-hidden="true">2</span>
+                <b>@RulesText.WeightsTitle.In(language)</b>@RulesText.WeightsLead.In(language)
+                @for (int i = 0; i < DojoRules.Weights.Count; i++)
+                {
+                    (ThemeFamily family, int weight) = DojoRules.Weights[i];
+                    <span class="fam @FamilyClass(family)" data-weight="@weight">@UiText.FamilyName(family).In(language) ×@weight</span>@(i < DojoRules.Weights.Count - 1 ? ", " : ".")
+                }
+            </p>
+
+            <h3 class="example-title">@RulesText.ExampleTitle(DojoRules.Belts[0], DojoRules.ExampleExam.Grade).In(language)</h3>
+            <div class="table example" role="table">
+                <div class="row head" role="row">
+                    <span role="columnheader">@RulesText.ColumnFamily.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnMark.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnWeight.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnPoints.In(language)</span>
+                </div>
+                @foreach (RulesExampleRow row in DojoRules.ExampleRows)
+                {
+                    <div class="row" role="row" data-example-row="@row.Family">
+                        <span role="cell" class="fam @FamilyClass(row.Family)">● @UiText.FamilyName(row.Family).In(language)</span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnMark)">@RulesText.RowMark(row).In(language)</span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnWeight)">× @row.Weight %</span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnPoints)"><b data-points>@RulesText.Points(row.Points).In(language)</b></span>
+                    </div>
+                }
+                <div class="row total" role="row">
+                    <span role="cell">@RulesText.YourReadiness.In(language)</span>
+                    <span role="cell"><span class="num big" data-readiness>@DojoRules.ExampleReadiness %</span></span>
+                </div>
             </div>
-        }
-    </dl>
-</section>
+
+            @* The gauge: an SVG with sizes in per cent, since the policy allows no inline style. *@
+            <svg class="gauge" width="100%" height="64" role="img"
+                 aria-label="@RulesText.GaugeLabel(DojoRules.ExampleReadiness, DojoRules.ExampleExam.Grade, DojoRules.ExampleExam.PassPercent).In(language)">
+                <text class="gauge-line-label" x="@Pct(DojoRules.ExampleExam.PassPercent)" dx="-6" y="14" text-anchor="end">@RulesText.GaugeLine(DojoRules.ExampleExam.Grade, DojoRules.ExampleExam.PassPercent).In(language)</text>
+                <rect class="gauge-track" x="1" y="24" width="99.8%" height="26" rx="8" />
+                @foreach (RulesExampleRow row in DojoRules.ExampleRows.Where(r => r.Width > 0))
+                {
+                    <rect class="@FillClass(row.Family)" x="@Pct(row.Start)" y="26" width="@Pct(row.Width)" height="22" />
+                }
+                <rect class="gauge-frame" x="1" y="24" width="99.8%" height="26" rx="8" />
+                <rect class="gauge-mark" x="@Pct(DojoRules.ExampleExam.PassPercent)" y="18" width="3" height="38" data-line="@DojoRules.ExampleExam.PassPercent" />
+            </svg>
+            <div class="gauge-scale muted"><span>0 %</span><span>100 %</span></div>
+
+            <p class="tip">
+                <b data-missing>@RulesText.Missing(DojoRules.ExampleMissing).In(language)</b>@RulesText.WhyLead.In(language)<span class="fam @FamilyClass(DojoRules.ExampleThinFamily.Family)">@UiText.FamilyName(DojoRules.ExampleThinFamily.Family).In(language)</span>@RulesText.WhyTail.In(language)<span class="num">@RulesText.AtLeastAnswers(DojoRules.MinimumAnswers).In(language)</span>@RulesText.FixText(DojoRules.ExampleFixedFamily, UiText.FamilyName(DojoRules.ExampleThinFamily.Family).In(language), DojoRules.ExampleFixedReadiness, DojoRules.ExampleFixedReadiness >= DojoRules.ExampleExam.PassPercent).In(language)
+            </p>
+            <p class="note muted">@RulesText.RecentOnly.In(language)</p>
+        </div>
+    </section>
+
+    <section class="block" aria-labelledby="rules-line">
+        <h2 id="rules-line">@RulesText.LineTitle.In(language)</h2>
+        <p>@RulesText.LineLead.In(language)<b>@RulesText.LinePass.In(language)</b>@RulesText.LineTail.In(language)</p>
+        <ul class="lines">
+            @foreach (RulesExam exam in DojoRules.Exams)
+            {
+                <li class="card line" data-line-card="@exam.Grade">
+                    <BeltName Grade="@exam.Grade" Language="@language" Capital="true" />
+                    <span class="line-value">@exam.PassPercent %</span>
+                </li>
+            }
+        </ul>
+    </section>
+
+    <section class="block" aria-labelledby="rules-exams">
+        <h2 id="rules-exams">@RulesText.ExamsTitle.In(language)</h2>
+        <div class="card">
+            <p>
+                @RulesText.ExamsText(DojoRules.Weights.Count).In(language)
+                @foreach (string level in DojoRules.Levels)
+                {
+                    <span class="level-key"><i class="swatch @LevelClass(level)" aria-hidden="true"></i>@level</span>
+                }
+            </p>
+            <div class="table exams" role="table">
+                <div class="row head" role="row">
+                    <span role="columnheader">@RulesText.ColumnBelt.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnQuestions.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnDifficulty.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnPass.In(language)</span>
+                    <span role="columnheader">@RulesText.ColumnExtra.In(language)</span>
+                </div>
+                @foreach (RulesExam exam in DojoRules.Exams)
+                {
+                    <div class="row" role="row" data-exam="@exam.Grade">
+                        <span role="cell"><BeltName Grade="@exam.Grade" Language="@language" Capital="true" /></span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnQuestions)"><b data-questions>@exam.Questions</b></span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnDifficulty)">
+                            <svg class="mix" width="100%" height="20" role="img" aria-label="@RulesText.Difficulty(exam).In(language)">
+                                @foreach (RulesLevel share in exam.Levels)
+                                {
+                                    <g data-level="@share.Level">
+                                        <rect class="@LevelClass(share.Level)" x="@Pct(share.Start)" y="0" width="@Pct(share.Percent)" height="20" />
+                                        <text class="@($"on-{LevelClass(share.Level)}")" x="@Pct(share.Start + share.Percent / 2m)" y="14" text-anchor="middle">@share.Percent %</text>
+                                    </g>
+                                }
+                                <rect class="mix-frame" x="0.5" y="0.5" width="99.6%" height="19" rx="4" />
+                            </svg>
+                        </span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnPass)"><span class="num">@RulesText.RightAnswers(exam.PassPercent).In(language)</span></span>
+                        <span role="cell" class="extra" data-label="@Label(RulesText.ColumnExtra)">@RulesText.Extra(exam).In(language)</span>
+                    </div>
+                }
+            </div>
+            @if (DojoRules.Exams.FirstOrDefault(e => e.FamilyMinimumPercent is not null) is { } strict)
+            {
+                <p class="tip" data-strict>
+                    <b>@RulesText.StrictTitle(strict.Grade).In(language)</b>@RulesText.StrictLead.In(language)<b>@RulesText.StrictEverywhere.In(language)</b>@RulesText.StrictTail(strict.FamilyMinimumPercent!.Value, DotDojo.Common.Domain.Grades.GradeExam.FamilyRuleMinimumQuestions, strict.PassPercent).In(language)
+                </p>
+            }
+        </div>
+    </section>
+
+    <section class="block" aria-labelledby="rules-good">
+        <h2 id="rules-good">@RulesText.GoodToKnow.In(language)</h2>
+        <div class="good">
+            <div class="card">
+                <h3>@RulesText.RetakeTitle.In(language)</h3>
+                <p>@RulesText.RetakeLead.In(language)<span class="num" data-retake>@RulesText.Hours(DojoRules.RetakeHours).In(language)</span>@RulesText.RetakeMiddle.In(language)<b>@RulesText.NeverLost.In(language)</b>.</p>
+            </div>
+            <div class="card">
+                <h3>@RulesText.UnlockTitle.In(language)</h3>
+                <ul class="unlocks">
+                    @for (int s = 0; s < DojoRules.Unlocks.Count; s++)
+                    {
+                        RulesUnlock step = DojoRules.Unlocks[s];
+                        bool first = s == 0;
+                        <li data-unlock-step>
+                            @RulesText.UnlockFrom(first).In(language)
+                            @for (int g = 0; g < step.Grades.Count; g++)
+                            {
+                                <BeltName Grade="@step.Grades[g]" Language="@language" Capital="@(first && g == 0)" />@(g < step.Grades.Count - 1 ? RulesText.And.In(language) : "")
+                            }
+                            @RulesText.UnlockLevels(step.Levels, first).In(language)
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="card">
+                <h3>@RulesText.MasteryTitle.In(language)</h3>
+                <p>@RulesText.MasteryLead.In(language)<b>@RulesText.MasteryNoExam.In(language)</b>.</p>
+            </div>
+            <div class="card">
+                <h3>@RulesText.FreeTitle.In(language)</h3>
+                <p>@RulesText.FreeLead.In(language)<b>@RulesText.NothingCounted.In(language)</b>@RulesText.FreeTail.In(language)</p>
+            </div>
+        </div>
+    </section>
+</div>
 
 @code {
     private string language = Languages.French;
 
     protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+
+    // The label of a cell when the table folds into cards on a phone, with the colon of the language.
+    private string Label(Text column) => column.In(language) + (language == Languages.French ? " : " : ": ");
 }

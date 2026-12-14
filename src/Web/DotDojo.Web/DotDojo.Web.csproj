@@ -10,6 +10,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!--
+      The grade rules (exam grids, readiness, family weights) are plain constants of the shared domain: the rules page
+      reads them, so that it follows any change. Still no module.
+    -->
+    <ProjectReference Include="..\..\Common\DotDojo.Common.Domain\DotDojo.Common.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Texts, catalogue, language and browser storage serve the components only: internal, seen by their tests. -->
     <InternalsVisibleTo Include="DotDojo.Web.Tests" />
   </ItemGroup>

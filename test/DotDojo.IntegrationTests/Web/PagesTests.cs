@@ -126,11 +126,12 @@ public sealed class PagesTests : BaseIntegrationTest
     [Fact]
     public async Task Rules_Should_BeOnTheAboutPage_AndLinkedFromTheHomePage()
     {
-        (await PageAsync("/")).Should().Contain("href=\"a-propos#regles\"");
+        (await PageAsync("/")).Should().Contain("href=\"a-propos\"");
 
         string about = await PageAsync("/a-propos");
-        about.Should().Contain("id=\"regles\"").And.Contain("Les règles");
-        about.Should().Contain("Déblocage des niveaux").And.Contain("Repassage").And.Contain("Mode libre");
+        about.Should().Contain("id=\"regles\"").And.Contain("Les règles du dojo");
+        about.Should().Contain("Niveaux à débloquer").And.Contain("Examen raté ?").And.Contain("Mode libre");
+        about.Should().NotContain("Voir le code", "the footer already links the code, the documentation and the site");
     }
 
     [Fact]
@@ -214,8 +215,8 @@ public sealed class PagesTests : BaseIntegrationTest
     }
 
     [Theory]
-    [InlineData("/a-propos", "Un dojo ouvert à tous.")]
-    [InlineData("/en/a-propos", "A dojo open to all.")]
+    [InlineData("/a-propos", "Les règles du dojo")]
+    [InlineData("/en/a-propos", "The rules of the dojo")]
     [InlineData("/confidentialite", "ni publicité, ni traceur")]
     [InlineData("/confidentialite", "Un seul cookie, posé quand tu choisis un thème de couleurs")]
     [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]

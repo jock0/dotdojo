@@ -30,7 +30,8 @@ flowchart TB
 - L'interface est une Blazor Web App. Les pages publiques sont rendues côté serveur ; le kata, l'examen et la
   progression sont interactifs (Interactive Server).
 - L'interface ne connaît aucun module. Elle passe par le contrat `IDojoApi`, que l'hôte implémente au-dessus des
-  commandes et des requêtes des modules.
+  commandes et des requêtes des modules. Elle lit seulement les constantes du domaine partagé (`Common.Domain.Grades`)
+  pour expliquer les règles du dojo.
 - La langue est dans l'adresse : `/en/…` en anglais, le reste en français.
 
 ## Les modules et leurs événements

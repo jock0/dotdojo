@@ -1,0 +1,18 @@
+@* A belt named in a sentence, with a swatch of its colour: « jaune », « Yellow ». *@
+<span class="belt-name-inline" data-belt="@Grade"><i class="belt-swatch @UiText.BeltClass(Grade)" aria-hidden="true"></i>@Name</span>
+
+@code {
+    /// <summary>La ceinture (White…Black).</summary>
+    [Parameter, EditorRequired]
+    public string Grade { get; set; } = "White";
+
+    /// <summary>La langue de l'écran.</summary>
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    /// <summary>Avec une majuscule, en début de phrase ou seul dans une case.</summary>
+    [Parameter]
+    public bool Capital { get; set; }
+
+    private string Name => Capital ? RulesText.BeltTitle(Grade).In(Language) : UiText.BeltColor(Grade).In(Language);
+}

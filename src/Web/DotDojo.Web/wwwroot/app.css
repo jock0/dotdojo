@@ -40,6 +40,15 @@
     --fam-pratiques-texte: #D0302A;
     --fam-scrum-texte: #397E8A;
     --sur-famille: #FFFFFF;
+    /* Levels of questions, in greys from the lightest (junior) to the darkest (expert): never a belt colour. */
+    --niveau-junior: #E2E8F0;
+    --niveau-medior: #94A3B8;
+    --niveau-senior: #475569;
+    --niveau-expert: #0F172A;
+    --sur-niveau-junior: #0F172A;
+    --sur-niveau-medior: #0F172A;
+    --sur-niveau-senior: #FFFFFF;
+    --sur-niveau-expert: #FFFFFF;
     --creme: #F4F1DE;
     --encre: #0F172A;
     --gris: #64748B;
@@ -73,6 +82,14 @@
     --fam-architecture-texte: #AF3A03;
     --fam-pratiques-texte: #9D0006;
     --fam-scrum-texte: #427B58;
+    --niveau-junior: #EBDBB2;
+    --niveau-medior: #A89984;
+    --niveau-senior: #665C54;
+    --niveau-expert: #3C3836;
+    --sur-niveau-junior: #3C3836;
+    --sur-niveau-medior: #3C3836;
+    --sur-niveau-senior: #FBF1C7;
+    --sur-niveau-expert: #FBF1C7;
     --creme: #F2E5BC;
     --encre: #3C3836;
     --gris: #7C6F64;
@@ -104,6 +121,15 @@
     --fam-architecture-texte: #F17626;
     --fam-pratiques-texte: #EB7671;
     --fam-scrum-texte: #74A576;
+    /* On a dark paper the order turns over: the lightest grey is the hardest level. */
+    --niveau-junior: #5A5F73;
+    --niveau-medior: #8A90A8;
+    --niveau-senior: #BCC1D6;
+    --niveau-expert: #F2F3F8;
+    --sur-niveau-junior: #FFFFFF;
+    --sur-niveau-medior: #111111;
+    --sur-niveau-senior: #111111;
+    --sur-niveau-expert: #111111;
     --creme: #32302F;
     --encre: #EBDBB2;
     --gris: #A89984;
@@ -134,6 +160,14 @@
     --fam-architecture-texte: #E08A3C;
     --fam-pratiques-texte: #E97F7F;
     --fam-scrum-texte: #3CAAC3;
+    --niveau-junior: #5A5F73;
+    --niveau-medior: #8A90A8;
+    --niveau-senior: #BCC1D6;
+    --niveau-expert: #F2F3F8;
+    --sur-niveau-junior: #FFFFFF;
+    --sur-niveau-medior: #111111;
+    --sur-niveau-senior: #111111;
+    --sur-niveau-expert: #111111;
     --creme: #303341;
     --encre: #F8F8F2;
     --gris: #A4ABCF;

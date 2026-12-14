@@ -1,0 +1,17 @@
+.belt-name-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* The belt colour comes from its class (belt-yellow…, app.css), the outline from the ink of the theme. */
+.belt-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 9px;
+    border-radius: 3px;
+    border: 1.5px solid var(--encre);
+    background: var(--ceinture);
+}
