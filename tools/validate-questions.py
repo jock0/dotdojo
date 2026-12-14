@@ -10,6 +10,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -19,17 +20,12 @@ STATUSES = {"draft", "published", "retired"}
 KEYS = "ABCDEF"
 # Options of comparable length: the right answer must not stand out by being the longest or the most detailed.
 # At most 25 % longer than the longest wrong option, and the longest option at most twice the shortest, in each
-# language. The questions published before the rule are listed in option-length-baseline.txt, to be rewritten; a
-# listed question that now passes must leave the list, so that it only shrinks.
+# language.
 RIGHT_RATIO = 1.25
 SPREAD_RATIO = 2.0
-BASELINE = REPO / "tools" / "option-length-baseline.txt"
-# A question with several answers: never junior, 5 options, 2 or 3 right ones. The questions written before the rule
-# are listed in multiple-shape-baseline.txt: they are only reported, and a listed question that now passes must leave
-# the list, so that it only shrinks.
+# A question with several answers: never junior, 5 options, 2 or 3 right ones.
 MULTIPLE_OPTIONS = 5
 MULTIPLE_CORRECT = {2, 3}
-MULTIPLE_BASELINE = REPO / "tools" / "multiple-shape-baseline.txt"
 # The screen says how many answers a question expects ("2 réponses"): the statement never does.
 COUNT_RE = re.compile(
     r"\((?:choose|select|pick)\s+(?:one|two|three|four|\d)\)|\b(?:choose|select|pick)\s+(?:two|three|four|\d)\b"
@@ -38,10 +34,11 @@ COUNT_RE = re.compile(
     r"|\b(?:quelles|lesquelles|lesquels|quels)\s+(?:deux|trois|quatre|\d)\b"
     r"|\b(?:deux|trois|quatre|\d)\s+(?:réponses|options|affirmations|propositions|des suivant)",
     re.I)
-# Over the published bank, the right answer of a single question is the longest option (in English or in French, ties
-# included) in at most this share of the questions: with four options, chance gives a quarter. Above it, a candidate who
-# always picks the longest option would score too well.
-LONGEST_SHARE = 0.30
+# Over the published bank, the rank of the right answer of a single question among its options by length (1 for the
+# longest, then one more for each wrong option strictly longer) takes any one value in at most this share of the
+# questions, in each language: with four options, chance gives a quarter. Above it, a candidate who always picks the
+# longest option, or the second longest, would score too well.
+RANK_SHARE = 0.30
 # The order of the options can change: an explanation names the options it refutes, never their position.
 POSITION_RE = re.compile(
     r"\b(first|second|third|fourth|fifth|last) option|\b(première|deuxième|troisième|quatrième|cinquième|dernière) option",
@@ -158,21 +155,10 @@ def length_errors(q):
     return errors
 
 
-def right_is_longest(q):
-    """True when, in English or in French, the right answer is at least as long as every wrong option."""
-    for lang in ("en", "fr"):
-        right = [len(o.get(lang, "")) for o in q["options"] if o.get("key") in q["correct"]]
-        wrong = [len(o.get(lang, "")) for o in q["options"] if o.get("key") not in q["correct"]]
-        if right and wrong and max(right) >= max(wrong):
-            return True
-    return False
-
-
-def load_baseline(path=BASELINE):
-    if not path.exists():
-        return set()
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+def length_rank(q, lang):
+    """Rank of the right answer by length: 1 when no wrong option is strictly longer, plus one for each that is."""
+    right = max(len(o.get(lang) or "") for o in q["options"] if o.get("key") in q["correct"])
+    return 1 + sum(len(o.get(lang) or "") > right for o in q["options"] if o.get("key") not in q["correct"])
 
 
 def main():
@@ -181,14 +167,11 @@ def main():
     args = parser.parse_args()
     folder = args.folder
     themes = load_themes(REPO / "docs" / "question-format.md")
-    baseline = load_baseline()
-    multiple_baseline = load_baseline(MULTIPLE_BASELINE)
     seen = {}
     failures = 0
-    reported = 0
     total = 0
     singles = 0
-    longest = 0
+    ranks = {"en": Counter(), "fr": Counter()}
     for path in sorted(folder.glob("*.json")):
         try:
             questions = json.loads(path.read_text(encoding="utf-8"))
@@ -205,38 +188,28 @@ def main():
             label = q.get("id", f"#{i}") if isinstance(q, dict) else f"#{i}"
             errors = check(q, path.stem, themes) if isinstance(q, dict) else ["not an object"]
             if isinstance(q, dict):
-                lengths = length_errors(q)
-                if label not in baseline:
-                    errors += lengths
-                elif not lengths:
-                    errors.append("options now of comparable length: remove it from tools/option-length-baseline.txt")
-                shape = multiple_errors(q)
-                if label not in multiple_baseline:
-                    errors += shape
-                elif not shape:
-                    errors.append("multiple now of the expected shape: remove it from tools/multiple-shape-baseline.txt")
-                else:
-                    reported += 1
-                    for note in shape:
-                        print(f"{path.name}: {label}: note, written before the rule: {note}")
+                errors += length_errors(q) + multiple_errors(q)
             # A true/false question has two options whose lengths say nothing: it is left out.
             if (isinstance(q, dict) and not errors and q.get("type") == "single"
                     and q.get("status") == "published" and len(q.get("options", [])) > 2):
                 singles += 1
-                longest += right_is_longest(q)
+                for lang, counter in ranks.items():
+                    counter[length_rank(q, lang)] += 1
             if label in seen:
                 errors.append(f"duplicate id, also in {seen[label]}")
             seen[label] = path.name
             for e in errors:
                 print(f"{path.name}: {label}: {e}")
             failures += bool(errors)
-    share = longest / singles if singles else 0
-    if share > LONGEST_SHARE:
-        print(f"bank: the right answer is the longest option in {share:.0%} of the published single questions "
-              f"({longest} of {singles}, at most {LONGEST_SHARE:.0%}): rebalance the options")
-        failures += 1
-    print(f"{total} questions, {failures} invalid, {reported} multiple written before the rule; "
-          f"right answer the longest option in {share:.0%} of the published single questions")
+    for lang, counter in ranks.items():
+        for rank, count in sorted(counter.items()):
+            if count > RANK_SHARE * singles:
+                print(f"bank: {lang}: the right answer has length rank {rank} in {count} of the {singles} published "
+                      f"single questions ({count / singles:.0%}, at most {RANK_SHARE:.0%}): rebalance the options")
+                failures += 1
+    spread = "; ".join(f"{lang} " + " ".join(f"{counter[r] / singles:.0%}" for r in sorted(counter))
+                       for lang, counter in ranks.items()) if singles else "none"
+    print(f"{total} questions, {failures} invalid; length rank of the right answer, longest first: {spread}")
     return 1 if failures or total == 0 else 0
 
 
