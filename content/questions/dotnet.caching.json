@@ -17,8 +17,8 @@
       },
       {
         "key": "B",
-        "en": "The cache writes to the database itself, so the application only ever talks to the cache",
-        "fr": "Le cache écrit lui-même dans la base, si bien que l'application ne s'adresse jamais qu'au cache"
+        "en": "The cache writes to the database itself, so the app only ever talks to the cache",
+        "fr": "Le cache écrit lui-même dans la base, et l'application ne s'adresse qu'au cache"
       },
       {
         "key": "C",
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "Write-through never touches the database; the cache only flushes data to it when an entry is evicted",
-        "fr": "Write-through ne touche jamais la base ; le cache n'y écrit ses données qu'au moment où une entrée est évincée"
+        "en": "Write-through never touches the database; the cache only flushes data to it on eviction",
+        "fr": "Write-through ne touche jamais la base ; le cache n'y écrit ses données qu'à l'éviction d'une entrée"
       },
       {
         "key": "D",
@@ -94,18 +94,18 @@
     "options": [
       {
         "key": "A",
-        "en": "Two keys collide in the hash table; change the hashing function",
-        "fr": "Deux clés entrent en collision dans la table de hachage ; changer la fonction de hachage"
+        "en": "Two keys collide in the internal hash table; change the hashing function of the cache",
+        "fr": "Deux clés entrent en collision dans la table de hachage ; changer la fonction de hachage du cache"
       },
       {
         "key": "B",
-        "en": "Redis has crashed under the load; restart it and warm it up",
-        "fr": "Redis a planté sous la charge ; le redémarrer puis le préchauffer"
+        "en": "Redis has crashed under the load; restart it and warm it up before reopening traffic",
+        "fr": "Redis a planté sous la charge ; le redémarrer puis le préchauffer avant de rouvrir le trafic"
       },
       {
         "key": "C",
         "en": "A hot key expires and every miss hits the DB; recompute once or refresh early",
-        "fr": "Une clé chaude expire et chaque raté frappe la base ; recalculer une seule fois ou rafraîchir tôt"
+        "fr": "Une clé chaude expire et chaque raté frappe la base ; recalculer une fois ou rafraîchir tôt"
       },
       {
         "key": "D",
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "en": "Cache warming; restart the app so the cache is preloaded with every possible id",
-        "fr": "Cache warming ; redémarrer l'application pour précharger le cache avec tous les identifiants possibles"
+        "en": "Cache warming; restart the app so the cache is preloaded with every id",
+        "fr": "Cache warming ; redémarrer l'application pour précharger le cache avec tous les identifiants"
       },
       {
         "key": "C",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "Store every entry forever, with no expiration",
-        "fr": "Stocker chaque entrée indéfiniment, sans expiration"
+        "en": "Store every entry forever, with no expiration at all",
+        "fr": "Stocker chaque entrée indéfiniment, sans aucune expiration"
       },
       {
         "key": "D",
@@ -232,8 +232,8 @@
       },
       {
         "key": "D",
-        "en": "IMemoryCache does not work in an ASP.NET Core app behind a load balancer",
-        "fr": "IMemoryCache ne fonctionne pas dans une application ASP.NET Core derrière un load balancer"
+        "en": "IMemoryCache does not work in ASP.NET Core behind a load balancer",
+        "fr": "IMemoryCache ne fonctionne pas dans ASP.NET Core derrière un load balancer"
       }
     ],
     "correct": [
@@ -305,8 +305,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Watches the underlying data and invalidates the entry automatically as soon as it changes",
-        "fr": "Il surveille la donnée sous-jacente et invalide automatiquement l'entrée dès qu'elle change dans la base"
+        "en": "Watches the underlying data and invalidates the entry automatically when it changes",
+        "fr": "Il surveille la donnée sous-jacente et invalide automatiquement l'entrée dès qu'elle change"
       },
       {
         "key": "B",

@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Topics are faster than queues, because they are designed for high message volumes",
-        "fr": "Les topics sont plus rapides que les queues, car ils sont conçus pour les gros volumes de messages"
+        "en": "Topics are faster than queues, because they are designed for high volumes",
+        "fr": "Les topics sont plus rapides que les queues, car ils sont conçus pour les gros volumes"
       },
       {
         "key": "B",
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Archiving every message that was processed successfully, so it can be audited later",
-        "fr": "Archiver tous les messages traités avec succès, pour pouvoir les auditer plus tard"
+        "en": "Archiving every successfully processed message, so it can be audited later",
+        "fr": "Archiver tous les messages traités avec succès, pour les auditer plus tard"
       },
       {
         "key": "B",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Commands are asynchronous, events are synchronous and block the publisher until every subscriber is done",
-        "fr": "Les commandes sont asynchrones, les événements synchrones et bloquent l'émetteur jusqu'au traitement par tous les abonnés"
+        "en": "Commands are asynchronous, events are synchronous and block the publisher until subscribers finish",
+        "fr": "Les commandes sont asynchrones, les événements synchrones et bloquent l'émetteur jusqu'à la fin des abonnés"
       },
       {
         "key": "B",
@@ -217,13 +217,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Keeping data and outgoing messages consistent: both are saved in one transaction",
-        "fr": "Garder cohérents les données et les messages sortants : les deux sont enregistrés dans une transaction"
+        "en": "Keeping data and outgoing messages consistent by saving both in one transaction",
+        "fr": "Garder cohérents les données et les messages sortants en les enregistrant dans une transaction"
       },
       {
         "key": "B",
-        "en": "Encrypting messages before they leave the database for the broker",
-        "fr": "Chiffrer les messages avant qu'ils quittent la base pour le broker"
+        "en": "Encrypting the messages before they leave the database on their way to the broker",
+        "fr": "Chiffrer les messages avant qu'ils ne quittent la base de données pour être envoyés jusqu'au broker"
       },
       {
         "key": "C",
@@ -232,8 +232,8 @@
       },
       {
         "key": "D",
-        "en": "Ordering messages so consumers receive them in the order they were sent",
-        "fr": "Ordonner les messages pour que les consommateurs les reçoivent dans l'ordre d'envoi"
+        "en": "Ordering messages so that consumers always receive them in the order they were sent",
+        "fr": "Ordonner les messages pour que les consommateurs les reçoivent toujours dans leur ordre d'envoi"
       }
     ],
     "correct": [
@@ -304,8 +304,8 @@
       },
       {
         "key": "B",
-        "en": "It is always guaranteed, since a queue is first in, first out",
-        "fr": "C'est toujours garanti, puisqu'une queue est premier entré, premier sorti"
+        "en": "It is always guaranteed, since every queue is strictly first in, first out",
+        "fr": "C'est toujours garanti, puisqu'une queue fonctionne par nature en premier entré, premier sorti"
       },
       {
         "key": "C",
@@ -314,8 +314,8 @@
       },
       {
         "key": "D",
-        "en": "Raise the prefetch count so messages arrive in larger batches",
-        "fr": "Augmenter le prefetch pour recevoir les messages par lots plus grands"
+        "en": "Raise the prefetch count so the receiver gets the messages in larger batches",
+        "fr": "Augmenter le prefetch pour que le récepteur reçoive les messages par lots plus grands"
       }
     ],
     "correct": [
@@ -350,8 +350,8 @@
       },
       {
         "key": "C",
-        "en": "Use a topic instead of a queue, so that each message reaches the consumer exactly once",
-        "fr": "Utiliser un topic au lieu d'une queue, pour que chaque message n'arrive qu'une fois au consommateur"
+        "en": "Use a topic instead of a queue, so that each message is delivered exactly once",
+        "fr": "Utiliser un topic au lieu d'une queue, pour que chaque message n'arrive qu'une fois"
       },
       {
         "key": "D",
@@ -525,8 +525,8 @@
       },
       {
         "key": "D",
-        "en": "A MediatR pipeline behavior publishes them to the broker after the command, once the handler has returned without error",
-        "fr": "Un pipeline behavior MediatR les publie vers le broker après la commande, une fois que le handler a terminé sans aucune erreur"
+        "en": "A MediatR pipeline behavior publishes them to the broker after the command, once the handler has succeeded",
+        "fr": "Un pipeline behavior MediatR les publie vers le broker après la commande, une fois que le handler a terminé sans erreur"
       }
     ],
     "correct": [
@@ -613,8 +613,8 @@
       },
       {
         "key": "D",
-        "en": "Because message ids are not unique: two different messages often share an id, and the name breaks the tie",
-        "fr": "Parce que les ids de message ne sont pas uniques : deux messages distincts partagent souvent un id, le nom les départage"
+        "en": "Because message ids are not unique: two messages often share an id, and the name breaks the tie",
+        "fr": "Parce que les ids de message ne sont pas uniques : deux messages partagent souvent un id, le nom les départage"
       }
     ],
     "correct": [
@@ -649,8 +649,8 @@
       },
       {
         "key": "C",
-        "en": "The first module calls the other module's repositories directly, then marks the cancellation complete",
-        "fr": "Le premier module appelle directement les repositories de l'autre, puis marque l'annulation comme terminée"
+        "en": "The first module calls the other module's repositories directly, then marks the cancellation complete itself",
+        "fr": "Le premier module appelle directement les repositories de l'autre module, puis marque lui-même l'annulation comme terminée"
       },
       {
         "key": "D",
@@ -680,7 +680,7 @@
     "options": [
       {
         "key": "A",
-        "en": "RabbitMQ publisher confirms, which drop duplicate publishes",
+        "en": "RabbitMQ publisher confirms, which make the broker drop the duplicate publishes",
         "fr": "Les publisher confirms de RabbitMQ, qui écartent les publications en double"
       },
       {
@@ -690,12 +690,12 @@
       },
       {
         "key": "C",
-        "en": "Business idempotency: a unique business key, e.g. InspectionRequestId, is enforced when processing",
-        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId) est imposée au traitement"
+        "en": "A unique business key, such as InspectionRequestId, enforced when processing",
+        "fr": "Une clé métier unique (ex. InspectionRequestId), imposée au traitement"
       },
       {
         "key": "D",
-        "en": "Increasing RetryCount on the consumer, so failed attempts are retried",
+        "en": "Increasing RetryCount on the consumer, so that failed attempts are retried later",
         "fr": "Augmenter RetryCount côté consommateur, pour retenter les essais en échec"
       }
     ],
@@ -720,9 +720,9 @@
     },
     "options": [
       { "key": "A", "en": "A transactional outbox: the event is saved in the order's transaction; a relay publishes it after the commit.", "fr": "Une outbox transactionnelle : l'événement est stocké dans la transaction de la commande, un relais le publie ensuite." },
-      { "key": "B", "en": "Publish after the commit instead, at the very end of the request, once the unit of work has saved the order.", "fr": "Publier plutôt après la validation, tout à la fin de la requête, une fois la commande enregistrée par l'unité de travail." },
+      { "key": "B", "en": "Publish after the commit instead, at the very end of the request, once the unit of work has persisted the order.", "fr": "Publier plutôt après la validation, tout à la fin de la requête, une fois la commande enregistrée par l'unité de travail." },
       { "key": "C", "en": "Enlist the broker in the database transaction with a TransactionScope, so that both commit or neither does.", "fr": "Enrôler le courtier dans la transaction de la base avec un TransactionScope, pour que les deux valident ou aucun." },
-      { "key": "D", "en": "Retry the publish three times with a growing delay, and only then log the error and carry on with the request.", "fr": "Relancer la publication trois fois avec un délai croissant, puis seulement journaliser l'erreur et finir la requête." }
+      { "key": "D", "en": "Retry the publish three times with a growing delay, and only then log the error and carry on with the request.", "fr": "Relancer la publication trois fois avec un délai croissant, puis seulement journaliser l'erreur et terminer la requête." }
     ],
     "correct": ["A"],
     "explanation": {

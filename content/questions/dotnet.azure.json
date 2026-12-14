@@ -22,13 +22,13 @@
       },
       {
         "key": "C",
-        "en": "Hosting relational databases with automatic backups",
-        "fr": "Héberger des bases de données relationnelles avec sauvegardes automatiques"
+        "en": "Hosting relational databases with automatic backups and high availability",
+        "fr": "Héberger des bases de données relationnelles avec sauvegardes automatiques et haute disponibilité"
       },
       {
         "key": "D",
-        "en": "Storing the secrets, keys and certificates of apps",
-        "fr": "Stocker les secrets, les clés et les certificats des applications"
+        "en": "Storing the secrets, encryption keys and certificates used by applications",
+        "fr": "Stocker les secrets, les clés de chiffrement et les certificats des applications"
       }
     ],
     "correct": [
@@ -109,8 +109,8 @@
       },
       {
         "key": "D",
-        "en": "User login for the app, so that its own users can sign in with Entra ID",
-        "fr": "La connexion des propres utilisateurs de l'application, avec leur compte Entra ID"
+        "en": "Sign-in for the app's own users with their Entra ID accounts",
+        "fr": "La connexion des utilisateurs de l'application avec leur compte Entra ID"
       }
     ],
     "correct": [
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "en": "To ship the source code with the app so it can be debugged in production",
-        "fr": "Pour livrer le code source avec l'application afin de la déboguer en production"
+        "en": "To ship the source code with the app for debugging in production",
+        "fr": "Pour livrer le code source avec l'application et la déboguer en production"
       },
       {
         "key": "C",
@@ -181,8 +181,8 @@
       },
       {
         "key": "B",
-        "en": "An Azure CLI extension that queries and filters the logs of Azure resources",
-        "fr": "Une extension Azure CLI qui interroge et filtre les logs des ressources Azure"
+        "en": "An Azure CLI extension that queries and filters resource logs",
+        "fr": "Une extension Azure CLI qui interroge et filtre les logs des ressources"
       },
       {
         "key": "C",
@@ -258,8 +258,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Restarting the production slot just before the swap",
-        "fr": "Redémarrer le slot de production juste avant l'échange"
+        "en": "Restarting the production slot just before starting the swap",
+        "fr": "Redémarrer le slot de production juste avant de lancer l'échange"
       },
       {
         "key": "B",
@@ -300,8 +300,8 @@
     "options": [
       {
         "key": "A",
-        "en": "In appsettings.json, committed along with the code",
-        "fr": "Dans appsettings.json, versionné avec le code"
+        "en": "In appsettings.json, committed to the repository along with the code",
+        "fr": "Dans le fichier appsettings.json, versionné dans le dépôt avec le code"
       },
       {
         "key": "B",
@@ -310,13 +310,13 @@
       },
       {
         "key": "C",
-        "en": "In the Docker image, as a variable set at build time",
-        "fr": "Dans l'image Docker, comme variable fixée à la construction"
+        "en": "In the Docker image, as an environment variable set at build time",
+        "fr": "Dans l'image Docker, comme variable d'environnement fixée à la construction"
       },
       {
         "key": "D",
         "en": "In Azure Key Vault, read through the app's managed identity",
-        "fr": "Dans Azure Key Vault, lu par l'identité managée de l'application"
+        "fr": "Dans Azure Key Vault, via l'identité managée de l'application"
       }
     ],
     "correct": [

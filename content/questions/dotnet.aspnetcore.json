@@ -17,13 +17,13 @@
       },
       {
         "key": "B",
-        "en": "The order does not matter in the pipeline",
-        "fr": "L'ordre n'a aucune importance dans le pipeline"
+        "en": "The order does not matter: the pipeline sorts the middlewares itself",
+        "fr": "L'ordre n'a aucune importance : le pipeline trie lui-même les middlewares"
       },
       {
         "key": "C",
-        "en": "Endpoints first, then authentication",
-        "fr": "Les endpoints d'abord, puis l'authentification"
+        "en": "The endpoints first, then authentication, routing and authorization",
+        "fr": "Les endpoints d'abord, puis l'authentification, le routage et l'autorisation"
       },
       {
         "key": "D",
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "An exception type that controllers throw on errors",
-        "fr": "Un type d'exception que lèvent les contrôleurs en cas d'erreur"
+        "en": "An exception type that controllers throw when a request fails",
+        "fr": "Un type d'exception que lèvent les contrôleurs quand une requête échoue"
       },
       {
         "key": "B",
@@ -140,8 +140,8 @@
       },
       {
         "key": "B",
-        "en": "Middlewares cannot short-circuit a request: only filters can stop it before the action",
-        "fr": "Un middleware ne peut pas court-circuiter une requête : seul un filtre l'arrête avant l'action"
+        "en": "Middlewares cannot short-circuit a request: only filters can stop it early",
+        "fr": "Un middleware ne peut pas court-circuiter une requête : seul un filtre le peut"
       },
       {
         "key": "C",
@@ -314,8 +314,8 @@
       },
       {
         "key": "D",
-        "en": "HttpClient cannot be instantiated directly; only the factory can create one",
-        "fr": "HttpClient ne peut pas être instancié directement : seule la fabrique sait en créer un"
+        "en": "HttpClient cannot be instantiated directly, only through the factory",
+        "fr": "HttpClient ne peut pas être instancié directement, seulement par la fabrique"
       }
     ],
     "correct": [
@@ -340,13 +340,13 @@
     "options": [
       {
         "key": "A",
-        "en": "appsettings.json",
-        "fr": "appsettings.json"
+        "en": "The appsettings.json file",
+        "fr": "Le fichier appsettings.json"
       },
       {
         "key": "B",
-        "en": "The user secrets",
-        "fr": "Les user secrets"
+        "en": "The user secrets in Development",
+        "fr": "Les user secrets en Development"
       },
       {
         "key": "C",
@@ -427,13 +427,13 @@
       },
       {
         "key": "B",
-        "en": "Use IOptionsSnapshot instead of IOptions",
-        "fr": "Utiliser IOptionsSnapshot au lieu de IOptions"
+        "en": "Use IOptionsSnapshot instead of IOptions in the services",
+        "fr": "Utiliser IOptionsSnapshot au lieu de IOptions dans les services"
       },
       {
         "key": "C",
-        "en": "Validation is not possible for options",
-        "fr": "La validation des options est impossible"
+        "en": "Validation is not possible for options bound from configuration",
+        "fr": "La validation est impossible pour des options liées à la configuration"
       },
       {
         "key": "D",
@@ -463,13 +463,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The refresh token is a JWT with a longer expiry",
-        "fr": "Le refresh token est un JWT avec une expiration plus longue"
+        "en": "The refresh token is a JWT with a longer expiry than the access token",
+        "fr": "Le refresh token est un JWT avec une expiration plus longue que l'access token"
       },
       {
         "key": "B",
-        "en": "The server keeps no state about the tokens at all",
-        "fr": "Le serveur ne garde aucun état sur les tokens émis"
+        "en": "The server keeps no state at all about the tokens it has issued to clients",
+        "fr": "Le serveur ne conserve aucun état sur les tokens qu'il a émis pour les clients"
       },
       {
         "key": "C",
@@ -509,8 +509,8 @@
       },
       {
         "key": "B",
-        "en": "Output cache entries cannot be invalidated",
-        "fr": "Les entrées d'output cache ne peuvent pas être invalidées"
+        "en": "Output cache entries cannot be invalidated before they expire",
+        "fr": "Les entrées d'output cache ne peuvent pas être invalidées avant expiration"
       },
       {
         "key": "C",
@@ -519,8 +519,8 @@
       },
       {
         "key": "D",
-        "en": "Restart the application after each update",
-        "fr": "Redémarrer l'application après chaque mise à jour"
+        "en": "Restart the application after each update to the product catalog",
+        "fr": "Redémarrer l'application après chaque mise à jour du catalogue de produits"
       }
     ],
     "correct": [
@@ -602,8 +602,8 @@
       },
       {
         "key": "C",
-        "en": "It binds the parameter from the JSON request body, like [FromBody]",
-        "fr": "Il lie le paramètre depuis le corps JSON de la requête, comme [FromBody]"
+        "en": "It binds the parameter from the request body, like [FromBody]",
+        "fr": "Il lie le paramètre depuis le corps de la requête, comme [FromBody]"
       },
       {
         "key": "D",
@@ -684,13 +684,13 @@
       },
       {
         "key": "C",
-        "en": "They are the same check exposed under two names",
-        "fr": "C'est le même contrôle exposé sous deux noms"
+        "en": "They are the same check exposed under two different endpoint names",
+        "fr": "C'est un seul et même contrôle, exposé sous deux noms d'endpoint différents"
       },
       {
         "key": "D",
-        "en": "Readiness restarts the container when a dependency fails",
-        "fr": "La readiness redémarre le conteneur quand une dépendance tombe"
+        "en": "Readiness restarts the container as soon as one of its dependencies fails",
+        "fr": "La readiness redémarre le conteneur dès qu'une de ses dépendances tombe"
       }
     ],
     "correct": [
@@ -756,8 +756,8 @@
     "options": [
       {
         "key": "A",
-        "en": "In appsettings.json committed to Git, as long as the repository stays private",
-        "fr": "Dans appsettings.json versionné dans Git, à condition que le dépôt reste privé"
+        "en": "In appsettings.json committed to Git, if the repository stays private",
+        "fr": "Dans appsettings.json versionné dans Git, si le dépôt reste privé"
       },
       {
         "key": "B",
@@ -836,10 +836,10 @@
       "fr": "Un endpoint lance _ = Task.Run(() => audit.WriteAsync(httpContext.User, httpContext.Request.Path)) sans l'attendre, puis renvoie 202. Sous charge, certaines lignes d'audit portent le chemin d'un autre utilisateur, et quelques-unes lèvent ObjectDisposedException. Pourquoi ?"
     },
     "options": [
-      { "key": "A", "en": "HttpContext is thread-static: the work started by Task.Run reads the context of whichever request last used that thread.", "fr": "HttpContext est lié au thread : le travail lancé par Task.Run lit le contexte de la dernière requête passée sur ce thread." },
+      { "key": "A", "en": "HttpContext is thread-static: the work started by Task.Run reads the context of whichever request last used that thread.", "fr": "HttpContext est lié au thread : le travail lancé par Task.Run lit le contexte de la dernière requête passée par ce même thread." },
       { "key": "B", "en": "HttpContext lives only for its request: after the response, the server reuses it for another request or disposes it.", "fr": "HttpContext ne vit que le temps de sa requête : après la réponse, le serveur le recycle pour une autre requête ou le libère." },
       { "key": "C", "en": "The authentication middleware disposes the ClaimsPrincipal at the end of the request, so later reads of User fail.", "fr": "Le middleware d'authentification libère le ClaimsPrincipal en fin de requête : les lectures suivantes de User échouent." },
-      { "key": "D", "en": "Task.Run has no synchronization context, so reading HttpContext properties from it returns stale or default values.", "fr": "Task.Run n'a pas de contexte de synchronisation : les propriétés de HttpContext y renvoient des valeurs périmées ou par défaut." }
+      { "key": "D", "en": "Task.Run has no synchronization context, so reading HttpContext properties from inside it returns stale or default values.", "fr": "Task.Run n'a pas de contexte de synchronisation : les propriétés de HttpContext y renvoient des valeurs périmées ou par défaut." }
     ],
     "correct": ["B"],
     "explanation": {
@@ -887,7 +887,7 @@
       {
         "key": "A",
         "en": "The Redis backplane carries WebSocket traffic only, not Long Polling",
-        "fr": "Le fond de panier Redis ne transporte que le trafic WebSockets, pas le Long Polling"
+        "fr": "Le fond de panier Redis ne transporte que le trafic WebSockets, jamais celui du Long Polling"
       },
       {
         "key": "B",
@@ -896,8 +896,8 @@
       },
       {
         "key": "C",
-        "en": "Long Polling needs the hub to be registered with AddMessagePackProtocol()",
-        "fr": "Le Long Polling exige d'enregistrer le hub avec AddMessagePackProtocol()"
+        "en": "Long Polling only works once the hub is registered with AddMessagePackProtocol()",
+        "fr": "Le Long Polling ne fonctionne qu'une fois le hub enregistré avec AddMessagePackProtocol()"
       },
       {
         "key": "D",
@@ -970,8 +970,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It works: UseMiddleware builds it once at startup, like a convention middleware",
-        "fr": "Il fonctionne : UseMiddleware le construit au démarrage, comme un middleware par convention"
+        "en": "It works: UseMiddleware builds it at startup, like a convention middleware",
+        "fr": "Il marche : UseMiddleware le construit au démarrage, comme un middleware par convention"
       },
       {
         "key": "B",
@@ -1012,8 +1012,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Static files: an attacker can read them from the size of the encrypted stream",
-        "fr": "Les fichiers statiques : un attaquant peut les lire d'après la taille du flux chiffré"
+        "en": "Static files: an attacker can read them from the encrypted stream's size",
+        "fr": "Les fichiers statiques : un attaquant les lit d'après la taille du flux chiffré"
       },
       {
         "key": "B",
@@ -1180,13 +1180,13 @@
     "options": [
       {
         "key": "A",
-        "en": "A global IActionFilter in AddControllers, which also wraps route handlers",
+        "en": "A global IActionFilter in AddControllers that also wraps route handlers",
         "fr": "Un IActionFilter global dans AddControllers, qui entoure aussi les handlers"
       },
       {
         "key": "B",
         "en": "Nothing: Minimal API endpoints accept no filters, only middleware",
-        "fr": "Rien : les endpoints Minimal API n'acceptent aucun filtre, que des middlewares"
+        "fr": "Rien : un endpoint Minimal API n'accepte aucun filtre, que des middlewares"
       },
       {
         "key": "C",
@@ -1353,8 +1353,8 @@
       },
       {
         "key": "B",
-        "en": "configuration.GetValue<int>(\"Smtp/Port\")",
-        "fr": "configuration.GetValue<int>(\"Smtp/Port\")"
+        "en": "configuration.GetValue<int>(\"/Smtp/Port\")",
+        "fr": "configuration.GetValue<int>(\"/Smtp/Port\")"
       },
       {
         "key": "C",
@@ -1405,8 +1405,8 @@
       },
       {
         "key": "D",
-        "en": "In [Required] on EndDate, which also checks the order of dates",
-        "fr": "Dans le [Required] de EndDate, qui vérifie aussi l'ordre des dates"
+        "en": "In [Required] on EndDate, which also checks the order of the two dates",
+        "fr": "Dans le [Required] de EndDate, qui vérifie aussi l'ordre des deux dates"
       }
     ],
     "correct": [
@@ -1437,8 +1437,8 @@
       },
       {
         "key": "B",
-        "en": "A result filter, in OnResultExecuting",
-        "fr": "Un filtre de résultat, dans OnResultExecuting"
+        "en": "A result filter, at the start of OnResultExecuting",
+        "fr": "Un filtre de résultat, au début de OnResultExecuting"
       },
       {
         "key": "C",
@@ -1568,8 +1568,8 @@
       },
       {
         "key": "C",
-        "en": "LogEndpoint, then LogInner, then LogOuter",
-        "fr": "LogEndpoint, puis LogInner, puis LogOuter"
+        "en": "LogEndpoint first, then LogInner, then LogOuter",
+        "fr": "LogEndpoint d'abord, puis LogInner, puis LogOuter"
       },
       {
         "key": "D",
@@ -1615,8 +1615,8 @@
       },
       {
         "key": "D",
-        "en": "A JSON report of the latest requests and their timings",
-        "fr": "Un rapport JSON des dernières requêtes et de leurs durées"
+        "en": "A JSON report of the most recent requests and their response times",
+        "fr": "Un rapport JSON des dernières requêtes et de leurs temps de réponse"
       }
     ],
     "correct": [
@@ -1741,8 +1741,8 @@
       },
       {
         "key": "D",
-        "en": "Yes, but only for the providers that have their own LogLevel section",
-        "fr": "Oui, mais seulement pour les fournisseurs qui ont leur propre section LogLevel"
+        "en": "Yes, but only for providers that have their own LogLevel section",
+        "fr": "Oui, mais seulement pour les fournisseurs ayant leur propre section LogLevel"
       }
     ],
     "correct": [
@@ -1941,8 +1941,8 @@
       },
       {
         "key": "B",
-        "en": "Layered system: a client must never go through a load balancer",
-        "fr": "Système en couches : un client ne doit jamais passer par un répartiteur"
+        "en": "Layered system: clients must never go through a load balancer",
+        "fr": "Système en couches : aucun client ne doit passer par un répartiteur"
       },
       {
         "key": "C",
@@ -1993,8 +1993,8 @@
       },
       {
         "key": "D",
-        "en": "PageModel, since Razor Pages and web APIs share one model",
-        "fr": "PageModel, car Razor Pages et les web API partagent un modèle"
+        "en": "PageModel, since Razor Pages and web APIs share a single model",
+        "fr": "PageModel, car Razor Pages et les web API partagent un même modèle"
       }
     ],
     "correct": [

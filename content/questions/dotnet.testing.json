@@ -63,13 +63,13 @@
       },
       {
         "key": "C",
-        "en": "Only through static fields of the test class",
-        "fr": "Uniquement avec des champs statiques de la classe"
+        "en": "Only through static fields that are declared on the test class itself",
+        "fr": "Uniquement avec des champs statiques déclarés dans la classe de test"
       },
       {
         "key": "D",
-        "en": "It cannot: each test must rebuild its own setup",
-        "fr": "C'est impossible : chaque test refait sa propre préparation"
+        "en": "It is impossible: each test must rebuild its own setup from scratch",
+        "fr": "C'est impossible : chaque test refait sa propre préparation de zéro"
       }
     ],
     "correct": [
@@ -181,8 +181,8 @@
       },
       {
         "key": "B",
-        "en": "Design, code, test",
-        "fr": "Conception, code, test"
+        "en": "Design, code, then test",
+        "fr": "Conception, code, puis test"
       },
       {
         "key": "C",
@@ -191,8 +191,8 @@
       },
       {
         "key": "D",
-        "en": "Code, test, deploy",
-        "fr": "Code, test, déploiement"
+        "en": "Code, test, then deploy",
+        "fr": "Code, test, puis déploiement"
       }
     ],
     "correct": [
@@ -200,7 +200,7 @@
     ],
     "explanation": {
       "en": "Red, green, refactor: write a failing test (red), make it pass with the simplest code (green), then improve the design while the tests stay green. The test comes first, which is the whole point of TDD. Design, code then test, or code, test then deploy, put the test after the code, and 'test, deploy, fix' describes production firefighting, not TDD.",
-      "fr": "Rouge, vert, refactoring : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, test » ou « code, test, déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
+      "fr": "Rouge, vert, refactoring : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, puis test » ou « code, test, puis déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
     },
     "status": "published"
   },
@@ -299,7 +299,7 @@
     "options": [
       { "key": "A", "en": "In a subclass of HttpClient that overrides GetFromJsonAsync", "fr": "Dans une sous-classe de HttpClient qui redéfinit GetFromJsonAsync" },
       { "key": "B", "en": "In a derived HttpMessageHandler, given to the HttpClient constructor", "fr": "Dans un HttpMessageHandler dérivé, passé au constructeur de HttpClient" },
-      { "key": "C", "en": "In a mock of IHttpClientFactory that returns a client with no address", "fr": "Dans un mock de IHttpClientFactory qui renvoie un client sans aucune adresse" },
+      { "key": "C", "en": "In a mock of IHttpClientFactory returning a client with no address", "fr": "Dans un mock de IHttpClientFactory qui renvoie un client sans adresse" },
       { "key": "D", "en": "In a hosts file that points the host of the API to localhost", "fr": "Dans un fichier hosts qui fait pointer l'hôte de l'API vers localhost" }
     ],
     "correct": ["B"],
@@ -348,7 +348,7 @@
       { "key": "A", "en": "A collection fixture: one container, but its classes no longer run in parallel", "fr": "Une collection fixture : un seul conteneur, mais ses classes ne tournent plus en parallèle" },
       { "key": "B", "en": "A static field in each class: xUnit shares it between every class of the assembly", "fr": "Un champ static dans chaque classe : xUnit le partage entre toutes les classes de l'assembly" },
       { "key": "C", "en": "Nothing to change: IClassFixture already reuses one container for every class", "fr": "Rien à changer : IClassFixture réutilise déjà le même conteneur pour toutes les classes" },
-      { "key": "D", "en": "Make the fixture IAsyncLifetime: xUnit then creates it once for the assembly", "fr": "Rendre la fixture IAsyncLifetime : xUnit la crée alors une seule fois pour l'assembly" }
+      { "key": "D", "en": "Make the fixture IAsyncLifetime: xUnit then creates it only once for the assembly", "fr": "Rendre la fixture IAsyncLifetime : xUnit ne la crée alors qu'une seule fois pour l'assembly" }
     ],
     "correct": ["A"],
     "explanation": {
@@ -413,13 +413,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The delay ends at once: FakeTimeProvider replaces the clock of the process",
-        "fr": "L'attente finit aussitôt : FakeTimeProvider remplace l'horloge du processus"
+        "en": "The delay ends at once: FakeTimeProvider replaces the clock of the whole process",
+        "fr": "L'attente finit aussitôt : FakeTimeProvider remplace l'horloge de tout le processus"
       },
       {
         "key": "B",
-        "en": "The test does not compile: Task.Delay cannot be used with a TimeProvider",
-        "fr": "Le test ne compile pas : Task.Delay ne s'utilise pas avec un TimeProvider"
+        "en": "The test does not compile: Task.Delay cannot be used with any TimeProvider",
+        "fr": "Le test ne compile pas : Task.Delay ne s'utilise avec aucun TimeProvider"
       },
       {
         "key": "C",

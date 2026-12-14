@@ -22,8 +22,8 @@
       },
       {
         "key": "C",
-        "en": "It is a value type, always stored on the stack",
-        "fr": "C'est un type valeur, toujours stocké sur la pile"
+        "en": "It is a value type, so it is always stored on the stack",
+        "fr": "C'est un type valeur, donc il est toujours stocké sur la pile"
       },
       {
         "key": "D",
@@ -423,8 +423,8 @@
       },
       {
         "key": "B",
-        "en": "ToLookup runs immediately; a missing key gives an empty sequence",
-        "fr": "ToLookup s'exécute aussitôt ; une clé absente donne une séquence vide"
+        "en": "ToLookup runs immediately, and a missing key gives an empty sequence",
+        "fr": "ToLookup s'exécute aussitôt, et une clé absente donne une séquence vide"
       },
       {
         "key": "C",
@@ -460,12 +460,12 @@
       {
         "key": "A",
         "en": "DateTime.UtcNow.Date.AddHours(9), since UTC is unambiguous",
-        "fr": "DateTime.UtcNow.Date.AddHours(9), puisque l'UTC n'est pas ambigu"
+        "fr": "DateTime.UtcNow.Date.AddHours(9), puisque l'heure UTC n'est pas ambiguë"
       },
       {
         "key": "B",
-        "en": "new DateTimeOffset(dt, tz.GetUtcOffset(dt)), tz = Europe/Brussels",
-        "fr": "new DateTimeOffset(dt, tz.GetUtcOffset(dt)), tz = Europe/Brussels"
+        "en": "A DateTimeOffset at 09:00 with Brussels' offset on that date",
+        "fr": "Un DateTimeOffset à 9 h avec le décalage de Bruxelles à cette date"
       },
       {
         "key": "C",
@@ -482,8 +482,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Get tz with TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), then build a DateTimeOffset with the offset that zone has on that date, daylight saving time included; IANA IDs work on all platforms since .NET 6. DateTime.UtcNow.Date.AddHours(9) is 09:00 UTC, not 09:00 in Brussels. DateTime.Now and DateTimeKind.Local depend on the server's time zone, and a DateTime stored as is carries no offset. Store UTC, display local.",
-      "fr": "Obtiens tz par TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), puis construis un DateTimeOffset avec le décalage de ce fuseau à cette date, heure d'été comprise ; les identifiants IANA fonctionnent sur toutes les plateformes depuis .NET 6. DateTime.UtcNow.Date.AddHours(9) donne 9 h UTC, pas 9 h à Bruxelles. DateTime.Now et DateTimeKind.Local dépendent du fuseau du serveur, et un DateTime stocké tel quel ne porte aucun décalage. Stocker en UTC, afficher en local."
+      "en": "Get the zone tz with TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), then, for dt at 09:00 that day, build new DateTimeOffset(dt, tz.GetUtcOffset(dt)): it carries the offset that zone has on that date, daylight saving time included; IANA IDs work on all platforms since .NET 6. DateTime.UtcNow.Date.AddHours(9) is 09:00 UTC, not 09:00 in Brussels. DateTime.Now and DateTimeKind.Local depend on the server's time zone, and a DateTime stored as is carries no offset. Store UTC, display local.",
+      "fr": "Obtiens le fuseau tz par TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), puis, pour dt à 9 h ce jour-là, construis new DateTimeOffset(dt, tz.GetUtcOffset(dt)) : il porte le décalage de ce fuseau à cette date, heure d'été comprise ; les identifiants IANA fonctionnent sur toutes les plateformes depuis .NET 6. DateTime.UtcNow.Date.AddHours(9) donne 9 h UTC, pas 9 h à Bruxelles. DateTime.Now et DateTimeKind.Local dépendent du fuseau du serveur, et un DateTime stocké tel quel ne porte aucun décalage. Stocker en UTC, afficher en local."
     },
     "status": "published"
   },
@@ -556,8 +556,8 @@
       },
       {
         "key": "D",
-        "en": "Auto releases one waiter and resets; Manual releases all until Reset()",
-        "fr": "Auto libère un thread et se réarme ; Manual les libère tous jusqu'à Reset()"
+        "en": "Auto releases one waiter and resets; Manual releases all of them until Reset()",
+        "fr": "Auto libère un thread et se réarme ; Manual les libère tous jusqu'à l'appel de Reset()"
       }
     ],
     "correct": [
@@ -582,7 +582,7 @@
     "options": [
       {
         "key": "A",
-        "en": "ref needs an initialized variable; out is set by the method; in is read-only",
+        "en": "ref needs an assigned variable; out is set by the method; in is read-only",
         "fr": "ref exige une valeur initiale, out est affecté par la méthode, in est en lecture seule"
       },
       {
@@ -592,13 +592,13 @@
       },
       {
         "key": "C",
-        "en": "in must be assigned by the method before it returns",
-        "fr": "in doit être affecté par la méthode avant qu'elle ne rende la main"
+        "en": "in must be assigned by the method before it returns, just like an out parameter",
+        "fr": "in doit être affecté par la méthode avant qu'elle ne rende la main, comme un paramètre out"
       },
       {
         "key": "D",
-        "en": "They are all passed by value, as copies of the variable",
-        "fr": "Ils sont tous passés par valeur, comme des copies de la variable"
+        "en": "They are all passed by value, as independent copies of the caller's variable",
+        "fr": "Ils sont tous passés par valeur, comme des copies indépendantes de la variable de l'appelant"
       }
     ],
     "correct": [
@@ -638,8 +638,8 @@
       },
       {
         "key": "D",
-        "en": "Overriding requires a different signature, or the compiler reports a duplicate member",
-        "fr": "Une redéfinition exige une signature différente, sinon le compilateur signale un membre en double"
+        "en": "Overriding needs a different signature, or the compiler reports a duplicate member",
+        "fr": "Une redéfinition exige une signature différente, sinon le compilateur signale un doublon"
       }
     ],
     "correct": [
@@ -720,8 +720,8 @@
       },
       {
         "key": "D",
-        "en": "It is thread-safe for writes, since the runtime locks every assignment",
-        "fr": "Il est thread-safe en écriture, car le runtime pose un verrou à chaque affectation"
+        "en": "It is thread-safe for writes: the runtime locks every assignment",
+        "fr": "Il est thread-safe en écriture : le runtime verrouille chaque affectation"
       }
     ],
     "correct": [
@@ -787,8 +787,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Reusing code by copying it from one class into another",
-        "fr": "Réutiliser du code en le copiant d'une classe à une autre"
+        "en": "Reusing code by copying the same methods from one class into another",
+        "fr": "Réutiliser du code en copiant les mêmes méthodes d'une classe à une autre"
       },
       {
         "key": "B",
@@ -802,16 +802,16 @@
       },
       {
         "key": "D",
-        "en": "Having several constructors with different parameters",
-        "fr": "Avoir plusieurs constructeurs avec des paramètres différents"
+        "en": "Grouping related classes into namespaces so their names do not clash",
+        "fr": "Regrouper des classes liées dans des espaces de noms pour éviter les conflits de noms"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Polymorphism means that code written against a base type or an interface runs the implementation of the object's actual type, chosen at runtime. Hiding fields behind properties is encapsulation. Copying code from class to class is duplication; inheritance is what reuses and specializes a base type. Several constructors with different parameters are overloads of one member: they do not make one call run different implementations.",
-      "fr": "Le polymorphisme, c'est du code écrit contre un type de base ou une interface qui exécute l'implémentation du type réel de l'objet, choisie à l'exécution. Cacher des champs derrière des propriétés, c'est l'encapsulation. Copier du code d'une classe à l'autre, c'est de la duplication ; c'est l'héritage qui réutilise et spécialise un type de base. Plusieurs constructeurs avec des paramètres différents sont des surcharges d'un même membre : ils ne font pas exécuter des implémentations différentes à un même appel."
+      "en": "Polymorphism means that code written against a base type or an interface runs the implementation of the object's actual type, chosen at runtime. Hiding fields behind properties is encapsulation. Copying code from class to class is duplication; inheritance is what reuses and specializes a base type. Grouping classes into namespaces only organizes names and avoids clashes: it does not decide which implementation a call runs.",
+      "fr": "Le polymorphisme, c'est du code écrit contre un type de base ou une interface qui exécute l'implémentation du type réel de l'objet, choisie à l'exécution. Cacher des champs derrière des propriétés, c'est l'encapsulation. Copier du code d'une classe à l'autre, c'est de la duplication ; c'est l'héritage qui réutilise et spécialise un type de base. Regrouper des classes dans des espaces de noms organise seulement les noms et évite les conflits : cela ne décide pas de l'implémentation qu'exécute un appel."
     },
     "status": "published"
   },
@@ -875,8 +875,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It speeds up serialization of the result",
-        "fr": "Il accélère la sérialisation du résultat"
+        "en": "It speeds up serialization, since every case has a fixed shape",
+        "fr": "Il accélère la sérialisation, puisque chaque cas a une forme fixe"
       },
       {
         "key": "B",
@@ -890,8 +890,8 @@
       },
       {
         "key": "D",
-        "en": "It makes the objects it holds immutable",
-        "fr": "Il rend immuables les objets qu'il contient"
+        "en": "It makes the objects it holds immutable once they are created",
+        "fr": "Il rend immuables les objets qu'il contient, dès leur création"
       }
     ],
     "correct": [
@@ -1079,7 +1079,7 @@
     "options": [
       {
         "key": "A",
-        "en": "false, because == compares the two object references",
+        "en": "false, because == compares the object references",
         "fr": "false, car == compare les deux références d'objet"
       },
       {
@@ -1090,7 +1090,7 @@
       {
         "key": "C",
         "en": "true, but only when both strings were interned",
-        "fr": "true, mais seulement si les deux chaînes sont internées"
+        "fr": "true, mais seulement si les chaînes sont internées"
       },
       {
         "key": "D",
@@ -1241,8 +1241,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } With Report r = new Invoice();, what do r.Title() and r.Footer() return?",
-      "fr": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } Avec Report r = new Invoice();, que renvoient r.Title() et r.Footer() ?"
+      "en": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } With Report r = new Invoice(), what do r.Title() and r.Footer() return?",
+      "fr": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } Avec Report r = new Invoice(), que renvoient r.Title() et r.Footer() ?"
     },
     "options": [
       {
@@ -1289,8 +1289,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Anywhere, like a property with a public set",
-        "fr": "Partout, comme une propriété avec un set public"
+        "en": "Anywhere, like a property with a public set accessor",
+        "fr": "Partout, comme une propriété avec un accesseur set public"
       },
       {
         "key": "B",
@@ -1304,8 +1304,8 @@
       },
       {
         "key": "D",
-        "en": "Once, at any time, then never again",
-        "fr": "Une seule fois, à tout moment, puis plus jamais"
+        "en": "Once, at any time after construction, then never again",
+        "fr": "Une seule fois, à tout moment après la construction, puis plus jamais"
       }
     ],
     "correct": [
@@ -1546,13 +1546,13 @@
       },
       {
         "key": "B",
-        "en": "When order is Paid and has exactly two lines",
-        "fr": "Quand order est payée et a exactement deux lignes"
+        "en": "When order is Paid and has exactly two lines, one for _ and one for ..",
+        "fr": "Quand order est payée et a exactement deux lignes, une pour _ et une pour .."
       },
       {
         "key": "C",
-        "en": "When order is Paid; a null order throws first",
-        "fr": "Quand order est payée ; un order null lève une exception"
+        "en": "When order is Paid; a null order throws a NullReferenceException first",
+        "fr": "Quand order est payée ; un order null lève d'abord une NullReferenceException"
       },
       {
         "key": "D",
@@ -1583,8 +1583,8 @@
     "options": [
       {
         "key": "A",
-        "en": "\"start\" is printed, then the loop waits",
-        "fr": "\"start\" s'affiche, puis la boucle attend"
+        "en": "\"start\" is printed, then the loop waits for the caller",
+        "fr": "\"start\" s'affiche, puis la boucle attend l'appelant"
       },
       {
         "key": "B",
@@ -1593,8 +1593,8 @@
       },
       {
         "key": "C",
-        "en": "It fails to compile: the loop has no end",
-        "fr": "Ça ne compile pas : la boucle n'a pas de fin"
+        "en": "It fails to compile: the for loop has no exit condition",
+        "fr": "Ça ne compile pas : la boucle for n'a aucune condition de sortie"
       },
       {
         "key": "D",
@@ -1619,8 +1619,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); The code then writes a.Id = 2; and t.Id = 2;. What does the compiler say?",
-      "fr": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); Le code écrit ensuite a.Id = 2; et t.Id = 2;. Que dit le compilateur ?"
+      "en": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); The code then writes a.Id = 2; and t.Id = 2. What does the compiler say?",
+      "fr": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); Le code écrit ensuite a.Id = 2; et t.Id = 2. Que dit le compilateur ?"
     },
     "options": [
       {
@@ -1719,8 +1719,8 @@
       },
       {
         "key": "C",
-        "en": "IEnumerable and an Add method, called once per item",
-        "fr": "IEnumerable et une méthode Add, appelée par élément"
+        "en": "IEnumerable and an Add method, called once for each item",
+        "fr": "IEnumerable et une méthode Add, appelée une fois par élément"
       },
       {
         "key": "D",
@@ -1761,8 +1761,8 @@
       },
       {
         "key": "C",
-        "en": "An OverflowException is thrown on the addition",
-        "fr": "Une OverflowException est levée au moment de l'addition"
+        "en": "The addition throws an OverflowException",
+        "fr": "L'addition lève une OverflowException"
       },
       {
         "key": "D",
@@ -1840,8 +1840,8 @@
       },
       {
         "key": "B",
-        "en": "Read and change local variables of the method",
-        "fr": "Lire et modifier les variables locales de la méthode"
+        "en": "Read and change local variables of the enclosing method",
+        "fr": "Lire et modifier les variables locales de la méthode englobante"
       },
       {
         "key": "C",
@@ -1919,7 +1919,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Call Serialize once at startup so the reflection metadata is cached early",
+        "en": "Call Serialize once at startup so that the reflection metadata is cached early",
         "fr": "Appeler Serialize une fois au démarrage pour mettre tôt en cache les métadonnées de réflexion"
       },
       {
@@ -1930,7 +1930,7 @@
       {
         "key": "C",
         "en": "Set PublishTrimmed to false and keep the Native AOT publication as it is",
-        "fr": "Passer PublishTrimmed à false et garder la publication Native AOT telle quelle"
+        "fr": "Passer PublishTrimmed à false et garder la publication Native AOT telle qu'elle est"
       },
       {
         "key": "D",
@@ -2045,8 +2045,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It compiles: Drone inherits the members of both classes",
-        "fr": "Ça compile : Drone hérite des membres des deux classes"
+        "en": "It compiles: Drone inherits the members of both base classes",
+        "fr": "Ça compile : Drone hérite des membres des deux classes de base"
       },
       {
         "key": "B",
@@ -2207,8 +2207,8 @@
     "level": "senior",
     "type": "single",
     "statement": {
-      "en": "This line does not compile: var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null };. What is the cause, and what fixes it?",
-      "fr": "Cette ligne ne compile pas : var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null };. Quelle en est la cause, et quelle correction convient ?"
+      "en": "This line does not compile: var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null }. What is the cause, and what fixes it?",
+      "fr": "Cette ligne ne compile pas : var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null }. Quelle en est la cause, et quelle correction convient ?"
     },
     "options": [
       {
@@ -2270,8 +2270,8 @@
       },
       {
         "key": "D",
-        "en": "set => value = value.Trim();",
-        "fr": "set => value = value.Trim();"
+        "en": "set { value = value.Trim(); }",
+        "fr": "set { value = value.Trim(); }"
       }
     ],
     "correct": [
@@ -2438,8 +2438,8 @@
       },
       {
         "key": "D",
-        "en": "IEnumerable<string> d = new List<object>();",
-        "fr": "IEnumerable<string> d = new List<object>();"
+        "en": "IEnumerable<string> d = new List<object> { \"x\" };",
+        "fr": "IEnumerable<string> d = new List<object> { \"x\" };"
       }
     ],
     "correct": [
@@ -2512,8 +2512,8 @@
       },
       {
         "key": "B",
-        "en": "public class SafeMath : MathHelpers { }",
-        "fr": "public class SafeMath : MathHelpers { }"
+        "en": "class SafeMath : MathHelpers { }",
+        "fr": "class SafeMath : MathHelpers { }"
       },
       {
         "key": "C",
@@ -2627,8 +2627,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "The code runs var a = new Cart(); var b = new Cart(); a.Add(item);. What is the situation?",
-      "fr": "Le code exécute var a = new Cart(); var b = new Cart(); a.Add(item);. Quelle est la situation ?"
+      "en": "The code runs var a = new Cart(); var b = new Cart(); a.Add(item). What is the situation?",
+      "fr": "Le code exécute var a = new Cart(); var b = new Cart(); a.Add(item). Quelle est la situation ?"
     },
     "options": [
       {
@@ -2656,8 +2656,8 @@
       "B"
     ],
     "explanation": {
-      "en": "A class is the definition, the model; an object is an instance built from it in memory. Each new Cart() creates a distinct instance with its own instance fields, so adding an item through a changes only the object a refers to, and b stays empty. Two variables would point to the same object only if one were assigned from the other, as in var b = a;. The class Cart exists once, in the compiled code: creating instances never generates new classes. new always creates a fresh instance of a class; it never hands back an existing one.",
-      "fr": "Une classe est la définition, le modèle ; un objet est une instance construite en mémoire à partir de ce modèle. Chaque new Cart() crée une instance distincte avec ses propres champs d'instance : ajouter un article par a ne change que l'objet référencé par a, et b reste vide. Deux variables ne désignent le même objet que si l'une est affectée à partir de l'autre, comme dans var b = a;. La classe Cart existe une seule fois, dans le code compilé : créer des instances ne génère jamais de nouvelles classes. new crée toujours une nouvelle instance d'une classe ; il ne renvoie jamais une instance existante."
+      "en": "A class is the definition, the model; an object is an instance built from it in memory. Each new Cart() creates a distinct instance with its own instance fields, so adding an item through a changes only the object a refers to, and b stays empty. Two variables would point to the same object only if one were assigned from the other, as in var b = a. The class Cart exists once, in the compiled code: creating instances never generates new classes. new always creates a fresh instance of a class; it never hands back an existing one.",
+      "fr": "Une classe est la définition, le modèle ; un objet est une instance construite en mémoire à partir de ce modèle. Chaque new Cart() crée une instance distincte avec ses propres champs d'instance : ajouter un article par a ne change que l'objet référencé par a, et b reste vide. Deux variables ne désignent le même objet que si l'une est affectée à partir de l'autre, comme dans var b = a. La classe Cart existe une seule fois, dans le code compilé : créer des instances ne génère jamais de nouvelles classes. new crée toujours une nouvelle instance d'une classe ; il ne renvoie jamais une instance existante."
     },
     "source": { "title": "Microsoft Learn — Objects: create instances of types", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/objects" },
     "status": "published"
@@ -2711,8 +2711,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "In the Order class, the static factory method Create() contains the line this.Total = 0;. What happens?",
-      "fr": "Dans la classe Order, la méthode de fabrique statique Create() contient la ligne this.Total = 0;. Que se passe-t-il ?"
+      "en": "In the Order class, the static factory method Create() contains the line this.Total = 0. What happens?",
+      "fr": "Dans la classe Order, la méthode de fabrique statique Create() contient la ligne this.Total = 0. Que se passe-t-il ?"
     },
     "options": [
       {
@@ -2759,8 +2759,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The class becomes static, and the compiler forbids instance members",
-        "fr": "La classe devient static, et le compilateur interdit les membres d'instance"
+        "en": "The class becomes static, and the compiler forbids any instance members",
+        "fr": "La classe devient static, et le compilateur y interdit les membres d'instance"
       },
       {
         "key": "B",
@@ -2843,8 +2843,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It compiles: Dog inherits Animal(string name) from its base class",
-        "fr": "Ça compile : Dog hérite d'Animal(string name) de sa classe de base"
+        "en": "It compiles: Dog inherits the constructor Animal(string name)",
+        "fr": "Ça compile : Dog hérite du constructeur Animal(string name)"
       },
       {
         "key": "B",
@@ -2932,8 +2932,8 @@
       },
       {
         "key": "B",
-        "en": "Report.Header(), because Print() itself is not virtual",
-        "fr": "Report.Header(), car Print() elle-même n'est pas virtuelle"
+        "en": "Report.Header(), because Print() itself is not marked virtual",
+        "fr": "Report.Header(), car Print() elle-même n'est pas déclarée virtual"
       },
       {
         "key": "C",
@@ -3005,8 +3005,8 @@
     "level": "junior",
     "type": "single",
     "statement": {
-      "en": "Shape declares public virtual double Area => 0;. In Circle : Shape, which declaration lets a Shape variable holding a Circle return the circle's area?",
-      "fr": "Shape déclare public virtual double Area => 0;. Dans Circle : Shape, quelle déclaration permet à une variable Shape qui contient un Circle de renvoyer l'aire du cercle ?"
+      "en": "Shape declares the property public virtual double Area => 0, and Circle derives from Shape. Which declaration in Circle lets a Shape variable holding a Circle return the circle's area?",
+      "fr": "Shape déclare la propriété public virtual double Area => 0, et Circle dérive de Shape. Quelle déclaration dans Circle permet à une variable Shape qui contient un Circle de renvoyer l'aire du cercle ?"
     },
     "options": [
       {
@@ -3016,8 +3016,8 @@
       },
       {
         "key": "B",
-        "en": "public virtual double Area => Math.PI * R * R;",
-        "fr": "public virtual double Area => Math.PI * R * R;"
+        "en": "public virtual double Area { get => Math.PI * R * R; }",
+        "fr": "public virtual double Area { get => Math.PI * R * R; }"
       },
       {
         "key": "C",
@@ -3047,8 +3047,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "In a code review, you find public decimal Balance => _db.SumTransactions(_accountId);. Each read of Balance runs a database query. What do the .NET design guidelines advise?",
-      "fr": "En revue de code, tu trouves public decimal Balance => _db.SumTransactions(_accountId);. Chaque lecture de Balance lance une requête en base. Que conseillent les règles de conception .NET ?"
+      "en": "In a code review, you find public decimal Balance => _db.SumTransactions(_accountId). Each read of Balance runs a database query. What do the .NET design guidelines advise?",
+      "fr": "En revue de code, tu trouves public decimal Balance => _db.SumTransactions(_accountId). Chaque lecture de Balance lance une requête en base. Que conseillent les règles de conception .NET ?"
     },
     "options": [
       {
@@ -3058,8 +3058,8 @@
       },
       {
         "key": "B",
-        "en": "Keep the property: a getter compiles to a method, so callers already expect the cost",
-        "fr": "Garder la propriété : un accesseur devient une méthode, l'appelant en attend donc le coût"
+        "en": "Keep the property: a getter compiles to a method, so callers expect the cost",
+        "fr": "Garder la propriété : un accesseur devient une méthode, l'appelant en attend le coût"
       },
       {
         "key": "C",
@@ -3089,8 +3089,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "ILogger declares void Log(string m) and void Warn(string m) => Log(\"WARN \" + m);. FileLogger : ILogger implements only Log. What does var f = new FileLogger(); f.Warn(\"disk\"); do?",
-      "fr": "ILogger déclare void Log(string m) et void Warn(string m) => Log(\"WARN \" + m);. FileLogger : ILogger n'implémente que Log. Que fait var f = new FileLogger(); f.Warn(\"disk\"); ?"
+      "en": "ILogger declares void Log(string m) and void Warn(string m) => Log(\"WARN \" + m). FileLogger : ILogger implements only Log. What does var f = new FileLogger(); f.Warn(\"disk\"); do?",
+      "fr": "ILogger déclare void Log(string m) et void Warn(string m) => Log(\"WARN \" + m). FileLogger : ILogger n'implémente que Log. Que fait var f = new FileLogger(); f.Warn(\"disk\"); ?"
     },
     "options": [
       {
@@ -3173,8 +3173,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Connection implements IDisposable explicitly, with void IDisposable.Dispose() { ... }, and exposes a public Close() method. Given var c = new Connection();, which call compiles and runs that Dispose?",
-      "fr": "Connection implémente IDisposable explicitement, avec void IDisposable.Dispose() { ... }, et expose une méthode publique Close(). Avec var c = new Connection();, quel appel compile et exécute ce Dispose ?"
+      "en": "Connection implements IDisposable explicitly, with void IDisposable.Dispose() { ... }, and exposes a public Close() method. Given var c = new Connection(), which call compiles and runs that Dispose?",
+      "fr": "Connection implémente IDisposable explicitement, avec void IDisposable.Dispose() { ... }, et expose une méthode publique Close(). Avec var c = new Connection(), quel appel compile et exécute ce Dispose ?"
     },
     "options": [
       {
@@ -3305,8 +3305,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "With record Order(string Id, List<string> Tags), the code runs var copy = original with { Id = \"B-2\" }; then copy.Tags.Add(\"urgent\");. What does original.Tags contain afterwards?",
-      "fr": "Avec record Order(string Id, List<string> Tags), le code exécute var copy = original with { Id = \"B-2\" }; puis copy.Tags.Add(\"urgent\");. Que contient ensuite original.Tags ?"
+      "en": "With record Order(string Id, List<string> Tags), the code runs var copy = original with { Id = \"B-2\" }; then copy.Tags.Add(\"urgent\"). What does original.Tags contain afterwards?",
+      "fr": "Avec record Order(string Id, List<string> Tags), le code exécute var copy = original with { Id = \"B-2\" }; puis copy.Tags.Add(\"urgent\"). Que contient ensuite original.Tags ?"
     },
     "options": [
       {
@@ -3448,8 +3448,8 @@
       },
       {
         "key": "B",
-        "en": ".NET Framework needs a paid licence to run inside a container",
-        "fr": ".NET Framework exige une licence payante pour tourner en conteneur"
+        "en": ".NET Framework needs a paid licence to run inside a Linux container",
+        "fr": ".NET Framework exige une licence payante pour tourner dans un conteneur sous Linux"
       },
       {
         "key": "C",
@@ -3490,8 +3490,8 @@
       },
       {
         "key": "B",
-        "en": "The executable always embeds the runtime, while the library uses the installed one",
-        "fr": "L'exécutable embarque toujours le runtime, la bibliothèque utilise celui installé"
+        "en": "The executable always embeds the runtime; the library uses the installed one",
+        "fr": "L'exécutable embarque toujours le runtime, la bibliothèque celui installé"
       },
       {
         "key": "C",

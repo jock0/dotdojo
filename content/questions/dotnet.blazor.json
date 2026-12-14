@@ -58,13 +58,13 @@
       },
       {
         "key": "B",
-        "en": "In a service worker running in the browser",
-        "fr": "Dans un service worker qui tourne dans le navigateur"
+        "en": "In a service worker running in the background of the browser",
+        "fr": "Dans un service worker qui tourne en arrière-plan dans le navigateur"
       },
       {
         "key": "C",
-        "en": "In a separate API that the component calls",
-        "fr": "Dans une API séparée que le composant appelle"
+        "en": "In a separate web API that the component calls over HTTP",
+        "fr": "Dans une API web séparée, que le composant appelle par requêtes HTTP"
       },
       {
         "key": "D",
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Through a static field shared with the child",
-        "fr": "Par un champ statique partagé avec l'enfant"
+        "en": "Through a static field that the parent and the child both share",
+        "fr": "Par un champ statique que le parent et l'enfant partagent tous deux"
       },
       {
         "key": "B",
@@ -109,8 +109,8 @@
       },
       {
         "key": "D",
-        "en": "Only through the query string of the URL",
-        "fr": "Uniquement par la query string de l'URL"
+        "en": "Only through the query string of the page's URL, read by the child",
+        "fr": "Uniquement par la query string de l'URL de la page, lue par l'enfant"
       }
     ],
     "correct": [
@@ -164,9 +164,9 @@
       "fr": "Une application Blazor en Interactive Server passe d'une instance à trois, derrière un répartiteur de charge en tourniquet. Les utilisateurs voient maintenant sans cesse la fenêtre de reconnexion et perdent ce qu'ils ont saisi dans les formulaires. De quoi le déploiement a-t-il besoin ?"
     },
     "options": [
-      { "key": "A", "en": "WebSocket compression on the hub, so that a dropped connection comes back fast enough to keep its circuit.", "fr": "La compression WebSocket sur le hub, pour qu'une connexion coupée revienne assez vite pour garder son circuit." },
+      { "key": "A", "en": "WebSocket compression on the hub, so a dropped connection comes back fast enough to keep its circuit.", "fr": "La compression WebSocket sur le hub, pour qu'une connexion coupée revienne assez vite pour garder son circuit." },
       { "key": "B", "en": "Session affinity: the circuit and its component state live in the memory of the instance that created it.", "fr": "L'affinité de session : le circuit et l'état de ses composants vivent dans la mémoire de l'instance qui l'a créé." },
-      { "key": "C", "en": "Output caching on the _blazor endpoint, so that any instance can answer the circuit's next message.", "fr": "Le cache de sortie sur l'endpoint _blazor, pour que n'importe quelle instance réponde au message suivant du circuit." },
+      { "key": "C", "en": "Output caching on the _blazor endpoint, so that any instance can answer the circuit's next message.", "fr": "Le cache de sortie sur l'endpoint _blazor, pour que toute instance réponde au message suivant du circuit." },
       { "key": "D", "en": "Prerendering turned off, because a prerendered page opens its circuit on a different instance.", "fr": "Le prérendu désactivé, parce qu'une page prérendue ouvre son circuit sur une autre instance." }
     ],
     "correct": ["B"],
@@ -196,17 +196,17 @@
       {
         "key": "B",
         "en": "Blazor calls OnInitializedAsync again after every render of the page component",
-        "fr": "Blazor rappelle OnInitializedAsync après chaque rendu de la page"
+        "fr": "Blazor rappelle OnInitializedAsync après chaque nouveau rendu du composant de page"
       },
       {
         "key": "C",
-        "en": "The browser sends the page request twice, once per HTTP version",
+        "en": "The browser sends the page request twice, once for each HTTP version it supports",
         "fr": "Le navigateur envoie deux fois la requête de la page, une pour chaque version d'HTTP"
       },
       {
         "key": "D",
-        "en": "OnInitializedAsync runs once for each child component of the page",
-        "fr": "OnInitializedAsync s'exécute une fois par composant enfant de la page"
+        "en": "OnInitializedAsync runs once for each child component rendered by the page",
+        "fr": "OnInitializedAsync s'exécute une fois pour chaque composant enfant rendu par la page"
       }
     ],
     "correct": [
@@ -284,8 +284,8 @@
       },
       {
         "key": "C",
-        "en": "Replace the foreach loop with a for loop over the indexes",
-        "fr": "Remplacer la boucle foreach par une boucle for sur les index"
+        "en": "Replace the foreach loop with a for loop over the row indexes",
+        "fr": "Remplacer la boucle foreach par une boucle for sur les index des lignes"
       },
       {
         "key": "D",

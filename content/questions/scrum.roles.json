@@ -84,8 +84,8 @@
     "options": [
       {
         "key": "A",
-        "en": "They work without any Product Owner",
-        "fr": "Elle travaille sans aucun Product Owner"
+        "en": "They work without a Product Owner and order the backlog themselves",
+        "fr": "Elle travaille sans Product Owner et ordonne elle-même le backlog"
       },
       {
         "key": "B",
@@ -99,8 +99,8 @@
       },
       {
         "key": "D",
-        "en": "They choose which Scrum events to hold",
-        "fr": "Elle choisit quels événements Scrum tenir"
+        "en": "They choose which Scrum events to hold and which ones to skip",
+        "fr": "Elle choisit quels événements Scrum tenir et lesquels sauter"
       }
     ],
     "correct": [
@@ -171,8 +171,8 @@
       },
       {
         "key": "B",
-        "en": "Add a second Scrum Master and a second Product Owner",
-        "fr": "Ajouter un second Scrum Master et un second Product Owner"
+        "en": "Keep one team, with a second Scrum Master and a second Product Owner",
+        "fr": "Garder une seule équipe, avec un second Scrum Master et un second Product Owner"
       },
       {
         "key": "C",
@@ -181,8 +181,8 @@
       },
       {
         "key": "D",
-        "en": "Split into a development team and a testing team",
-        "fr": "Se scinder en une équipe de développement et une équipe de test"
+        "en": "Split into a development team and a testing team that checks its work",
+        "fr": "Se scinder en une équipe de développement et une équipe de test qui vérifie son travail"
       }
     ],
     "correct": [
@@ -217,13 +217,13 @@
       },
       {
         "key": "C",
-        "en": "The Scrum Master",
-        "fr": "Le Scrum Master"
+        "en": "The Scrum Master alone",
+        "fr": "Le Scrum Master seul"
       },
       {
         "key": "D",
-        "en": "The Product Owner",
-        "fr": "Le Product Owner"
+        "en": "The Product Owner alone",
+        "fr": "Le Product Owner seul"
       }
     ],
     "correct": [
@@ -417,8 +417,8 @@
       },
       {
         "key": "D",
-        "en": "Three, one for each Scrum Team",
-        "fr": "Trois, un pour chaque Scrum Team"
+        "en": "Three, a separate one for each Scrum Team",
+        "fr": "Trois, un distinct pour chaque Scrum Team"
       }
     ],
     "correct": [
@@ -443,8 +443,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Each team defines its own, independently",
-        "fr": "Chaque équipe définit la sienne, indépendamment"
+        "en": "Each team defines its own, independently of the other teams",
+        "fr": "Chaque équipe définit la sienne, indépendamment des autres équipes"
       },
       {
         "key": "B",
@@ -453,13 +453,13 @@
       },
       {
         "key": "C",
-        "en": "They mutually define and comply with one Definition of Done",
-        "fr": "Elles définissent ensemble une même Definition of Done et s'y conforment"
+        "en": "They jointly define and comply with one Definition of Done",
+        "fr": "Elles définissent et suivent ensemble une même Definition of Done"
       },
       {
         "key": "D",
-        "en": "The Product Owner defines it for all teams",
-        "fr": "Le Product Owner la définit pour toutes les équipes"
+        "en": "The Product Owner defines it, and every team applies it as is",
+        "fr": "Le Product Owner la définit, et chaque équipe l'applique telle quelle"
       }
     ],
     "correct": [
@@ -674,8 +674,8 @@
       },
       {
         "key": "B",
-        "en": "The stakeholders",
-        "fr": "Les parties prenantes"
+        "en": "The stakeholders of the product",
+        "fr": "Les parties prenantes du produit"
       },
       {
         "key": "C",
@@ -684,8 +684,8 @@
       },
       {
         "key": "D",
-        "en": "The Scrum Master",
-        "fr": "Le Scrum Master"
+        "en": "The Scrum Master, who protects the team",
+        "fr": "Le Scrum Master, qui protège l'équipe"
       }
     ],
     "correct": [
@@ -725,8 +725,8 @@
       },
       {
         "key": "D",
-        "en": "Assigning work to the Developers in the Sprint",
-        "fr": "Attribuer le travail aux Developers pendant le Sprint"
+        "en": "Assigning the work to each of the Developers during the Sprint",
+        "fr": "Attribuer le travail à chacun des Developers pendant le Sprint"
       }
     ],
     "correct": [
@@ -803,8 +803,8 @@
       },
       {
         "key": "B",
-        "en": "Refuse, because the Sprint Backlog is frozen",
-        "fr": "Refuser, car le Sprint Backlog est figé"
+        "en": "Refuse, because the Sprint Backlog is frozen until the Sprint ends",
+        "fr": "Refuser, car le Sprint Backlog est figé jusqu'à la fin du Sprint"
       },
       {
         "key": "C",
@@ -813,8 +813,8 @@
       },
       {
         "key": "D",
-        "en": "Ask the Scrum Master to decide the priority",
-        "fr": "Demander au Scrum Master de fixer la priorité"
+        "en": "Ask the Scrum Master to set the priority of the new request",
+        "fr": "Demander au Scrum Master de fixer la priorité de la nouvelle demande"
       }
     ],
     "correct": [
@@ -896,8 +896,8 @@
       },
       {
         "key": "C",
-        "en": "The Product Owner, who orders the backlog",
-        "fr": "Le Product Owner, qui ordonne le backlog"
+        "en": "The Product Owner, who orders the Product Backlog",
+        "fr": "Le Product Owner, qui ordonne le Product Backlog"
       },
       {
         "key": "D",
@@ -1014,8 +1014,8 @@
       },
       {
         "key": "B",
-        "en": "The stakeholders present at Sprint Planning",
-        "fr": "Les parties prenantes présentes au Sprint Planning"
+        "en": "The stakeholders who are present at Sprint Planning",
+        "fr": "Les parties prenantes qui sont présentes au Sprint Planning"
       },
       {
         "key": "C",

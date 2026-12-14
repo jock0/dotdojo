@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "Results are cached automatically after the first enumeration",
-        "fr": "Les résultats sont mis en cache automatiquement après la première énumération"
+        "en": "Results are cached automatically on the first enumeration",
+        "fr": "Les résultats sont mis en cache automatiquement à la première énumération"
       },
       {
         "key": "D",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "source.Take(1)",
-        "fr": "source.Take(1)"
+        "en": "source.Take(1).ToList()",
+        "fr": "source.Take(1).ToList()"
       },
       {
         "key": "B",
@@ -150,16 +150,16 @@
       },
       {
         "key": "D",
-        "en": "source.First()",
-        "fr": "source.First()"
+        "en": "source.First(x => x.Id > 0)",
+        "fr": "source.First(x => x.Id > 0)"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Single() asserts that the sequence contains exactly one element and throws when there are more, or none. First() and FirstOrDefault() take the first element and ignore the rest; FirstOrDefault returns the default value on an empty sequence. Take(1) returns a sequence of at most one element and never throws.",
-      "fr": "Single() affirme que la séquence contient exactement un élément et lève une exception s'il y en a plusieurs, ou aucun. First() et FirstOrDefault() prennent le premier élément et ignorent la suite ; FirstOrDefault renvoie la valeur par défaut sur une séquence vide. Take(1) renvoie une séquence d'au plus un élément et ne lève jamais d'exception."
+      "en": "Single() asserts that the sequence contains exactly one element and throws when there are more, or none. First(x => x.Id > 0) returns the first matching element and FirstOrDefault() the first element: both ignore the rest; FirstOrDefault returns the default value on an empty sequence. Take(1).ToList() returns a list of at most one element and never throws.",
+      "fr": "Single() affirme que la séquence contient exactement un élément et lève une exception s'il y en a plusieurs, ou aucun. First(x => x.Id > 0) renvoie le premier élément qui correspond et FirstOrDefault() le premier élément : tous deux ignorent la suite ; FirstOrDefault renvoie la valeur par défaut sur une séquence vide. Take(1).ToList() renvoie une liste d'au plus un élément et ne lève jamais d'exception."
     },
     "status": "published"
   },
@@ -309,8 +309,8 @@
       },
       {
         "key": "C",
-        "en": "A Func is slower to compile, so expression trees keep EF Core queries fast",
-        "fr": "Un Func est plus lent à compiler, les arbres d'expressions gardent les requêtes rapides"
+        "en": "A Func is slower to compile, so expression trees keep queries fast",
+        "fr": "Un Func est plus lent à compiler ; les arbres d'expressions accélèrent les requêtes"
       },
       {
         "key": "D",

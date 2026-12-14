@@ -64,12 +64,12 @@
       {
         "key": "C",
         "en": "The Sprint runs to its planned end; the Developers agree on more work with the Product Owner",
-        "fr": "Le Sprint va à son terme ; les Developers choisissent du travail en plus avec le Product Owner"
+        "fr": "Le Sprint va jusqu'à son terme ; les Developers choisissent du travail en plus avec le Product Owner"
       },
       {
         "key": "D",
-        "en": "The Sprint Review and Sprint Retrospective are held right away and the remaining days are free",
-        "fr": "La Sprint Review et la Sprint Retrospective ont lieu tout de suite et les jours restants sont libres"
+        "en": "The Sprint Review and Sprint Retrospective are held at once and the remaining days are free",
+        "fr": "La Sprint Review et la Sprint Retrospective ont lieu aussitôt et les jours restants sont libres"
       }
     ],
     "correct": [
@@ -99,8 +99,8 @@
       },
       {
         "key": "B",
-        "en": "Keep to the plan and wait for the Sprint Review to announce to everyone what was not finished",
-        "fr": "S'en tenir au plan et attendre la Sprint Review pour annoncer à tous ce qui n'a pas été terminé"
+        "en": "Keep to the plan and wait for the Sprint Review to announce what was not finished",
+        "fr": "S'en tenir au plan et attendre la Sprint Review pour annoncer ce qui n'a pas été terminé"
       },
       {
         "key": "C",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "en": "Escalate the disagreement to the Developers' line manager",
-        "fr": "Remonter le désaccord au responsable hiérarchique des Developers"
+        "en": "Escalate the disagreement to the Developers' line manager for a decision",
+        "fr": "Remonter le désaccord au responsable hiérarchique des Developers pour qu'il tranche"
       },
       {
         "key": "D",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "Help everyone see the Daily Scrum as the Developers' event to inspect progress toward the Sprint Goal",
-        "fr": "Aider chacun à voir dans le Daily Scrum l'événement où les Developers inspectent leur avancée vers l'Objectif de Sprint"
+        "en": "Help everyone see the Daily Scrum as the Developers' own event to inspect progress toward the Sprint Goal",
+        "fr": "Aider chacun à voir dans le Daily Scrum l'événement où les Developers eux-mêmes inspectent leur avancée vers l'Objectif de Sprint"
       },
       {
         "key": "D",
@@ -232,8 +232,8 @@
       },
       {
         "key": "D",
-        "en": "Write the weekly report yourself every Friday from the Daily Scrum notes and send it to every stakeholder",
-        "fr": "Rédiger toi-même chaque vendredi le rapport hebdomadaire à partir des notes du Daily Scrum et l'envoyer à chacune"
+        "en": "Write the weekly report yourself from the Daily Scrum notes and send it to every stakeholder",
+        "fr": "Rédiger toi-même le rapport hebdomadaire à partir des notes du Daily Scrum et l'envoyer à chacune"
       }
     ],
     "correct": [
@@ -381,13 +381,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Skip the tests and plan them for the next Sprint",
-        "fr": "Sauter les tests et les planifier pour le prochain Sprint"
+        "en": "Skip the tests this time and plan them for the next Sprint",
+        "fr": "Sauter les tests cette fois et les planifier pour le prochain Sprint"
       },
       {
         "key": "B",
-        "en": "Keep to the Definition of Done and renegotiate scope with the Product Owner",
-        "fr": "Respecter la Definition of Done et renégocier le périmètre avec le Product Owner"
+        "en": "Keep the Definition of Done and renegotiate scope",
+        "fr": "Respecter la Definition of Done et renégocier le périmètre"
       },
       {
         "key": "C",
@@ -422,8 +422,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Only the Product Owner can cancel the Sprint; the CEO should talk to them",
-        "fr": "Seul le Product Owner peut annuler le Sprint ; le CEO doit en parler avec lui"
+        "en": "Only the Product Owner can cancel the Sprint",
+        "fr": "Seul le Product Owner peut annuler le Sprint"
       },
       {
         "key": "B",
@@ -433,7 +433,7 @@
       {
         "key": "C",
         "en": "The CEO can cancel the Sprint directly, being the highest authority in the organization",
-        "fr": "Le CEO peut annuler directement le Sprint, étant la plus haute autorité de l'organisation"
+        "fr": "Le CEO peut annuler le Sprint, étant la plus haute autorité de l'organisation"
       },
       {
         "key": "D",
@@ -509,8 +509,8 @@
       },
       {
         "key": "B",
-        "en": "The Sprint ends as planned; the item returns to the Product Backlog",
-        "fr": "Le Sprint se termine comme prévu ; l'élément retourne au Product Backlog"
+        "en": "The Sprint ends as planned, with no extension",
+        "fr": "Le Sprint se termine comme prévu, sans prolongation"
       },
       {
         "key": "C",
@@ -545,8 +545,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Keep the three teams and let the test team alone define the Definition of Done for the product",
-        "fr": "Garder les trois équipes et laisser l'équipe de test définir seule la Definition of Done du produit"
+        "en": "Keep the three teams and let the test team alone define the Definition of Done",
+        "fr": "Garder les trois équipes et laisser l'équipe de test définir seule la Definition of Done"
       },
       {
         "key": "B",
@@ -632,8 +632,8 @@
       },
       {
         "key": "B",
-        "en": "The Scrum Master adds it and assigns it",
-        "fr": "Le Scrum Master l'ajoute et l'attribue"
+        "en": "The Scrum Master adds it and assigns it to a Developer",
+        "fr": "Le Scrum Master l'ajoute et l'attribue à un Developer"
       },
       {
         "key": "C",
@@ -642,8 +642,8 @@
       },
       {
         "key": "D",
-        "en": "It waits for the next Sprint Planning",
-        "fr": "Il attend le prochain Sprint Planning"
+        "en": "It waits for the next Sprint Planning to be selected",
+        "fr": "Il attend le prochain Sprint Planning pour être sélectionné"
       }
     ],
     "correct": [
@@ -678,8 +678,8 @@
       },
       {
         "key": "C",
-        "en": "Wrong: all Developers are accountable for quality and hold each other accountable",
-        "fr": "Faux : tous les Developers sont redevables de la qualité et se tiennent mutuellement responsables"
+        "en": "Wrong: all Developers are accountable for quality",
+        "fr": "Faux : tous les Developers sont redevables de la qualité"
       },
       {
         "key": "D",
@@ -847,8 +847,8 @@
       },
       {
         "key": "D",
-        "en": "Nothing until the next Sprint Planning, to protect the Sprint",
-        "fr": "Rien avant le prochain Sprint Planning, pour protéger le Sprint"
+        "en": "Nothing until the next Sprint Planning, so as to protect the Sprint",
+        "fr": "Rien avant le prochain Sprint Planning, afin de protéger le Sprint"
       }
     ],
     "correct": [
@@ -883,8 +883,8 @@
       },
       {
         "key": "C",
-        "en": "The Product Owner may change the Sprint Goal at any time, since they manage the Product Backlog",
-        "fr": "Le Product Owner peut changer l'Objectif de Sprint à tout moment, puisqu'il gère le Product Backlog"
+        "en": "The Product Owner may change the Sprint Goal, since they manage the Product Backlog",
+        "fr": "Le Product Owner peut changer l'Objectif de Sprint, puisqu'il gère le Product Backlog"
       },
       {
         "key": "D",
@@ -997,18 +997,18 @@
       },
       {
         "key": "B",
-        "en": "Never: the Developers own Sprint Backlog items collectively",
-        "fr": "Jamais : les éléments appartiennent collectivement aux Developers"
+        "en": "Never: the Developers own every item collectively",
+        "fr": "Jamais : chaque élément appartient collectivement aux Developers"
       },
       {
         "key": "C",
-        "en": "As soon as they have capacity for more work",
-        "fr": "Dès qu'il a de la capacité pour plus de travail"
+        "en": "As soon as they have capacity to take on more work",
+        "fr": "Dès qu'il a de la capacité pour prendre en charge plus de travail"
       },
       {
         "key": "D",
-        "en": "At the Daily Scrum, when they pick it up",
-        "fr": "Au Daily Scrum, lorsqu'il prend l'élément en charge"
+        "en": "At the Daily Scrum, when they pick it up to work on it",
+        "fr": "Au Daily Scrum, lorsqu'il prend l'élément en charge pour la journée"
       }
     ],
     "correct": [
@@ -1161,13 +1161,13 @@
       },
       {
         "key": "B",
-        "en": "The Scrum Master",
-        "fr": "Le Scrum Master"
+        "en": "The team's Scrum Master",
+        "fr": "Le Scrum Master de l'équipe"
       },
       {
         "key": "C",
-        "en": "The Developers",
-        "fr": "Les Developers"
+        "en": "All the Developers",
+        "fr": "Tous les Developers"
       },
       {
         "key": "D",
@@ -1228,8 +1228,8 @@
     "options": [
       {
         "key": "A",
-        "en": "At the Daily Scrum, when they pick up the item",
-        "fr": "Au Daily Scrum, lorsqu'il prend l'élément en charge"
+        "en": "At the Daily Scrum, when they start working on the item",
+        "fr": "Au Daily Scrum, lorsqu'il commence à travailler sur l'élément"
       },
       {
         "key": "B",
@@ -1409,8 +1409,8 @@
       },
       {
         "key": "C",
-        "en": "Identify and remove people who are not working hard enough, based on individual velocity",
-        "fr": "Identifier et écarter les personnes qui ne travaillent pas assez, d'après leur vélocité individuelle"
+        "en": "Identify and remove people who do not work hard enough, based on individual velocity",
+        "fr": "Identifier et écarter ceux qui ne travaillent pas assez, d'après leur vélocité individuelle"
       },
       {
         "key": "D",
@@ -1422,8 +1422,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Management has no official accountability on a Scrum Team, but sets vision and strategy for the organization.",
-      "fr": "Le management n'a aucune responsabilité officielle dans une Scrum Team, mais fixe la vision et la stratégie de l'organisation."
+      "en": "The Scrum Guide gives management no accountability within the Scrum Team, which is self-managing; its function is to support the team's work with the rest of the organization. It helps the Product Owner, whose decisions the entire organization must respect, with insights into strategy and value. It helps the Scrum Master, who leads, trains and coaches the organization in its Scrum adoption and helps it enact an empirical approach to complex work, by carrying that change through. Following the Developers day by day, watching staffing levels or judging people on individual velocity runs against self-management.",
+      "fr": "Le Scrum Guide ne donne au management aucune redevabilité dans la Scrum Team, qui est autogérée ; sa fonction est de soutenir le travail de l'équipe avec le reste de l'organisation. Il aide le Product Owner, dont toute l'organisation doit respecter les décisions, par des informations sur la stratégie et la valeur. Il aide le Scrum Master, qui guide, forme et accompagne l'organisation dans son adoption de Scrum et l'aide à adopter une approche empirique du travail complexe, en portant ce changement. Suivre les Developers au jour le jour, surveiller les effectifs ou juger les personnes sur leur vélocité individuelle va à l'encontre de l'autogestion."
     },
     "status": "published"
   },
@@ -1559,8 +1559,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Scrum is like a traditional process, with self-organization replacing project managers",
-        "fr": "Scrum ressemble aux processus traditionnels, l'auto-organisation remplaçant les chefs de projet"
+        "en": "Scrum is like a traditional process, with self-managing teams replacing project managers",
+        "fr": "Scrum ressemble aux processus traditionnels, des équipes autogérées remplaçant les chefs de projet"
       },
       {
         "key": "B",
@@ -1574,13 +1574,13 @@
       },
       {
         "key": "D",
-        "en": "Each component of Scrum serves a specific purpose and is essential to its success",
-        "fr": "Chaque composant de Scrum a un objectif précis et est essentiel à sa réussite"
+        "en": "Each element of Scrum serves a specific purpose, essential to the value it delivers",
+        "fr": "Chaque élément de Scrum a un objectif précis, essentiel à la valeur que Scrum apporte"
       },
       {
         "key": "E",
-        "en": "Scrum is a framework for developing and sustaining complex products",
-        "fr": "Scrum est un cadre de travail pour développer et maintenir des produits complexes"
+        "en": "Scrum helps generate value through adaptive solutions for complex problems",
+        "fr": "Scrum aide à générer de la valeur par des solutions adaptatives à des problèmes complexes"
       }
     ],
     "correct": [
@@ -1589,8 +1589,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Scrum is a framework, not a methodology to pick parts from: each component serves a specific purpose and is essential, so it is implemented in its entirety. It does not eliminate complexity; as a framework for developing and sustaining complex products, it offers a way to deal with it. Nor is it a traditional process in which self-managing teams simply replace project managers.",
-      "fr": "Scrum est un cadre de travail, pas une méthodologie dont on choisit des parties : chaque composant a un objectif précis et est essentiel, Scrum s'applique donc dans sa totalité. Il n'élimine pas la complexité ; cadre pour développer et maintenir des produits complexes, il offre un moyen d'y faire face. Ce n'est pas non plus un processus traditionnel où des équipes autogérées remplacent simplement les chefs de projet."
+      "en": "Scrum is a lightweight framework, not a methodology to pick parts from: each element serves a specific purpose that is essential to the overall value and results realized with Scrum, and leaving elements out limits its benefits. It does not eliminate complexity; it helps people, teams and organizations generate value through adaptive solutions for complex problems. Nor is it a traditional process in which self-managing teams simply replace project managers.",
+      "fr": "Scrum est un cadre de travail léger, pas une méthodologie dont on choisit des parties : chaque élément a un objectif précis, essentiel à la valeur et aux résultats obtenus avec Scrum, et en retirer des éléments en limite les bénéfices. Il n'élimine pas la complexité ; il aide les personnes, les équipes et les organisations à générer de la valeur par des solutions adaptatives à des problèmes complexes. Ce n'est pas non plus un processus traditionnel où des équipes autogérées remplacent simplement les chefs de projet."
     },
     "status": "published"
   },
@@ -1648,8 +1648,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It has a maximum duration it cannot exceed",
-        "fr": "Il ne peut pas dépasser une durée maximale"
+        "en": "It has a maximum duration",
+        "fr": "Il a une durée maximale"
       },
       {
         "key": "B",

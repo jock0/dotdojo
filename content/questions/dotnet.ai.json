@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "All tokens of one call, prompt and answer included",
-        "fr": "Tous les tokens d'un appel, prompt et réponse compris"
+        "en": "Prompt and answer tokens in one call",
+        "fr": "Les tokens d'un appel, prompt et réponse"
       },
       {
         "key": "B",
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "A database index built on text columns, used for full-text keyword search",
-        "fr": "Un index de base de données construit sur des colonnes texte, pour la recherche par mots-clés"
+        "en": "A database index on text columns, used for full-text keyword search",
+        "fr": "Un index de base de données sur des colonnes texte, pour la recherche par mots-clés"
       },
       {
         "key": "D",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "en": "Injects passages retrieved from your data into the prompt",
-        "fr": "Injecte dans le prompt des passages trouvés dans tes données"
+        "en": "Adds retrieved passages to the prompt",
+        "fr": "Ajoute au prompt des passages retrouvés"
       },
       {
         "key": "D",
@@ -217,8 +217,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The model itself executes the function code on its servers, then answers",
-        "fr": "Le modèle exécute lui-même le code de la fonction sur ses serveurs, puis répond"
+        "en": "The model itself runs the function on its servers, then answers",
+        "fr": "Le modèle exécute lui-même la fonction sur ses serveurs, puis répond"
       },
       {
         "key": "B",
@@ -258,8 +258,8 @@
     "options": [
       {
         "key": "A",
-        "en": "For one simple LLM call: Microsoft.Extensions.AI is enough",
-        "fr": "Pour un seul appel simple à un LLM : Microsoft.Extensions.AI suffit"
+        "en": "For a single, simple call to an LLM",
+        "fr": "Pour un seul appel, tout simple, à un LLM"
       },
       {
         "key": "B",
@@ -314,8 +314,8 @@
       },
       {
         "key": "D",
-        "en": "A vector database that stores each model's context between calls",
-        "fr": "Une base vectorielle qui garde le contexte de chaque modèle entre les appels"
+        "en": "A vector database storing each model's context between calls",
+        "fr": "Une base vectorielle qui garde le contexte des modèles entre appels"
       }
     ],
     "correct": [
@@ -386,8 +386,8 @@
       },
       {
         "key": "B",
-        "en": "Trust it, since the document is internal and comes from the company's own store",
-        "fr": "S'y fier, puisque le document est interne et vient du propre stockage de l'entreprise"
+        "en": "Trust it, since the document is internal and comes from the company's store",
+        "fr": "S'y fier, puisque le document est interne et vient du stockage de l'entreprise"
       },
       {
         "key": "C",
@@ -422,8 +422,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It is free of charge for Azure customers",
-        "fr": "C'est gratuit pour tous les clients d'Azure"
+        "en": "It is free of charge for customers who already pay for Azure",
+        "fr": "C'est gratuit pour les clients qui paient déjà un abonnement Azure"
       },
       {
         "key": "B",
@@ -432,8 +432,8 @@
       },
       {
         "key": "C",
-        "en": "It works offline, with no internet connection",
-        "fr": "Il fonctionne hors ligne, sans connexion internet"
+        "en": "It works offline, inside the bank's network, with no internet connection",
+        "fr": "Il fonctionne hors ligne, dans le réseau de la banque, sans connexion internet"
       },
       {
         "key": "D",
@@ -551,8 +551,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A regex that extracts the fields from the free-text answer",
-        "fr": "Des regex qui extraient chaque champ de la réponse en texte libre"
+        "en": "A regex that extracts the fields from the free text",
+        "fr": "Des regex qui extraient chaque champ de la réponse libre"
       },
       {
         "key": "B",

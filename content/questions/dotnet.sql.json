@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Drop the clustered index on the table",
-        "fr": "Supprimer l'index cluster de cette table"
+        "en": "Drop the clustered index, leaving the table as a heap",
+        "fr": "Supprimer l'index cluster et laisser la table en heap"
       },
       {
         "key": "B",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "Add the NOLOCK hint to the query",
-        "fr": "Ajouter l'indicateur NOLOCK à la requête"
+        "en": "Add the NOLOCK hint to the query to skip locking",
+        "fr": "Ajouter l'indicateur NOLOCK à la requête pour éviter les verrous"
       }
     ],
     "correct": [
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "en": "It is not slow: the index is used as usual",
-        "fr": "Ce n'est pas lent : l'index est utilisé normalement"
+        "en": "It is not slow: SQL Server uses the index for a seek as usual",
+        "fr": "Ce n'est pas lent : SQL Server utilise l'index pour un seek, comme d'habitude"
       },
       {
         "key": "C",
-        "en": "Date columns cannot be indexed in SQL Server",
-        "fr": "Les colonnes de date ne peuvent pas être indexées"
+        "en": "Date columns cannot be indexed in SQL Server, hence the scan",
+        "fr": "Les colonnes de date ne peuvent pas être indexées dans SQL Server, d'où le scan"
       },
       {
         "key": "D",
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Both transactions are committed, one after the other",
-        "fr": "Les deux transactions sont validées, l'une après l'autre"
+        "en": "Both transactions are committed, one after the other, in arrival order",
+        "fr": "Les deux transactions sont validées, l'une après l'autre, dans l'ordre d'arrivée"
       },
       {
         "key": "B",
@@ -222,8 +222,8 @@
       },
       {
         "key": "B",
-        "en": "The connection pool is too small for the number of concurrent calls",
-        "fr": "Le pool de connexions est trop petit pour le nombre d'appels simultanés de la procédure"
+        "en": "The connection pool is too small for the concurrent calls",
+        "fr": "Le pool de connexions est trop petit pour le nombre d'appels simultanés"
       },
       {
         "key": "C",
@@ -263,26 +263,26 @@
       },
       {
         "key": "B",
-        "en": "Only the rows that have no match on the other side",
-        "fr": "Uniquement les lignes sans correspondance de l'autre côté"
+        "en": "Only the left rows that have no matching row on the right side",
+        "fr": "Uniquement les lignes de gauche qui n'ont aucune correspondance à droite"
       },
       {
         "key": "C",
-        "en": "All rows of the left table, with NULLs where the right has no match",
-        "fr": "Toutes les lignes de gauche, avec des NULL là où la droite ne correspond pas"
+        "en": "All left rows, with NULLs where no right row matches",
+        "fr": "Toutes les lignes de gauche, avec des NULL sans correspondance à droite"
       },
       {
         "key": "D",
-        "en": "Only the rows that match in both tables",
-        "fr": "Uniquement les lignes qui correspondent dans les deux tables"
+        "en": "Only the rows that have a matching row in both tables",
+        "fr": "Uniquement les lignes qui trouvent une correspondance dans les deux tables"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only the rows that match in both tables is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
-      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui correspondent dans les deux tables, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
+      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only the rows that have a matching row in both tables is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the left rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
+      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui trouvent une correspondance dans les deux tables, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes de gauche sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
     },
     "status": "published"
   },
@@ -314,8 +314,8 @@
       },
       {
         "key": "D",
-        "en": "WHERE FirstName = 'Marie'",
-        "fr": "WHERE FirstName = 'Marie'"
+        "en": "WHERE FirstName = 'Mathilde'",
+        "fr": "WHERE FirstName = 'Mathilde'"
       }
     ],
     "correct": [
@@ -340,7 +340,7 @@
     "options": [
       {
         "key": "A",
-        "en": "A table can have several primary keys, but only a single unique constraint",
+        "en": "A table can have several primary keys, but only one unique constraint",
         "fr": "Une table peut avoir plusieurs clés primaires, mais une seule contrainte unique"
       },
       {
@@ -351,7 +351,7 @@
       {
         "key": "C",
         "en": "Unique constraints never create an index, unlike primary keys",
-        "fr": "Les contraintes uniques ne créent jamais d'index, contrairement aux clés primaires"
+        "fr": "Les contraintes uniques ne créent aucun index, contrairement aux clés primaires"
       },
       {
         "key": "D",
@@ -422,13 +422,13 @@
     "options": [
       {
         "key": "A",
-        "en": "READ COMMITTED",
-        "fr": "READ COMMITTED"
+        "en": "READ COMMITTED (the default)",
+        "fr": "READ COMMITTED (par défaut)"
       },
       {
         "key": "B",
-        "en": "SERIALIZABLE",
-        "fr": "SERIALIZABLE"
+        "en": "SERIALIZABLE (the strictest)",
+        "fr": "SERIALIZABLE (le plus strict)"
       },
       {
         "key": "C",
@@ -468,8 +468,8 @@
       },
       {
         "key": "B",
-        "en": "A shared read lock becomes an exclusive write lock when the transaction updates the row",
-        "fr": "Un verrou de lecture partagé devient un verrou d'écriture exclusif quand la transaction modifie ensuite la ligne"
+        "en": "A shared read lock becomes an exclusive write lock when the row is updated",
+        "fr": "Un verrou de lecture partagé devient un verrou d'écriture exclusif quand la transaction modifie la ligne"
       },
       {
         "key": "C",
@@ -545,8 +545,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It doubles write performance by sharing writes with the primary",
-        "fr": "Il double les performances d'écriture en se partageant les écritures avec le primaire"
+        "en": "It doubles write speed by sharing writes with the primary",
+        "fr": "Il double les performances d'écriture en partageant les écritures avec le primaire"
       },
       {
         "key": "B",

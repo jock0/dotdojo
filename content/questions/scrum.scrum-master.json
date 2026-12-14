@@ -12,13 +12,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Managing the Developers and their tasks",
-        "fr": "Le management des Developers et de leurs tâches"
+        "en": "Managing the Developers and assigning them their daily tasks",
+        "fr": "Le management des Developers et la répartition de leurs tâches"
       },
       {
         "key": "B",
-        "en": "Maximizing the value of the product",
-        "fr": "La maximisation de la valeur du produit"
+        "en": "Maximizing the value of the product the Scrum Team delivers",
+        "fr": "La maximisation de la valeur du produit livré par la Scrum Team"
       },
       {
         "key": "C",
@@ -172,13 +172,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The project manager who plans the Scrum Team's work",
-        "fr": "Le chef de projet qui planifie le travail de la Scrum Team"
+        "en": "The project manager who plans the Scrum Team's work and tracks its deadlines",
+        "fr": "Le chef de projet qui planifie le travail de la Scrum Team et en suit les échéances"
       },
       {
         "key": "B",
-        "en": "The person who reports the team's progress to management",
-        "fr": "La personne qui rapporte l'avancement de l'équipe au management"
+        "en": "The person who reports the team's progress and velocity to management each week",
+        "fr": "La personne qui rapporte chaque semaine l'avancement et la vélocité de l'équipe au management"
       },
       {
         "key": "C",
@@ -265,8 +265,8 @@
       },
       {
         "key": "B",
-        "en": "Replace the Daily Scrum with a written status report sent each morning",
-        "fr": "Remplacer le Daily Scrum par un rapport d'avancement écrit envoyé tous les matins"
+        "en": "Replace the Daily Scrum with a written status report each morning",
+        "fr": "Remplacer le Daily Scrum par un rapport d'avancement envoyé tous les matins"
       },
       {
         "key": "C",
@@ -283,8 +283,8 @@
       "D"
     ],
     "explanation": {
-      "en": "The Scrum Master ensures events are kept within the timebox and coaches the team in self-management, so helping the Developers hold the Daily Scrum in 15 minutes is the right move. The Developers run their own Daily Scrum: taking it over every day undermines their self-management. The 15-minute timebox is set by the Scrum Guide and is not extended for one team. A written status report sent each morning removes the inspection and adaptation the event exists for.",
-      "fr": "Le Scrum Master veille au respect des timebox et accompagne l'équipe vers l'autogestion : aider les Developers à tenir le Daily Scrum en 15 minutes est donc la bonne action. Les Developers mènent leur propre Daily Scrum : le reprendre en main chaque jour sape leur autogestion. La timebox de 15 minutes est fixée par le Guide Scrum et ne s'allonge pas pour une équipe. Un rapport d'avancement écrit envoyé chaque matin supprime l'inspection et l'adaptation qui sont la raison d'être de l'événement."
+      "en": "The Scrum Master ensures events are kept within the timebox and coaches the team in self-management, so helping the Developers hold the Daily Scrum in 15 minutes is the right move. The Developers run their own Daily Scrum: taking it over every day undermines their self-management. The 15-minute timebox is set by the Scrum Guide and is not extended for one team. A written status report each morning removes the inspection and adaptation the event exists for.",
+      "fr": "Le Scrum Master veille au respect des timebox et accompagne l'équipe vers l'autogestion : aider les Developers à tenir le Daily Scrum en 15 minutes est donc la bonne action. Les Developers mènent leur propre Daily Scrum : le reprendre en main chaque jour sape leur autogestion. La timebox de 15 minutes est fixée par le Guide Scrum et ne s'allonge pas pour une équipe. Un rapport d'avancement envoyé chaque matin supprime l'inspection et l'adaptation qui sont la raison d'être de l'événement."
     },
     "status": "published"
   },
@@ -332,18 +332,18 @@
     "options": [
       {
         "key": "A",
-        "en": "There is no difference; the terms are interchangeable",
-        "fr": "Il n'y a pas de différence ; les termes sont interchangeables"
+        "en": "There is no real difference; the two terms are interchangeable",
+        "fr": "Il n'y a pas de vraie différence ; les deux termes sont interchangeables"
       },
       {
         "key": "B",
-        "en": "A coach stays neutral and gives no advice; a mentor shares experience and advice",
-        "fr": "Un coach reste neutre et ne conseille pas ; un mentor partage expérience et conseils"
+        "en": "A coach stays neutral; a mentor shares experience and advice",
+        "fr": "Un coach reste neutre ; un mentor partage expérience et conseils"
       },
       {
         "key": "C",
-        "en": "Coaching is for teams; mentoring is for managers only",
-        "fr": "Le coaching s'adresse aux équipes ; le mentorat aux seuls managers"
+        "en": "Coaching is for whole teams; mentoring is reserved for managers",
+        "fr": "Le coaching s'adresse aux équipes entières ; le mentorat est réservé aux managers"
       },
       {
         "key": "D",
@@ -971,8 +971,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Yes: removing impediments is the Scrum Master's sole accountability, whatever their source",
-        "fr": "Oui : lever les obstacles est la seule responsabilité du Scrum Master, quelle qu'en soit l'origine"
+        "en": "Yes: removing impediments is the Scrum Master's sole accountability, whatever the cause",
+        "fr": "Oui : lever les obstacles est la seule responsabilité du Scrum Master, d'où qu'ils viennent"
       },
       {
         "key": "B",
@@ -1106,8 +1106,8 @@
       },
       {
         "key": "B",
-        "en": "Efficient but not effective",
-        "fr": "Efficiente mais pas efficace"
+        "en": "Efficient, not effective",
+        "fr": "Efficiente, pas efficace"
       },
       {
         "key": "C",
@@ -1198,8 +1198,8 @@
       },
       {
         "key": "D",
-        "en": "As a failure to be recorded in the team's annual performance review",
-        "fr": "Comme un échec à consigner dans l'entretien d'évaluation annuel de l'équipe"
+        "en": "As a failure to record in the team's annual performance review",
+        "fr": "Comme un échec à consigner dans l'évaluation annuelle de l'équipe"
       }
     ],
     "correct": [
@@ -1229,8 +1229,8 @@
       },
       {
         "key": "B",
-        "en": "Accountability applies only to managers, responsibility to the people doing the work",
-        "fr": "L'accountability ne concerne que les managers, la responsabilité ceux qui font le travail"
+        "en": "Accountability applies only to managers, and responsibility only to the people who do the work",
+        "fr": "L'accountability ne concerne que les managers, et la responsabilité seulement ceux qui font le travail"
       },
       {
         "key": "C",
@@ -1395,8 +1395,8 @@
     "options": [
       {
         "key": "A",
-        "en": "As a lightweight, living map that is reviewed regularly",
-        "fr": "Comme une carte légère et vivante, revue régulièrement"
+        "en": "As a lightweight map, reviewed regularly",
+        "fr": "Comme une carte légère, revue régulièrement"
       },
       {
         "key": "B",
@@ -1572,8 +1572,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Merge the Retrospective into the Sprint Review, held as one longer meeting",
-        "fr": "Fusionner la Retrospective avec la Sprint Review, en une seule réunion plus longue"
+        "en": "Merge the Retrospective into the Sprint Review, as one longer meeting",
+        "fr": "Fusionner la Retrospective avec la Sprint Review, en une réunion plus longue"
       },
       {
         "key": "B",

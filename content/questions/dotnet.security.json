@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Hiding database error messages from users",
-        "fr": "Masquer aux utilisateurs les messages d'erreur de la base"
+        "en": "Hiding detailed database error messages from the application's users",
+        "fr": "Masquer aux utilisateurs de l'application les messages d'erreur détaillés de la base"
       },
       {
         "key": "B",
@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "Escaping single quotes in the input by hand",
-        "fr": "Échapper à la main les apostrophes de la saisie"
+        "en": "Escaping single quotes in the user input by hand before building the query",
+        "fr": "Échapper à la main les apostrophes de la saisie avant de construire la requête"
       }
     ],
     "correct": [
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "Only that its expiry date has not passed",
-        "fr": "Seulement que sa date d'expiration n'est pas dépassée"
+        "en": "Only that its expiry date has not passed yet",
+        "fr": "Seulement que sa date d'expiration n'est pas encore dépassée"
       }
     ],
     "correct": [
@@ -125,23 +125,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Broken access control (IDOR)",
-        "fr": "Contrôle d'accès défaillant (IDOR)"
+        "en": "Broken access control",
+        "fr": "Contrôle d'accès défaillant"
       },
       {
         "key": "B",
-        "en": "Security misconfiguration of TLS on the server",
-        "fr": "Une mauvaise configuration de TLS sur le serveur"
+        "en": "Misconfigured TLS",
+        "fr": "TLS mal configuré"
       },
       {
         "key": "C",
         "en": "Insecure deserialization",
-        "fr": "La désérialisation non sûre"
+        "fr": "Une désérialisation non sûre"
       },
       {
         "key": "D",
         "en": "Cross-site scripting (XSS)",
-        "fr": "Cross-site scripting (XSS)"
+        "fr": "Le cross-site scripting (XSS)"
       }
     ],
     "correct": [
@@ -248,8 +248,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Always 500 Internal Server Error, as for any failure",
-        "fr": "Toujours 500 Internal Server Error, comme toute erreur"
+        "en": "Always 500 Internal Server Error, as for any other unhandled failure",
+        "fr": "Toujours 500 Internal Server Error, comme pour toute autre erreur non gérée"
       },
       {
         "key": "B",
@@ -258,12 +258,12 @@
       },
       {
         "key": "C",
-        "en": "401 Unauthorized, so the client logs in again",
-        "fr": "401 Unauthorized, pour que le client se reconnecte"
+        "en": "401 Unauthorized, so that the client signs in again and then retries",
+        "fr": "401 Unauthorized, pour que le client se reconnecte puis réessaie la requête"
       },
       {
         "key": "D",
-        "en": "503 by default; set RejectionStatusCode = 429 for Too Many Requests",
+        "en": "503 by default; RejectionStatusCode = 429 for Too Many Requests",
         "fr": "503 par défaut ; RejectionStatusCode = 429 pour Too Many Requests"
       }
     ],
@@ -417,8 +417,8 @@
       },
       {
         "key": "B",
-        "en": "They are the same mechanism under two different names",
-        "fr": "C'est le même mécanisme, simplement sous deux noms différents"
+        "en": "They are exactly the same mechanism in ASP.NET Core, under two different names",
+        "fr": "C'est exactement le même mécanisme dans ASP.NET Core, simplement sous deux noms différents"
       },
       {
         "key": "C",
@@ -427,8 +427,8 @@
       },
       {
         "key": "D",
-        "en": "Policies only work with cookie authentication, not tokens",
-        "fr": "Les policies ne fonctionnent qu'avec des cookies, pas avec des jetons"
+        "en": "Policies only work with cookie authentication, never with JWT bearer tokens",
+        "fr": "Les policies ne fonctionnent qu'avec l'authentification par cookie, pas avec des jetons bearer"
       }
     ],
     "correct": [
@@ -468,8 +468,8 @@
       },
       {
         "key": "D",
-        "en": "The identity provider (Keycloak, for example) checks the permission and rejects the request first",
-        "fr": "Le fournisseur d'identité (Keycloak, par exemple) vérifie la permission et rejette la requête avant l'application"
+        "en": "The identity provider (Keycloak, for example) checks the permission and rejects the call",
+        "fr": "Le fournisseur d'identité (Keycloak, par exemple) vérifie la permission et rejette la requête"
       }
     ],
     "correct": [
@@ -547,13 +547,13 @@
       },
       {
         "key": "B",
-        "en": "Nothing: a token stands for a PAN, so every system storing one stays in scope",
+        "en": "Nothing: a token stands for a PAN, so every system that stores one stays in scope",
         "fr": "Rien : un jeton représente un PAN, donc tout système qui en stocke reste dans le périmètre"
       },
       {
         "key": "C",
-        "en": "The database leaves scope only if each token is an unsalted SHA-256 hash of the PAN",
-        "fr": "La base ne sort du périmètre que si chaque jeton est un hash SHA-256 sans sel du PAN"
+        "en": "The order database leaves scope only if each token is an unsalted SHA-256 hash of the PAN",
+        "fr": "La base de commandes ne sort du périmètre que si chaque jeton est un hash SHA-256 sans sel du PAN"
       },
       {
         "key": "D",
@@ -668,8 +668,8 @@
     "options": [
       {
         "key": "A",
-        "en": "In the Authorization header, by decoding the token in each action",
-        "fr": "Dans l'en-tête Authorization, en décodant le jeton dans chaque action"
+        "en": "In the Authorization header, by decoding the token yourself in each action",
+        "fr": "Dans l'en-tête Authorization, en décodant toi-même le jeton dans chaque action"
       },
       {
         "key": "B",
@@ -715,8 +715,8 @@
       },
       {
         "key": "B",
-        "en": "Binding an entity throws at run time; read the body by hand instead",
-        "fr": "Lier une entité lève une exception à l'exécution ; lire le corps à la main"
+        "en": "Binding an entity throws at run time; read the request body by hand instead",
+        "fr": "Lier une entité lève une exception à l'exécution ; lire le corps de la requête à la main"
       },
       {
         "key": "C",
@@ -752,8 +752,8 @@
     "options": [
       {
         "key": "A",
-        "en": "401 for both: neither is allowed to call the endpoint",
-        "fr": "401 pour les deux : aucun n'a le droit d'appeler l'endpoint"
+        "en": "401 for both: neither of them is allowed to call the endpoint",
+        "fr": "401 pour les deux : aucun des deux n'a le droit d'appeler l'endpoint"
       },
       {
         "key": "B",
@@ -794,8 +794,8 @@
     "options": [
       {
         "key": "A",
-        "en": "One web app whose users need multi-factor authentication",
-        "fr": "Une seule application web dont les utilisateurs veulent la MFA"
+        "en": "One web app whose users need multi-factor authentication at sign-in",
+        "fr": "Une seule application web dont les utilisateurs veulent la MFA à la connexion"
       },
       {
         "key": "B",
@@ -836,8 +836,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Secure, which restricts the cookie to HTTPS connections",
-        "fr": "Secure, qui réserve le cookie aux connexions HTTPS"
+        "en": "Secure, which restricts the cookie to HTTPS connections only",
+        "fr": "Secure, qui réserve le cookie aux seules connexions HTTPS"
       },
       {
         "key": "B",

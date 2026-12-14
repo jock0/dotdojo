@@ -70,13 +70,13 @@
       },
       {
         "key": "C",
-        "en": "The Product Goal",
-        "fr": "L'Objectif de Produit"
+        "en": "The long-term Product Goal",
+        "fr": "L'Objectif de Produit à long terme"
       },
       {
         "key": "D",
-        "en": "The Sprint Goal",
-        "fr": "L'Objectif de Sprint"
+        "en": "The current Sprint Goal",
+        "fr": "L'Objectif du Sprint en cours"
       }
     ],
     "correct": [
@@ -229,8 +229,8 @@
       },
       {
         "key": "D",
-        "en": "An emergent, ordered list of what is needed to improve the product",
-        "fr": "Une liste ordonnée et émergente de ce qui est nécessaire pour améliorer le produit"
+        "en": "An emergent, ordered list of improvements to the product",
+        "fr": "Une liste ordonnée et émergente des améliorations du produit"
       }
     ],
     "correct": [
@@ -306,8 +306,8 @@
       },
       {
         "key": "C",
-        "en": "The Product Backlog items selected for the Sprint and the tasks broken down from them",
-        "fr": "Les éléments du Product Backlog choisis pour le Sprint, ainsi que les tâches qui en découlent"
+        "en": "The items selected for the Sprint and the tasks broken down from them",
+        "fr": "Les éléments choisis pour le Sprint, ainsi que les tâches qui en découlent"
       },
       {
         "key": "D",
@@ -619,8 +619,8 @@
       },
       {
         "key": "D",
-        "en": "Each Scrum Team may replace it with its own",
-        "fr": "Chaque Scrum Team peut la remplacer par la sienne"
+        "en": "Each Scrum Team may replace it with one of its own",
+        "fr": "Chaque Scrum Team peut la remplacer par sa propre version"
       }
     ],
     "correct": [
@@ -645,8 +645,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The moment a Product Backlog item meets the Definition of Done",
-        "fr": "Dès qu'un élément du Product Backlog satisfait la Definition of Done"
+        "en": "At the moment a Product Backlog item meets the Definition of Done",
+        "fr": "Dès qu'un élément du Product Backlog satisfait à la Definition of Done"
       },
       {
         "key": "B",
@@ -669,7 +669,7 @@
     ],
     "explanation": {
       "en": "The moment a Product Backlog item meets the Definition of Done, an Increment is born. It does not wait for the Product Owner's acceptance at the Sprint Review, for a release to users or for the end of the Sprint.",
-      "fr": "Dès qu'un élément du Product Backlog satisfait la Definition of Done, un Increment naît. Il n'attend ni l'acceptation du Product Owner à la Sprint Review, ni une livraison aux utilisateurs, ni la fin du Sprint."
+      "fr": "Dès qu'un élément du Product Backlog satisfait à la Definition of Done, un Increment naît. Il n'attend ni l'acceptation du Product Owner à la Sprint Review, ni une livraison aux utilisateurs, ni la fin du Sprint."
     },
     "status": "published"
   },
@@ -726,7 +726,7 @@
     },
     "options": [
       { "key": "A", "en": "Each team may keep its own Definition of Done, as long as every one of them is written down and visible.", "fr": "Chaque équipe peut garder sa propre Definition of Done, du moment que chacune est écrite et visible." },
-      { "key": "B", "en": "The Product Owner sets the Definition of Done of the product, and each team adapts it to its own module.", "fr": "Le Product Owner fixe la Definition of Done du produit, et chaque équipe l'adapte à son propre module." },
+      { "key": "B", "en": "The Product Owner sets the Definition of Done of the product, and each team then adapts it to its own module.", "fr": "Le Product Owner fixe la Definition of Done du produit, et chaque équipe l'adapte ensuite à son propre module." },
       { "key": "C", "en": "The teams agree together on one Definition of Done for the product, and all three of them comply with it.", "fr": "Les équipes s'accordent sur une seule Definition of Done du produit, et toutes les trois la respectent." },
       { "key": "D", "en": "The Scrum Masters write one Definition of Done for all teams, and the Developers sign it at Sprint Planning.", "fr": "Les Scrum Masters rédigent une Definition of Done commune, que les Developers signent au Sprint Planning." }
     ],
@@ -775,8 +775,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Each team has its own Increment; integrating them is left to the final release",
-        "fr": "Chaque équipe a son propre Increment ; leur intégration relève de la sortie finale"
+        "en": "Each team has its own Increment; integrating them is left to the release",
+        "fr": "Chaque équipe a son propre Increment ; leur intégration relève de la sortie"
       },
       {
         "key": "B",

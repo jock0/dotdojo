@@ -17,8 +17,8 @@
       },
       {
         "key": "B",
-        "en": "It runs the awaited work twice, once synchronously and once on the thread pool",
-        "fr": "Cela exécute deux fois le travail attendu, une fois en synchrone et une fois sur le pool de threads"
+        "en": "It runs the awaited work twice, synchronously and on the thread pool",
+        "fr": "Cela exécute deux fois le travail attendu, en synchrone et sur le pool de threads"
       },
       {
         "key": "C",
@@ -99,8 +99,8 @@
       },
       {
         "key": "B",
-        "en": "It runs the two tasks one after the other, so the total time is the sum of both",
-        "fr": "Il exécute les deux tâches l'une après l'autre, donc la durée totale est la somme des deux"
+        "en": "It runs the two tasks one after the other, so the total time is their sum",
+        "fr": "Il exécute les deux tâches l'une après l'autre : la durée totale est leur somme"
       },
       {
         "key": "C",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The await does not resume on the captured synchronization context",
-        "fr": "L'await ne reprend pas sur le contexte de synchronisation capturé"
+        "en": "The await does not resume on the captured context",
+        "fr": "L'await ne reprend pas sur le contexte capturé"
       },
       {
         "key": "B",
@@ -258,8 +258,8 @@
       },
       {
         "key": "C",
-        "en": "When you need to await the same result several times, from several callers",
-        "fr": "Quand on doit attendre le même résultat plusieurs fois, depuis plusieurs appelants"
+        "en": "When the same result is awaited several times, by several callers",
+        "fr": "Quand le même résultat est attendu plusieurs fois, par plusieurs appelants"
       },
       {
         "key": "D",
@@ -330,18 +330,18 @@
     "options": [
       {
         "key": "A",
-        "en": "They are strictly identical with an async lambda",
-        "fr": "Ils sont strictement identiques avec une lambda async"
+        "en": "They behave strictly identically when given an async lambda",
+        "fr": "Ils se comportent de façon strictement identique avec une lambda async"
       },
       {
         "key": "B",
-        "en": "StartNew returns a Task<Task> on TaskScheduler.Current; Task.Run unwraps it",
-        "fr": "StartNew renvoie une Task<Task> sur TaskScheduler.Current ; Task.Run la déballe"
+        "en": "StartNew returns a Task<Task>, which Task.Run unwraps",
+        "fr": "StartNew renvoie une Task<Task>, que Task.Run déballe"
       },
       {
         "key": "C",
         "en": "Task.Run always creates a dedicated thread for the lambda",
-        "fr": "Task.Run crée toujours un thread dédié pour la lambda"
+        "fr": "Task.Run crée toujours un thread dédié pour exécuter la lambda"
       },
       {
         "key": "D",
@@ -376,8 +376,8 @@
       },
       {
         "key": "B",
-        "en": "Task.WhenAll on the sequence to get every item at once",
-        "fr": "Task.WhenAll sur la séquence pour obtenir tous les éléments"
+        "en": "Task.WhenAll on the sequence to get all items at once",
+        "fr": "Task.WhenAll sur la séquence pour tout obtenir d'un coup"
       },
       {
         "key": "C",
@@ -412,8 +412,8 @@
     "options": [
       {
         "key": "A",
-        "en": "ASP.NET Core runs each request on a single thread, so there is no other thread to wait for",
-        "fr": "ASP.NET Core exécute chaque requête sur un seul thread, donc il n'y a aucun autre thread à attendre"
+        "en": "ASP.NET Core runs each request on one thread, so there is no other thread to wait for",
+        "fr": "ASP.NET Core exécute chaque requête sur un seul thread : aucun autre thread à attendre"
       },
       {
         "key": "B",
@@ -463,8 +463,8 @@
       },
       {
         "key": "C",
-        "en": "Thread.Sleep(5000) before the call, so that the operation is given only five seconds to complete",
-        "fr": "Thread.Sleep(5000) avant l'appel, pour que l'opération n'ait que cinq secondes pour se terminer"
+        "en": "Thread.Sleep(5000) before the call, so the operation gets only five seconds to complete",
+        "fr": "Thread.Sleep(5000) avant l'appel, pour laisser à l'opération cinq secondes seulement"
       },
       {
         "key": "D",
@@ -509,8 +509,8 @@
       },
       {
         "key": "D",
-        "en": "Run the tasks one after the other, each starting when the previous one ends",
-        "fr": "Exécuter les tâches l'une après l'autre, chacune démarrant quand la précédente se termine"
+        "en": "Run the tasks one after the other, each starting when the previous ends",
+        "fr": "Exécuter les tâches l'une après l'autre, chacune après la fin de la précédente"
       }
     ],
     "correct": [
@@ -653,8 +653,8 @@
       },
       {
         "key": "B",
-        "en": "The database and its connection pool (100 connections by default)",
-        "fr": "La base et son pool de connexions (100 connexions par défaut)"
+        "en": "The database server and its connection pool",
+        "fr": "La base de données et son pool de connexions"
       },
       {
         "key": "C",
@@ -689,8 +689,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Calling Cancel() immediately kills the thread that runs the task",
-        "fr": "Appeler Cancel() tue immédiatement le thread qui exécute la tâche"
+        "en": "Cancel() immediately kills the thread that runs the task",
+        "fr": "Cancel() tue immédiatement le thread qui exécute la tâche"
       },
       {
         "key": "B",
@@ -740,13 +740,13 @@
       },
       {
         "key": "C",
-        "en": "A static boolean flag that a timer sets after 10 seconds",
+        "en": "A static boolean flag that a timer sets to true after 10 seconds",
         "fr": "Un booléen statique qu'un minuteur passe à true après 10 secondes"
       },
       {
         "key": "D",
-        "en": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) with CancelAfter(10 s)",
-        "fr": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) avec CancelAfter(10 s)"
+        "en": "CreateLinkedTokenSource(requestToken) with CancelAfter(10 s)",
+        "fr": "CreateLinkedTokenSource(requestToken) avec CancelAfter(10 s)"
       }
     ],
     "correct": [
@@ -781,8 +781,8 @@
       },
       {
         "key": "C",
-        "en": "async/await gives way to a new keyword, and existing async code must be migrated",
-        "fr": "async/await cède la place à un nouveau mot-clé, et le code async existant doit être migré"
+        "en": "async/await gives way to a new keyword, and existing async code must migrate",
+        "fr": "async/await cède la place à un nouveau mot-clé, et le code async existant doit migrer"
       },
       {
         "key": "D",
@@ -894,8 +894,8 @@
       },
       {
         "key": "C",
-        "en": "Yes, otherwise Runtime Async does not apply and the methods keep the old state machine",
-        "fr": "Oui, sinon Runtime Async ne s'applique pas et les méthodes gardent l'ancienne machine à états"
+        "en": "Yes, otherwise Runtime Async does not apply and the old state machine stays",
+        "fr": "Oui, sinon Runtime Async ne s'applique pas et l'ancienne machine à états reste"
       },
       {
         "key": "D",
@@ -919,14 +919,14 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "A client starts a project that must stay supported for three years. .NET 10 or .NET 11?",
-      "fr": "Un client démarre un projet qui doit rester supporté trois ans. .NET 10 ou .NET 11 ?"
+      "en": "In December 2026, a client starts a project that must stay supported for three years. .NET 10 or .NET 11?",
+      "fr": "En décembre 2026, un client démarre un projet qui doit rester supporté trois ans. .NET 10 ou .NET 11 ?"
     },
     "options": [
       {
         "key": "A",
-        "en": ".NET 10, an LTS release supported for three years",
-        "fr": ".NET 10, une version LTS supportée trois ans"
+        "en": ".NET 10 (LTS), with a planned move to .NET 12 LTS before November 2028",
+        "fr": ".NET 10 (LTS), avec un passage prévu à .NET 12 LTS avant novembre 2028"
       },
       {
         "key": "B",
@@ -948,8 +948,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Even-numbered releases are LTS, with three years of support; odd-numbered ones are STS, with two: .NET 11 is an STS release. A newer release does not mean longer support, and no release gets five years. .NET Framework 4.8 only receives maintenance, not the modern .NET features. Teams adopt STS for new features (such as Runtime Async) when they upgrade yearly.",
-      "fr": "Les versions paires sont LTS, avec trois ans de support ; les impaires sont STS, avec deux : .NET 11 est une version STS. Une version plus récente ne veut pas dire un support plus long, et aucune version n'a cinq ans. Le .NET Framework 4.8 ne reçoit que de la maintenance, pas les nouveautés de .NET. Une équipe choisit une STS pour ses nouveautés (comme Runtime Async) si elle met à jour chaque année."
+      "en": "Even-numbered releases are LTS, with three years of support; odd-numbered ones are STS, with two. .NET 10 (November 2025) is supported until November 2028, and .NET 11, an STS release from November 2026, also ends in November 2028: in December 2026, neither covers three years. Start on the LTS and plan the move to .NET 12, the next LTS, expected in November 2027. A newer release does not mean longer support, and no release gets five years. .NET Framework 4.8 only receives maintenance, not the modern .NET features. Teams adopt STS for new features (such as Runtime Async) when they upgrade yearly.",
+      "fr": "Les versions paires sont LTS, avec trois ans de support ; les impaires sont STS, avec deux. .NET 10 (novembre 2025) est supporté jusqu'en novembre 2028, et .NET 11, version STS de novembre 2026, s'arrête aussi en novembre 2028 : en décembre 2026, aucune des deux ne couvre trois ans. On part sur la LTS et on prévoit le passage à .NET 12, la prochaine LTS, attendue en novembre 2027. Une version plus récente ne veut pas dire un support plus long, et aucune version n'a cinq ans. Le .NET Framework 4.8 ne reçoit que de la maintenance, pas les nouveautés de .NET. Une équipe choisit une STS pour ses nouveautés (comme Runtime Async) si elle met à jour chaque année."
     },
     "status": "published"
   },
@@ -1008,17 +1008,17 @@
       {
         "key": "A",
         "en": "Two values end up stored for the same key, one per thread",
-        "fr": "Deux valeurs sont stockées pour la même clé, une par thread"
+        "fr": "Deux valeurs sont stockées pour la même clé, une pour chaque thread"
       },
       {
         "key": "B",
-        "en": "The factory may run several times, but only one value is stored",
-        "fr": "La fabrique peut s'exécuter plusieurs fois, mais une seule valeur est stockée"
+        "en": "Several threads may run the factory; one value wins",
+        "fr": "La fabrique peut tourner plusieurs fois ; une valeur l'emporte"
       },
       {
         "key": "C",
         "en": "A KeyNotFoundException is thrown to the other threads",
-        "fr": "Une KeyNotFoundException est levée dans les autres threads"
+        "fr": "Une KeyNotFoundException est levée dans chacun des autres threads"
       },
       {
         "key": "D",
@@ -1087,8 +1087,8 @@
       },
       {
         "key": "D",
-        "en": "The channel grows past 100: the bound is only a hint for its initial capacity",
-        "fr": "Le canal dépasse 100 : la borne n'est qu'une indication de sa taille de départ"
+        "en": "The channel grows past 100: the bound only hints at its initial capacity",
+        "fr": "Le canal dépasse 100 : la borne n'indique que sa taille de départ"
       }
     ],
     "correct": [
@@ -1114,8 +1114,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It calls the factory again and returns the new client",
-        "fr": "Il rappelle la fabrique et renvoie le nouveau client"
+        "en": "It calls the factory again and returns the newly built client",
+        "fr": "Il rappelle la fabrique et renvoie le client nouvellement créé"
       },
       {
         "key": "B",
@@ -1161,13 +1161,13 @@
       },
       {
         "key": "B",
-        "en": "Only stale reads: each write is atomic, so the data stays whole",
+        "en": "Only stale reads: each write is atomic, so data stays whole",
         "fr": "Des lectures périmées seulement : chaque écriture est atomique"
       },
       {
         "key": "C",
         "en": "An exception at the first concurrent write, before any damage",
-        "fr": "Une exception dès la première écriture concurrente, avant le moindre dégât"
+        "fr": "Une exception dès la première écriture concurrente, avant tout dégât"
       },
       {
         "key": "D",
@@ -1213,8 +1213,8 @@
       },
       {
         "key": "D",
-        "en": "Nothing: the garbage collector calls DisposeAsync for it",
-        "fr": "Rien : le ramasse-miettes appelle DisposeAsync pour elle"
+        "en": "Nothing: the garbage collector calls DisposeAsync when it collects it",
+        "fr": "Rien : le ramasse-miettes appelle DisposeAsync en la collectant"
       }
     ],
     "correct": [
@@ -1245,8 +1245,8 @@
       },
       {
         "key": "B",
-        "en": "The missed ticks start runs alongside the long one",
-        "fr": "Les ticks manqués lancent des exécutions en parallèle"
+        "en": "The missed ticks start new runs in parallel with the long one",
+        "fr": "Les ticks manqués lancent des exécutions en parallèle de la longue"
       },
       {
         "key": "C",
@@ -1339,8 +1339,8 @@
       },
       {
         "key": "D",
-        "en": "LinkTo makes the first block wait until the second has saved each of the files",
-        "fr": "LinkTo fait attendre au premier bloc que le second ait enregistré chaque fichier"
+        "en": "LinkTo makes the first block wait until the second has saved each file",
+        "fr": "LinkTo fait attendre au premier bloc l'enregistrement de chaque fichier"
       }
     ],
     "correct": [
@@ -1366,13 +1366,13 @@
     "options": [
       {
         "key": "A",
-        "en": "It stays held until the garbage collector reclaims the _sync object",
+        "en": "It stays held until the garbage collector reclaims _sync",
         "fr": "Il reste pris jusqu'à ce que le ramasse-miettes récupère _sync"
       },
       {
         "key": "B",
         "en": "It stays held, and the next thread to enter waits forever",
-        "fr": "Il reste pris, et le prochain thread qui veut entrer attend sans fin"
+        "fr": "Il reste pris, et le thread suivant attend sans fin"
       },
       {
         "key": "C",

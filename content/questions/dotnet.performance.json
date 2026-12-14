@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "It is collected and compacted at every gen 0 collection, like small objects",
-        "fr": "Il est collecté et compacté à chaque collecte de gen 0, comme les petits objets"
+        "en": "It is collected and compacted at each gen 0 GC, like small objects",
+        "fr": "Il est collecté et compacté à chaque GC de gen 0, comme les petits objets"
       },
       {
         "key": "D",
@@ -94,13 +94,13 @@
     "options": [
       {
         "key": "A",
-        "en": "int x = 42;",
-        "fr": "int x = 42;"
+        "en": "int count = 42;",
+        "fr": "int count = 42;"
       },
       {
         "key": "B",
-        "en": "long y = 42;",
-        "fr": "long y = 42;"
+        "en": "long total = 42;",
+        "fr": "long total = 42;"
       },
       {
         "key": "C",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The finalizer need not run, so the object is not kept for an extra GC",
-        "fr": "Le finaliseur n'a plus à tourner : l'objet n'est pas gardé pour un GC de plus"
+        "en": "The finalizer is skipped, so the object survives no extra GC",
+        "fr": "Le finaliseur est ignoré : l'objet ne survit pas à un GC de plus"
       },
       {
         "key": "B",
@@ -145,13 +145,13 @@
       },
       {
         "key": "C",
-        "en": "It is mandatory in every class, disposable or not",
-        "fr": "Il est obligatoire dans toute classe, jetable ou non"
+        "en": "It is mandatory in every class, whether it is disposable or not",
+        "fr": "Il est obligatoire dans toute classe, qu'elle soit jetable ou non"
       },
       {
         "key": "D",
-        "en": "It keeps the object from ever being collected by the GC",
-        "fr": "Il empêche le GC de collecter l'objet, même plus tard"
+        "en": "It prevents the GC from ever collecting the object, even when unreachable",
+        "fr": "Il empêche le GC de collecter l'objet, même une fois inatteignable"
       }
     ],
     "correct": [
@@ -181,8 +181,8 @@
       },
       {
         "key": "B",
-        "en": "Allocating many small, short-lived objects on every request",
-        "fr": "Allouer beaucoup de petits objets éphémères à chaque requête"
+        "en": "Allocating many small, short-lived objects on every incoming request",
+        "fr": "Allouer beaucoup de petits objets éphémères à chaque requête entrante"
       },
       {
         "key": "C",
@@ -586,8 +586,8 @@
       },
       {
         "key": "C",
-        "en": "They can reach the private members of the type they extend, like its own methods",
-        "fr": "Elles peuvent accéder aux membres privés du type qu'elles étendent, comme ses propres méthodes"
+        "en": "They can reach the private members of the type they extend, like its methods",
+        "fr": "Elles accèdent aux membres privés du type qu'elles étendent, comme ses propres méthodes"
       },
       {
         "key": "D",
@@ -737,8 +737,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It stays in Gen 0 until the next full GC, since only a full collection can promote it",
-        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, puisque seule une collecte complète peut le promouvoir"
+        "en": "It stays in Gen 0 until the next full GC, since only a full GC can promote it",
+        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, seul capable de le promouvoir en Gen 1"
       },
       {
         "key": "B",
@@ -788,8 +788,8 @@
       },
       {
         "key": "C",
-        "en": "Pinned objects are copied to native memory, then copied back to the heap when unpinned",
-        "fr": "Les objets épinglés sont copiés en mémoire native, puis recopiés dans le tas une fois désépinglés"
+        "en": "Pinned objects are copied to native memory, then back to the heap when unpinned",
+        "fr": "Les objets épinglés sont copiés en mémoire native, puis recopiés au désépinglage"
       },
       {
         "key": "D",

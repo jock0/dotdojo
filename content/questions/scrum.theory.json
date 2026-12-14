@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Iterations and velocity",
-        "fr": "Les itérations et la vélocité"
+        "en": "Short iterations and velocity",
+        "fr": "Les itérations courtes et la vélocité"
       },
       {
         "key": "B",
@@ -22,8 +22,8 @@
       },
       {
         "key": "C",
-        "en": "Agile values and DevOps",
-        "fr": "Les valeurs agiles et DevOps"
+        "en": "Agile values and DevOps practices",
+        "fr": "Les valeurs agiles et les pratiques DevOps"
       },
       {
         "key": "D",
@@ -35,8 +35,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Scrum is founded on empiricism (knowledge comes from experience, decisions from what is observed) and lean thinking (reduce waste, focus on essentials). Predictive planning and control is the opposite of empiricism. Iterations and velocity are practices, not foundations, and velocity is not even part of Scrum. Agile values and DevOps are neighbouring ideas the Scrum Guide does not name as its basis.",
-      "fr": "Scrum repose sur l'empirisme (la connaissance vient de l'expérience, les décisions de l'observation) et sur la pensée Lean (réduire le gaspillage, se concentrer sur l'essentiel). La planification prédictive et le contrôle sont l'opposé de l'empirisme. Les itérations et la vélocité sont des pratiques, pas des fondements, et la vélocité ne fait même pas partie de Scrum. Les valeurs agiles et DevOps sont des idées voisines que le Guide Scrum ne présente pas comme sa base."
+      "en": "Scrum is founded on empiricism (knowledge comes from experience, decisions from what is observed) and lean thinking (reduce waste, focus on essentials). Predictive planning and control is the opposite of empiricism. Short iterations and velocity are practices, not foundations, and velocity is not even part of Scrum. Agile values and DevOps practices are neighbouring ideas the Scrum Guide does not name as its basis.",
+      "fr": "Scrum repose sur l'empirisme (la connaissance vient de l'expérience, les décisions de l'observation) et sur la pensée Lean (réduire le gaspillage, se concentrer sur l'essentiel). La planification prédictive et le contrôle sont l'opposé de l'empirisme. Les itérations courtes et la vélocité sont des pratiques, pas des fondements, et la vélocité ne fait même pas partie de Scrum. Les valeurs agiles et les pratiques DevOps sont des idées voisines que le Guide Scrum ne présente pas comme sa base."
     },
     "status": "published"
   },
@@ -132,8 +132,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Decisions are made by the most experienced person",
-        "fr": "Les décisions sont prises par la personne la plus expérimentée"
+        "en": "Decisions are made by whoever has the most experience in the organization",
+        "fr": "Les décisions sont prises par la personne la plus expérimentée de l'organisation"
       },
       {
         "key": "B",
@@ -147,8 +147,8 @@
       },
       {
         "key": "D",
-        "en": "Knowledge comes from detailed upfront analysis",
-        "fr": "La connaissance provient d'une analyse détaillée en amont"
+        "en": "Knowledge comes from a detailed analysis carried out before any work starts",
+        "fr": "La connaissance provient d'une analyse détaillée, menée avant que le travail commence"
       }
     ],
     "correct": [
@@ -498,8 +498,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Authority",
-        "fr": "L'autorité"
+        "en": "Formal authority",
+        "fr": "L'autorité formelle"
       },
       {
         "key": "B",
@@ -513,8 +513,8 @@
       },
       {
         "key": "D",
-        "en": "Velocity",
-        "fr": "La vélocité"
+        "en": "Team velocity",
+        "fr": "La vélocité de l'équipe"
       }
     ],
     "correct": [
@@ -786,8 +786,8 @@
       },
       {
         "key": "D",
-        "en": "Any split is wrong, because the Scrum Guide requires a Development Team of 3 to 9 members each",
-        "fr": "Aucune répartition n'est valable, car le Guide Scrum exige que chaque Development Team compte entre 3 et 9 membres"
+        "en": "Any split is wrong: the Scrum Guide requires each Development Team to have 3 to 9 members",
+        "fr": "Aucune répartition n'est valable : le Guide Scrum exige que chaque Development Team compte 3 à 9 membres"
       }
     ],
     "correct": [
@@ -997,8 +997,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Increment must be potentially releasable, but it does not need to be usable until the final release",
-        "fr": "L'Increment doit être potentiellement livrable, mais il n'a pas besoin d'être utilisable avant la version finale"
+        "en": "The Increment must be potentially releasable, but need not be usable until the final release",
+        "fr": "L'Increment doit être potentiellement livrable, sans devoir être utilisable avant la version finale"
       },
       {
         "key": "B",
@@ -1130,8 +1130,8 @@
       },
       {
         "key": "C",
-        "en": "Adding practices is allowed, but without the Retrospective it is not Scrum",
-        "fr": "Ajouter des pratiques est permis, mais sans Retrospective, ce n'est pas du Scrum"
+        "en": "Adding practices is allowed, but without the Sprint Retrospective it is not Scrum",
+        "fr": "Ajouter des pratiques est permis, mais sans la Sprint Retrospective, ce n'est pas du Scrum"
       },
       {
         "key": "D",

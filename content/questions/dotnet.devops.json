@@ -12,13 +12,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Rename the column in a migration run just before the deployment starts",
+        "en": "Rename the column in a migration that runs just before the deployment starts",
         "fr": "Renommer la colonne par une migration lancée juste avant le déploiement"
       },
       {
         "key": "B",
         "en": "Rename the column once every instance runs N+1, in the same release",
-        "fr": "Renommer la colonne une fois toutes les instances en N+1, dans la même version"
+        "fr": "Renommer la colonne une fois que toutes les instances tournent en N+1, dans la même version"
       },
       {
         "key": "C",
@@ -54,8 +54,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Raise HostOptions.ShutdownTimeout and the pod's grace period, both 30 s by default",
-        "fr": "Relever HostOptions.ShutdownTimeout et le délai de grâce du pod, tous deux de 30 s par défaut"
+        "en": "Raise HostOptions.ShutdownTimeout and the pod's grace period",
+        "fr": "Relever HostOptions.ShutdownTimeout et le délai de grâce du pod"
       },
       {
         "key": "B",

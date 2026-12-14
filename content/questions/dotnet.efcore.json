@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Saves the changes made to the loaded entities automatically after the query",
-        "fr": "Sauvegarde automatiquement les modifications des entités chargées après la requête"
+        "en": "Automatically saves the changes made to the loaded entities",
+        "fr": "Sauvegarde automatiquement les modifications des entités chargées"
       },
       {
         "key": "B",
@@ -53,13 +53,13 @@
     "options": [
       {
         "key": "A",
-        "en": "An N+1 query problem; load the customers with Include or a projection",
-        "fr": "Un problème de N+1 requêtes ; charger les clients avec Include ou une projection"
+        "en": "N+1 queries; load the customers with Include or a projection",
+        "fr": "N+1 requêtes ; charger les clients avec Include ou une projection"
       },
       {
         "key": "B",
-        "en": "Nothing, EF Core batches the customer queries into one",
-        "fr": "Aucun, EF Core regroupe les requêtes des clients en une seule"
+        "en": "Nothing, since EF Core automatically batches the customer queries into one",
+        "fr": "Aucun, car EF Core regroupe automatiquement les requêtes des clients en une seule"
       },
       {
         "key": "C",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "A memory leak; call Dispose on the context after the loop",
-        "fr": "Une fuite mémoire ; appeler Dispose sur le contexte après la boucle"
+        "en": "A memory leak; call Dispose on the DbContext as soon as the loop ends",
+        "fr": "Une fuite mémoire ; appeler Dispose sur le DbContext dès la fin de la boucle"
       }
     ],
     "correct": [
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Lazy loading of both collections instead of Include",
-        "fr": "Le lazy loading des deux collections à la place d'Include"
+        "en": "Lazy loading of both collections, in place of the two Include calls",
+        "fr": "Le lazy loading des deux collections, à la place des deux appels à Include"
       },
       {
         "key": "B",
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "AsNoTracking(), to skip the change tracker on the result",
-        "fr": "AsNoTracking(), pour ne pas suivre les entités du résultat"
+        "en": "AsNoTracking(), to skip the change tracker on the entities returned",
+        "fr": "AsNoTracking(), pour ne pas suivre les entités renvoyées par la requête"
       },
       {
         "key": "D",
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Call EnsureCreated() when the application starts",
-        "fr": "Appeler EnsureCreated() au démarrage de l'application"
+        "en": "Call EnsureCreated() on the production database when the application starts",
+        "fr": "Appeler EnsureCreated() sur la base de production au démarrage de l'application"
       },
       {
         "key": "B",
@@ -145,8 +145,8 @@
       },
       {
         "key": "C",
-        "en": "Call Database.Migrate() each time the application starts",
-        "fr": "Appeler Database.Migrate() à chaque démarrage de l'application"
+        "en": "Call Database.Migrate() on the production database each time the app starts",
+        "fr": "Appeler Database.Migrate() sur la base de production à chaque démarrage de l'application"
       },
       {
         "key": "D",
@@ -248,8 +248,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Both, since EF Core parameterizes all raw SQL",
-        "fr": "Les deux, car EF Core paramètre tout le SQL brut"
+        "en": "Both, since EF Core always parameterizes all the raw SQL you pass to it",
+        "fr": "Les deux, car EF Core paramètre toujours tout le SQL brut qu'on lui passe"
       },
       {
         "key": "B",
@@ -258,8 +258,8 @@
       },
       {
         "key": "C",
-        "en": "Neither: both put name inside the SQL text",
-        "fr": "Aucun : les deux mettent name dans le texte SQL"
+        "en": "Neither of them: both calls put the value of name directly inside the SQL text",
+        "fr": "Aucun des deux : les deux appels mettent la valeur de name directement dans le texte SQL"
       },
       {
         "key": "D",
@@ -407,13 +407,13 @@
       },
       {
         "key": "B",
-        "en": "A navigation property that is never loaded",
-        "fr": "Une propriété de navigation jamais chargée"
+        "en": "A navigation property that EF Core never loads, even with Include",
+        "fr": "Une propriété de navigation qu'EF Core ne charge jamais, même avec Include"
       },
       {
         "key": "C",
-        "en": "A column whose value the database computes",
-        "fr": "Une colonne dont la base calcule la valeur"
+        "en": "A column whose value the database computes on every insert or update",
+        "fr": "Une colonne dont la base calcule la valeur à chaque insertion ou mise à jour"
       },
       {
         "key": "D",
@@ -484,8 +484,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A global query filter on Customer",
-        "fr": "Un query filter global sur Customer"
+        "en": "A global query filter declared on the Customer entity",
+        "fr": "Un query filter global déclaré sur l'entité Customer"
       },
       {
         "key": "B",
@@ -494,8 +494,8 @@
       },
       {
         "key": "C",
-        "en": "A shadow property on Customer",
-        "fr": "Une shadow property sur Customer"
+        "en": "A shadow property added to the Customer entity",
+        "fr": "Une shadow property ajoutée à l'entité Customer"
       },
       {
         "key": "D",
@@ -507,8 +507,8 @@
       "D"
     ],
     "explanation": {
-      "en": "An owned type, mapped with OwnsOne, has no identity of its own and is stored in its owner's table, here Customer; complex types (EF 8+) are the newer alternative for value objects. A separate entity with its own key and table would give Address an identity it should not have. A query filter restricts the rows a query returns, and a shadow property is a single column absent from the class: neither maps a value object.",
-      "fr": "Un owned type, mappé avec OwnsOne, n'a pas d'identité propre et est stocké dans la table de son propriétaire, ici Customer ; les complex types (EF 8+) sont l'alternative récente pour les value objects. Une entité séparée, avec sa propre clé et sa propre table, donnerait à Address une identité qu'il ne doit pas avoir. Un query filter restreint les lignes que renvoie une requête, et une shadow property est une seule colonne absente de la classe : aucun des deux ne mappe un value object."
+      "en": "An owned type, mapped with OwnsOne, has no key of its own in the model (EF Core gives it a shadow key taken from its owner) and is stored in its owner's table, here Customer; complex types (EF 8+) are the newer alternative for value objects. A separate entity with its own key and table would give Address an identity it should not have. A query filter restricts the rows a query returns, and a shadow property is a single column absent from the class: neither maps a value object.",
+      "fr": "Un owned type, mappé avec OwnsOne, n'a pas de clé propre dans le modèle (EF Core lui donne une shadow key reprise de son propriétaire) et est stocké dans la table de son propriétaire, ici Customer ; les complex types (EF 8+) sont l'alternative récente pour les value objects. Une entité séparée, avec sa propre clé et sa propre table, donnerait à Address une identité qu'il ne doit pas avoir. Un query filter restreint les lignes que renvoie une requête, et une shadow property est une seule colonne absente de la classe : aucun des deux ne mappe un value object."
     },
     "status": "published"
   },
@@ -530,13 +530,13 @@
       },
       {
         "key": "B",
-        "en": "No inheritance mapping is supported",
-        "fr": "Aucun mapping d'héritage n'est supporté"
+        "en": "No inheritance mapping is supported by EF Core",
+        "fr": "Aucun mapping d'héritage n'est supporté par EF Core"
       },
       {
         "key": "C",
-        "en": "TPC: one table per concrete type",
-        "fr": "TPC : une table par type concret"
+        "en": "TPC: one table per concrete class of the hierarchy",
+        "fr": "TPC : une table par classe concrète de la hiérarchie"
       },
       {
         "key": "D",
@@ -581,8 +581,8 @@
       },
       {
         "key": "D",
-        "en": "It precompiles the SQL in the database as a stored procedure",
-        "fr": "Il précompile le SQL dans la base, sous forme de procédure stockée"
+        "en": "It turns the query into a stored procedure in the database",
+        "fr": "Il transforme la requête en procédure stockée dans la base"
       }
     ],
     "correct": [
@@ -653,8 +653,8 @@
       },
       {
         "key": "B",
-        "en": "Restrict, which refuses to delete the principal",
-        "fr": "Restrict, qui refuse de supprimer le principal"
+        "en": "Restrict, which refuses to delete a principal that has dependents",
+        "fr": "Restrict, qui refuse de supprimer un principal qui a des dépendants"
       },
       {
         "key": "C",
@@ -663,8 +663,8 @@
       },
       {
         "key": "D",
-        "en": "Cascade, which deletes the dependents too",
-        "fr": "Cascade, qui supprime aussi les dépendants"
+        "en": "Cascade, which deletes the dependents along with the principal",
+        "fr": "Cascade, qui supprime les dépendants en même temps que le principal"
       }
     ],
     "correct": [
@@ -694,8 +694,8 @@
       },
       {
         "key": "B",
-        "en": "It clears the change tracker before sending the commands",
-        "fr": "Il vide le change tracker avant d'envoyer les commandes"
+        "en": "It clears the change tracker before sending the commands to the database",
+        "fr": "Il vide le change tracker avant d'envoyer les commandes à la base"
       },
       {
         "key": "C",
@@ -786,8 +786,8 @@
       },
       {
         "key": "D",
-        "en": "Increase the command timeout until the slow requests no longer fail",
-        "fr": "Augmenter le délai de commande jusqu'à ce que les requêtes lentes n'échouent plus"
+        "en": "Increase the command timeout until slow requests stop failing",
+        "fr": "Augmenter le délai de commande jusqu'à ce que les requêtes lentes passent"
       }
     ],
     "correct": [
@@ -894,8 +894,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Nothing: Skip/Take always returns stable pages, and OFFSET stays fast",
-        "fr": "Rien : Skip/Take renvoie toujours des pages stables, et OFFSET reste rapide même loin"
+        "en": "Nothing: Skip/Take always gives stable pages, and OFFSET stays fast",
+        "fr": "Rien : Skip/Take renvoie toujours des pages stables, et OFFSET reste rapide"
       },
       {
         "key": "B",
@@ -940,13 +940,13 @@
       },
       {
         "key": "B",
-        "en": "dotnet build, then dotnet run on the project",
-        "fr": "dotnet build, puis dotnet run sur le projet"
+        "en": "dotnet build, then dotnet run on the project to update the database",
+        "fr": "dotnet build, puis dotnet run sur le projet pour mettre à jour la base"
       },
       {
         "key": "C",
-        "en": "dotnet ef dbcontext scaffold on the local database",
-        "fr": "dotnet ef dbcontext scaffold sur la base locale"
+        "en": "dotnet ef dbcontext scaffold, which reads the schema of the local database",
+        "fr": "dotnet ef dbcontext scaffold, qui lit le schéma de la base locale"
       },
       {
         "key": "D",
@@ -991,8 +991,8 @@
       },
       {
         "key": "D",
-        "en": "Whenever the database is SQL Server, whatever the shape of the query",
-        "fr": "Dès que la base est SQL Server, quelle que soit la requête ou la taille des tables"
+        "en": "Whenever the database is SQL Server, whatever the query's shape",
+        "fr": "Dès que la base est SQL Server, quelle que soit la forme de la requête"
       }
     ],
     "correct": [
@@ -1208,8 +1208,8 @@
       },
       {
         "key": "D",
-        "en": "AsNoTracking is missing, so the change tracker returns tenant 1's rows",
-        "fr": "Il manque AsNoTracking : le suivi des modifications renvoie les lignes du locataire 1"
+        "en": "AsNoTracking is missing: the change tracker returns tenant 1's rows",
+        "fr": "Il manque AsNoTracking : le change tracker renvoie les lignes du locataire 1"
       }
     ],
     "correct": [
@@ -1277,7 +1277,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Nothing: EF Core rolls both back, as SaveChanges would",
+        "en": "Nothing: EF Core rolls both back, just as SaveChanges would",
         "fr": "Rien : EF Core annule les deux, comme le ferait SaveChanges"
       },
       {
@@ -1288,7 +1288,7 @@
       {
         "key": "C",
         "en": "Nothing yet: ExecuteUpdate waits for SaveChanges to run its SQL",
-        "fr": "Rien encore : ExecuteUpdate attend que SaveChanges exécute son SQL"
+        "fr": "Rien pour l'instant : ExecuteUpdate attend que SaveChanges exécute son SQL"
       },
       {
         "key": "D",

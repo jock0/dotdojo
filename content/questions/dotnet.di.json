@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "One instance per resolution",
-        "fr": "Une instance par résolution"
+        "en": "One new instance per resolution",
+        "fr": "Une nouvelle instance par résolution"
       }
     ],
     "correct": [
@@ -258,8 +258,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It must be registered as a static class",
-        "fr": "Il doit être enregistré comme classe statique"
+        "en": "It must be written and registered as a static class",
+        "fr": "Il doit être enregistré sous forme de classe statique"
       },
       {
         "key": "B",
@@ -268,13 +268,13 @@
       },
       {
         "key": "C",
-        "en": "Transient, or Singleton since it holds no state",
-        "fr": "Transient, ou Singleton puisqu'il n'a pas d'état"
+        "en": "Transient, or Singleton since it is stateless",
+        "fr": "Transient, ou Singleton puisqu'il est sans état"
       },
       {
         "key": "D",
-        "en": "Scoped, always, whatever its state",
-        "fr": "Scoped, toujours, quel que soit son état"
+        "en": "Scoped, always, whatever state the class holds",
+        "fr": "Scoped, toujours, quel que soit l'état de la classe"
       }
     ],
     "correct": [
@@ -330,13 +330,13 @@
     "options": [
       {
         "key": "A",
-        "en": "The garbage collector, immediately after the last use",
-        "fr": "Le garbage collector, juste après le dernier usage"
+        "en": "The garbage collector, as soon as the service is no longer used",
+        "fr": "Le garbage collector, dès que plus personne n'utilise le service"
       },
       {
         "key": "B",
-        "en": "The container, when its scope (or the root provider) is disposed",
-        "fr": "Le conteneur, quand son scope (ou le provider racine) est libéré"
+        "en": "The container, when it disposes the scope or root provider",
+        "fr": "Le conteneur, à la libération du scope ou du provider racine"
       },
       {
         "key": "C",
@@ -345,8 +345,8 @@
       },
       {
         "key": "D",
-        "en": "Nobody: it leaks until the process ends",
-        "fr": "Personne : il fuit jusqu'à la fin du processus"
+        "en": "Nobody: it stays in memory and leaks until the process ends",
+        "fr": "Personne : il reste en mémoire et fuit jusqu'à la fin du processus"
       }
     ],
     "correct": [
@@ -365,8 +365,8 @@
     "level": "medior",
     "type": "single",
     "statement": {
-      "en": "Two implementations of INotifier (email and SMS) must be injected by name. What does .NET 8 offer?",
-      "fr": "Deux implémentations d'INotifier (e-mail et SMS) doivent être injectées par nom. Que propose .NET 8 ?"
+      "en": "Two implementations of INotifier (email and SMS) must be injected by name. What does the built-in container offer?",
+      "fr": "Deux implémentations d'INotifier (e-mail et SMS) doivent être injectées par nom. Que propose le conteneur intégré ?"
     },
     "options": [
       {
@@ -376,8 +376,8 @@
       },
       {
         "key": "B",
-        "en": "Register both: the container always injects the last one, and nothing lets you choose",
-        "fr": "Enregistrer les deux : le conteneur injecte toujours la dernière, et rien ne permet de choisir"
+        "en": "Register both: the container always injects the last one, and nothing lets you pick",
+        "fr": "Enregistrer les deux : le conteneur injecte toujours la dernière, sans moyen de choisir"
       },
       {
         "key": "C",
@@ -394,8 +394,8 @@
       "D"
     ],
     "explanation": {
-      "en": ".NET 8 adds keyed services: register each implementation with a key, for example AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), and inject it with [FromKeyedServices(\"sms\")]. No third-party container is needed. Without keys, a single INotifier gives the last one registered, but injecting IEnumerable<INotifier> gives all registrations, so the last one is not the only choice. Static fields bypass the container and its lifetimes.",
-      "fr": ".NET 8 ajoute les keyed services : on enregistre chaque implémentation avec une clé, par exemple AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), et on l'injecte avec [FromKeyedServices(\"sms\")]. Aucun conteneur tiers n'est nécessaire. Sans clé, un INotifier seul donne la dernière enregistrée, mais injecter IEnumerable<INotifier> donne toutes les implémentations : la dernière n'est donc pas le seul choix. Des champs statiques contournent le conteneur et ses durées de vie."
+      "en": "Since .NET 8, the built-in container supports keyed services: register each implementation with a key, for example AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), and inject it with [FromKeyedServices(\"sms\")]. No third-party container is needed. Without keys, a single INotifier gives the last one registered, but injecting IEnumerable<INotifier> gives all registrations, so the last one is not the only choice. Static fields bypass the container and its lifetimes.",
+      "fr": "Depuis .NET 8, le conteneur intégré prend en charge les keyed services : on enregistre chaque implémentation avec une clé, par exemple AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), et on l'injecte avec [FromKeyedServices(\"sms\")]. Aucun conteneur tiers n'est nécessaire. Sans clé, un INotifier seul donne la dernière enregistrée, mais injecter IEnumerable<INotifier> donne toutes les implémentations : la dernière n'est donc pas le seul choix. Des champs statiques contournent le conteneur et ses durées de vie."
     },
     "status": "published"
   },
@@ -544,8 +544,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The class does too much: split it instead of hiding its dependencies behind a locator",
-        "fr": "La classe en fait trop : la découper plutôt que cacher ses dépendances derrière un localisateur"
+        "en": "The class does too much: split it rather than hide its dependencies",
+        "fr": "La classe en fait trop : la découper plutôt que cacher ses dépendances"
       },
       {
         "key": "B",
@@ -559,8 +559,8 @@
       },
       {
         "key": "D",
-        "en": "Nothing to change: the container resolves the eleven at no real cost",
-        "fr": "Rien à changer : le conteneur résout les onze sans coût réel"
+        "en": "Nothing to change: the container resolves all eleven at no real cost",
+        "fr": "Rien à changer : le conteneur résout les onze dépendances sans coût réel"
       }
     ],
     "correct": [

@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "Inward: the domain references neither infrastructure nor UI",
-        "fr": "Vers l'intérieur : le domaine ne référence ni l'infrastructure ni l'interface"
+        "en": "Inward: from outer layers toward the domain",
+        "fr": "Vers l'intérieur : de l'extérieur vers le domaine"
       },
       {
         "key": "D",
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "Singleton",
-        "fr": "Singleton"
+        "en": "Abstract Factory",
+        "fr": "Fabrique abstraite"
       },
       {
         "key": "D",
@@ -117,8 +117,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The strangler fig pattern puts a façade or gateway in front of the legacy system and routes each feature to the old or the new implementation, until the old system can be retired. A big-bang rewrite replaces everything at once, the opposite of an incremental migration. Active Record is a data access pattern and Singleton a creation pattern: neither of them organizes a migration.",
-      "fr": "Le pattern Strangler fig (figuier étrangleur) place une façade ou une passerelle devant le système legacy et route chaque fonctionnalité vers l'ancienne ou la nouvelle implémentation, jusqu'au retrait de l'ancien système. Une refonte big bang remplace tout d'un coup, l'inverse d'une modernisation progressive. Active Record est un pattern d'accès aux données et Singleton un pattern de création : aucun des deux n'organise une migration."
+      "en": "The strangler fig pattern puts a façade or gateway in front of the legacy system and routes each feature to the old or the new implementation, until the old system can be retired. A big-bang rewrite replaces everything at once, the opposite of an incremental migration. Active Record is a data access pattern and Abstract Factory a creation pattern: neither of them organizes a migration.",
+      "fr": "Le pattern Strangler fig (figuier étrangleur) place une façade ou une passerelle devant le système legacy et route chaque fonctionnalité vers l'ancienne ou la nouvelle implémentation, jusqu'au retrait de l'ancien système. Une refonte big bang remplace tout d'un coup, l'inverse d'une modernisation progressive. Active Record est un pattern d'accès aux données et Fabrique abstraite un pattern de création : aucun des deux n'organise une migration."
     },
     "status": "published"
   },
@@ -135,8 +135,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Decorator: wraps the real repository behind the same interface",
-        "fr": "Décorateur : enveloppe le vrai repository derrière la même interface"
+        "en": "Decorator: wraps the real repository",
+        "fr": "Décorateur : enveloppe le vrai repository"
       },
       {
         "key": "B",
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The development environment from the production environment",
-        "fr": "L'environnement de développement de l'environnement de production"
+        "en": "The development environment from production",
+        "fr": "L'environnement de développement de celui de production"
       },
       {
         "key": "B",
@@ -273,8 +273,8 @@
       },
       {
         "key": "D",
-        "en": "It retries a failed call forever until it succeeds",
-        "fr": "Il réessaie un appel en échec indéfiniment, jusqu'au succès"
+        "en": "It retries a failed call forever, until it works",
+        "fr": "Il réessaie sans fin un appel en échec, jusqu'au succès"
       }
     ],
     "correct": [
@@ -314,8 +314,8 @@
       },
       {
         "key": "D",
-        "en": "Only for a 400 Bad Request, since the server has rejected the request",
-        "fr": "Seulement pour une 400 Bad Request, puisque le serveur a rejeté la requête"
+        "en": "Only for a 400 Bad Request, since the server rejected it",
+        "fr": "Seulement pour une 400 Bad Request, que le serveur a rejetée"
       }
     ],
     "correct": [
@@ -340,8 +340,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Isolating resources per dependency to contain a failure",
-        "fr": "Isoler les ressources par dépendance pour contenir une panne"
+        "en": "Isolating resources per dependency",
+        "fr": "Isoler les ressources par dépendance"
       },
       {
         "key": "B",
@@ -386,8 +386,8 @@
       },
       {
         "key": "B",
-        "en": "The database sits at the center and the domain depends on it",
-        "fr": "La base de données est au centre de la conception et le domaine en dépend"
+        "en": "The database sits at the center; the domain depends on it",
+        "fr": "La base de données est au centre et le domaine en dépend"
       },
       {
         "key": "C",
@@ -422,8 +422,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The events are the source of truth, and state is rebuilt from them",
-        "fr": "Les événements font foi, et l'état se reconstruit en les rejouant"
+        "en": "Storing events and rebuilding state from them",
+        "fr": "Stocker les événements et en reconstruire l'état"
       },
       {
         "key": "B",
@@ -555,8 +555,8 @@
       },
       {
         "key": "C",
-        "en": "Whenever the app has more than ten users, because network calls then become too slow",
-        "fr": "Dès que l'application a plus de dix utilisateurs, car les appels réseau deviennent alors trop lents"
+        "en": "Whenever the app has over ten users, since network calls get too slow",
+        "fr": "Dès que l'application dépasse dix utilisateurs, car les appels réseau deviennent trop lents"
       },
       {
         "key": "D",
@@ -586,8 +586,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It replaces the message broker for asynchronous messages between services",
-        "fr": "Elle remplace le broker de messages pour les échanges asynchrones entre services"
+        "en": "It replaces the message broker that carries asynchronous messages between services",
+        "fr": "Elle remplace le broker de messages qui porte les échanges asynchrones entre services"
       },
       {
         "key": "B",
@@ -642,8 +642,8 @@
       },
       {
         "key": "D",
-        "en": "Draw one microservice per feature on the whiteboard",
-        "fr": "Dessiner un microservice par fonctionnalité au tableau"
+        "en": "Draw one microservice per feature on the whiteboard right away",
+        "fr": "Dessiner tout de suite un microservice par fonctionnalité au tableau"
       }
     ],
     "correct": [
@@ -668,8 +668,8 @@
     "options": [
       {
         "key": "A",
-        "en": "DbSet and DbContext already implement Repository and Unit of Work; a generic wrapper often hides EF features",
-        "fr": "DbSet et DbContext implémentent déjà Repository et Unit of Work ; une couche générique masque souvent des fonctions d'EF"
+        "en": "DbSet and DbContext already implement Repository and Unit of Work",
+        "fr": "DbSet et DbContext implémentent déjà les patterns Repository et Unit of Work"
       },
       {
         "key": "B",
@@ -709,8 +709,8 @@
     "options": [
       {
         "key": "A",
-        "en": "When the concrete type depends on runtime data or configuration, behind an abstraction",
-        "fr": "Quand le type concret dépend de données ou de la configuration à l'exécution, derrière une abstraction"
+        "en": "When the concrete type to create is only known at runtime",
+        "fr": "Quand le type concret à créer n'est connu qu'à l'exécution"
       },
       {
         "key": "B",
@@ -1027,8 +1027,8 @@
       },
       {
         "key": "B",
-        "en": "Ticketing references the Users.Domain project and loads users through it",
-        "fr": "Ticketing référence le projet Users.Domain et charge les utilisateurs par lui"
+        "en": "Ticketing references the Users.Domain project and loads users through its repositories",
+        "fr": "Ticketing référence le projet Users.Domain et charge les utilisateurs par ses repositories"
       },
       {
         "key": "C",
@@ -1116,8 +1116,8 @@
       },
       {
         "key": "B",
-        "en": "The Serializable isolation level on every request of the application, so that all database transactions run one after another",
-        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application, pour que toutes les transactions s'exécutent l'une après l'autre"
+        "en": "The Serializable isolation level on every request of the application, so all database transactions run one after another",
+        "fr": "Le niveau d'isolation Serializable sur chaque requête de l'application, pour que les transactions s'exécutent l'une après l'autre"
       },
       {
         "key": "C",
@@ -1174,7 +1174,7 @@
       "fr": "Deux microservices ont chacun leur base. Commandes doit afficher le nom du client, qui appartient à Clients. Quelle conception respecte la base par service ?"
     },
     "options": [
-      { "key": "A", "en": "Orders reads the customer table directly in the Customers database, read-only", "fr": "Commandes lit la table des clients directement dans la base de Clients, en lecture seule" },
+      { "key": "A", "en": "Orders reads the customer table in the Customers database, read-only", "fr": "Commandes lit la table des clients dans la base de Clients, en lecture seule" },
       { "key": "B", "en": "A distributed transaction updates both databases on every change of name", "fr": "Une transaction distribuée met à jour les deux bases à chaque changement de nom" },
       { "key": "C", "en": "Orders keeps a copy of the name, updated by events that Customers publishes", "fr": "Commandes garde une copie du nom, mise à jour par les événements publiés par Clients" },
       { "key": "D", "en": "Customers writes the new name into the Orders database on every change", "fr": "Clients écrit le nouveau nom dans la base de Commandes à chaque modification" }
@@ -1529,8 +1529,8 @@
       },
       {
         "key": "B",
-        "en": "Open/closed: the settings become open to new values but closed to edits",
-        "fr": "Ouvert/fermé : les réglages s'ouvrent aux ajouts et se ferment aux modifications"
+        "en": "Open/closed: the settings become open to new values, closed to edits",
+        "fr": "Ouvert/fermé : les réglages s'ouvrent aux ajouts, se ferment aux modifications"
       },
       {
         "key": "C",
@@ -1581,8 +1581,8 @@
       },
       {
         "key": "D",
-        "en": "DIP only applies once a second repository implementation exists",
-        "fr": "Le DIP ne s'applique qu'à partir d'une deuxième implémentation du dépôt"
+        "en": "DIP only applies once a second concrete implementation of the repository exists",
+        "fr": "Le DIP ne s'applique qu'à partir d'une deuxième implémentation concrète du dépôt"
       }
     ],
     "correct": [
@@ -1609,11 +1609,11 @@
       {
         "key": "A",
         "en": "In the DTO, as a custom attribute, since the DTO is checked first",
-        "fr": "Dans le DTO, sous forme d'attribut personnalisé, puisqu'il est vérifié en premier"
+        "fr": "Dans le DTO, en attribut personnalisé, puisqu'il est vérifié en premier"
       },
       {
         "key": "B",
-        "en": "In the controller, the only code that sees both the order and the customer",
+        "en": "In the controller, the only code that sees the order and the customer",
         "fr": "Dans le contrôleur, seul code qui voit à la fois la commande et le client"
       },
       {

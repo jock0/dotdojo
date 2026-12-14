@@ -186,13 +186,13 @@
       },
       {
         "key": "C",
-        "en": "As long as needed to synchronize",
+        "en": "As long as needed to synchronize the team",
         "fr": "Le temps qu'il faut pour se synchroniser"
       },
       {
         "key": "D",
         "en": "7 to 8 minutes, scaled to the Sprint length",
-        "fr": "7 à 8 minutes, au prorata du Sprint"
+        "fr": "7 à 8 minutes, selon la durée du Sprint"
       }
     ],
     "correct": [
@@ -422,13 +422,13 @@
       },
       {
         "key": "C",
-        "en": "To report each person's status to the Scrum Master",
-        "fr": "Rapporter l'avancement de chacun au Scrum Master"
+        "en": "To report each person's status to the Scrum Master, who records it for management",
+        "fr": "Rapporter l'avancement de chacun au Scrum Master, qui le consigne pour la direction"
       },
       {
         "key": "D",
-        "en": "To update the burn-down chart for the stakeholders",
-        "fr": "Mettre à jour le burn-down chart pour les parties prenantes"
+        "en": "To update the burn-down chart and present it to the stakeholders of the product",
+        "fr": "Mettre à jour le burn-down chart et le présenter aux parties prenantes du produit"
       }
     ],
     "correct": [
@@ -484,13 +484,13 @@
     "options": [
       {
         "key": "A",
-        "en": "So that the Scrum Master can book the room",
-        "fr": "Pour que le Scrum Master puisse réserver la salle"
+        "en": "So that the Scrum Master can book the meeting room",
+        "fr": "Pour que le Scrum Master puisse réserver la salle de réunion"
       },
       {
         "key": "B",
-        "en": "Because the Product Owner requires it",
-        "fr": "Parce que le Product Owner l'exige"
+        "en": "Because the Product Owner imposes it on all Developers",
+        "fr": "Parce que le Product Owner l'impose à tous les Developers"
       },
       {
         "key": "C",
@@ -500,7 +500,7 @@
       {
         "key": "D",
         "en": "To reduce complexity: nobody has to organize it",
-        "fr": "Pour réduire la complexité : personne n'a à l'organiser"
+        "fr": "Pour réduire la complexité : nul n'a à l'organiser"
       }
     ],
     "correct": [
@@ -571,8 +571,8 @@
       },
       {
         "key": "D",
-        "en": "To obtain the formal acceptance of the Increment by the stakeholders",
-        "fr": "Obtenir l'acceptation formelle de l'Increment par les parties prenantes"
+        "en": "To obtain the stakeholders' formal acceptance of the Increment",
+        "fr": "Obtenir des parties prenantes l'acceptation formelle de l'Increment"
       }
     ],
     "correct": [
@@ -633,8 +633,8 @@
       },
       {
         "key": "B",
-        "en": "To identify who caused the problems of the Sprint",
-        "fr": "Identifier qui a causé les problèmes du Sprint"
+        "en": "To identify who caused the problems during the Sprint",
+        "fr": "Identifier qui a causé les problèmes au cours du Sprint"
       },
       {
         "key": "C",
@@ -674,8 +674,8 @@
       },
       {
         "key": "B",
-        "en": "The Sprint Review",
-        "fr": "La Sprint Review"
+        "en": "The Sprint Review with the stakeholders",
+        "fr": "La Sprint Review avec les parties prenantes"
       },
       {
         "key": "C",
@@ -684,8 +684,8 @@
       },
       {
         "key": "D",
-        "en": "The last Daily Scrum",
-        "fr": "Le dernier Daily Scrum"
+        "en": "The last Daily Scrum of the Sprint",
+        "fr": "Le dernier Daily Scrum du Sprint"
       }
     ],
     "correct": [
@@ -829,8 +829,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Product Owner must split the Product Backlog into several smaller ones",
-        "fr": "Le Product Owner doit scinder le Product Backlog en plusieurs backlogs plus petits"
+        "en": "The Product Owner must split the Product Backlog into smaller ones",
+        "fr": "Le Product Owner doit scinder le Product Backlog en backlogs plus petits"
       },
       {
         "key": "B",
@@ -901,8 +901,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Before each major release of the product",
-        "fr": "Avant chaque version majeure du produit"
+        "en": "Before each major release of the product, once development is finished",
+        "fr": "Avant chaque version majeure du produit, une fois les développements finis"
       },
       {
         "key": "B",
@@ -911,8 +911,8 @@
       },
       {
         "key": "C",
-        "en": "Every third Sprint, as a regular checkpoint",
-        "fr": "Tous les trois Sprints, comme point de contrôle régulier"
+        "en": "Every third Sprint, as a regular checkpoint on quality",
+        "fr": "Tous les trois Sprints, comme point de contrôle régulier de la qualité"
       },
       {
         "key": "D",
@@ -1024,8 +1024,8 @@
       },
       {
         "key": "C",
-        "en": "A list of impediments for the Scrum Master",
-        "fr": "Une liste d'obstacles pour le Scrum Master"
+        "en": "A list of impediments for the Scrum Master to clear",
+        "fr": "Une liste d'obstacles que le Scrum Master doit lever"
       },
       {
         "key": "D",
