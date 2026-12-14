@@ -109,13 +109,14 @@ h2:first-child {
     list-style: none;
     display: grid;
     gap: 10px;
-    max-width: 640px;
+    max-width: 760px;
     margin-bottom: 24px;
 }
 
+/* Name, bar, then "5 questions maîtrisées sur 76" on one line: the last column takes the width of its words. */
 .family {
     display: grid;
-    grid-template-columns: 200px 1fr 56px;
+    grid-template-columns: 180px 1fr max-content;
     gap: 12px;
     align-items: center;
     padding: 8px 12px;
@@ -124,6 +125,7 @@ h2:first-child {
 
 .family strong {
     text-align: right;
+    white-space: nowrap;
 }
 
 @media (max-width: 640px) {
@@ -133,7 +135,7 @@ h2:first-child {
     }
 
     .family {
-        grid-template-columns: 1fr 48px;
+        grid-template-columns: 1fr max-content;
     }
 
     .family .progress {
