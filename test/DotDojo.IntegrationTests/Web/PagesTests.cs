@@ -26,7 +26,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/");
 
-        html.Should().Contain("<html lang=\"fr\">");
+        html.Should().Contain("<html lang=\"fr\" data-theme=\"dojo\">");
         html.Should().Contain("Une question, une explication, zéro trou en entretien.");
         html.Should().Contain("href=\"katas?famille=data\"").And.Contain("Données");
     }
@@ -36,7 +36,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/en");
 
-        html.Should().Contain("<html lang=\"en\">");
+        html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\">");
         html.Should().Contain("One question, one explanation, no gap at the interview.");
         html.Should().Contain("href=\"en/katas?famille=data\"");
         html.Should().Contain("href=\"./\"", "the language switch leads back to the French home page");
@@ -96,7 +96,7 @@ public sealed class PagesTests : BaseIntegrationTest
         request.Headers.Add("Cookie", "dotdojo.theme=dracula");
         string html = await (await client.SendAsync(request)).Content.ReadAsStringAsync();
         html.Should().Contain("data-theme=\"dracula\"");
-        html.Should().Contain("aria-current=\"true\">Dracula</a>");
+        html.Should().Contain("href=\"theme/dracula?retour=%2Fkatas\" data-enhance-nav=\"false\" class=\"on\" aria-current=\"true\"");
     }
 
     [Theory]
