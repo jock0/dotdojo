@@ -53,7 +53,7 @@ internal static class UiText
     // Home.
     public static readonly Text HomeBadge = new("Free · no account · FR / EN", "Gratuit · sans compte · FR / EN");
 
-    public static readonly Text HomeTitle = new("Practise .NET and Scrum like at the dojo.", "Révise .NET et Scrum comme au dojo.");
+    public static readonly Text HomeTitle = new("Practise .NET and Scrum like at the dojo", "Révise .NET et Scrum comme au dojo");
 
     public static readonly Text StartAKata = new("Start a kata", "Commencer un kata");
 
