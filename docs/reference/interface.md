@@ -31,7 +31,7 @@ aux erreurs.
 
 ## Mode Dojo et mode libre
 
-L'interrupteur de l'en-tête et de la page Katas est un lien vers `/mode/dojo` ou `/mode/libre`, qui pose le cookie
+L'interrupteur, seul dans l'en-tête, est un lien vers `/mode/dojo` ou `/mode/libre`, qui pose le cookie
 `dotdojo.mode` ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)) :
 
 - **Mode Dojo** : un niveau au-dessus de la ceinture reste visible, en pointillés, avec un cadenas et « Se débloque à

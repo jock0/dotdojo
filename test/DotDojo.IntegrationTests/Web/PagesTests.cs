@@ -69,6 +69,7 @@ public sealed class PagesTests : BaseIntegrationTest
         html.Should().NotContain(" href=\"katas?niveau=Senior\"", "only data-href keeps the address, for the script");
         html.Should().Contain("Senior se débloque à la ceinture verte").And.Contain("Expert se débloque à la ceinture bleue");
         html.Should().Contain("Junior · Medior");
+        System.Text.RegularExpressions.Regex.Matches(html, "class=\"mode-switch").Should().HaveCount(1, "one switch only, in the header");
     }
 
     [Fact]

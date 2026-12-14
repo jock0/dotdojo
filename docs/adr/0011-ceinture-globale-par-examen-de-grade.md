@@ -77,8 +77,8 @@ marron et noire attendent environ 30 questions expert et 4 senior.
 
 - **Mode Dojo**, par défaut : les katas ne proposent que les niveaux de l'examen visé et les niveaux inférieurs.
   Ceinture blanche ou jaune : Junior et Medior ; verte : Senior en plus ; bleue et au-delà : Expert en plus
-  (`GradeExams.KataLevels`, déduit des grilles). Les niveaux fermés restent visibles, avec un cadenas et « Se débloque
-  à la ceinture verte ». La règle est tenue par Sessions, qui connaît la ceinture par ses examens réussis : un kata
+  (`GradeExams.KataLevels`, déduit des grilles). Les niveaux fermés restent visibles, avec un cadenas et l'info-bulle
+  « Se débloque à la ceinture verte », mais ne sont pas cliquables. La règle est tenue par Sessions, qui connaît la ceinture par ses examens réussis : un kata
   compté à un niveau fermé est refusé (`Katas.LevelLocked`), et un kata sans niveau ne tire que dans les niveaux
   ouverts.
 - **Mode libre** : tous les niveaux sont ouverts et **aucune réponse n'est comptée**, ni préparation, ni maîtrise, ni
@@ -87,8 +87,8 @@ marron et noire attendent environ 30 questions expert et 4 senior.
   adresse mène aux Katas. Tout ce qui touche aux grades est caché : carte de grade, mascotte de ceinture, boutons
   d'examen. La fin d'un kata dit « Mode libre, ce kata n'est pas compté ». L'API refuse l'examen de grade
   (`Grades.FreeMode`).
-- Le choix est retenu dans le cookie `dotdojo.mode`, posé par la route `/mode/{dojo|libre}` (un lien, sans script en
-  ligne), comme le thème de couleurs. Le serveur le lit au rendu de chaque page et dans les routes de l'API.
+- Le choix se fait par un seul interrupteur, dans l'en-tête. Il est retenu dans le cookie `dotdojo.mode`, posé par la
+  route `/mode/{dojo|libre}` (un lien, sans script en ligne), comme le thème de couleurs. Le serveur le lit au rendu de chaque page et dans les routes de l'API.
 - Le serveur ne connaît pas le visiteur : la page Katas est rendue pour une ceinture blanche, puis
   `wwwroot/progress.js` ouvre les niveaux de la ceinture lue avec l'identifiant du navigateur. Sans script, un
   visiteur voit moins de niveaux qu'il n'en a, jamais plus que la règle n'en ouvre ; le serveur tranche de toute

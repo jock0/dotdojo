@@ -121,10 +121,6 @@
     white-space: nowrap;
 }
 
-.mode-line {
-    margin-top: 18px;
-}
-
 /* Free mode: in place of the grade card, a dashed card that says what free mode is. */
 .free-card {
     max-width: 340px;
