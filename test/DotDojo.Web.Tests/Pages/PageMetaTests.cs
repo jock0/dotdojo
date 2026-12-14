@@ -40,7 +40,7 @@ public sealed class PageMetaTests : BunitContext
         Meta(head, "property", "og:type").Should().Be("website");
         Meta(head, "property", "og:locale").Should().Be("en_GB");
         Meta(head, "property", "og:url").Should().Be("http://localhost/en/a-propos");
-        Meta(head, "property", "og:image").Should().Be("http://localhost/_content/DotDojo.Web/dotdojo-ceinture-noire.svg");
+        Meta(head, "property", "og:image").Should().Be("http://localhost/_content/DotDojo.Web/dotdojo-apercu.png");
         head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("http://localhost/en/a-propos", "a query is not another page");
         Alternates(head).Should().Equal(
             "fr http://localhost/a-propos",

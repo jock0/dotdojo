@@ -137,6 +137,19 @@
     gap: 12px;
 }
 
+/* Under 1280 px the header holds on two lines: logo, menu, languages and mode switch, then the colour themes and the
+   start button on the right, instead of the start button alone on the left. */
+@media (max-width: 1279px) {
+    .colour-themes {
+        order: 4;
+        margin-left: auto;
+    }
+
+    .start {
+        order: 5;
+    }
+}
+
 /* On a phone the menu goes on its own line under the logo, and the start button gives way to it. */
 @media (max-width: 700px) {
     .top .wrap {
@@ -164,5 +177,6 @@
 
     .colour-themes {
         order: 4;
+        margin-left: 0;
     }
 }

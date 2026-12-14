@@ -23,6 +23,8 @@
     <meta property="og:description" content="@description" />
     <meta property="og:url" content="@address" />
     <meta property="og:image" content="@image" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="@(language == Languages.English ? "en_GB" : "fr_FR")" />
 </HeadContent>
 
@@ -75,6 +77,7 @@
         french = Navigation.BaseUri + frenchPath;
         english = Navigation.BaseUri + (frenchPath.Length == 0 ? EnglishPrefix : $"{EnglishPrefix}/{frenchPath}");
         address = inEnglish ? english : french;
-        image = Navigation.BaseUri + "_content/DotDojo.Web/dotdojo-ceinture-noire.svg";
+        // A raster image of the home page at the Open Graph size: link previews do not show SVG.
+        image = Navigation.BaseUri + "_content/DotDojo.Web/dotdojo-apercu.png";
     }
 }
