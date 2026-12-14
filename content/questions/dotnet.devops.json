@@ -1,7 +1,7 @@
 [
   {
     "id": "dotnet.devops-0001",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.devops",
     "level": "expert",
     "type": "single",
@@ -39,11 +39,11 @@
       "fr": "Pendant le déploiement, N et N+1 tournent sur la même base : le schéma doit convenir aux deux. Renommée avant, la colonne casse toutes les instances encore en N ; renommée après, elle casse les instances de N+1 qui démarrent avant ; une transaction ne fait que retarder le moment où l'ancien code rencontre une colonne absente. Étendre puis contracter évite les trois : ajouter FullName, déployer un code qui écrit les deux colonnes et lit FullName, recopier les valeurs existantes, et supprimer Name dans une version suivante, quand plus aucune version en service ne la lit. Azure DevOps fonctionne ainsi : ses binaires comprennent le schéma de la version N et celui de la version N-1."
     },
     "source": { "title": "Microsoft Learn — Eliminate downtime through versioned service updates", "url": "https://learn.microsoft.com/devops/operate/achieving-no-downtime-versioned-service-updates" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.devops-0002",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.devops",
     "level": "expert",
     "type": "single",
@@ -81,11 +81,11 @@
       "fr": "Sur SIGTERM, l'hôte lance un arrêt propre et laisse aux services hébergés, Kestrel compris, jusqu'à HostOptions.ShutdownTimeout pour s'arrêter : 30 secondes depuis .NET 6, 5 secondes avant. Kubernetes, de son côté, laisse 30 secondes au pod par défaut (terminationGracePeriodSeconds), puis le tue par SIGKILL. Une requête de 45 secondes demande donc les deux : un ShutdownTimeout plus long, et un délai de grâce au-dessus, pour que le pod ne soit pas tué avant. Relever seulement le délai de grâce laisse l'hôte à 30 secondes ; SIGKILL ne s'intercepte pas ; et Kestrel s'arrête bien sur SIGTERM, dans le délai d'arrêt."
     },
     "source": { "title": "Microsoft Learn — .NET Generic Host in ASP.NET Core: ShutdownTimeout", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host#shutdown-timeout" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.devops-0003",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.devops",
     "level": "junior",
     "type": "single",
@@ -123,11 +123,11 @@
       "fr": "Une publication dépendante du framework contient le code compilé de l'application et ses dépendances, mais pas le runtime .NET : la machine qui l'exécute doit déjà avoir un runtime utilisable, par exemple le runtime .NET 9 pour une application qui cible .NET 9. La sortie est plus petite, et l'application passe d'elle-même au dernier correctif de sécurité du runtime installé sur la machine. Une publication autonome copie au contraire le runtime dans le dossier : rien à installer, mais une sortie plus lourde, liée à une plateforme. Aucune des deux n'a besoin du SDK ni de Visual Studio pour tourner : le code est déjà compilé en IL, que le compilateur JIT du runtime traduit en code machine."
     },
     "source": { "title": "Microsoft Learn — .NET application publishing overview: publish as framework-dependent", "url": "https://learn.microsoft.com/dotnet/core/deploying/#publish-as-framework-dependent" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.devops-0004",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.devops",
     "level": "medior",
     "type": "single",
@@ -165,6 +165,6 @@
       "fr": "La vivacité dit si l'application a planté et doit redémarrer ; la disponibilité dit si elle peut recevoir des requêtes. Une panne de la base ne casse pas l'application, et la redémarrer ne répare rien : les pods doivent seulement cesser de recevoir du trafic jusqu'au retour de la base. ASP.NET Core sépare les deux par des étiquettes et l'option Predicate de MapHealthChecks : la vérification de la base reçoit l'étiquette « ready », l'endpoint de disponibilité exécute les vérifications qui la portent, et celui de vivacité n'en exécute aucune. Un délai plus long ne fait que retarder les redémarrages. Vérifier une dépendance est utile, dans la bonne sonde. Une sonde qui redémarre la base transforme une vérification en action aux effets étendus."
     },
     "source": { "title": "Microsoft Learn — Health checks in ASP.NET Core: separate readiness and liveness probes", "url": "https://learn.microsoft.com/aspnet/core/host-and-deploy/health-checks#separate-readiness-and-liveness-probes" },
-    "status": "draft"
+    "status": "published"
   }
 ]

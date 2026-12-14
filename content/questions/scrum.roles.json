@@ -1080,7 +1080,7 @@
   },
   {
     "id": "scrum.roles-0028",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.roles",
     "level": "expert",
     "type": "single",
@@ -1100,6 +1100,6 @@
       "fr": "Le Daily Scrum est un événement des Developers. Le Guide ajoute que lorsque le Product Owner ou le Scrum Master travaillent activement sur des éléments du Sprint Backlog, ils y participent comme Developers. Le Scrum Master n'a pas à l'animer (les Developers le mènent), n'en est pas exclu, et n'est pas un observateur qui rend compte au Product Owner."
     },
     "source": { "title": "Scrum Guide 2020 — Daily Scrum", "url": "https://scrumguides.org/scrum-guide.html#daily-scrum" },
-    "status": "draft"
+    "status": "published"
   }
 ]

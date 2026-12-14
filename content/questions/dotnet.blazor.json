@@ -179,7 +179,7 @@
   },
   {
     "id": "dotnet.blazor-0006",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.blazor",
     "level": "medior",
     "type": "single",
@@ -217,11 +217,11 @@
       "fr": "Avec le prérendu, un composant interactif est rendu deux fois : une fois sur le serveur pour envoyer du HTML tout de suite, puis de nouveau quand l'interactivité démarre. Chaque rendu initialise une nouvelle instance du composant : OnInitializedAsync s'exécute donc deux fois, et sa requête aussi. L'état construit pendant le prérendu est perdu s'il n'est pas conservé : [PersistentState] sur la propriété en .NET 10, ou le service PersistentComponentState avant. Couper le prérendu l'évite aussi, au prix d'un premier affichage plus lent. OnInitializedAsync s'exécute une fois par instance, pas après chaque rendu ; chaque enfant a sa propre instance, et le navigateur n'envoie la requête de la page qu'une fois."
     },
     "source": { "title": "Microsoft Learn — Prerender ASP.NET Core Razor components", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/prerender" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.blazor-0007",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.blazor",
     "level": "junior",
     "type": "single",
@@ -259,11 +259,11 @@
       "fr": "Pour exposer un événement d'un composant à l'autre, Blazor propose EventCallback : l'enfant déclare [Parameter] public EventCallback OnClick { get; set; }, le parent lui assigne une de ses méthodes, et l'enfant appelle InvokeAsync. Blazor rend alors de nouveau le parent, sans code en plus. Un événement statique serait partagé par toutes les instances et ne rendrait pas le parent. Une valeur en cascade va du parent vers les enfants, pas en sens inverse. Un rechargement par JavaScript est inutile : tout l'échange reste en C#."
     },
     "source": { "title": "Microsoft Learn — ASP.NET Core Blazor event handling: EventCallback", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/event-handling#eventcallback" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.blazor-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.blazor",
     "level": "medior",
     "type": "single",
@@ -301,6 +301,6 @@
       "fr": "Quand une liste change, Blazor associe le nouveau rendu à l'ancien par position, sauf indication contraire : après une insertion en tête, le premier élément existant est réutilisé pour le nouvel élément, et le texte tapé dans son champ, qui vit dans le DOM, reste où il était. @key, avec une valeur stable comme l'identifiant de l'élément, fait associer éléments et composants par clé : chaque ligne garde son élément, son instance de composant et son état, et la nouvelle ligne en reçoit un neuf. StateHasChanged ne fait que rendre de nouveau, avec la même association par position. Un composant enfant par ligne est associé par position lui aussi, sauf s'il porte un @key. Une boucle for ne change rien, et ajoute un piège : une lambda qui capture la variable de boucle."
     },
     "source": { "title": "Microsoft Learn — Retain element, component, and model relationships in ASP.NET Core Blazor", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/element-component-model-relationships#use-of-the-key-directive-attribute" },
-    "status": "draft"
+    "status": "published"
   }
 ]

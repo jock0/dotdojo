@@ -895,7 +895,7 @@
   },
   {
     "id": "dotnet.csharp-0023",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
@@ -915,11 +915,11 @@
       "fr": "Un membre readonly ne peut pas modifier l'instance, mais il peut appeler un membre non readonly : le compilateur crée alors une copie de la structure et appelle le membre sur cette copie, avec un avertissement. Touch incrémente le champ de la copie ; Read renvoie ensuite le champ d'origine, toujours à 0, et meter n'est jamais modifié. L'appel compile, et un résultat inutilisé ne supprime pas un appel. Correction : retirer readonly de Read s'il doit modifier, ou garder Read sans effet de bord."
     },
     "source": { "title": "Microsoft Learn — Structure types: readonly instance members", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#readonly-instance-members" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.csharp-0024",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
@@ -939,11 +939,11 @@
       "fr": "La région sans collecte ne couvre que la quantité réservée : dès qu'une allocation la dépasse, le GC reprend la main, une collecte peut avoir lieu et la région prend fin. EndNoGCRegion lève alors InvalidOperationException, car une allocation a dépassé la quantité donnée à TryStartNoGCRegion. Rien ne bloque les allocations au-delà de la réserve, la région ne s'agrandit pas, et le GC n'attend pas la fin de la région pour collecter. D'où la règle : réserver assez pour tout le passage critique."
     },
     "source": { "title": "Microsoft Learn — GC.EndNoGCRegion", "url": "https://learn.microsoft.com/dotnet/api/system.gc.endnogcregion" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.csharp-0025",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "expert",
     "type": "single",
@@ -963,7 +963,7 @@
       "fr": "Depuis C# 10 et .NET 6, Debug.Assert a une surcharge qui prend un Debug.AssertInterpolatedStringHandler. Le compilateur crée le gestionnaire avec la condition ; quand le gestionnaire indique qu'il n'y a rien à formater, les expressions des trous, Dump() compris, ne sont pas évaluées. Avec ok à true, Dump() n'est donc jamais appelé. La règle « tous les arguments sont évalués avant l'appel » ne vaut plus pour ce paramètre ; c'est plus que l'allocation qui est évitée, et le type de retour n'y change rien. Le piège : un effet de bord écrit dans le message n'a lieu que si l'assertion échoue."
     },
     "source": { "title": "Microsoft Learn — Debug.AssertInterpolatedStringHandler", "url": "https://learn.microsoft.com/dotnet/api/system.diagnostics.debug.assertinterpolatedstringhandler" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.csharp-0026",

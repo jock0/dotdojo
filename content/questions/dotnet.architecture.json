@@ -1139,7 +1139,7 @@
   },
   {
     "id": "dotnet.architecture-0029",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
@@ -1159,11 +1159,11 @@
       "fr": "Chaque service est seul maître de ses données : personne d'autre ne lit ni n'écrit sa base. Commandes garde donc sa propre copie du nom, tenue à jour par les événements d'intégration de Clients ; la copie est cohérente à terme, et Commandes reste disponible même si Clients est arrêté. Lire la base de Clients, même en lecture seule, lie Commandes à son schéma ; écrire dans Commandes depuis Clients est le même couplage dans l'autre sens. Une transaction distribuée lie la disponibilité des deux services et renonce à l'autonomie que donne la base par service."
     },
     "source": { "title": "Microsoft Learn — Data sovereignty per microservice", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/architect-microservice-container-applications/data-sovereignty-per-microservice" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0030",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
@@ -1183,11 +1183,11 @@
       "fr": "Le journal d'événements est la source de vérité : on n'en modifie jamais les données. Une version 2 de l'événement est introduite, et le code convertit les événements de version 1 à la lecture (upcasting), en leur donnant une valeur par défaut choisie et documentée, par exemple la seule devise de l'époque. Réécrire le journal détruit l'historique qu'il garantit ; le remplacer par un instantané perd l'histoire et la traçabilité ; ignorer les anciens événements fausse toutes les projections reconstruites."
     },
     "source": { "title": "Microsoft Learn — Event Sourcing pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/event-sourcing" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0031",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
@@ -1207,11 +1207,11 @@
       "fr": "Le contexte de trace ne passe d'un processus à l'autre que s'il voyage avec la requête. .NET le fait pour HTTP, avec l'en-tête traceparent du standard W3C Trace Context ; un client de messagerie maison doit l'injecter lui-même dans les en-têtes du message, et le consommateur doit l'en extraire pour créer son Activity avec ce parent. Activity.Current suit le flux asynchrone dans le processus, quel que soit ConfigureAwait ; le nom de l'ActivitySource ne relie pas les traces ; et RabbitMQ ne touche pas aux en-têtes d'un message."
     },
     "source": { "title": "Microsoft Learn — Distributed tracing concepts", "url": "https://learn.microsoft.com/dotnet/core/diagnostics/distributed-tracing-concepts" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0032",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "expert",
     "type": "single",
@@ -1231,7 +1231,7 @@
       "fr": "Les stratégies s'emboîtent, de l'extérieur vers l'intérieur : limiteur de débit, délai total, relance, disjoncteur, délai par tentative. Le délai par tentative, sous la relance, coupe une tentative qui traîne, et la relance en lance une autre. Le délai total, au-dessus, borne la durée de l'appel, relances comprises, quoi qu'il arrive. Une relance ne remet donc pas le délai total à zéro, et l'ordre a un effet direct. Le disjoncteur, entre la relance et le délai par tentative, voit chaque tentative, pas un échec par appel."
     },
     "source": { "title": "Microsoft Learn — Build resilient HTTP apps: standard resilience handler defaults", "url": "https://learn.microsoft.com/dotnet/core/resilience/http-resilience#standard-resilience-handler-defaults" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0033",

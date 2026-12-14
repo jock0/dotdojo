@@ -288,7 +288,7 @@
   },
   {
     "id": "dotnet.testing-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "senior",
     "type": "single",
@@ -308,11 +308,11 @@
       "fr": "HttpClient confie chaque requête à son HttpMessageHandler, dont la méthode protégée SendAsync est celle à redéfinir : un handler de test renvoie la réponse voulue et peut vérifier la requête. GetFromJsonAsync est une méthode d'extension, et les méthodes de HttpClient ne sont pas virtuelles : il n'y a rien à redéfinir. Un client sans adresse, fourni par une fabrique simulée, enverrait toujours ses requêtes sur le réseau, ou échouerait sur une adresse relative. Le fichier hosts suppose un vrai serveur à l'écoute : c'est un test d'intégration, plus lent et plus fragile."
     },
     "source": { "title": "Microsoft Learn — HttpMessageHandler.SendAsync", "url": "https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler.sendasync" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.testing-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "senior",
     "type": "single",
@@ -332,11 +332,11 @@
       "fr": "La documentation enregistre un AuthenticationHandler de test dans ConfigureTestServices, comme schéma par défaut : il renvoie un utilisateur avec les revendications voulues, et l'endpoint reste protégé comme en production. Retirer [Authorize] ou UseAuthorization change le code testé : le test ne prouve plus que l'accès est contrôlé. Un jeton de production est un secret dans le dépôt, et il expire."
     },
     "source": { "title": "Microsoft Learn — Integration tests in ASP.NET Core: mock authentication", "url": "https://learn.microsoft.com/aspnet/core/test/integration-tests#mock-authentication" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.testing-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "senior",
     "type": "single",
@@ -356,11 +356,11 @@
       "fr": "Une collection fixture ([CollectionDefinition] et ICollectionFixture<T>) crée une seule instance pour toutes les classes marquées du même [Collection], et la libère après leur dernier test. Le prix : xUnit exécute les tests d'une même collection l'un après l'autre, donc les vingt classes perdent leur parallélisme. IClassFixture crée une instance par classe ; un champ static existe une fois par classe, pas pour l'assembly, et xUnit ne le libère jamais ; IAsyncLifetime rend seulement l'initialisation asynchrone."
     },
     "source": { "title": "xUnit.net — Shared context between tests: collection fixtures", "url": "https://xunit.net/docs/shared-context" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.testing-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "medior",
     "type": "single",
@@ -398,11 +398,11 @@
       "fr": "Un test unitaire doit garder le contrôle total de ce dont dépend le code testé, sans dépendre de l'infrastructure. Une interface à toi, par exemple IPaymentGateway, avec une mince implémentation qui appelle le SDK, donne ce contrôle : le service dépend de l'interface, et les tests passent un faux qui renvoie à volonté un succès, un refus ou une erreur. Une classe sealed ne peut pas être dérivée. Le bac à sable du prestataire vaut pour un test d'intégration, pas pour un test unitaire, qui dépendrait alors du réseau. La réflexion sur des champs privés lie les tests à des détails internes que la prochaine version du SDK peut changer."
     },
     "source": { "title": "Microsoft Learn — Best practices for unit testing in .NET: avoid infrastructure dependencies", "url": "https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.testing-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.testing",
     "level": "senior",
     "type": "single",
@@ -440,6 +440,6 @@
       "fr": "FakeTimeProvider ne contrôle que le code qui passe par lui. Task.Delay(TimeSpan) utilise le minuteur du système : Advance n'a aucun effet sur lui, et le test attend pour de vrai. Le service doit passer le fournisseur qu'il reçoit, avec la surcharge Task.Delay(TimeSpan, TimeProvider) : Advance avance alors l'horloge factice et termine l'attente aussitôt, et le test devient rapide et déterministe. Cette surcharge existe, donc tout compile, et Advance n'a besoin d'aucun minuteur : il avance le temps et déclenche les minuteurs arrivés à échéance."
     },
     "source": { "title": "Microsoft Learn — What is the TimeProvider class", "url": "https://learn.microsoft.com/dotnet/standard/datetime/timeprovider-overview" },
-    "status": "draft"
+    "status": "published"
   }
 ]

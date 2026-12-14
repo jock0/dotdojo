@@ -576,7 +576,7 @@
   },
   {
     "id": "dotnet.ai-0015",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.ai",
     "level": "senior",
     "type": "single",
@@ -596,6 +596,6 @@
       "fr": "UseDistributedCache ajoute un DistributedCachingChatClient : la réponse est stockée dans un IDistributedCache sous une clé calculée à partir des messages et des options. Une requête identique reçoit donc la réponse enregistrée, sans appel ni coût, et sans la variété qu'une température élevée aurait donnée : c'est le compromis. La température fait partie des options, elle ne désactive rien ; l'utilisateur ne compte que s'il figure dans les messages ou les options ; et ce client met en cache les réponses de chat, pas les embeddings."
     },
     "source": { "title": "Microsoft Learn — DistributedCachingChatClient", "url": "https://learn.microsoft.com/dotnet/api/microsoft.extensions.ai.distributedcachingchatclient" },
-    "status": "draft"
+    "status": "published"
   }
 ]

@@ -247,7 +247,7 @@
   },
   {
     "id": "dotnet.azure-0007",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.azure",
     "level": "medior",
     "type": "single",
@@ -285,11 +285,11 @@
       "fr": "Un échange déplace le contenu de l'application et une partie de sa configuration entre les deux slots. Les paramètres d'application et les chaînes de connexion partent avec, sauf s'ils sont marqués comme réglages propres au slot (Deployment slot setting) : ceux-là restent dans leur slot. Une chaîne de connexion non marquée part avec le code de préproduction et arrive en production. Redémarrer ne change rien, et échanger de nouveau renvoie toute la version en arrière. Les slots partagent par conception le plan de l'application, et un plan à part ne garderait aucun réglage en place."
     },
     "source": { "title": "Microsoft Learn — Set up staging environments in Azure App Service: which settings are swapped", "url": "https://learn.microsoft.com/azure/app-service/deploy-staging-slots" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.azure-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.azure",
     "level": "junior",
     "type": "single",
@@ -327,11 +327,11 @@
       "fr": "Azure Key Vault stocke les secrets, comme les mots de passe et les clés, et contrôle qui peut les lire ; les y centraliser permet d'en maîtriser la diffusion et réduit le risque de fuite. L'application lit le secret par son identité managée : aucun identifiant ne se trouve dans son code ni dans sa configuration. Un appsettings.json versionné, une valeur affichée dans les journaux du pipeline ou une variable figée dans une image diffusent le mot de passe à tous ceux qui peuvent lire le dépôt, les journaux ou l'image."
     },
     "source": { "title": "Microsoft Learn — About Azure Key Vault", "url": "https://learn.microsoft.com/azure/key-vault/general/overview" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.azure-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.azure",
     "level": "medior",
     "type": "single",
@@ -369,6 +369,6 @@
       "fr": "Dans les plans qui s'adaptent à la demande, une application inactive pendant quelques minutes peut descendre à zéro instance. La requête suivante attend alors qu'une instance soit allouée, que l'application démarre et charge ses dépendances : cette latence est un démarrage à froid. Pour l'éviter, il faut garder des instances chaudes : instances toujours prêtes du plan Flex Consumption, ou plan Premium. Un déclencheur HTTP reçoit la requête, il n'interroge rien ; rien ne bride le premier appel du jour, et le code est déployé déjà compilé."
     },
     "source": { "title": "Microsoft Learn — Event-driven scaling in Azure Functions: cold start", "url": "https://learn.microsoft.com/azure/azure-functions/event-driven-scaling#cold-start" },
-    "status": "draft"
+    "status": "published"
   }
 ]

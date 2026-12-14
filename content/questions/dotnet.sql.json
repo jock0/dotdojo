@@ -575,7 +575,7 @@
   },
   {
     "id": "dotnet.sql-0015",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "expert",
     "type": "single",
@@ -613,11 +613,11 @@
       "fr": "Sans récupération accélérée, les versions de lignes vivent dans le magasin de versions de tempdb. Quand tempdb est plein, les mises à jour cessent de produire des versions mais réussissent encore ; c'est une lecture qui a besoin d'une des versions manquantes qui échoue. Les lecteurs ne repassent pas aux verrous partagés, et les versions ne partent pas dans la base utilisateur : elles n'y sont gardées que si la récupération accélérée est activée, dans son magasin de versions persistant. Surveiller la place de tempdb fait donc partie de l'exploitation d'une base en read committed snapshot."
     },
     "source": { "title": "Microsoft Learn — SQL Server transaction locking and row versioning guide", "url": "https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0016",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "expert",
     "type": "single",
@@ -655,7 +655,7 @@
       "fr": "Quand un opérateur combine deux types de données, SQL Server convertit d'abord celui qui a la priorité la plus basse vers celui qui a la plus haute, et nvarchar passe avant varchar. La comparaison applique donc CONVERT_IMPLICIT à la colonne, pas au paramètre, et avec un classement SQL, fréquent sur les bases anciennes, l'index ne peut plus être parcouru par un seek : il est lu en entier. La correction est dans le modèle : IsUnicode(false) ou HasColumnType(\"varchar(200)\"), pour qu'EF Core envoie un paramètre varchar. Les autres index restent utilisables, EF Core n'ajoute aucun LOWER(), et une colonne varchar se compare sans difficulté à un paramètre."
     },
     "source": { "title": "Microsoft Learn — Data type precedence (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/data-types/data-type-precedence-transact-sql" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0017",

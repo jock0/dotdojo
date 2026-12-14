@@ -1117,7 +1117,7 @@
   },
   {
     "id": "scrum.events-0030",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
@@ -1137,11 +1137,11 @@
       "fr": "Un Increment peut être livré aux parties prenantes avant la fin du Sprint, et le Guide dit que la Sprint Review ne doit jamais être vue comme un passage obligé pour livrer de la valeur. Plusieurs Increments peuvent être créés dans un Sprint ; leur somme est présentée à la Sprint Review, qui inspecte le résultat du Sprint, y compris ce qui a déjà été livré. Aucun accord commun du Product Owner et du Scrum Master n'est exigé."
     },
     "source": { "title": "Scrum Guide 2020 — Increment", "url": "https://scrumguides.org/scrum-guide.html#increment" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.events-0031",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
@@ -1161,11 +1161,11 @@
       "fr": "Le Guide de 2017 exigeait qu'au moins une amélioration prioritaire issue de la Retrospective précédente figure dans le Sprint Backlog. Le Guide de 2020 a retiré cette exigence : les améliorations les plus utiles sont traitées au plus tôt et peuvent même être ajoutées au Sprint Backlog du Sprint suivant. Rien ne les envoie d'office au Product Backlog, et rien ne les limite à la Definition of Done."
     },
     "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.events-0032",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
@@ -1203,11 +1203,11 @@
       "fr": "Le Guide : « La Scrum Team inspecte le déroulement du dernier Sprint en ce qui concerne les individus, les interactions, les processus, les outils et leur Definition of Done. […] Les hypothèses qui les ont fait dévier sont identifiées et leurs origines explorées. » Une liste de symptômes, sans chercher pourquoi ils sont survenus, laisse les causes en place, et les problèmes reviennent. L'équipe identifie ensuite les changements les plus utiles pour améliorer son efficacité. Désigner un coupable, faire approuver par le Product Owner ou laisser décider la direction n'ont pas leur place dans l'événement : la Scrum Team s'améliore elle-même."
     },
     "source": { "title": "Scrum Guide 2020 — Sprint Retrospective", "url": "https://scrumguides.org/scrum-guide.html#sprint-retrospective" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.events-0033",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.events",
     "level": "expert",
     "type": "single",
@@ -1245,6 +1245,6 @@
       "fr": "Le Guide : « Les Daily Scrums améliorent la communication, aident à identifier les obstacles, favorisent la prise de décision rapide et, par conséquent, éliminent la nécessité de faire d'autres réunions. » Une réunion d'avancement que les Developers jugent nécessaire est le signe que leur Daily Scrum ne remplit pas ce rôle, et le Scrum Master aide l'équipe à comprendre pourquoi. Le Daily Scrum reste un événement de 15 minutes pour les Developers, centré sur la progression vers l'Objectif de Sprint ; ce n'est pas un compte rendu à un manager, ni avant ni après. Le Guide dit aussi que les événements servent à réduire le besoin de réunions non définies par Scrum."
     },
     "source": { "title": "Scrum Guide 2020 — Daily Scrum", "url": "https://scrumguides.org/scrum-guide.html#daily-scrum" },
-    "status": "draft"
+    "status": "published"
   }
 ]

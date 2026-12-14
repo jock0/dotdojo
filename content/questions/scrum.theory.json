@@ -1119,7 +1119,7 @@
   },
   {
     "id": "scrum.theory-0029",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",
@@ -1157,11 +1157,11 @@
       "fr": "La note de fin du Guide dit : « Le cadre de travail Scrum, tel que décrit ici, est immuable. Bien que la mise en œuvre uniquement de certaines parties de Scrum soit possible, le résultat ne sera pas du Scrum. » Elle ajoute que Scrum peut fonctionner comme un conteneur pour d'autres techniques, méthodologies et pratiques : la programmation en binôme et les story points sont permis. Supprimer un événement, en revanche, retire une occasion d'inspecter et de s'adapter, et personne, Scrum Master compris, ne peut accorder d'exception au cadre."
     },
     "source": { "title": "Scrum Guide 2020 — End Note", "url": "https://scrumguides.org/scrum-guide.html#end-note" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.theory-0030",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",
@@ -1199,11 +1199,11 @@
       "fr": "Le Guide cite les courbes burn-down, burn-up et les diagrammes de flux cumulatifs parmi les pratiques pour évaluer la progression, puis ajoute : « Bien que leur utilité soit prouvée, ces courbes ne remplacent pas l'importance de l'empirisme. Dans des environnements complexes, une grande part est laissée à l'inconnu. Seul ce qui s'est déjà passé peut être utilisé pour une prise de décision à venir. » Une prévision est donc permise, mais elle se revoit Sprint après Sprint à partir de ce qui est réellement Done. Le Guide n'impose aucune courbe, n'en interdit aucune, et une prévision n'engage pas les Developers sur une date."
     },
     "source": { "title": "Scrum Guide 2020 — The Sprint", "url": "https://scrumguides.org/scrum-guide.html#the-sprint" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.theory-0031",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "expert",
     "type": "single",
@@ -1241,6 +1241,6 @@
       "fr": "Le Guide : « Un produit est un vecteur de valeur. Il a une limite claire, des parties prenantes connues, des utilisateurs ou des clients bien définis. Un produit peut être un service, un produit physique ou quelque chose plus abstrait. » Une API interne, avec sa limite, les équipes qui la consomment et ceux qui la financent, répond à cette définition : elle peut avoir un Product Owner, un Objectif de Produit et un Product Backlog. Rien dans le Guide n'exige une vente, une interface ou un Objectif de Produit déjà atteint."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
-    "status": "draft"
+    "status": "published"
   }
 ]

@@ -870,7 +870,7 @@
   },
   {
     "id": "dotnet.aspnetcore-0023",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -908,11 +908,11 @@
       "fr": "SignalR exige que toutes les requêtes HTTP d'une connexion arrivent au même processus serveur. Un WebSocket sans négociation est une seule requête qui porte toute la connexion ; en Long Polling, chaque attente est une nouvelle requête, qui peut tomber sur une instance qui ne connaît pas la connexion. Le fond de panier relaie les messages entre instances, y compris vers des groupes répartis sur plusieurs d'entre elles, quel que soit le transport ; il ne route pas les requêtes d'un client. Sans affinité de session, trois cas seulement fonctionnent : un seul serveur, Azure SignalR Service, ou WebSockets seuls avec SkipNegotiation. MessagePack est un format de message, sans rapport avec le transport."
     },
     "source": { "title": "Microsoft Learn — ASP.NET Core SignalR hosting and scaling: sticky sessions", "url": "https://learn.microsoft.com/aspnet/core/signalr/scale#sticky-sessions" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.aspnetcore-0024",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -950,11 +950,11 @@
       "fr": "Un client qui convertit status en énumération fermée, ou qui le traite par un switch exhaustif, échoue ou se trompe sur une valeur qu'il ne connaît pas : la réponse n'a fait que grandir, mais l'ensemble des valeurs faisait partie du contrat. Les règles d'API REST de Microsoft recommandent donc des énumérations extensibles, documentées comme des listes partielles, pour que les clients attendent de nouvelles valeurs dès le départ. Une nouvelle propriété facultative est ignorée par les clients qui ne la connaissent pas, et un nouvel endpoint ou un paramètre facultatif ne change rien aux appels existants."
     },
     "source": { "title": "Microsoft REST API Guidelines (Azure) — Enums and SDKs", "url": "https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md#enums--sdks-client-libraries" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.aspnetcore-0025",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -992,11 +992,11 @@
       "fr": "UseMiddleware regarde si le type implémente IMiddleware. Si oui, le middleware n'est pas construit par convention : à chaque requête, l'IMiddlewareFactory enregistrée dans le conteneur résout le type depuis les services. La classe doit donc être enregistrée, comme service scoped ou transient ; sinon, la résolution lève une exception quand une requête l'atteint. En échange, il est activé à chaque requête et peut recevoir des services scoped, comme un DbContext, dans son constructeur, ce que ne peut pas un middleware par convention, construit une seule fois. Rien n'est vérifié à la compilation, et une activation ratée n'est jamais sautée."
     },
     "source": { "title": "Microsoft Learn — Factory-based middleware activation in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/middleware/extensibility" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.aspnetcore-0026",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.aspnetcore",
     "level": "expert",
     "type": "single",
@@ -1034,7 +1034,7 @@
       "fr": "La compression a lieu avant le chiffrement : la taille de la réponse chiffrée suit donc la façon dont son contenu se compresse. Quand une page renvoie une saisie de l'attaquant à côté d'un secret, comme un identifiant de session, l'attaquant peut envoyer des essais et regarder lesquels raccourcissent la réponse, un caractère après l'autre : ce sont les attaques CRIME et BREACH. C'est pour cela qu'EnableForHttps vaut false par défaut. Un fichier statique ne contient ni secret ni saisie de l'attaquant, sa taille n'apprend donc rien, et TLS transporte sans difficulté des corps compressés."
     },
     "source": { "title": "Microsoft Learn — Response compression in ASP.NET Core: compression with HTTPS", "url": "https://learn.microsoft.com/aspnet/core/performance/response-compression#explore-compression-with-https" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.aspnetcore-0027",

@@ -1683,7 +1683,7 @@
   },
   {
     "id": "scrum.situations-0042",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "expert",
     "type": "single",
@@ -1703,11 +1703,11 @@
       "fr": "Un Sprint peut être annulé si le Sprint Goal devient obsolète, et seul le Product Owner a l'autorité de l'annuler. Le CEO peut le demander, et le Scrum Master peut aider le Product Owner à décider vite, mais ni l'un ni l'autre, ni un vote des Developers, ne peut annuler le Sprint à la place du Product Owner."
     },
     "source": { "title": "Scrum Guide 2020 — The Sprint", "url": "https://scrumguides.org/scrum-guide.html#the-sprint" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.situations-0043",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "expert",
     "type": "single",
@@ -1727,11 +1727,11 @@
       "fr": "Si le travail se révèle différent de ce qui était prévu, les Developers collaborent avec le Product Owner pour négocier le périmètre du Sprint Backlog pendant le Sprint, sans toucher au Sprint Goal. Le Sprint a une durée fixe, la qualité ne baisse pas pendant le Sprint, et le Sprint Goal reste l'engagement du Sprint ; s'il devenait obsolète, seul le Product Owner pourrait annuler le Sprint."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Sprint Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-sprint-goal" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.situations-0044",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.situations",
     "level": "expert",
     "type": "single",
@@ -1751,6 +1751,6 @@
       "fr": "Un travail ne fait partie d'un Increment que s'il satisfait la Definition of Done. Un élément qui ne la satisfait pas ne peut être ni livré ni même présenté en Sprint Review : il retourne au Product Backlog pour être réexaminé. Le montrer comme presque fini, le livrer avec un écart noté ou en compter une partie dans l'Increment masquerait son état réel."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Definition of Done", "url": "https://scrumguides.org/scrum-guide.html#commitment-definition-of-done" },
-    "status": "draft"
+    "status": "published"
   }
 ]

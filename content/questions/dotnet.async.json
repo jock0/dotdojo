@@ -1037,7 +1037,7 @@
   },
   {
     "id": "dotnet.async-0027",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "expert",
     "type": "single",
@@ -1057,7 +1057,7 @@
       "fr": "Un ValueTask se consomme une seule fois. La documentation range l'attente multiple de la même instance parmi les opérations à ne jamais faire : avec un IValueTaskSource mis en pool, l'objet a peut-être déjà été réutilisé pour une autre opération, et le second await peut renvoyer le résultat d'une autre lecture ou lever une exception ; le résultat est indéfini. Un ValueTask construit à partir d'un résultat ou d'un Task peut sembler marcher, ce qui cache le défaut. Quand la valeur sert deux fois, garder l'int, ou convertir le ValueTask une seule fois avec AsTask() ou Preserve(). Aucune exception n'est garantie, et await ne relance jamais la lecture."
     },
     "source": { "title": "Microsoft Learn — ValueTask Struct: remarks", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0028",

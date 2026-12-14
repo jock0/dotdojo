@@ -330,7 +330,7 @@
   },
   {
     "id": "dotnet.caching-0009",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.caching",
     "level": "expert",
     "type": "single",
@@ -368,11 +368,11 @@
       "fr": "Dès que SizeLimit est fixé, toutes les entrées doivent préciser une taille quand elles sont ajoutées ; une entrée qui n'en a pas fait lever une exception à l'appel. La taille n'a pas d'unité, car le cache n'a aucun moyen de mesurer une entrée : c'est l'application qui décide ce que vaut 1, une entrée, un kilo-octet ou autre chose. C'est pourquoi la documentation prévient que partager par injection de dépendances un cache borné en taille peut faire échouer l'application, et conseille un cache singleton dédié pour les entrées bornées. Aucune taille par défaut de 1 ne s'applique, et rien n'est mesuré en octets."
     },
     "source": { "title": "Microsoft Learn — Cache in-memory in ASP.NET Core: SetSize, Size and SizeLimit", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/memory" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.caching-0010",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.caching",
     "level": "medior",
     "type": "single",
@@ -410,11 +410,11 @@
       "fr": "Le cache des réponses suit les en-têtes de cache HTTP, y compris ceux du client. Au rechargement, Chrome et Edge envoient Cache-Control: max-age=0, et le middleware obéit : il renvoie une nouvelle réponse à chaque fois, même avec une entrée fraîche. Le cache de sortie, ajouté en .NET 7, se règle sur le serveur, et le client ne le contourne pas. Il garde aussi en mémoire par défaut, avec un stockage extensible, et peut invalider des entrées choisies ; le cache des réponses est limité à la mémoire. Aucun des deux n'est réservé aux POST, et localhost ne change rien."
     },
     "source": { "title": "Microsoft Learn — Overview of caching in ASP.NET Core: output caching", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/overview#output-caching" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.caching-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.caching",
     "level": "junior",
     "type": "single",
@@ -452,11 +452,11 @@
       "fr": "Une expiration glissante compte depuis le dernier accès : une entrée qui n'est pas lue pendant 5 minutes est retirée, et chaque lecture relance les 5 minutes. Une entrée lue plus souvent n'expire jamais : c'est pourquoi la documentation conseille de la combiner à une expiration absolue, comme AbsoluteExpirationRelativeToNow, pour borner son âge. Une durée fixe depuis l'ajout, c'est l'expiration absolue. IMemoryCache ne rafraîchit jamais une valeur de lui-même : il la retire, et le prochain échec la recharge. Un redémarrage ou un manque de mémoire vident aussi le cache, mais ce n'est pas l'expiration."
     },
     "source": { "title": "Microsoft Learn — Cache in-memory in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/memory" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.caching-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.caching",
     "level": "senior",
     "type": "multiple",
@@ -500,6 +500,6 @@
       "fr": "Par défaut, le cache de sortie ne garde que les réponses 200 aux requêtes GET ou HEAD : le HEAD sur /products est donc gardé. La chaîne de requête fait partie de la clé de cache : /products?page=2 est gardé aussi, dans sa propre entrée. La politique par défaut écarte le reste : un POST n'est jamais mis en cache, une réponse qui pose un cookie non plus, ni la réponse à une requête authentifiée, qui peut contenir les données d'un utilisateur ; une 404 ne serait pas gardée non plus. Une politique personnalisée peut changer ces règles, par exemple pour mettre en cache par utilisateur avec une clé qui varie selon lui, mais le défaut reste prudent."
     },
     "source": { "title": "Microsoft Learn — Output caching middleware in ASP.NET Core: the default output caching policy", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/output#work-with-the-default-output-caching-policy" },
-    "status": "draft"
+    "status": "published"
   }
 ]

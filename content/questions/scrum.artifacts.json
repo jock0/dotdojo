@@ -721,7 +721,7 @@
   },
   {
     "id": "scrum.artifacts-0019",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
@@ -741,11 +741,11 @@
       "fr": "Quand plusieurs Scrum Teams travaillent sur le même produit, elles doivent définir ensemble la même Definition of Done et la respecter : un produit, une seule exigence de qualité pour son Increment. Sans norme de l'organisation, c'est la Scrum Team qui crée une Definition of Done adaptée au produit ; elle n'est ni imposée par le Product Owner ni rédigée par les Scrum Masters. Des Definitions of Done séparées, même visibles, laisseraient un module entrer dans l'Increment intégré sous l'exigence que les autres équipes appliquent."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Definition of Done", "url": "https://scrumguides.org/scrum-guide.html#commitment-definition-of-done" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.artifacts-0020",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
@@ -765,11 +765,11 @@
       "fr": "Le Product Goal est l'objectif à long terme de la Scrum Team, et le Guide demande d'atteindre ou d'abandonner un objectif avant de passer au suivant. Un produit a un seul Product Backlog, et le Product Goal s'y trouve. Deux marchés peuvent être servis par un objectif plus large qui couvre les deux, pas par deux objectifs à la fois. Nommer l'objectif dans chaque Sprint Goal, ouvrir un second backlog ou obtenir l'accord des parties prenantes ne change pas cette règle."
     },
     "source": { "title": "Scrum Guide 2020 — Commitment: Product Goal", "url": "https://scrumguides.org/scrum-guide.html#commitment-product-goal" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.artifacts-0021",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
@@ -807,11 +807,11 @@
       "fr": "Le Guide : « Chaque Increment s'ajoute à tous les Increments précédents et fait l'objet d'une vérification approfondie, ce qui garantit que tous les Increments fonctionnent ensemble. Afin de fournir une valeur, l'Increment doit être utilisable. » Trois parties qui n'ont jamais tourné ensemble ne sont pas vérifiées comme un tout : il n'y a pas d'Increment utilisable du produit, quels que soient les contrôles de chaque équipe. Scrum n'a pas de Sprint d'intégration ou de stabilisation : l'intégration se fait à chaque Sprint. Le Scrum Master n'intègre pas le travail, et la Sprint Review inspecte un Increment, elle ne le construit pas."
     },
     "source": { "title": "Scrum Guide 2020 — Increment", "url": "https://scrumguides.org/scrum-guide.html#increment" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "scrum.artifacts-0022",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.artifacts",
     "level": "expert",
     "type": "single",
@@ -849,6 +849,6 @@
       "fr": "Le Guide n'a pas de Definition of Ready. Il dit : « Les éléments du Product Backlog qui sont susceptibles d'être réalisés dans un seul Sprint par la Scrum Team sont considérés comme prêts à être traités en Sprint Planning. Ils acquièrent généralement ce degré de transparence après avoir été affinés. » Une équipe peut se servir d'une liste de contrôle comme pratique, mais une barrière rigide de douze critères peut retenir des éléments de valeur qui pourraient être Done. L'engagement du Product Backlog est l'Objectif de Produit, et le Scrum Master ne fixe pas une telle règle pour l'organisation."
     },
     "source": { "title": "Scrum Guide 2020 — Product Backlog", "url": "https://scrumguides.org/scrum-guide.html#product-backlog" },
-    "status": "draft"
+    "status": "published"
   }
 ]

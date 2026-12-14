@@ -531,7 +531,7 @@
   },
   {
     "id": "dotnet.security-0015",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "expert",
     "type": "single",
@@ -569,11 +569,11 @@
       "fr": "Les lignes directrices du PCI SSC sur la tokenisation permettent de considérer hors de l'environnement des données de carte les systèmes qui ne stockent, ne traitent ou ne transmettent que des jetons, sans données de carte, à condition qu'ils ne puissent retrouver aucun PAN et qu'ils soient isolés de cet environnement. Ce qui peut échanger un jeton contre un PAN, et tout système qui y est relié, reste dans le périmètre. Ce qui compte, c'est de pouvoir retrouver le PAN ou non, pas ce que le jeton représente. La tokenisation réduit le périmètre sans sortir la boutique de PCI DSS : la page qui saisit la carte manipule toujours des données de carte. Un hash sans sel est le mauvais choix : les numéros de carte sont assez peu nombreux pour être recalculés, et les lignes directrices parlent d'un hash avec un sel secret robuste."
     },
     "source": { "title": "PCI Security Standards Council — Information Supplement: PCI DSS Tokenization Guidelines, section 3.1", "url": "https://listings.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0016",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "expert",
     "type": "single",
@@ -611,7 +611,7 @@
       "fr": "HttpClient résout de nouveau le nom d'hôte au moment de se connecter : un serveur DNS tenu par l'attaquant peut répondre par une adresse publique au contrôle, puis par une adresse interne à la requête (DNS rebinding). HttpClient suit aussi les redirections par défaut : une page publique peut renvoyer la requête vers une adresse interne jamais contrôlée. L'OWASP demande de ne se connecter qu'à l'adresse validée et de couper les redirections ; en .NET 5 et plus, cela donne AllowAutoRedirect = false et un SocketsHttpHandler.ConnectCallback qui contrôle l'adresse réellement utilisée. HTTPS n'aide pas, puisque l'attaquant choisit l'hôte, et un nom d'hôte n'est pas plus sûr qu'une IP : c'est justement sur lui que joue le rebinding."
     },
     "source": { "title": "OWASP Cheat Sheet Series — Server-Side Request Forgery Prevention", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0017",

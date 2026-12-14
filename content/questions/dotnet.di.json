@@ -449,7 +449,7 @@
   },
   {
     "id": "dotnet.di-0013",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "junior",
     "type": "single",
@@ -487,11 +487,11 @@
       "fr": "Avec l'injection de dépendances, une classe déclare ce dont elle a besoin et ne le construit pas. Le service est enregistré dans le conteneur intégré, par exemple builder.Services.AddScoped<IEmailSender, SmtpEmailSender>(), et le conteneur crée le contrôleur avec une instance de l'implémentation enregistrée, pour la durée de vie choisie. Le contrôleur n'appelle jamais new sur l'implémentation, ce qui le garde testable avec un faux. Le framework ne parcourt pas le projet à la recherche d'implémentations : une interface non enregistrée ne peut pas être résolue. Le corps d'une requête porte des données, jamais des services."
     },
     "source": { "title": "Microsoft Learn — Dependency injection in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.di-0014",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "medior",
     "type": "single",
@@ -529,11 +529,11 @@
       "fr": "Un second enregistrement du même type de service remplace le premier quand on demande une seule instance, et s'y ajoute quand on les demande toutes : INotifier se résout en SmsNotifier, le dernier enregistré, et IEnumerable<INotifier> donne EmailNotifier puis SmsNotifier, dans l'ordre d'enregistrement. Rien ne lève d'exception, et rien n'est retiré. Pour n'enregistrer que si le type est absent, il existe TryAddScoped ; pour ne pas ajouter deux fois la même implémentation à une liste, TryAddEnumerable."
     },
     "source": { "title": "Microsoft Learn — Service registration: register multiple implementations", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection/service-registration" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.di-0015",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.di",
     "level": "senior",
     "type": "single",
@@ -571,6 +571,6 @@
       "fr": "Les recommandations .NET voient dans de nombreuses dépendances injectées le signe d'une classe aux responsabilités trop nombreuses, qui enfreint le principe de responsabilité unique : il faut en déplacer une partie dans de nouvelles classes. Injecter IServiceProvider, c'est le patron du localisateur de services, que ces mêmes recommandations disent d'éviter : les dépendances sont toujours là, seulement cachées du constructeur, et un test doit désormais monter un conteneur au lieu de passer des faux. Un singleton change la durée de vie, pas la conception, et peut capturer des services scoped. Le coût de résolution n'est pas la question : le long constructeur est un symptôme de la conception."
     },
     "source": { "title": "Microsoft Learn — Dependency injection guidelines: recommendations", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection-guidelines#recommendations" },
-    "status": "draft"
+    "status": "published"
   }
 ]
