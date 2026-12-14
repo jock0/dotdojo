@@ -73,6 +73,30 @@ marron et noire attendent environ 30 questions expert et 4 senior.
 - Écarté : la maîtrise comme préparation. Débloquer la jaune aurait demandé environ 235 questions maîtrisées, plus
   dur que l'examen lui-même.
 
+### Mode Dojo et mode libre (14/12/2026)
+
+- **Mode Dojo**, par défaut : les katas ne proposent que les niveaux de l'examen visé et les niveaux inférieurs.
+  Ceinture blanche ou jaune : Junior et Medior ; verte : Senior en plus ; bleue et au-delà : Expert en plus
+  (`GradeExams.KataLevels`, déduit des grilles). Les niveaux fermés restent visibles, avec un cadenas et « Se débloque
+  à la ceinture verte ». La règle est tenue par Sessions, qui connaît la ceinture par ses examens réussis : un kata
+  compté à un niveau fermé est refusé (`Katas.LevelLocked`), et un kata sans niveau ne tire que dans les niveaux
+  ouverts.
+- **Mode libre** : tous les niveaux sont ouverts et **aucune réponse n'est comptée**, ni préparation, ni maîtrise, ni
+  question à revoir. Le kata se joue sans l'identifiant anonyme, comme le prévoit l'ADR 0007 : rien n'en est retenu,
+  donc repasser en Mode Dojo ne reprend aucune réponse donnée en libre. La page Progression quitte le menu et son
+  adresse mène aux Katas. Tout ce qui touche aux grades est caché : carte de grade, mascotte de ceinture, boutons
+  d'examen. La fin d'un kata dit « Mode libre, ce kata n'est pas compté ». L'API refuse l'examen de grade
+  (`Grades.FreeMode`).
+- Le choix est retenu dans le cookie `dotdojo.mode`, posé par la route `/mode/{dojo|libre}` (un lien, sans script en
+  ligne), comme le thème de couleurs. Le serveur le lit au rendu de chaque page et dans les routes de l'API.
+- Le serveur ne connaît pas le visiteur : la page Katas est rendue pour une ceinture blanche, puis
+  `wwwroot/progress.js` ouvre les niveaux de la ceinture lue avec l'identifiant du navigateur. Sans script, un
+  visiteur voit moins de niveaux qu'il n'en a, jamais plus que la règle n'en ouvre ; le serveur tranche de toute
+  façon.
+- Les règles (katas, maîtrise, préparation, seuils, grilles, repassage, déblocage, mode libre) sont écrites pour les
+  visiteurs dans la page À propos, section « Les règles », liée depuis « Comment ça marche » sur l'accueil.
+- Écarté : la page Progression grisée sous un bandeau en mode libre. Une page qui ne compte rien n'a rien à montrer.
+
 ### Qui fait quoi
 
 - **Sessions** tire l'examen, le corrige et décide de la réussite ; il refuse un grade hors ordre, déjà acquis, ou

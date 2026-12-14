@@ -8,7 +8,7 @@ n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif
 | Méthode | Adresse | Effet |
 |---|---|---|
 | `GET` | `/api/themes` | Les thèmes et leur nombre de questions, en tout et par niveau |
-| `POST` | `/api/katas` | Démarre un kata : `themeCode`, `questionCount`, `learnerId`, `level`. Renvoie `201` et l'adresse du kata |
+| `POST` | `/api/katas` | Démarre un kata : `themeCode`, `questionCount`, `learnerId`, `level`. Renvoie `201` et l'adresse du kata. Avec `learnerId` (Mode Dojo), un niveau au-dessus de la ceinture est refusé (`409`, `Katas.LevelLocked`) et, sans `level`, seuls les niveaux ouverts sont tirés. Avec le cookie `dotdojo.mode=libre`, `learnerId` est ignoré : rien n'est compté, tous les niveaux sont ouverts |
 | `GET` | `/api/katas/{id}` | La question suivante (jamais la bonne réponse) et les réponses déjà données |
 | `POST` | `/api/katas/{id}/answers` | Répond : `questionId`, `selectedKeys`. Renvoie la correction et l'explication |
 | `POST` | `/api/katas/{id}/skips` | Passe une question : elle revient en fin de kata |
@@ -17,7 +17,7 @@ n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif
 | `PUT` | `/api/exams/{id}/answers/{questionId}` | Enregistre, remplace ou efface (liste vide) une réponse ; refusé après l'heure de fin |
 | `POST` | `/api/exams/{id}/finish` | Termine l'examen |
 | `GET` | `/api/questions/summaries?ids=…` | Énoncé, thème et niveau de questions données |
-| `POST` | `/api/grade-exams` | Démarre l'examen de grade d'une ceinture, le seul examen : `learnerId`, `grade` (`Yellow` à `Black`). Il se joue ensuite par `/api/exams/{id}` ; `grade` et, à la fin, `passed` y figurent, et `remainingSeconds` est nul sans chrono ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)). Il n'y a plus d'examen sur un thème |
+| `POST` | `/api/grade-exams` | Démarre l'examen de grade d'une ceinture, le seul examen : `learnerId`, `grade` (`Yellow` à `Black`). Il se joue ensuite par `/api/exams/{id}` ; `grade` et, à la fin, `passed` y figurent, et `remainingSeconds` est nul sans chrono ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)). Il n'y a plus d'examen sur un thème. Refusé en mode libre (cookie `dotdojo.mode=libre` : `409`, `Grades.FreeMode`) |
 | `GET` | `/api/learners/{learnerId}/belt` | La ceinture gagnée par examen (`White` pour un inconnu) : ce que porte le sensei de chaque page |
 | `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant : ceinture, maîtrise par famille et par thème, état des cinq grades, questions à revoir |
 | `GET` | `/api/widget/question-of-the-day?lang=fr` | La question du jour et sa correction (CORS limité) |
