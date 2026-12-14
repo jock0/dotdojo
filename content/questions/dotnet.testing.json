@@ -357,5 +357,47 @@
     },
     "source": { "title": "xUnit.net — Shared context between tests: collection fixtures", "url": "https://xunit.net/docs/shared-context" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.testing-0011",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A service charges cards through a payment provider's SDK, whose client class is sealed and has no interface. How do you unit test the service without calling the provider?",
+      "fr": "Un service débite des cartes par le SDK d'un prestataire de paiement, dont la classe cliente est sealed et sans interface. Comment tester unitairement le service sans appeler le prestataire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Subclass the SDK client in the test and override the charge method",
+        "fr": "Dériver le client du SDK dans le test et redéfinir la méthode de débit"
+      },
+      {
+        "key": "B",
+        "en": "Call the provider's sandbox from the unit tests, with test cards",
+        "fr": "Appeler le bac à sable du prestataire depuis les tests unitaires, avec des cartes de test"
+      },
+      {
+        "key": "C",
+        "en": "Swap the SDK's private fields at run time, through reflection",
+        "fr": "Remplacer les champs privés du SDK à l'exécution, par réflexion"
+      },
+      {
+        "key": "D",
+        "en": "Put an interface of your own in front of the SDK, and fake it in the tests",
+        "fr": "Placer une interface à toi devant le SDK, et la remplacer par un faux dans les tests"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A unit test needs full control over what the code under test depends on, and no dependency on infrastructure. An interface of your own, say IPaymentGateway, with one thin implementation that calls the SDK, gives that control: the service depends on the interface, and the tests pass a fake that returns a success, a refusal or an error at will. A sealed class cannot be subclassed. The provider's sandbox is worth an integration test, not a unit test, which would then depend on the network. Reflection on private fields ties the tests to internals that the next SDK version can change.",
+      "fr": "Un test unitaire doit garder le contrôle total de ce dont dépend le code testé, sans dépendre de l'infrastructure. Une interface à toi, par exemple IPaymentGateway, avec une mince implémentation qui appelle le SDK, donne ce contrôle : le service dépend de l'interface, et les tests passent un faux qui renvoie à volonté un succès, un refus ou une erreur. Une classe sealed ne peut pas être dérivée. Le bac à sable du prestataire vaut pour un test d'intégration, pas pour un test unitaire, qui dépendrait alors du réseau. La réflexion sur des champs privés lie les tests à des détails internes que la prochaine version du SDK peut changer."
+    },
+    "source": { "title": "Microsoft Learn — Best practices for unit testing in .NET: avoid infrastructure dependencies", "url": "https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices" },
+    "status": "draft"
   }
 ]

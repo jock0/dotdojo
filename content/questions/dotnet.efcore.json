@@ -1253,5 +1253,47 @@
     },
     "source": { "title": "Microsoft Learn — Single vs. split queries: characteristics of split queries", "url": "https://learn.microsoft.com/ef/core/querying/single-split-queries#characteristics-of-split-queries" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0032",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "A method runs two ExecuteUpdateAsync calls, then SaveChangesAsync, with no explicit transaction. The second ExecuteUpdateAsync fails. What is left in the database?",
+      "fr": "Une méthode lance deux appels à ExecuteUpdateAsync, puis SaveChangesAsync, sans transaction explicite. Le second ExecuteUpdateAsync échoue. Que reste-t-il dans la base ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing: EF Core rolls both back, as SaveChanges would",
+        "fr": "Rien : EF Core annule les deux, comme le ferait SaveChanges"
+      },
+      {
+        "key": "B",
+        "en": "The first update stays: each call runs in its own transaction",
+        "fr": "La première mise à jour reste : chaque appel a sa propre transaction"
+      },
+      {
+        "key": "C",
+        "en": "Nothing yet: ExecuteUpdate waits for SaveChanges to run",
+        "fr": "Rien encore : ExecuteUpdate attend que SaveChanges s'exécute"
+      },
+      {
+        "key": "D",
+        "en": "Both updates, since EF Core only logs the failure",
+        "fr": "Les deux mises à jour, car EF Core se contente de journaliser l'échec"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "ExecuteUpdate and ExecuteDelete send their SQL statement at once, without going through the change tracker or SaveChanges, and they do not start a transaction that would span several calls. The first update is therefore committed by the time the second one fails, and the later SaveChanges runs in a transaction of its own. To make the whole sequence atomic, open a transaction yourself with Database.BeginTransactionAsync and commit it at the end. Nothing waits for SaveChanges, and a failure throws an exception: it is not just logged.",
+      "fr": "ExecuteUpdate et ExecuteDelete envoient leur instruction SQL tout de suite, sans passer par le suivi des modifications ni par SaveChanges, et ne démarrent aucune transaction qui couvrirait plusieurs appels. La première mise à jour est donc validée quand la seconde échoue, et le SaveChanges suivant s'exécute dans sa propre transaction. Pour rendre la suite atomique, ouvre toi-même une transaction par Database.BeginTransactionAsync et valide-la à la fin. Rien n'attend SaveChanges, et un échec lève une exception : il n'est pas seulement journalisé."
+    },
+    "source": { "title": "Microsoft Learn — ExecuteUpdate and ExecuteDelete: transactions", "url": "https://learn.microsoft.com/ef/core/saving/execute-insert-update-delete#transactions" },
+    "status": "draft"
   }
 ]

@@ -327,5 +327,89 @@
       "fr": "Le cache devient une préoccupation transverse que chaque requête active. Le piège : rien n'invalide l'entrée à l'écriture, donc la donnée peut rester périmée jusqu'à son expiration si les commandes ne suppriment pas la clé. Le mécanisme agit dans la couche application, pas sur les en-têtes HTTP, et EF Core n'a pas de cache de second niveau intégré."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.caching-0009",
+    "version": 1,
+    "theme": "dotnet.caching",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An app calls AddMemoryCache(o => o.SizeLimit = 1024) to bound its cache. A library that receives the same IMemoryCache through dependency injection adds its entries without a size. What happens?",
+      "fr": "Une application appelle AddMemoryCache(o => o.SizeLimit = 1024) pour borner son cache. Une bibliothèque qui reçoit le même IMemoryCache par injection de dépendances ajoute ses entrées sans taille. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Each entry without a size counts as 1 toward the limit",
+        "fr": "Chaque entrée sans taille compte pour 1 dans la limite"
+      },
+      {
+        "key": "B",
+        "en": "The entries are kept but never counted toward the limit",
+        "fr": "Les entrées sont gardées, mais jamais comptées dans la limite"
+      },
+      {
+        "key": "C",
+        "en": "The runtime measures each entry in bytes and counts that",
+        "fr": "Le runtime mesure chaque entrée en octets et compte cette valeur"
+      },
+      {
+        "key": "D",
+        "en": "Adding them fails: with a limit, every entry must give a size",
+        "fr": "Leur ajout échoue : avec une limite, chaque entrée doit donner une taille"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Once SizeLimit is set, all entries must specify a size when they are added; an entry without one makes the call throw. The size has no unit, since the cache has no way to measure an entry: the app decides what 1 means, an entry, a kilobyte or anything else. That is why the documentation warns that sharing a size-limited cache through dependency injection can make the app fail, and advises a dedicated cache singleton for the size-limited entries. No default size of 1 applies, and nothing is measured in bytes.",
+      "fr": "Dès que SizeLimit est fixé, toutes les entrées doivent préciser une taille quand elles sont ajoutées ; une entrée qui n'en a pas fait lever une exception à l'appel. La taille n'a pas d'unité, car le cache n'a aucun moyen de mesurer une entrée : c'est l'application qui décide ce que vaut 1, une entrée, un kilo-octet ou autre chose. C'est pourquoi la documentation prévient que partager par injection de dépendances un cache borné en taille peut faire échouer l'application, et conseille un cache singleton dédié pour les entrées bornées. Aucune taille par défaut de 1 ne s'applique, et rien n'est mesuré en octets."
+    },
+    "source": { "title": "Microsoft Learn — Cache in-memory in ASP.NET Core: SetSize, Size and SizeLimit", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/memory" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.caching-0010",
+    "version": 1,
+    "theme": "dotnet.caching",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An endpoint has [ResponseCache(Duration = 60)] and the response caching middleware is on. Tested by reloading the page in Chrome, every request still reaches the controller. Why, and what would output caching change?",
+      "fr": "Un endpoint porte [ResponseCache(Duration = 60)] et le middleware de mise en cache des réponses est actif. Testé en rechargeant la page dans Chrome, chaque requête atteint quand même le contrôleur. Pourquoi, et que changerait le cache de sortie ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The browser sends max-age=0, which response caching obeys; output caching is set on the server",
+        "fr": "Le navigateur envoie max-age=0, que ce cache respecte ; le cache de sortie se règle côté serveur"
+      },
+      {
+        "key": "B",
+        "en": "Response caching stores POST responses only; output caching stores GET responses",
+        "fr": "Le cache des réponses ne garde que les réponses POST ; le cache de sortie garde les GET"
+      },
+      {
+        "key": "C",
+        "en": "Chrome turns caching off for localhost, and output caching would be turned off too",
+        "fr": "Chrome coupe le cache pour localhost, et le cache de sortie serait coupé lui aussi"
+      },
+      {
+        "key": "D",
+        "en": "Response caching needs Redis to work, whereas output caching only works in memory",
+        "fr": "Le cache des réponses exige Redis, alors que le cache de sortie ne marche qu'en mémoire"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Response caching follows the HTTP cache headers, including those of the client. On a reload, Chrome and Edge send Cache-Control: max-age=0, and the middleware obeys: it returns a new response each time, even with a fresh entry. Output caching, added in .NET 7, is configured on the server, and the client does not override it. It also stores in memory by default with an extensible store, and can invalidate selected entries; response caching is limited to memory. Neither is restricted to POST, and localhost changes nothing.",
+      "fr": "Le cache des réponses suit les en-têtes de cache HTTP, y compris ceux du client. Au rechargement, Chrome et Edge envoient Cache-Control: max-age=0, et le middleware obéit : il renvoie une nouvelle réponse à chaque fois, même avec une entrée fraîche. Le cache de sortie, ajouté en .NET 7, se règle sur le serveur, et le client ne le contourne pas. Il garde aussi en mémoire par défaut, avec un stockage extensible, et peut invalider des entrées choisies ; le cache des réponses est limité à la mémoire. Aucun des deux n'est réservé aux POST, et localhost ne change rien."
+    },
+    "source": { "title": "Microsoft Learn — Overview of caching in ASP.NET Core: output caching", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/overview#output-caching" },
+    "status": "draft"
   }
 ]

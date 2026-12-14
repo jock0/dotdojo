@@ -176,5 +176,89 @@
     },
     "source": { "title": "Microsoft Learn — Host and deploy ASP.NET Core server-side Blazor apps", "url": "https://learn.microsoft.com/aspnet/core/blazor/host-and-deploy/server" },
     "status": "published"
+  },
+  {
+    "id": "dotnet.blazor-0006",
+    "version": 1,
+    "theme": "dotnet.blazor",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In a Blazor Web App with prerendering on, an interactive component loads its products in OnInitializedAsync. The database log shows two queries for each page view. Why?",
+      "fr": "Dans une Blazor Web App avec le prérendu actif, un composant interactif charge ses produits dans OnInitializedAsync. Le journal de la base montre deux requêtes par affichage de la page. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It renders twice, prerendered then interactive, and initializes each time",
+        "fr": "Il est rendu deux fois, prérendu puis interactif, et s'initialise à chaque fois"
+      },
+      {
+        "key": "B",
+        "en": "Blazor calls OnInitializedAsync again after every render of the page",
+        "fr": "Blazor rappelle OnInitializedAsync après chaque rendu de la page"
+      },
+      {
+        "key": "C",
+        "en": "The browser sends the page request twice, once per HTTP version",
+        "fr": "Le navigateur envoie deux fois la requête de la page, une par version HTTP"
+      },
+      {
+        "key": "D",
+        "en": "OnInitializedAsync runs once for each child component of the page",
+        "fr": "OnInitializedAsync s'exécute une fois par composant enfant de la page"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "With prerendering, an interactive component renders twice: once on the server to send HTML at once, then again when interactivity starts. Each render initializes a new instance of the component, so OnInitializedAsync runs twice, and its query too. The state built during prerendering is lost unless it is persisted: [PersistentState] on the property in .NET 10, or the PersistentComponentState service before. Turning prerendering off also avoids it, at the cost of a slower first display. OnInitializedAsync runs once per instance, not after every render; each child has its own instance, and the browser sends the page request once.",
+      "fr": "Avec le prérendu, un composant interactif est rendu deux fois : une fois sur le serveur pour envoyer du HTML tout de suite, puis de nouveau quand l'interactivité démarre. Chaque rendu initialise une nouvelle instance du composant : OnInitializedAsync s'exécute donc deux fois, et sa requête aussi. L'état construit pendant le prérendu est perdu s'il n'est pas conservé : [PersistentState] sur la propriété en .NET 10, ou le service PersistentComponentState avant. Couper le prérendu l'évite aussi, au prix d'un premier affichage plus lent. OnInitializedAsync s'exécute une fois par instance, pas après chaque rendu ; chaque enfant a sa propre instance, et le navigateur n'envoie la requête de la page qu'une fois."
+    },
+    "source": { "title": "Microsoft Learn — Prerender ASP.NET Core Razor components", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/prerender" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.blazor-0007",
+    "version": 1,
+    "theme": "dotnet.blazor",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A child component must tell its parent that a button was clicked. What does Blazor provide for this?",
+      "fr": "Un composant enfant doit prévenir son parent qu'un bouton a été cliqué. Que fournit Blazor pour cela ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A static C# event on the child class, which the parent subscribes to",
+        "fr": "Un événement C# statique sur la classe enfant, auquel le parent s'abonne"
+      },
+      {
+        "key": "B",
+        "en": "An EventCallback parameter on the child, which the parent assigns",
+        "fr": "Un paramètre EventCallback sur l'enfant, que le parent assigne"
+      },
+      {
+        "key": "C",
+        "en": "A cascading value that the child writes and the parent then reads",
+        "fr": "Une valeur en cascade que l'enfant écrit et que le parent lit ensuite"
+      },
+      {
+        "key": "D",
+        "en": "A JavaScript call that reloads the parent component in the page",
+        "fr": "Un appel JavaScript qui recharge le composant parent dans la page"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "To expose an event across components, Blazor offers EventCallback: the child declares [Parameter] public EventCallback OnClick { get; set; }, the parent assigns one of its methods to it, and the child calls InvokeAsync. Blazor then renders the parent again, with no extra code. A static event would be shared by every instance and would not render the parent. A cascading value flows from parent to children, not back. A JavaScript reload is not needed: the whole exchange stays in C#.",
+      "fr": "Pour exposer un événement d'un composant à l'autre, Blazor propose EventCallback : l'enfant déclare [Parameter] public EventCallback OnClick { get; set; }, le parent lui assigne une de ses méthodes, et l'enfant appelle InvokeAsync. Blazor rend alors de nouveau le parent, sans code en plus. Un événement statique serait partagé par toutes les instances et ne rendrait pas le parent. Une valeur en cascade va du parent vers les enfants, pas en sens inverse. Un rechargement par JavaScript est inutile : tout l'échange reste en C#."
+    },
+    "source": { "title": "Microsoft Learn — ASP.NET Core Blazor event handling: EventCallback", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/event-handling#eventcallback" },
+    "status": "draft"
   }
 ]

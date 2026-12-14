@@ -244,5 +244,89 @@
       "fr": "Un fichier à la racine de la solution, une version par package pour tous les projets : plus de divergence entre projets, mises à jour simplifiées. Un projet peut encore surcharger avec VersionOverride si c'est strictement nécessaire."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.azure-0007",
+    "version": 1,
+    "theme": "dotnet.azure",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An App Service app deploys to a staging slot, then swaps it into production. After the swap, production reads the staging database. What was missing?",
+      "fr": "Une application App Service se déploie dans un slot de préproduction, puis l'échange avec la production. Après l'échange, la production lit la base de préproduction. Que manquait-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Restarting the production slot just before the swap",
+        "fr": "Redémarrer le slot de production juste avant l'échange"
+      },
+      {
+        "key": "B",
+        "en": "Swapping twice in a row, so that each setting goes back to its slot",
+        "fr": "Échanger deux fois de suite, pour que chaque réglage revienne à son slot"
+      },
+      {
+        "key": "C",
+        "en": "Marking the connection string as a deployment slot setting",
+        "fr": "Marquer la chaîne de connexion comme réglage propre au slot"
+      },
+      {
+        "key": "D",
+        "en": "Giving the staging slot an App Service plan of its own",
+        "fr": "Donner au slot de préproduction son propre plan App Service"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A swap moves the app's content and part of its configuration between the two slots. App settings and connection strings move with it, unless they are marked as deployment slot settings: those stay in their slot. A connection string that is not marked leaves with the staging code and lands in production. Restarting changes nothing, and swapping again sends the whole release back. Slots share the plan of the app by design, and a separate plan would not keep a setting in place.",
+      "fr": "Un échange déplace le contenu de l'application et une partie de sa configuration entre les deux slots. Les paramètres d'application et les chaînes de connexion partent avec, sauf s'ils sont marqués comme réglages propres au slot (Deployment slot setting) : ceux-là restent dans leur slot. Une chaîne de connexion non marquée part avec le code de préproduction et arrive en production. Redémarrer ne change rien, et échanger de nouveau renvoie toute la version en arrière. Les slots partagent par conception le plan de l'application, et un plan à part ne garderait aucun réglage en place."
+    },
+    "source": { "title": "Microsoft Learn — Set up staging environments in Azure App Service: which settings are swapped", "url": "https://learn.microsoft.com/azure/app-service/deploy-staging-slots" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.azure-0008",
+    "version": 1,
+    "theme": "dotnet.azure",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Where should an App Service app keep the password of its production database?",
+      "fr": "Où une application App Service doit-elle garder le mot de passe de sa base de production ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In appsettings.json, committed along with the code",
+        "fr": "Dans appsettings.json, versionné avec le code"
+      },
+      {
+        "key": "B",
+        "en": "In a variable of the YAML pipeline, printed in the logs",
+        "fr": "Dans une variable du pipeline YAML, affichée dans les journaux"
+      },
+      {
+        "key": "C",
+        "en": "In the Docker image, as a variable set at build time",
+        "fr": "Dans l'image Docker, comme variable fixée à la construction"
+      },
+      {
+        "key": "D",
+        "en": "In Azure Key Vault, read through the app's managed identity",
+        "fr": "Dans Azure Key Vault, lu par l'identité managée de l'application"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Azure Key Vault stores secrets such as passwords and keys, and controls who can read them; centralizing them there lets you control their distribution and reduces the chance of a leak. The app reads the secret through its managed identity, so no credential sits in its code or configuration. A committed appsettings.json, a value printed in pipeline logs or a variable baked into an image all spread the password to everyone who can read the repository, the logs or the image.",
+      "fr": "Azure Key Vault stocke les secrets, comme les mots de passe et les clés, et contrôle qui peut les lire ; les y centraliser permet d'en maîtriser la diffusion et réduit le risque de fuite. L'application lit le secret par son identité managée : aucun identifiant ne se trouve dans son code ni dans sa configuration. Un appsettings.json versionné, une valeur affichée dans les journaux du pipeline ou une variable figée dans une image diffusent le mot de passe à tous ceux qui peuvent lire le dépôt, les journaux ou l'image."
+    },
+    "source": { "title": "Microsoft Learn — About Azure Key Vault", "url": "https://learn.microsoft.com/azure/key-vault/general/overview" },
+    "status": "draft"
   }
 ]

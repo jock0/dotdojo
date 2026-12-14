@@ -446,5 +446,89 @@
     },
     "source": { "title": "Microsoft Learn — Dependency injection guidelines: disposable transient services captured by container", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection-guidelines#disposable-transient-services-captured-by-container" },
     "status": "published"
+  },
+  {
+    "id": "dotnet.di-0013",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In ASP.NET Core, a controller asks for an IEmailSender in its constructor. Who creates the instance it receives?",
+      "fr": "En ASP.NET Core, un contrôleur demande un IEmailSender dans son constructeur. Qui crée l'instance qu'il reçoit ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The built-in container, from the registration made in Program.cs",
+        "fr": "Le conteneur intégré, à partir de l'enregistrement fait dans Program.cs"
+      },
+      {
+        "key": "B",
+        "en": "The controller itself, with new, inside its own constructor",
+        "fr": "Le contrôleur lui-même, avec new, dans son propre constructeur"
+      },
+      {
+        "key": "C",
+        "en": "The framework, from any class of the project that implements it",
+        "fr": "Le framework, à partir de n'importe quelle classe du projet qui l'implémente"
+      },
+      {
+        "key": "D",
+        "en": "The client of the endpoint, which sends it in the request body",
+        "fr": "Le client de l'endpoint, qui l'envoie dans le corps de la requête"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "With dependency injection, a class states what it needs and does not build it. The service is registered in the built-in container, for example builder.Services.AddScoped<IEmailSender, SmtpEmailSender>(), and the container creates the controller with an instance of the registered implementation, for the lifetime chosen. The controller never calls new on the implementation, which keeps it testable with a fake. The framework does not scan the project for implementations: an unregistered interface cannot be resolved. A request body carries data, never services.",
+      "fr": "Avec l'injection de dépendances, une classe déclare ce dont elle a besoin et ne le construit pas. Le service est enregistré dans le conteneur intégré, par exemple builder.Services.AddScoped<IEmailSender, SmtpEmailSender>(), et le conteneur crée le contrôleur avec une instance de l'implémentation enregistrée, pour la durée de vie choisie. Le contrôleur n'appelle jamais new sur l'implémentation, ce qui le garde testable avec un faux. Le framework ne parcourt pas le projet à la recherche d'implémentations : une interface non enregistrée ne peut pas être résolue. Le corps d'une requête porte des données, jamais des services."
+    },
+    "source": { "title": "Microsoft Learn — Dependency injection in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/dependency-injection" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.di-0014",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "EmailNotifier then SmsNotifier are registered with AddScoped<INotifier, …>, in that order. One service takes an INotifier, another an IEnumerable<INotifier>. What does each receive?",
+      "fr": "EmailNotifier puis SmsNotifier sont enregistrés par AddScoped<INotifier, …>, dans cet ordre. Un service reçoit un INotifier, un autre un IEnumerable<INotifier>. Que reçoit chacun ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "EmailNotifier, the first registered; and both, in no set order",
+        "fr": "EmailNotifier, le premier enregistré ; et les deux, sans ordre garanti"
+      },
+      {
+        "key": "B",
+        "en": "An exception for the first, since two implementations clash",
+        "fr": "Une exception pour le premier, car deux implémentations se gênent"
+      },
+      {
+        "key": "C",
+        "en": "SmsNotifier, the last registered; and both, in registration order",
+        "fr": "SmsNotifier, le dernier enregistré ; et les deux, dans l'ordre d'enregistrement"
+      },
+      {
+        "key": "D",
+        "en": "SmsNotifier; and SmsNotifier alone, since it replaced EmailNotifier",
+        "fr": "SmsNotifier ; et SmsNotifier seul, puisqu'il a remplacé EmailNotifier"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A second registration of the same service type overrides the first when one instance is asked for, and adds to it when all of them are: INotifier resolves to SmsNotifier, the last registered, and IEnumerable<INotifier> yields EmailNotifier then SmsNotifier, in the order of registration. Nothing throws, and nothing is removed. To register only if the type is not there yet, TryAddScoped exists; to avoid adding the same implementation twice to a list, TryAddEnumerable.",
+      "fr": "Un second enregistrement du même type de service remplace le premier quand on demande une seule instance, et s'y ajoute quand on les demande toutes : INotifier se résout en SmsNotifier, le dernier enregistré, et IEnumerable<INotifier> donne EmailNotifier puis SmsNotifier, dans l'ordre d'enregistrement. Rien ne lève d'exception, et rien n'est retiré. Pour n'enregistrer que si le type est absent, il existe TryAddScoped ; pour ne pas ajouter deux fois la même implémentation à une liste, TryAddEnumerable."
+    },
+    "source": { "title": "Microsoft Learn — Service registration: register multiple implementations", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection/service-registration" },
+    "status": "draft"
   }
 ]
