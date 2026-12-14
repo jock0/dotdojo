@@ -32,7 +32,7 @@ internal static class ThemeCatalog
         new("dotnet.messaging", new("Messaging", "Messagerie"), ThemeFamily.Architecture),
         new("dotnet.di", new("Dependency injection", "Injection de dépendances"), ThemeFamily.Architecture),
         new("dotnet.blazor", new("Blazor", "Blazor"), ThemeFamily.Architecture),
-        new("dotnet.azure", new("Azure and DevOps", "Azure et DevOps"), ThemeFamily.Architecture),
+        new("dotnet.azure", new("Azure", "Azure"), ThemeFamily.Architecture),
         new("dotnet.security", new("API security", "Sécurité des API"), ThemeFamily.Architecture),
         new("dotnet.testing", new("Testing", "Tests"), ThemeFamily.Practices),
         new("dotnet.devops", new("DevOps", "DevOps"), ThemeFamily.Practices),
