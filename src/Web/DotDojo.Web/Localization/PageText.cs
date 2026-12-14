@@ -8,15 +8,15 @@ namespace DotDojo.Web.Localization;
 /// </summary>
 internal static class PageText
 {
-    // French typography: a narrow no-break space (U+202F) before ":" and ";", never alone at the start of a line.
-    private const string Narrow = "\x202F";
+    // French typography: a no-break space (U+00A0) before ":" and ";", never alone at the start of a line.
+    private const string NoBreak = "\u00A0";
 
     // Not found.
     public static readonly Text NotFoundTitle = new("Page not found", "Page introuvable");
 
     public static readonly Text NotFoundLead = new(
         "This address leads nowhere in the dojo: the page has moved, or the link has a typo.",
-        $"Cette adresse ne mène nulle part dans le dojo{Narrow}: la page a changé de place, ou le lien comporte une faute de frappe.");
+        $"Cette adresse ne mène nulle part dans le dojo{NoBreak}: la page a changé de place, ou le lien comporte une faute de frappe.");
 
     public static readonly Text BackHome = new("Back to the home page", "Retour à l'accueil");
 
@@ -25,7 +25,7 @@ internal static class PageText
     // Descriptions (meta description and og:description): one sentence, under 160 characters.
     public static readonly Text HomeDescription = new(
         "Practise for .NET interviews and the Scrum certification (PSM) with quizzes: one question, one explanation. Free, no account.",
-        $"Révise les entretiens .NET et la certification Scrum (PSM) par QCM{Narrow}: une question, une explication. Gratuit, sans compte.");
+        $"Révise les entretiens .NET et la certification Scrum (PSM) par QCM{NoBreak}: une question, une explication. Gratuit, sans compte.");
 
     public static readonly Text KatasDescription = new(
         "Pick a .NET or Scrum theme and a level, from Junior to Expert, then answer its questions one by one, each with its explanation.",
@@ -37,7 +37,7 @@ internal static class PageText
 
     public static readonly Text RulesDescription = new(
         "The rules of the dojo: belts, grade exams and their pass marks, levels to unlock, readiness and the free mode.",
-        $"Les règles du dojo{Narrow}: ceintures, examens de grade et leurs seuils, niveaux à débloquer, préparation et mode libre.");
+        $"Les règles du dojo{NoBreak}: ceintures, examens de grade et leurs seuils, niveaux à débloquer, préparation et mode libre.");
 
     public static readonly Text QuestionOfTheDayDescription = new(
         "One .NET or Scrum question a day, the same for everyone, corrected on the spot with its explanation.",
@@ -45,7 +45,7 @@ internal static class PageText
 
     public static readonly Text PrivacyDescription = new(
         "What DotDojo keeps: no account, no advertising, no tracker; your answers under a random identifier, and the cookies of the site.",
-        $"Ce que DotDojo garde{Narrow}: ni compte, ni publicité, ni traceur{Narrow}; tes réponses sous un identifiant tiré au hasard, et les cookies du site.");
+        $"Ce que DotDojo garde{NoBreak}: ni compte, ni publicité, ni traceur{NoBreak}; tes réponses sous un identifiant tiré au hasard, et les cookies du site.");
 
     public static readonly Text NotFoundDescription = new(
         "This page does not exist on DotDojo.",
