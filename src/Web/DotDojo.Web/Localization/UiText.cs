@@ -440,16 +440,16 @@ internal static class UiText
         "Trois cookies au plus, aucun pour la publicité ni pour mesurer tes visites\u00A0:");
 
     public static readonly Text PrivacyThemeCookie = new(
-        "dotdojo.theme, set only when you choose a colour theme in the header: it keeps that choice for a year, and nothing else.",
-        "dotdojo.theme, posé seulement quand tu choisis un thème de couleurs dans l'en-tête\u00A0: il retient ce choix pendant un an, rien d'autre.");
+        "set only when you choose a colour theme in the header: it keeps that choice for a year, and nothing else.",
+        "posé seulement quand tu choisis un thème de couleurs dans l'en-tête\u00A0: il retient ce choix pendant un an, rien d'autre.");
 
     public static readonly Text PrivacyModeCookie = new(
-        "dotdojo.mode, set only when you switch between Dojo mode and free mode: it keeps that choice for a year, and nothing else.",
-        "dotdojo.mode, posé seulement quand tu passes du mode Dojo au mode libre ou l'inverse\u00A0: il retient ce choix pendant un an, rien d'autre.");
+        "set only when you switch between Dojo mode and free mode: it keeps that choice for a year, and nothing else.",
+        "posé seulement quand tu passes du mode Dojo au mode libre ou l'inverse\u00A0: il retient ce choix pendant un an, rien d'autre.");
 
     public static readonly Text PrivacyAntiforgeryCookie = new(
-        ".AspNetCore.Antiforgery.…, set by ASP.NET Core, which runs the site, from the first page you open: a random token that protects the site against requests forged by another site. It says nothing about you and is deleted when you close your browser.",
-        ".AspNetCore.Antiforgery.…, posé par ASP.NET Core, sur lequel tourne le site, dès la première page ouverte\u00A0: un jeton tiré au hasard qui protège le site contre les requêtes forgées par un autre site. Il ne dit rien de toi et s'efface quand tu fermes ton navigateur.");
+        "set by ASP.NET Core, which runs the site, from the first page you open: a random token that protects the site against requests forged by another site. It says nothing about you and is deleted when you close your browser.",
+        "posé par ASP.NET Core, sur lequel tourne le site, dès la première page ouverte\u00A0: un jeton tiré au hasard qui protège le site contre les requêtes forgées par un autre site. Il ne dit rien de toi et s'efface quand tu fermes ton navigateur.");
 
     public static readonly Text PrivacyLearnerId = new(
         "To keep your progress, your browser draws a random identifier on your first kata and keeps it in its local storage. Your answers are recorded on the server under this identifier only, which says nothing about you.",

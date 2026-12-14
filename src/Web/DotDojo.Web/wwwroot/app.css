@@ -212,6 +212,14 @@ body {
     background-size: 18px 18px;
     font-size: 16px;
     line-height: 1.5;
+    /* A short page, such as not found or privacy, keeps the footer at the bottom of the window. */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main {
+    flex: 1 0 auto;
 }
 
 a {
