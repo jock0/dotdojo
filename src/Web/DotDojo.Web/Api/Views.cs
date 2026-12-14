@@ -32,7 +32,10 @@ public sealed record ThemeInfo(string Code, int QuestionCount, IReadOnlyDictiona
         level is null ? QuestionCount : QuestionCountByLevel.GetValueOrDefault(level);
 }
 
-/// <summary>Un kata tel que l'écran l'affiche : avancement, score, prochaine question et réponses données.</summary>
+/// <summary>
+/// Un kata tel que l'écran l'affiche : avancement, score, prochaine question et réponses données ; non compté en mode
+/// libre.
+/// </summary>
 public sealed record KataView(
     Guid Id,
     string ThemeCode,
@@ -42,7 +45,8 @@ public sealed record KataView(
     int CorrectCount,
     bool IsCompleted,
     QuestionView? NextQuestion,
-    IReadOnlyList<KataAnswerView> Answers);
+    IReadOnlyList<KataAnswerView> Answers,
+    bool Counted = true);
 
 /// <summary>Une réponse du kata dans la liste du bilan : l'énoncé et le niveau de la question, juste ou à revoir.</summary>
 public sealed record KataAnswerView(string QuestionId, Text Statement, bool IsCorrect, string Level = "");

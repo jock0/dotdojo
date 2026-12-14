@@ -1,6 +1,6 @@
 @using Microsoft.AspNetCore.Http
 <!DOCTYPE html>
-<html lang="@SiteLanguage.Of(Navigation)" data-theme="@SiteTheme.Of(HttpContext?.Request.Cookies[SiteTheme.CookieName])">
+<html lang="@SiteLanguage.Of(Navigation)" data-theme="@SiteTheme.Of(HttpContext?.Request.Cookies[SiteTheme.CookieName])" data-mode="@SiteMode.Of(HttpContext?.Request.Cookies[SiteMode.CookieName])">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,8 +23,8 @@
     [Inject]
     private NavigationManager Navigation { get; set; } = null!;
 
-    // The page is rendered on the server first: its request carries the theme cookie, so the colours are right at
-    // once, with no flash and no script.
+    // The page is rendered on the server first: its request carries the theme and mode cookies, so the colours are
+    // right at once, with no flash and no script; the scripts read data-mode to stay out of the free mode.
     [CascadingParameter]
     private HttpContext? HttpContext { get; set; }
 }

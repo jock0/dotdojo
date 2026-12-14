@@ -95,6 +95,32 @@
     background: var(--puce);
 }
 
+/* Free mode: a band in ink under the header, on every page, with the way back to Dojo mode. */
+.free-banner {
+    background: var(--encre);
+    color: var(--blanc);
+    font-size: 14px;
+}
+
+.free-banner .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.free-banner a {
+    margin-left: auto;
+    padding: 3px 12px;
+    border: 2px solid var(--blanc);
+    border-radius: 999px;
+    color: var(--blanc);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .foot {
     border-top: 3px solid var(--encre);
     padding: 24px 0;

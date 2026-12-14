@@ -42,6 +42,9 @@ internal static class UiText
         ? new("1 question", "1 question")
         : new($"{count} questions", $"{count} questions");
 
+    /// <summary>« {0} questions », complété dans le navigateur (wwwroot/progress.js).</summary>
+    public static readonly Text QuestionCountTemplate = new("{0} questions", "{0} questions");
+
     /// <summary>Les questions d'un thème à un niveau : « 2 questions en Junior » ; sans niveau, « 14 questions ».</summary>
     public static Text QuestionCountAt(int count, string? level) => level is null
         ? QuestionCount(count)
@@ -61,14 +64,17 @@ internal static class UiText
     public static readonly Text StepTrain = new("1. Train", "1. Entraîne-toi");
 
     public static readonly Text StepTrainText = new(
-        "Katas of ten questions, theme by theme, each answer corrected and explained. Your mastery grows with them.",
-        "Des katas de dix questions, thème par thème, chaque réponse corrigée et expliquée. Ta maîtrise grandit avec eux.");
+        "Katas of up to ten questions, theme by theme, each answer corrected and explained. Your mastery grows with them.",
+        "Des katas de dix questions au plus, thème par thème, chaque réponse corrigée et expliquée. Ta maîtrise grandit avec eux.");
 
     public static readonly Text StepGrade = new("2. Take your grade", "2. Passe ton grade");
 
     public static readonly Text StepGradeText = new(
-        "When your mastery is high enough, the grade exam opens: every family, at the levels of the belt.",
-        "Quand ta maîtrise est suffisante, l'examen de grade s'ouvre : toutes les familles, aux niveaux de la ceinture.");
+        "When your readiness reaches the pass mark, the grade exam opens: every family, at the levels of the belt.",
+        "Quand ta préparation atteint le seuil, l'examen de grade s'ouvre : toutes les familles, aux niveaux de la ceinture.");
+
+    /// <summary>Le lien de « Comment ça marche » vers la section des règles de la page À propos.</summary>
+    public static readonly Text SeeTheRules = new("The rules", "Les règles");
 
     public static readonly Text StepBlack = new("3. Climb to black", "3. Monte jusqu'à la noire");
 
@@ -93,8 +99,53 @@ internal static class UiText
         "Two lines in your page, a few kilobytes, no cookie. Your site must be on the list of allowed origins: ask for it.",
         "Deux lignes dans ta page, quelques kilo-octets, aucun cookie. Ton site doit figurer parmi les origines autorisées : demande-le.");
 
+    // Modes (ADR 0011): Dojo mode counts, free mode opens every level and counts nothing.
+    public static readonly Text DojoMode = new("Dojo mode", "Mode Dojo");
+
+    public static readonly Text FreeMode = new("Free mode", "Mode libre");
+
+    /// <summary>Le nom accessible de l'interrupteur, qui dit ce que fait le clic.</summary>
+    public static readonly Text SwitchToFree = new(
+        "Switch to free mode: every level open, nothing counted",
+        "Passer en mode libre : tous les niveaux ouverts, rien de compté");
+
+    public static readonly Text SwitchToDojo = new("Switch back to Dojo mode", "Repasser en Mode Dojo");
+
+    public static readonly Text FreeBanner = new(
+        "Every level is open, but nothing is counted: no mastery, no progress, no exam.",
+        "Tous les niveaux sont ouverts, mais rien n'est compté : ni maîtrise, ni progression, ni examen.");
+
+    public static readonly Text FreeCardText = new(
+        "Everything is open, from Junior to Expert. Your answers are not recorded: no mastery, no progress, no exam. To earn your belts, switch back to Dojo mode.",
+        "Tout est ouvert, de Junior à Expert. Tes réponses ne sont pas enregistrées : pas de maîtrise, pas de progression, pas d'examen. Pour gagner tes ceintures, repasse en Mode Dojo.");
+
+    public static readonly Text FreeKataNotCounted = new("Free mode, this kata is not counted", "Mode libre, ce kata n'est pas compté");
+
     // Katas.
     public static readonly Text KatasEyebrow = new("I learn · free training", "J'apprends · entraînement libre");
+
+    public static readonly Text KatasEyebrowFree = new("Free mode · nothing is counted", "Mode libre · rien n'est compté");
+
+    public static readonly Text Play = new("Play", "Jouer");
+
+    /// <summary>Le nom accessible d'une carte en mode libre : « Jouer le kata EF Core ».</summary>
+    public static Text PlayKata(Text theme) => new($"Play the {theme.En} kata", $"Jouer le kata {theme.Fr}");
+
+    /// <summary>Le filtre « tous les niveaux » quand certains sont fermés : « Tous (Junior + Medior) ».</summary>
+    public static Text AllOpenLevels(IReadOnlyCollection<string> open) => open.Count == Levels.Count
+        ? AllLevels
+        : new($"All ({string.Join(" + ", open)})", $"Tous ({string.Join(" + ", open)})");
+
+    /// <summary>Le modèle du même filtre, complété dans le navigateur (wwwroot/progress.js) : « Tous ({0}) ».</summary>
+    public static readonly Text AllOpenLevelsTemplate = new("All ({0})", "Tous ({0})");
+
+    /// <summary>Le titre d'un niveau fermé : « Se débloque à la ceinture verte ».</summary>
+    public static Text UnlocksAt(string grade) =>
+        new($"Unlocks at the {BeltColor(grade).En} belt", $"Se débloque à la ceinture {BeltColor(grade).Fr}");
+
+    /// <summary>La note sous les niveaux : « Senior se débloque à la ceinture verte ».</summary>
+    public static Text LevelUnlocksAt(string level, string grade) =>
+        new($"{level} unlocks at the {BeltColor(grade).En} belt", $"{level} se débloque à la ceinture {BeltColor(grade).Fr}");
 
     public static readonly Text KatasIntro = new(
         "A kata = up to 10 questions on one theme. Choose your level, then your theme. Katas raise your mastery; your belt is earned at the exam.",
@@ -387,6 +438,35 @@ internal static class UiText
         "M.A CONSULT SRL, .NET architecture and development.",
         "M.A CONSULT SRL, architecture et développement .NET.");
 
+    /// <summary>Les règles du dojo (ADR 0011), dans l'ordre de la section « Les règles » : un titre, un texte.</summary>
+    public static IReadOnlyList<(Text Title, Text Body)> Rules { get; } =
+    [
+        (new("Katas", "Katas"), new(
+            "A kata is up to 10 questions on one theme, each answer corrected and explained at once. You choose the level, then the theme. Katas have no effect on your belt.",
+            "Un kata, c'est jusqu'à 10 questions sur un thème, chaque réponse corrigée et expliquée aussitôt. Tu choisis le niveau, puis le thème. Les katas n'ont aucun effet sur ta ceinture.")),
+        (new("Mastery", "Maîtrise"), new(
+            "A question is worth the points of its level: junior 1, medior 2, senior 3, expert 4. It counts when your last answer to it is right. Mastery measures how much of the bank you cover; it does not open the exam.",
+            "Une question vaut les points de son niveau : junior 1, medior 2, senior 3, expert 4. Elle compte quand ta dernière réponse est juste. La maîtrise mesure ce que tu couvres de la banque ; elle n'ouvre pas l'examen.")),
+        (new("Readiness", "Préparation"), new(
+            "In each family, the success rate of your last 20 answers at the levels of the next exam; a family with fewer than 5 answers counts 0 %. Then the mean weighted by family: C# and the language 25 %, Architecture and web 25 %, Data 20 %, Scrum 20 %, Practices 10 %.",
+            "Dans chaque famille, le taux de réussite de tes 20 dernières réponses aux niveaux de l'examen visé ; une famille qui en a moins de 5 compte 0 %. Puis la moyenne pondérée par famille : C# et langage 25 %, Architecture et web 25 %, Données 20 %, Scrum 20 %, Pratiques 10 %.")),
+        (new("Pass marks", "Seuils"), new(
+            "The exam button appears when your readiness reaches the pass mark of the exam: 70 % for yellow, 75 % for green and blue, 80 % for brown, 85 % for black.",
+            "Le bouton de l'examen apparaît quand ta préparation atteint le seuil de réussite de l'examen : 70 % pour la jaune, 75 % pour la verte et la bleue, 80 % pour la marron, 85 % pour la noire.")),
+        (new("Exam grids", "Grilles d'examen"), new(
+            "Yellow: 20 questions, 70 % junior and 30 % medior. Green: 25 questions, 40 % junior and 60 % medior. Blue: 30 questions, half medior, half senior. Brown: 35 questions, 80 % senior and 20 % expert. Black: 40 questions, half senior, half expert, 90 seconds per question, and 70 % needed in every family of at least 4 questions. Every exam mixes the five families with the weights of readiness.",
+            "Jaune : 20 questions, 70 % junior et 30 % medior. Verte : 25 questions, 40 % junior et 60 % medior. Bleue : 30 questions, moitié medior, moitié senior. Marron : 35 questions, 80 % senior et 20 % expert. Noire : 40 questions, moitié senior, moitié expert, 90 secondes par question, et 70 % exigés dans chaque famille d'au moins 4 questions. Chaque examen mélange les cinq familles avec les poids de la préparation.")),
+        (new("Retake", "Repassage"), new(
+            "A failed exam can be taken again after 24 hours. A belt once earned is never lost.",
+            "Un examen raté se repasse après 24 heures. Une ceinture acquise ne se perd jamais.")),
+        (new("Levels unlocked", "Déblocage des niveaux"), new(
+            "In Dojo mode, katas offer the levels of the next exam and the levels below: Junior and Medior at the white and yellow belts, Senior as well from the green belt, Expert as well from the blue belt.",
+            "En Mode Dojo, les katas proposent les niveaux de l'examen visé et les niveaux inférieurs : Junior et Medior en ceinture blanche et jaune, Senior en plus dès la verte, Expert en plus dès la bleue.")),
+        (new("Free mode", "Mode libre"), new(
+            "Every level is open, but nothing is counted: no readiness, no mastery, no questions to review, no exam. Answers given in free mode are not taken back when you return to Dojo mode.",
+            "Tous les niveaux sont ouverts, mais rien n'est compté : ni préparation, ni maîtrise, ni questions à revoir, ni examen. Les réponses données en mode libre ne sont pas reprises quand tu repasses en Mode Dojo."))
+    ];
+
     // Privacy.
     public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");
 
@@ -426,6 +506,12 @@ internal static class UiText
         "Grades.AlreadyEarned" => new("You already have this belt.", "Tu as déjà cette ceinture."),
         "Grades.NotNext" => new("Belts are earned in order.", "Les ceintures se passent dans l'ordre."),
         "Grades.NotOpen" => new("This grade exam opens soon.", "Cet examen de grade ouvre bientôt."),
+        "Grades.FreeMode" => new(
+            "No grade exam in free mode: switch back to Dojo mode.",
+            "Pas d'examen de grade en mode libre : repasse en Mode Dojo."),
+        "Katas.LevelLocked" => new(
+            "This level is not open at your belt yet.",
+            "Ce niveau n'est pas encore ouvert à ta ceinture."),
         _ => new("Something went wrong. Try again in a moment.", "Un souci est survenu. Réessaie dans un instant.")
     };
 

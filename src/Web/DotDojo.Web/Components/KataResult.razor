@@ -5,9 +5,20 @@
             <p class="pill">@UiText.Kata.In(Language) @theme.Label.In(Language)@(Kata.Level is null ? null : $" · {Kata.Level}")</p>
             <h1 class="stair score">@Kata.CorrectCount / @Kata.QuestionCount</h1>
             <p class="message">@UiText.ResultMessage(Kata.CorrectCount, Kata.QuestionCount).In(Language)</p>
-            <p class="kata-mastery" title="@UiText.MasteryHelp.In(Language)">@UiText.Mastery.In(Language) : <strong>@Mastery %</strong></p>
+            @if (Kata.Counted)
+            {
+                <p class="kata-mastery" title="@UiText.MasteryHelp.In(Language)">@UiText.Mastery.In(Language) : <strong>@Mastery %</strong></p>
+            }
+            else
+            {
+                <p class="kata-mastery not-counted">@UiText.FreeKataNotCounted.In(Language)</p>
+            }
         </div>
-        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="220" height="220" data-sensei />
+        @* The belt mascot touches the grades: not in free mode. *@
+        @if (Kata.Counted)
+        {
+            <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="220" height="220" data-sensei />
+        }
     </div>
 </section>
 
@@ -32,7 +43,10 @@
             <button type="button" class="btn" disabled="@busy" @onclick="RedoAsync">@UiText.RedoMissed(Missed).In(Language)</button>
         }
         <a class="btn sec" href="@SiteLanguage.Href(Language, "katas")">@UiText.AnotherKata.In(Language)</a>
-        <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+        @if (Kata.Counted)
+        {
+            <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
+        }
         <a class="btn sec" href="@ShareUrl" target="_blank" rel="noopener">@UiText.ShareOnLinkedIn.In(Language)</a>
         @if (error is not null)
         {

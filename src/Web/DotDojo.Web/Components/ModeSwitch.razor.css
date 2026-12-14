@@ -1,0 +1,52 @@
+/* A link that reads as a switch: the knob on the left in Dojo mode (filled with the call to action), on the right in
+   free mode. */
+.mode-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px 4px 4px;
+    border: 2px solid var(--encre);
+    border-radius: 999px;
+    background: var(--blanc);
+    color: var(--encre);
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.mode-switch:hover {
+    text-decoration: none;
+    box-shadow: 0 0 0 3px var(--accent);
+}
+
+.mode-switch:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.knob {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    border: 2px solid var(--encre);
+    border-radius: 999px;
+    background: var(--cta);
+}
+
+.knob i {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--encre);
+}
+
+.is-free .knob {
+    background: var(--puce);
+}
+
+.is-free .knob i {
+    left: 20px;
+}

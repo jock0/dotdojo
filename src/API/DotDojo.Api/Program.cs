@@ -105,6 +105,7 @@ app.MapEndpoints(app.MapGroup("api"));
 
 // The colour theme chosen in the header, kept in a cookie (no script: the CSP).
 app.MapThemeChoice();
+app.MapModeChoice();
 
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

@@ -11,12 +11,16 @@
         </a>
         <nav class="nav" aria-label="@UiText.MainNavigation.In(language)">
             <NavLink href="@SiteLanguage.Href(language, "katas")">@UiText.Katas.In(language)</NavLink>
-            <NavLink href="@SiteLanguage.Href(language, "progression")">@UiText.Progress.In(language)</NavLink>
+            @if (!free)
+            {
+                <NavLink href="@SiteLanguage.Href(language, "progression")">@UiText.Progress.In(language)</NavLink>
+            }
             <NavLink href="@SiteLanguage.Href(language, "a-propos")">@UiText.About.In(language)</NavLink>
         </nav>
         <a class="lang" href="@SiteLanguage.Switch(Navigation)" hreflang="@Other" title="@UiText.OtherLanguage.In(language)">
             <span class="@(language == Languages.French ? "on" : null)">FR</span> · <span class="@(language == Languages.English ? "on" : null)">EN</span>
         </a>
+        <ModeSwitch Language="@language" Free="@free" Return="@Here" />
         @* Plain links, followed with a full load: the server sets the cookie, then the page comes back in its colours. *@
         <nav class="colour-themes" aria-label="@UiText.ColourTheme.In(language)">
             @foreach (ColourTheme theme in SiteTheme.All)
@@ -27,6 +31,17 @@
         <a class="btn start" href="@SiteLanguage.Href(language, "katas")">@UiText.Start.In(language)</a>
     </div>
 </header>
+
+@if (free)
+{
+    <div class="free-banner" role="note">
+        <div class="wrap">
+            <strong>@UiText.FreeMode.In(language)</strong>
+            <span>@UiText.FreeBanner.In(language)</span>
+            <a href="@SiteMode.ChoiceHref(SiteMode.Dojo, Here)" data-enhance-nav="false">@UiText.SwitchToDojo.In(language)</a>
+        </div>
+    </div>
+}
 
 <main>
     @Body
@@ -52,8 +67,12 @@
 @code {
     private string language = Languages.French;
     private string colourTheme = SiteTheme.Default;
+    private bool free;
 
     private string Other => language == Languages.French ? Languages.English : Languages.French;
+
+    // The page itself, where a choice of theme or mode comes back to.
+    private string Here => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
 
     // Rendered on the server for every page, interactive ones included: the request carries the cookie.
     [CascadingParameter]
@@ -63,8 +82,8 @@
     {
         language = SiteLanguage.Of(Navigation);
         colourTheme = SiteTheme.Of(HttpContext?.Request.Cookies[SiteTheme.CookieName]);
+        free = SiteMode.IsFree(HttpContext);
     }
 
-    private string ThemeHref(ColourTheme theme) =>
-        $"theme/{theme.Name}?retour={Uri.EscapeDataString("/" + Navigation.ToBaseRelativePath(Navigation.Uri))}";
+    private string ThemeHref(ColourTheme theme) => $"theme/{theme.Name}?retour={Uri.EscapeDataString(Here)}";
 }

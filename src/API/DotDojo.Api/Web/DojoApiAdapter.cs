@@ -35,10 +35,13 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             : [];
     }
 
+    public IReadOnlyDictionary<string, string> GetLevelUnlocks() =>
+        QuestionLevels.All.ToDictionary(level => level, level => GradeExams.UnlockedAt(level).ToString());
+
     public async Task<ApiResult<Guid>> StartKataAsync(
         string themeCode,
         int questionCount,
-        Guid learnerId,
+        Guid? learnerId,
         string? level = null,
         CancellationToken cancellationToken = default)
     {
@@ -76,7 +79,8 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             kata.CorrectCount,
             kata.IsCompleted,
             next,
-            [.. kata.Answers.Select(a => new KataAnswerView(a.QuestionId, ToText(a.Statement), a.IsCorrect, a.Level))]));
+            [.. kata.Answers.Select(a => new KataAnswerView(a.QuestionId, ToText(a.Statement), a.IsCorrect, a.Level))],
+            kata.Counted));
     }
 
     public async Task<ApiResult<AnswerView>> AnswerAsync(

@@ -1,9 +1,12 @@
 // The public pages are rendered on the server, which does not know the visitor: the learner id lives in this browser
 // (ADR 0007). This file reads the learner's progress (api/learners/{id}/progress) and fills in, on the Katas page, the
 // mastery of each theme card and the grade card; on the home page, it shows the button of the next belt's exam once
-// its pass mark is reached (ADR 0011). Without an id, the pages stay as served: mastery 0, "Start", no exam button.
+// its pass mark is reached (ADR 0011). In Dojo mode it also opens, on the Katas page, the levels of the learner's
+// belt: the server renders the white belt's. Without an id, the pages stay as served: mastery 0, "Start", no exam
+// button, Junior and Medior only. In free mode (data-mode="libre" on the page) nothing is counted: it does nothing.
 // A file, not an inline script (CSP); the texts come from data attributes, in the language of the page.
 (() => {
+    const belts = ["White", "Yellow", "Green", "Blue", "Brown", "Black"];
     const beltClasses = ["belt-white", "belt-yellow", "belt-green", "belt-blue", "belt-brown", "belt-black"];
     const beltClass = {
         White: "belt-white", Yellow: "belt-yellow", Green: "belt-green",
@@ -27,6 +30,50 @@
             if (percent > 0) {
                 card.querySelector("[data-action]").textContent = card.dataset.continue;
                 card.setAttribute("aria-label", card.dataset.continueLabel);
+            }
+        }
+    }
+
+    // A level opens at the belt named by its data-unlock: the pills become links, the notes and the cards follow.
+    function openLevels(belt) {
+        const rank = Math.max(0, belts.indexOf(belt));
+        const isOpen = element => belts.indexOf(element.dataset.unlock) <= rank;
+        const open = [];
+        const pills = document.querySelectorAll("[data-level-pill]");
+
+        for (const pill of pills) {
+            if (isOpen(pill)) {
+                open.push(pill.dataset.level);
+                pill.href = pill.dataset.href;
+                pill.classList.remove("lock");
+                pill.removeAttribute("aria-disabled");
+                pill.removeAttribute("title");
+            }
+        }
+
+        for (const note of document.querySelectorAll("[data-lock-note], [data-locked-message]")) {
+            note.hidden = isOpen(note);
+        }
+
+        const all = document.querySelector("[data-all-levels]");
+        if (all) {
+            all.textContent = open.length === pills.length ? all.dataset.all : all.dataset.template.replace("{0}", open.join(" + "));
+        }
+
+        const grid = document.querySelector("[data-level-grid]");
+        if (!grid) {
+            return;
+        }
+
+        const chosen = grid.dataset.level;
+        for (const item of grid.querySelectorAll("[data-counts]")) {
+            const counts = JSON.parse(item.dataset.counts);
+            const levels = (chosen ? [chosen] : open).filter(level => open.includes(level) && counts[level] > 0);
+            const count = levels.reduce((sum, level) => sum + counts[level], 0);
+            item.hidden = count === 0;
+            item.querySelector("[data-levels]").textContent = levels.join(" · ");
+            if (!chosen) {
+                item.querySelector("[data-count]").textContent = count === 1 ? grid.dataset.one : grid.dataset.many.replace("{0}", count);
             }
         }
     }
@@ -104,7 +151,7 @@
         const card = document.querySelector("[data-grade-card]");
         const examButton = document.querySelector("[data-grade-start]");
         const id = learnerId();
-        if ((!card && !examButton) || !id) {
+        if (document.documentElement.dataset.mode === "libre" || (!card && !examButton) || !id) {
             return;
         }
 
@@ -116,6 +163,7 @@
 
             const progress = await response.json();
             if (card) {
+                openLevels(progress.belt);
                 fillCards(progress.themes || []);
                 fillGrade(card, progress);
             }

@@ -11,6 +11,11 @@ public static class GradeErrors
         "Grades.LearnerRequired",
         "A grade exam needs the learner id");
 
+    /// <summary>En mode libre, rien n'est compté : il n'y a pas d'examen de grade.</summary>
+    public static readonly Error FreeMode = Error.Conflict(
+        "Grades.FreeMode",
+        "No grade exam in free mode: switch back to Dojo mode");
+
     /// <summary>La blanche ne se passe pas : c'est la ceinture de départ.</summary>
     public static readonly Error NoExam = Error.Problem(
         "Grades.NoExam",

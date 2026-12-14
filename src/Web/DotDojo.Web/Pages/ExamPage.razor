@@ -2,6 +2,7 @@
 @page "/en/examen/{ExamId:guid}"
 @rendermode InteractiveServer
 @implements IAsyncDisposable
+@using Microsoft.AspNetCore.Http
 @inject IDojoApi Api
 @inject BrowserStore Store
 @inject NavigationManager Navigation
@@ -122,6 +123,19 @@ else
     private string Clock => $"{remaining.GetValueOrDefault() / 60:00}:{remaining.GetValueOrDefault() % 60:00}";
 
     private int Unanswered => exam!.Questions.Count(q => SelectedFor(q.Question.Id).Count == 0);
+
+    // Prerendered on the server: the first request carries the mode cookie.
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    // No grade exam in free mode (ADR 0011): the page leads to the katas.
+    protected override void OnInitialized()
+    {
+        if (SiteMode.IsFree(HttpContext))
+        {
+            Navigation.NavigateTo(SiteLanguage.Href(SiteLanguage.Of(Navigation), "katas"));
+        }
+    }
 
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 

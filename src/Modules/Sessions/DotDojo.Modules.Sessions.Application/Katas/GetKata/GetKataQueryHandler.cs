@@ -57,7 +57,8 @@ internal sealed class GetKataQueryHandler(
             session.CorrectCount,
             session.IsCompleted,
             next,
-            answers);
+            answers,
+            session.LearnerId is not null);
     }
 
     private static TextResponse ToResponse(Text text) => new(text.En, text.Fr);

@@ -1,6 +1,7 @@
 @page "/katas/new/{ThemeCode}"
 @page "/en/katas/new/{ThemeCode}"
 @rendermode InteractiveServer
+@using Microsoft.AspNetCore.Http
 @inject IDojoApi Api
 @inject BrowserStore Store
 @inject NavigationManager Navigation
@@ -34,6 +35,25 @@
     [SupplyParameterFromQuery(Name = "niveau")]
     public string? Level { get; set; }
 
+    // Prerendered on the server: the first request carries the mode cookie.
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    /// <summary>
+    /// True in free mode: read from the cookie while prerendering, then kept for the interactive render, which has no
+    /// request.
+    /// </summary>
+    [PersistentState]
+    public bool FreeMode { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (HttpContext is not null)
+        {
+            FreeMode = SiteMode.IsFree(HttpContext);
+        }
+    }
+
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -44,7 +64,8 @@
             return;
         }
 
-        Guid learnerId = await Store.GetOrCreateLearnerIdAsync();
+        // Free mode: no learner id, so nothing is counted and every level is open.
+        Guid? learnerId = FreeMode ? null : await Store.GetOrCreateLearnerIdAsync();
         string? level = UiText.Levels.Contains(Level) ? Level : null;
 
         ApiResult<Guid> started = await Api.StartKataAsync(ThemeCode, QuestionsPerKata, learnerId, level);

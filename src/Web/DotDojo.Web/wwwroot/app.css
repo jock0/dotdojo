@@ -33,6 +33,12 @@
     --fam-architecture: #DB6A1F;
     --fam-pratiques: #D0302A;
     --fam-scrum: #3E8A97;
+    /* The same hues as text on the paper of cards (links on hover): 4.5:1 at least, darkened where the tint is not. */
+    --fam-langage-texte: #BA4D8D;
+    --fam-donnees-texte: #4D814D;
+    --fam-architecture-texte: #B95A1A;
+    --fam-pratiques-texte: #D0302A;
+    --fam-scrum-texte: #397E8A;
     --sur-famille: #FFFFFF;
     --creme: #F4F1DE;
     --encre: #0F172A;
@@ -62,6 +68,11 @@
     --fam-architecture: #AF3A03;
     --fam-pratiques: #9D0006;
     --fam-scrum: #427B58;
+    --fam-langage-texte: #8F3F71;
+    --fam-donnees-texte: #74700D;
+    --fam-architecture-texte: #AF3A03;
+    --fam-pratiques-texte: #9D0006;
+    --fam-scrum-texte: #427B58;
     --creme: #F2E5BC;
     --encre: #3C3836;
     --gris: #7C6F64;
@@ -87,6 +98,12 @@
     --fam-architecture: #D65D0E;
     --fam-pratiques: #CC241D;
     --fam-scrum: #689D6A;
+    /* Lightened: on the dark paper the tints fall under 4.5:1. */
+    --fam-langage-texte: #C489A4;
+    --fam-donnees-texte: #A1A01B;
+    --fam-architecture-texte: #F17626;
+    --fam-pratiques-texte: #EB7671;
+    --fam-scrum-texte: #74A576;
     --creme: #32302F;
     --encre: #EBDBB2;
     --gris: #A89984;
@@ -112,6 +129,11 @@
     --fam-architecture: #E08A3C;
     --fam-pratiques: #E04848;
     --fam-scrum: #3BA7BF;
+    --fam-langage-texte: #D284BC;
+    --fam-donnees-texte: #44B361;
+    --fam-architecture-texte: #E08A3C;
+    --fam-pratiques-texte: #E97F7F;
+    --fam-scrum-texte: #3CAAC3;
     --creme: #303341;
     --encre: #F8F8F2;
     --gris: #A4ABCF;

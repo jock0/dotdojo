@@ -1,0 +1,21 @@
+@* The switch between Dojo mode and free mode (ADR 0011): a plain link, followed with a full load, that sets the
+   cookie on the server and comes back to the page. It reads as a switch; its name says what the click does. *@
+<a class="mode-switch @(Free ? "is-free" : null)" href="@SiteMode.ChoiceHref(Free ? SiteMode.Dojo : SiteMode.Free, Return)"
+   data-enhance-nav="false" aria-label="@(Free ? UiText.SwitchToDojo.In(Language) : UiText.SwitchToFree.In(Language))"
+   title="@(Free ? UiText.SwitchToDojo.In(Language) : UiText.SwitchToFree.In(Language))">
+    <span class="knob" aria-hidden="true"><i></i></span>
+    <span>@(Free ? UiText.FreeMode.In(Language) : UiText.DojoMode.In(Language))</span>
+</a>
+
+@code {
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    /// <summary>True in free mode.</summary>
+    [Parameter]
+    public bool Free { get; set; }
+
+    /// <summary>The page to come back to once the mode is set (<c>/katas</c>).</summary>
+    [Parameter, EditorRequired]
+    public string Return { get; set; } = "/";
+}

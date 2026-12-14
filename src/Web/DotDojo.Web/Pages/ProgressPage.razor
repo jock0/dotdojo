@@ -1,6 +1,7 @@
 @page "/progression"
 @page "/en/progression"
 @rendermode InteractiveServer
+@using Microsoft.AspNetCore.Http
 @inject IDojoApi Api
 @inject BrowserStore Store
 @inject NavigationManager Navigation
@@ -170,6 +171,19 @@
     private string? error;
 
     private GradeView? Next => progress?.Grades?.FirstOrDefault(g => g.State == "Next");
+
+    // Prerendered on the server: the first request carries the mode cookie.
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    // Nothing is counted in free mode: no progress to show, the page leads to the katas.
+    protected override void OnInitialized()
+    {
+        if (SiteMode.IsFree(HttpContext))
+        {
+            Navigation.NavigateTo(SiteLanguage.Href(SiteLanguage.Of(Navigation), "katas"));
+        }
+    }
 
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 
