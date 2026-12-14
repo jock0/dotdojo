@@ -40,6 +40,11 @@
     letter-spacing: 1px;
 }
 
+.level-count {
+    font-weight: 400;
+    opacity: 0.85;
+}
+
 .themes {
     list-style: none;
 }
@@ -73,7 +78,6 @@
 }
 
 .theme-foot {
-    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;

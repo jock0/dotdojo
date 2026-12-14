@@ -13,12 +13,11 @@ n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif
 | `POST` | `/api/katas/{id}/answers` | Répond : `questionId`, `selectedKeys`. Renvoie la correction et l'explication |
 | `POST` | `/api/katas/{id}/skips` | Passe une question : elle revient en fin de kata |
 | `POST` | `/api/katas/{id}/review` | Kata terminé : nouveau kata avec ses questions ratées |
-| `POST` | `/api/exams` | Démarre un examen : `themeCode`, `learnerId`, `level`. 20 questions au plus, 90 s chacune |
-| `GET` | `/api/exams/{id}` | Questions, réponses choisies, temps restant ; la correction à la fin |
+| `GET` | `/api/exams/{id}` | Un examen de grade : questions (avec leur thème, pour le détail par famille), réponses choisies, temps restant ; la correction à la fin |
 | `PUT` | `/api/exams/{id}/answers/{questionId}` | Enregistre, remplace ou efface (liste vide) une réponse ; refusé après l'heure de fin |
 | `POST` | `/api/exams/{id}/finish` | Termine l'examen |
 | `GET` | `/api/questions/summaries?ids=…` | Énoncé, thème et niveau de questions données |
-| `POST` | `/api/grade-exams` | Démarre l'examen de grade d'une ceinture : `learnerId`, `grade` (`Yellow` à `Black`). Il se joue ensuite par `/api/exams/{id}` ; `grade` et, à la fin, `passed` y figurent, et `remainingSeconds` est nul sans chrono ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)) |
+| `POST` | `/api/grade-exams` | Démarre l'examen de grade d'une ceinture, le seul examen : `learnerId`, `grade` (`Yellow` à `Black`). Il se joue ensuite par `/api/exams/{id}` ; `grade` et, à la fin, `passed` y figurent, et `remainingSeconds` est nul sans chrono ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)). Il n'y a plus d'examen sur un thème |
 | `GET` | `/api/learners/{learnerId}/belt` | La ceinture gagnée par examen (`White` pour un inconnu) : ce que porte le sensei de chaque page |
 | `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant : ceinture, maîtrise par famille et par thème, état des cinq grades, questions à revoir |
 | `GET` | `/api/widget/question-of-the-day?lang=fr` | La question du jour et sa correction (CORS limité) |

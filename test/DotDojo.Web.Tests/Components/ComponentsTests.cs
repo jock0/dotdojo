@@ -116,15 +116,20 @@ public sealed class ComponentsTests : BunitContext
     }
 
     [Theory]
-    [InlineData(0, 1, "0 juste sur 1 réponse", "0 right out of 1 answer")]
-    [InlineData(1, 1, "1 juste sur 1 réponse", "1 right out of 1 answer")]
-    [InlineData(3, 5, "3 justes sur 5 réponses", "3 right out of 5 answers")]
-    public void RightAnswers_Should_AgreeInNumber(int correct, int answered, string french, string english)
+    [InlineData(1, "1 réponse sur 5 minimum")]
+    [InlineData(3, "3 réponses sur 5 minimum")]
+    public void AnswersOutOfMinimum_Should_AgreeInNumber(int answers, string french)
     {
-        Text text = UiText.RightAnswers(correct, answered);
+        UiText.AnswersOutOfMinimum(answers).Fr.Should().Be(french);
+    }
 
-        text.Fr.Should().Be(french);
-        text.En.Should().Be(english);
+    [Theory]
+    [InlineData(2, "Junior", "2 questions en Junior")]
+    [InlineData(1, "Senior", "1 question en Senior")]
+    [InlineData(14, null, "14 questions")]
+    public void QuestionCountAt_Should_NameTheLevel(int count, string? level, string french)
+    {
+        UiText.QuestionCountAt(count, level).Fr.Should().Be(french);
     }
 
     [Theory]

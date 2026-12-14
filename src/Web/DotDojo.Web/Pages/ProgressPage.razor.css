@@ -51,6 +51,25 @@ h2:first-child {
     margin-bottom: 12px;
 }
 
+.family-readiness {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.family-readiness li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.family-figure {
+    font-weight: 700;
+}
+
 .priority {
     list-style: none;
     display: flex;

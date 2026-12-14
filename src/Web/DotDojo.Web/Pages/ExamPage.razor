@@ -28,35 +28,17 @@ else if (exam.IsCompleted)
 else
 {
     ExamQuestionView current = exam.Questions[index];
-    @if (exam.Grade is { } grade)
-    {
-        <section class="bandeau grade-exam">
-            <div class="wrap exam-head">
-                <img src="_content/DotDojo.Web/@UiText.BeltImage(grade)" alt="" width="48" height="48" />
-                <h1>@UiText.GradeExamTitle(grade).In(language)</h1>
-                <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
-                @if (remaining is not null)
-                {
-                    <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
-                }
-            </div>
-        </section>
-    }
-    else
-    {
-        ThemeEntry theme = ThemeCatalog.Get(exam.ThemeCode);
-        <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
-            <div class="wrap exam-head">
-                <h1>@UiText.Exam.In(language) — @theme.Label.In(language)</h1>
-                @if (exam.Level is not null)
-                {
-                    <LevelBadge Level="@exam.Level" />
-                }
-                <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
+    <section class="bandeau grade-exam">
+        <div class="wrap exam-head">
+            <img src="_content/DotDojo.Web/@UiText.BeltImage(exam.Grade)" alt="" width="48" height="48" />
+            <h1>@UiText.GradeExamTitle(exam.Grade!).In(language)</h1>
+            <span class="small">@UiText.QuestionCount(exam.QuestionCount).In(language) · @UiText.CorrectedAtTheEnd.In(language)</span>
+            @if (remaining is not null)
+            {
                 <span class="timer" role="timer" aria-label="@UiText.TimeLeft.In(language)">⏱ @Clock</span>
-            </div>
-        </section>
-    }
+            }
+        </div>
+    </section>
 
     <section class="wrap section exam-body">
         <div class="exam-main">
@@ -174,7 +156,14 @@ else
             return;
         }
 
-        exam = result.Value!;
+        if (result.Value!.Grade is null)
+        {
+            // An exam on one theme, from before ADR 0011 applied to the exam: there is no such exam any more.
+            Navigation.NavigateTo(SiteLanguage.Href(language, "progression"), replace: true);
+            return;
+        }
+
+        exam = result.Value;
         remaining = exam.RemainingSeconds;
         foreach (ExamQuestionView question in exam.Questions)
         {

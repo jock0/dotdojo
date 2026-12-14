@@ -47,7 +47,14 @@ public sealed record GradeResponse(
     bool Ready,
     DateTime? RetakeAvailableOnUtc,
     IReadOnlyList<string> PriorityThemes,
-    IReadOnlyList<string> FamiliesNeedingAnswers);
+    IReadOnlyList<string> FamiliesNeedingAnswers,
+    IReadOnlyList<FamilyReadinessResponse> Families);
+
+/// <summary>
+/// La préparation d'une famille au prochain grade : son poids, ses réponses récentes aux niveaux de l'examen (au plus
+/// 20) et leur taux de réussite (0 sous 5 réponses).
+/// </summary>
+public sealed record FamilyReadinessResponse(string Family, int Weight, int Answers, int Percent);
 
 /// <summary>Une question dont la dernière réponse était fausse.</summary>
 public sealed record QuestionToReviewResponse(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc);

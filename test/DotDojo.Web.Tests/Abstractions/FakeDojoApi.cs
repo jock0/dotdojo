@@ -49,8 +49,6 @@ public sealed class FakeDojoApi : IDojoApi
 
     public int ExamAnswersRecorded { get; private set; }
 
-    public (int QuestionCount, int DurationInMinutes)? StartedExam { get; private set; }
-
     public Task<IReadOnlyList<ThemeInfo>> GetThemesAsync(CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<ThemeInfo>>(
             [new ThemeInfo("dotnet.efcore", 2, new Dictionary<string, int> { ["Medior"] = 1, ["Senior"] = 1 })]);
@@ -117,19 +115,6 @@ public sealed class FakeDojoApi : IDojoApi
         return Task.FromResult(ApiResult<Guid>.Success(ReviewId));
     }
 
-    public Task<ApiResult<Guid>> StartExamAsync(
-        string themeCode,
-        Guid learnerId,
-        string? level,
-        int questionCount,
-        int durationInMinutes,
-        CancellationToken cancellationToken = default)
-    {
-        StartedForLearner = learnerId;
-        StartedExam = (questionCount, durationInMinutes);
-        return Task.FromResult(ApiResult<Guid>.Success(ExamId));
-    }
-
     public Task<ApiResult<ExamView>> GetExamAsync(Guid examId, CancellationToken cancellationToken = default)
     {
         int correct = order.Count(q => examAnswers.TryGetValue(q.Id, out string[]? keys)
@@ -141,18 +126,21 @@ public sealed class FakeDojoApi : IDojoApi
             AnswerView? correction = examFinished
                 ? new AnswerView(keys.Order().SequenceEqual(CorrectKeys[q.Id]), CorrectKeys[q.Id], new Text("Because.", "Parce que."), true, correct, 2)
                 : null;
-            return new ExamQuestionView(q, keys, correction);
+            return new ExamQuestionView(q, keys, correction, q == order[0] ? "dotnet.efcore" : "dotnet.csharp");
         })];
 
+        // The black belt exam: the only timed one (ADR 0011), one question in Data, one in Language.
         return Task.FromResult(ApiResult<ExamView>.Success(new ExamView(
             ExamId,
-            "dotnet.efcore",
+            "grade",
             null,
             examFinished ? 0 : ExamRemainingSeconds,
             examFinished,
             2,
             examFinished ? correct : null,
-            questions)));
+            questions,
+            "Black",
+            examFinished ? correct == 2 : null)));
     }
 
     public Task<ApiResult<bool>> RecordExamAnswerAsync(
@@ -174,7 +162,14 @@ public sealed class FakeDojoApi : IDojoApi
 
     /// <summary>The next grade as the Progress page receives it: ready or not, with a retake time or none.</summary>
     public GradeView NextGrade { get; set; } =
-        new("Green", "Next", 75, 60, false, null, ["dotnet.efcore", "scrum.events"], ["Practices", "Scrum"]);
+        new("Green", "Next", 75, 60, false, null, ["dotnet.efcore", "scrum.events"], ["Practices", "Scrum"],
+        [
+            new("Language", 25, 20, 80),
+            new("Architecture", 25, 12, 70),
+            new("Data", 20, 20, 80),
+            new("Scrum", 20, 3, 0),
+            new("Practices", 10, 1, 0)
+        ]);
 
     public string? StartedGrade { get; private set; }
 

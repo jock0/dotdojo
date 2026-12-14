@@ -1,0 +1,15 @@
+@page "/examen"
+@page "/en/examen"
+@page "/examen/new/{ThemeCode}"
+@page "/en/examen/new/{ThemeCode}"
+@* There is no exam on one theme any more (ADR 0011): one exam per belt, opened from the Progress page or the home
+   page once ready. The old addresses lead to the Progress page (a redirect on the server: static rendering). *@
+@inject NavigationManager Navigation
+
+@code {
+    [Parameter]
+    public string? ThemeCode { get; set; }
+
+    protected override void OnInitialized() =>
+        Navigation.NavigateTo(SiteLanguage.Href(SiteLanguage.Of(Navigation), "progression"));
+}

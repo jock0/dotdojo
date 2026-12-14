@@ -48,12 +48,28 @@ marron et noire attendent environ 30 questions expert et 4 senior.
 ### La préparation ouvre le bouton
 
 - **Préparation au grade suivant** : par famille, le taux de réussite des **20 dernières réponses** aux niveaux de
-  l'examen visé ; une famille qui en a **moins de 5** compte 0 %, avec le message « réponds à quelques katas de
-  cette famille ». Puis la moyenne pondérée par les poids fixes.
-- Le bouton « Passage de grade : ceinture X » n'apparaît que lorsque la préparation atteint le seuil de réussite de
-  l'examen (70, 75, 75, 80, 85 %) et, pour la noire, 70 % dans chaque famille d'au moins 4 questions. Sinon, une
-  barre « encore N % pour débloquer ta ceinture X » et au plus trois thèmes à travailler en priorité : d'abord ceux
-  des erreurs récentes, pondérés comme la préparation, puis ceux qui ont le plus de points à maîtriser.
+  l'examen visé ; une famille qui en a **moins de 5** compte 0 %, avec le message « réponds à quelques katas de ces
+  familles ». Puis la moyenne pondérée par les poids fixes.
+- **Seules les réponses aux niveaux de l'examen comptent.** Pour la jaune (junior et medior), une réponse à une
+  question senior ou expert ne prépare rien : cinq réponses justes en C# donnent 25 % si elles sont junior ou
+  medior, 0 % si elles sont senior (cas relevé le 14/12/2026, `GradeBoardTests`). La page Progression l'affiche
+  famille par famille : le taux de réussite, ou « N réponses sur 5 minimum ».
+- Le bouton « Passer ma ceinture X » n'apparaît que lorsque la préparation atteint le seuil de réussite de l'examen
+  (70, 75, 75, 80, 85 %) et, pour la noire, 70 % dans chaque famille d'au moins 4 questions. Sinon, « Préparation N %
+  sur 70 % requis », le détail par famille et au plus trois thèmes à travailler en priorité : d'abord ceux des
+  erreurs récentes, pondérés comme la préparation, puis ceux qui ont le plus de points à maîtriser.
+
+### Un seul examen : celui de la ceinture
+
+- Il n'y a pas d'examen sur un thème : la page Examen, sa route `POST /api/exams` et son minuteur par thème sont
+  retirés (14/12/2026). Les anciennes adresses `/examen` mènent à la page Progression. S'entraîner sur un thème, c'est
+  le kata (jusqu'à 10 questions, corrigé à chaque réponse).
+- L'examen d'une ceinture s'ouvre à deux endroits, une fois le seuil atteint : le bouton « Passer ma ceinture X » de
+  la page Progression, et « Passe ton examen : ceinture X » à côté de la question du jour, sur l'accueil.
+- Sa fin dit « Ceinture X obtenue » ou « Examen échoué, repassage dans 24 h », avec le score détaillé par famille.
+- Le seuil est vérifié par l'interface ; Sessions ne connaît pas la préparation, calculée par Progression (pas de
+  référence entre modules). Démarrer l'examen par l'API sans l'avoir atteint reste possible : on le passe, sans
+  avantage.
 - Écarté : la maîtrise comme préparation. Débloquer la jaune aurait demandé environ 235 questions maîtrisées, plus
   dur que l'examen lui-même.
 

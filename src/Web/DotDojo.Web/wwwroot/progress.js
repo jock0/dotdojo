@@ -1,6 +1,7 @@
-// The Katas page is rendered on the server, which does not know the visitor: the learner id lives in this browser
-// (ADR 0007). This file reads the learner's progress (api/learners/{id}/progress) and fills in the mastery of each
-// theme card and the grade card. Without an id, the page stays as served: mastery 0, "Start", not enough answers.
+// The public pages are rendered on the server, which does not know the visitor: the learner id lives in this browser
+// (ADR 0007). This file reads the learner's progress (api/learners/{id}/progress) and fills in, on the Katas page, the
+// mastery of each theme card and the grade card; on the home page, it shows the button of the next belt's exam once
+// its pass mark is reached (ADR 0011). Without an id, the pages stay as served: mastery 0, "Start", no exam button.
 // A file, not an inline script (CSP); the texts come from data attributes, in the language of the page.
 (() => {
     const beltClasses = ["belt-white", "belt-yellow", "belt-green", "belt-blue", "belt-brown", "belt-black"];
@@ -69,10 +70,41 @@
         }
     }
 
+    // The exam of the next belt, from the home page: offered at the pass mark only, outside the 24 hours after a failure.
+    function offerExam(button, progress, id) {
+        const next = (progress.grades || []).find(g => g.state === "Next");
+        if (!next || !next.ready || next.retakeAvailableOnUtc) {
+            button.hidden = true;
+            return;
+        }
+
+        button.textContent = button.dataset.template.replace("{0}", JSON.parse(button.dataset.beltColours)[next.grade]);
+        button.hidden = false;
+        button.onclick = async () => {
+            button.disabled = true;
+            try {
+                const response = await fetch("api/grade-exams", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ learnerId: id, grade: next.grade })
+                });
+                if (response.ok) {
+                    const { id: examId } = await response.json();
+                    window.location.assign(`${button.dataset.examPath}${examId}`);
+                    return;
+                }
+            } catch {
+                // Offline: the button comes back.
+            }
+            button.disabled = false;
+        };
+    }
+
     async function refresh() {
         const card = document.querySelector("[data-grade-card]");
+        const examButton = document.querySelector("[data-grade-start]");
         const id = learnerId();
-        if (!card || !id) {
+        if ((!card && !examButton) || !id) {
             return;
         }
 
@@ -83,8 +115,13 @@
             }
 
             const progress = await response.json();
-            fillCards(progress.themes || []);
-            fillGrade(card, progress);
+            if (card) {
+                fillCards(progress.themes || []);
+                fillGrade(card, progress);
+            }
+            if (examButton) {
+                offerExam(examButton, progress, id);
+            }
         } catch {
             // Offline or blocked: the page stays as served.
         }

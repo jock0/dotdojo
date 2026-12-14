@@ -1,5 +1,5 @@
-@* The theme cards of the Katas and Exam pages, with their level and family
-   filters as plain links: static rendering, no script needed. *@
+@* The theme cards of the Katas page, with their level and family filters as plain links: static rendering, no
+   script needed for them. *@
 @inject IDojoApi Api
 
 <section class="bandeau">
@@ -11,7 +11,7 @@
             @foreach (string each in UiText.Levels)
             {
                 <a class="pill level @(level == each ? "on" : null)" href="@Filter(each, Family)" aria-current="@(level == each ? "true" : null)">
-                    @each <i aria-hidden="true">@LevelBadge.Dots(each)</i>
+                    @each <i aria-hidden="true">@LevelBadge.Dots(each)</i> <span class="level-count">@AvailableAt(each)</span>
                 </a>
             }
         </div>
@@ -39,49 +39,33 @@
     }
     else
     {
-        <ul class="themes @(ShowMastery ? "mastery-grid" : "grid g3")">
+        <ul class="themes mastery-grid">
             @foreach ((ThemeEntry entry, int count) in shown)
             {
-                @if (ShowMastery)
-                {
-                    @* The whole card is the link. Mastery 0 and "Start" until wwwroot/katas.js reads the learner's. *@
-                    <li>
-                        <a class="card theme mastery-card" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
-                           aria-label="@UiText.BeginKata(entry.Label).In(Language)"
-                           data-theme-code="@entry.Code"
-                           data-continue="@UiText.Continue.In(Language)"
-                           data-continue-label="@UiText.ContinueKata(entry.Label).In(Language)">
-                            <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
-                                <h3>@entry.Label.In(Language)</h3>
-                                <span class="slug">@entry.Code</span>
-                            </div>
-                            <div class="theme-body">
-                                <p class="mastery-line">
-                                    <span class="muted">@UiText.Mastery.In(Language)</span>
-                                    <strong data-mastery>0 %</strong>
-                                </p>
-                                <progress class="progress thin" max="100" value="0" aria-hidden="true" data-mastery-bar></progress>
-                                <p class="theme-foot">
-                                    <span class="muted">@UiText.QuestionCount(count).In(Language)</span>
-                                    <span class="go"><span data-action>@UiText.Begin.In(Language)</span> <span aria-hidden="true">→</span></span>
-                                </p>
-                            </div>
-                        </a>
-                    </li>
-                }
-                else
-                {
-                    <li class="card theme">
+                @* The whole card is the link. Mastery 0 and "Start" until wwwroot/progress.js reads the learner's. *@
+                <li>
+                    <a class="card theme mastery-card" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
+                       aria-label="@UiText.BeginKata(entry.Label).In(Language)"
+                       data-theme-code="@entry.Code"
+                       data-continue="@UiText.Continue.In(Language)"
+                       data-continue-label="@UiText.ContinueKata(entry.Label).In(Language)">
                         <div class="theme-head @ThemeCatalog.CssClass(entry.Family)">
                             <h3>@entry.Label.In(Language)</h3>
                             <span class="slug">@entry.Code</span>
                         </div>
-                        <div class="theme-foot">
-                            <span class="small">@UiText.QuestionCount(count).In(Language)</span>
-                            <a class="btn small" href="@SiteLanguage.Href(Language, StartHref(entry.Code))">@ButtonLabel.In(Language)</a>
+                        <div class="theme-body">
+                            <p class="mastery-line">
+                                <span class="muted">@UiText.Mastery.In(Language)</span>
+                                <strong data-mastery>0 %</strong>
+                            </p>
+                            <progress class="progress thin" max="100" value="0" aria-hidden="true" data-mastery-bar></progress>
+                            <p class="theme-foot">
+                                <span class="muted">@UiText.QuestionCountAt(count, level).In(Language)</span>
+                                <span class="go"><span data-action>@UiText.Begin.In(Language)</span> <span aria-hidden="true">→</span></span>
+                            </p>
                         </div>
-                    </li>
-                }
+                    </a>
+                </li>
             }
         </ul>
     }
@@ -100,22 +84,13 @@
     [Parameter]
     public string Language { get; set; } = Languages.French;
 
-    /// <summary>The French path of the page, where the filter links lead (<c>katas</c>, <c>examen</c>).</summary>
+    /// <summary>The French path of the page, where the filter links lead (<c>katas</c>).</summary>
     [Parameter, EditorRequired]
     public string PagePath { get; set; } = string.Empty;
 
     /// <summary>The French path that starts a session on a theme, followed by its code (<c>katas/new</c>).</summary>
     [Parameter, EditorRequired]
     public string StartPath { get; set; } = string.Empty;
-
-    [Parameter, EditorRequired]
-    public Text ButtonLabel { get; set; } = null!;
-
-    /// <summary>
-    /// Katas: whole cards as links, with the learner's mastery of each theme. Otherwise (exam), a button per card.
-    /// </summary>
-    [Parameter]
-    public bool ShowMastery { get; set; }
 
     /// <summary>The level asked by the address, if any; an unknown one means all levels.</summary>
     [Parameter]
@@ -137,6 +112,11 @@
             .OrderBy(t => ThemeCatalog.Families.ToList().IndexOf(t.Entry.Family))
             .ThenBy(t => t.Entry.Code, StringComparer.Ordinal)];
     }
+
+    // The questions really available at a level, in the family shown (all families when none is chosen).
+    private int AvailableAt(string chosenLevel) => themes
+        .Where(t => family is null || ThemeCatalog.Get(t.Code).Family == family)
+        .Sum(t => t.CountAt(chosenLevel));
 
     private string Filter(string? chosenLevel, string? familySlug)
     {

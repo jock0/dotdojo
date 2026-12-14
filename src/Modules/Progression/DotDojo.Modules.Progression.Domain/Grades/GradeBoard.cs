@@ -46,6 +46,7 @@ public enum GradeState
 /// <param name="RetakeAvailableOnUtc">Après un échec, l'heure du repassage possible ; nulle sinon.</param>
 /// <param name="PriorityThemes">Les thèmes à travailler en priorité, au plus trois.</param>
 /// <param name="FamiliesNeedingAnswers">Les familles qui ont moins de 5 réponses aux niveaux de l'examen.</param>
+/// <param name="Families">Le détail de la préparation, famille par famille ; vide sauf pour le prochain grade.</param>
 public sealed record GradeOutlook(
     Grade Grade,
     GradeState State,
@@ -54,7 +55,18 @@ public sealed record GradeOutlook(
     bool Ready,
     DateTime? RetakeAvailableOnUtc,
     IReadOnlyList<string> PriorityThemes,
-    IReadOnlyList<ThemeFamily> FamiliesNeedingAnswers);
+    IReadOnlyList<ThemeFamily> FamiliesNeedingAnswers,
+    IReadOnlyList<FamilyReadiness>? Families = null);
+
+/// <summary>La préparation d'une famille au prochain grade.</summary>
+/// <param name="Family">La famille.</param>
+/// <param name="Weight">Son poids dans l'examen, en pour cent.</param>
+/// <param name="Answers">
+/// Ses réponses récentes <b>aux niveaux de l'examen</b> (au plus 20) : une réponse à une question senior ne prépare pas
+/// la jaune (junior et medior).
+/// </param>
+/// <param name="Percent">Leur taux de réussite ; 0 sous 5 réponses.</param>
+public sealed record FamilyReadiness(ThemeFamily Family, int Weight, int Answers, int Percent);
 
 /// <summary>
 /// La ceinture, la maîtrise et l'état des grades (ADR 0011). La <b>préparation</b> au prochain grade : par famille, le
@@ -163,7 +175,8 @@ public static class GradeBoard
             readiness >= exam.PassPercent && familiesHold,
             retake,
             PriorityThemes(windows, rows.Where(r => levels.Contains(r.Points)).ToArray()),
-            [.. ThemeFamilies.All.Where(f => windows[f].Length < MinimumAnswers)]);
+            [.. ThemeFamilies.All.Where(f => windows[f].Length < MinimumAnswers)],
+            [.. ThemeFamilies.All.Select(f => new FamilyReadiness(f, ThemeFamilies.Weight(f), windows[f].Length, familyPercent[f]))]);
     }
 
     // First the themes of the recent misses, weighted like the readiness (family weight over the size of its window);

@@ -84,7 +84,11 @@ public sealed record ExamView(
     bool? Passed = null);
 
 /// <summary>Une question d'examen : la question, la réponse choisie, et la correction une fois l'examen terminé.</summary>
-public sealed record ExamQuestionView(QuestionView Question, IReadOnlyList<string> SelectedKeys, AnswerView? Correction);
+public sealed record ExamQuestionView(
+    QuestionView Question,
+    IReadOnlyList<string> SelectedKeys,
+    AnswerView? Correction,
+    string ThemeCode = "");
 
 /// <summary>
 /// La progression affichée par la page Progression : la ceinture (White à Black), la maîtrise par famille et par thème,
@@ -127,7 +131,14 @@ public sealed record GradeView(
     bool Ready,
     DateTime? RetakeAvailableOnUtc,
     IReadOnlyList<string> PriorityThemes,
-    IReadOnlyList<string>? FamiliesNeedingAnswers = null);
+    IReadOnlyList<string>? FamiliesNeedingAnswers = null,
+    IReadOnlyList<FamilyReadinessView>? Families = null);
+
+/// <summary>
+/// La préparation d'une famille au prochain grade : poids, réponses récentes aux niveaux de l'examen (au plus 20), taux
+/// de réussite (0 sous 5 réponses).
+/// </summary>
+public sealed record FamilyReadinessView(string Family, int Weight, int Answers, int Percent);
 
 /// <summary>Une question à revoir sur la page Progression, avec son énoncé quand il est connu.</summary>
 public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc, Text? Statement);

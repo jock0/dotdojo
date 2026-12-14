@@ -36,11 +36,19 @@ public sealed class ProgressPageTests : BunitContext
         IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
 
         page.WaitForAssertion(() => page.Find(".grade-next .unlock").TextContent
-            .Should().Be("encore 15 % pour débloquer ta ceinture verte"));
+            .Should().Be("Préparation 60 % sur 75 % requis"));
         page.FindAll(".start-grade").Should().BeEmpty("the button appears only at the threshold");
+        page.FindAll(".grade-next .family-readiness li").Select(li => li.TextContent.Trim().Replace("\n", " ", StringComparison.Ordinal))
+            .Select(t => string.Join(' ', t.Split(' ', StringSplitOptions.RemoveEmptyEntries)))
+            .Should().Equal(
+                "C# et langage 80 %",
+                "Architecture et web 70 %",
+                "Données 80 %",
+                "Scrum 3 réponses sur 5 minimum",
+                "Pratiques 1 réponse sur 5 minimum");
         page.FindAll(".grade-next .priority li").Should().HaveCount(2);
         page.Find(".grade-next .needs-answers").TextContent.Trim()
-            .Should().Be("Réponds à quelques katas de cette famille : Pratiques, Scrum");
+            .Should().Be("Réponds à quelques katas de ces familles : Pratiques, Scrum");
     }
 
     [Fact]
@@ -50,7 +58,7 @@ public sealed class ProgressPageTests : BunitContext
         IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
 
         page.WaitForAssertion(() => page.Find(".start-grade").TextContent.Trim()
-            .Should().Be("Passage de grade : ceinture verte"));
+            .Should().Be("Passer ma ceinture verte"));
         page.Find(".start-grade").Click();
 
         api.StartedGrade.Should().Be("Green");
@@ -87,14 +95,12 @@ public sealed class ProgressPageTests : BunitContext
     }
 
     [Fact]
-    public void Readiness_Should_WaitFor5Answers_AndAgreeInNumber()
+    public void ThemeCards_Should_ShowTheMasteryOnly()
     {
         IRenderedComponent<ProgressPage> page = Render<ProgressPage>();
 
         page.WaitForAssertion(() => page.FindAll(".themes .theme").Should().HaveCount(2));
-        page.FindAll(".themes .theme > p.small").Select(p => p.TextContent)
-            .Should().Equal("1 juste sur 2 réponses", "5 justes sur 6 réponses");
-        page.FindAll(".themes .readiness-label:not(.mastery)").Select(r => r.TextContent)
-            .Should().Equal("Préparation : pas encore assez de réponses", "Préparation : 83 %");
+        page.FindAll(".themes .theme .readiness-label").Should().OnlyContain(l => l.ClassList.Contains("mastery"));
+        page.Find(".themes").TextContent.Should().NotContain("Préparation").And.NotContain("justes sur");
     }
 }

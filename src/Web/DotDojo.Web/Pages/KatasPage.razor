@@ -1,12 +1,12 @@
 @page "/katas"
 @page "/en/katas"
 @* Static server rendering: the filters are plain links (?niveau=Senior&famille=data), no script needed. The mastery
-   of each theme and the grade card need the learner id of the browser: wwwroot/katas.js fills them in. *@
+   of each theme and the grade card need the learner id of the browser: wwwroot/progress.js fills them in. *@
 @inject NavigationManager Navigation
 
 <PageTitle>DotDojo — @UiText.Katas.In(language)</PageTitle>
 
-<ThemeChooser Language="@language" Level="@Level" Family="@Family" PagePath="katas" StartPath="katas/new" ButtonLabel="UiText.Kata" ShowMastery="true">
+<ThemeChooser Language="@language" Level="@Level" Family="@Family" PagePath="katas" StartPath="katas/new">
     <Header>
         <span class="watermark" aria-hidden="true">形</span>
         <div class="katas-head">

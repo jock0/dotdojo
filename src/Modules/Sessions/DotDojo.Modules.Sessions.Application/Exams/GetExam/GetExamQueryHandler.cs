@@ -68,7 +68,8 @@ internal sealed class GetExamQueryHandler(
             answer?.SelectedKeys ?? [],
             showCorrection
                 ? new ExamCorrectionResponse(answer?.IsCorrect ?? false, question.CorrectKeys, ToResponse(question.Explanation))
-                : null);
+                : null,
+            question.ThemeCode);
 
     private static TextResponse ToResponse(Text text) => new(text.En, text.Fr);
 }

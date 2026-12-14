@@ -28,7 +28,10 @@ public sealed record ExamResponse(
     string? Grade,
     bool? Passed);
 
-/// <summary>Une question d'examen, avec la réponse choisie ; la correction est nulle tant que l'examen court.</summary>
+/// <summary>
+/// Une question d'examen, avec la réponse choisie ; la correction est nulle tant que l'examen court. Son thème donne
+/// sa famille, pour le détail du résultat.
+/// </summary>
 public sealed record ExamQuestionResponse(
     string Id,
     string Level,
@@ -36,7 +39,8 @@ public sealed record ExamQuestionResponse(
     TextResponse Statement,
     IReadOnlyList<OptionResponse> Options,
     IReadOnlyList<string> SelectedKeys,
-    ExamCorrectionResponse? Correction);
+    ExamCorrectionResponse? Correction,
+    string ThemeCode);
 
 /// <summary>La correction d'une question d'examen, donnée à la fin : juste ou non, bonnes réponses, explication.</summary>
 public sealed record ExamCorrectionResponse(bool IsCorrect, IReadOnlyList<string> CorrectKeys, TextResponse Explanation);

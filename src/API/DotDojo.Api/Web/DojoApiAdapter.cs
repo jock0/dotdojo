@@ -5,7 +5,6 @@ using DotDojo.Modules.Sessions.Application.Grades.StartGradeExam;
 using DotDojo.Modules.Sessions.Application.Exams.FinishExam;
 using DotDojo.Modules.Sessions.Application.Exams.GetExam;
 using DotDojo.Modules.Sessions.Application.Exams.RecordExamAnswer;
-using DotDojo.Modules.Sessions.Application.Exams.StartExam;
 using DotDojo.Modules.Sessions.Application.Katas.AnswerQuestion;
 using DotDojo.Modules.Sessions.Application.Katas.GetKata;
 using DotDojo.Modules.Sessions.Application.Katas.GetThemes;
@@ -142,7 +141,8 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                 g.Ready,
                 g.RetakeAvailableOnUtc,
                 g.PriorityThemes,
-                g.FamiliesNeedingAnswers))]);
+                g.FamiliesNeedingAnswers,
+                [.. g.Families.Select(f => new FamilyReadinessView(f.Family, f.Weight, f.Answers, f.Percent))]))]);
     }
 
     public async Task<ApiResult<Guid>> StartGradeExamAsync(
@@ -152,17 +152,6 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
         Enum.TryParse(grade, ignoreCase: true, out Grade parsed) && Enum.IsDefined(parsed)
             ? ToApiResult(await sender.Send(new StartGradeExamCommand(learnerId, parsed), cancellationToken))
             : ApiResult<Guid>.Failure("Grades.Unknown");
-
-    public async Task<ApiResult<Guid>> StartExamAsync(
-        string themeCode,
-        Guid learnerId,
-        string? level,
-        int questionCount,
-        int durationInMinutes,
-        CancellationToken cancellationToken = default) =>
-        ToApiResult(await sender.Send(
-            new StartExamCommand(themeCode, learnerId, level, questionCount, durationInMinutes),
-            cancellationToken));
 
     public async Task<ApiResult<ExamView>> GetExamAsync(Guid examId, CancellationToken cancellationToken = default)
     {
@@ -191,7 +180,8 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                 q.SelectedKeys,
                 q.Correction is { } c
                     ? new AnswerView(c.IsCorrect, c.CorrectKeys, ToText(c.Explanation), true, exam.CorrectCount ?? 0, exam.QuestionCount)
-                    : null))],
+                    : null,
+                q.ThemeCode))],
             exam.Grade,
             exam.Passed));
     }

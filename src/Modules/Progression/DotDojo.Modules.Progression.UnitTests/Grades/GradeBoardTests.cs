@@ -118,6 +118,25 @@ public class GradeBoardTests
             .RetakeAvailableOnUtc.Should().BeNull();
     }
 
+    [Theory]
+    [InlineData(1, 25, 5)]
+    [InlineData(2, 25, 5)]
+    [InlineData(3, 0, 0)]
+    public void FiveRightAnswersInCSharp_Should_Give25_AtTheLevelsOfTheExam_Only(int points, int readiness, int counted)
+    {
+        // The case of 14/12: five right answers in C#, nothing elsewhere. C# weighs 25 %: 25 % when they are junior or
+        // medior (the yellow levels); 0 % when they are senior, as the yellow exam draws no senior question.
+        RecentAnswer[] answers = [.. Window(Themes[ThemeFamily.Language], points, right: 5, count: 5)];
+
+        GradeOutlook yellow = GradeBoard.Outlook(Bank(), answers, [], Now).Single(g => g.Grade == Grade.Yellow);
+
+        yellow.ReadinessPercent.Should().Be(readiness);
+        FamilyReadiness language = yellow.Families!.Single(f => f.Family == ThemeFamily.Language);
+        language.Answers.Should().Be(counted);
+        language.Weight.Should().Be(25);
+        yellow.Families!.Where(f => f.Family != ThemeFamily.Language).Should().AllSatisfy(f => f.Answers.Should().Be(0));
+    }
+
     [Fact]
     public void FamilyMastery_Should_WeighByPoints()
     {

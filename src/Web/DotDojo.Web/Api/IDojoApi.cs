@@ -36,15 +36,6 @@ public interface IDojoApi
     /// <summary>La progression de l'apprenant, avec l'énoncé des questions à revoir.</summary>
     Task<ProgressView> GetProgressAsync(Guid learnerId, CancellationToken cancellationToken = default);
 
-    /// <summary>Démarre un examen au format demandé ; renvoie son identifiant ou le code d'erreur.</summary>
-    Task<ApiResult<Guid>> StartExamAsync(
-        string themeCode,
-        Guid learnerId,
-        string? level,
-        int questionCount,
-        int durationInMinutes,
-        CancellationToken cancellationToken = default);
-
     /// <summary>Démarre l'examen de grade d'une ceinture (Yellow à Black) ; renvoie son identifiant ou le code d'erreur.</summary>
     Task<ApiResult<Guid>> StartGradeExamAsync(
         Guid learnerId,

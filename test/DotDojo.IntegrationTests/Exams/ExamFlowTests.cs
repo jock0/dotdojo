@@ -2,9 +2,11 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
 using DotDojo.IntegrationTests.Abstractions;
 using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
 using DotDojo.Modules.Sessions.Application.Exams.CloseExpiredExams;
+using DotDojo.Modules.Sessions.Domain.Grades;
 using DotDojo.Modules.Sessions.Domain.Katas;
 using DotDojo.Modules.Sessions.Domain.Questions;
 using FluentAssertions;
@@ -12,7 +14,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DotDojo.IntegrationTests.Exams;
 
-/// <summary>A timed exam over HTTP: answers kept hidden, changed, corrected at the end; the server keeps the time.</summary>
+/// <summary>
+/// A grade exam over HTTP, the only kind of exam (ADR 0011): answers kept hidden, changed, corrected at the end; for the
+/// black belt, the server keeps the time.
+/// </summary>
 public sealed class ExamFlowTests(IntegrationTestWebAppFactory factory) : BaseIntegrationTest(factory)
 {
     private const string Theme = "dotnet.efcore";
@@ -25,17 +30,16 @@ public sealed class ExamFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
         await LoadBankAsync();
         var learnerId = Guid.NewGuid();
 
-        HttpResponseMessage started = await Client.PostAsJsonAsync(
-            "api/exams",
-            new { themeCode = Theme, learnerId, questionCount = 3, durationInMinutes = 10 });
+        HttpResponseMessage started = await Client.PostAsJsonAsync("api/grade-exams", new { learnerId, grade = "Yellow" });
         started.StatusCode.Should().Be(HttpStatusCode.Created);
         Uri exam = started.Headers.Location!;
 
         JsonNode running = (await Client.GetFromJsonAsync<JsonNode>(exam))!;
-        running["remainingSeconds"]!.GetValue<int>().Should().BeInRange(260, 270, "3 questions at 90 seconds, under the 10 minutes asked");
+        running["remainingSeconds"].Should().BeNull("below the black belt, an exam has no clock");
         JsonArray questions = running["questions"]!.AsArray();
-        questions.Should().HaveCount(3);
+        questions.Should().HaveCount(20);
         questions.Should().AllSatisfy(q => q!["correction"].Should().BeNull("an exam is corrected at the end"));
+        questions.Should().AllSatisfy(q => q!["themeCode"]!.GetValue<string>().Should().NotBeNullOrEmpty("the result is detailed by family"));
         running["correctCount"].Should().BeNull();
 
         string first = questions[0]!["id"]!.GetValue<string>();
@@ -51,14 +55,15 @@ public sealed class ExamFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
 
         JsonNode done = (await Client.GetFromJsonAsync<JsonNode>(exam))!;
         done["isCompleted"]!.GetValue<bool>().Should().BeTrue();
-        done["correctCount"]!.GetValue<int>().Should().Be(1, "first changed to right, second wrong, third unanswered");
+        done["correctCount"]!.GetValue<int>().Should().Be(1, "first changed to right, second wrong, the others unanswered");
+        done["passed"]!.GetValue<bool>().Should().BeFalse();
         done["questions"]![0]!["correction"]!["isCorrect"]!.GetValue<bool>().Should().BeTrue();
         done["questions"]![2]!["correction"]!["correctKeys"]!.AsArray().Should().NotBeEmpty();
 
         (await PutAsync(exam, first, await CorrectKeysAsync(first))).Should().Be(HttpStatusCode.Conflict);
 
         (await WaitForCountAsync("progression.answers", 2)).Should().Be(2, "only the final answers are reported");
-        (await WaitForCountAsync("progression.katas", 1)).Should().Be(1);
+        (await WaitForCountAsync("progression.grades", 1)).Should().Be(1);
     }
 
     [Fact]
@@ -67,12 +72,12 @@ public sealed class ExamFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
         await LoadBankAsync();
         string questionId = (await SessionsDb.Set<SessionQuestion>().FirstAsync(q => q.ThemeCode == Theme)).Id;
 
-        // Started two hours ago for thirty minutes: its time is up, and nobody finished it.
-        QuizSession old = QuizSession.StartExam(
-            Theme,
-            [questionId],
+        // A black belt exam started two hours ago, 90 seconds for its one question: its time is up, nobody finished it.
+        QuizSession old = QuizSession.StartGradeExam(
+            GradeExams.For(Grade.Black)!,
+            [new DrawnQuestion(questionId, Theme)],
             DateTime.UtcNow.AddHours(-2),
-            TimeSpan.FromMinutes(30)).Value;
+            Guid.NewGuid()).Value;
         SessionsDb.Add(old);
         await SessionsDb.SaveChangesAsync();
         var exam = new Uri($"api/exams/{old.Id}", UriKind.Relative);

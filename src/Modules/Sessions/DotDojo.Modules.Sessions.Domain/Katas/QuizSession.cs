@@ -93,16 +93,6 @@ public sealed class QuizSession : Entity
         string? level = null) =>
         Start(SessionMode.Kata, themeCode, questionIds, startedOnUtc, null, learnerId, level);
 
-    /// <summary>Démarre un examen : l'heure de fin est fixée maintenant, à partir de la durée.</summary>
-    public static Result<QuizSession> StartExam(
-        string themeCode,
-        IReadOnlyList<string> questionIds,
-        DateTime startedOnUtc,
-        TimeSpan duration,
-        Guid? learnerId = null,
-        string? level = null) =>
-        Start(SessionMode.Exam, themeCode, questionIds, startedOnUtc, startedOnUtc + duration, learnerId, level);
-
     /// <summary>
     /// Démarre un examen de grade sur les questions tirées dans toutes les familles. Seule la grille chronométrée (la
     /// noire) fixe une heure de fin ; les autres n'en ont pas.

@@ -4,7 +4,9 @@ using System.Text.Json.Nodes;
 using DotDojo.Common.Domain;
 using DotDojo.IntegrationTests.Abstractions;
 using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
+using DotDojo.Modules.Sessions.Domain.Katas;
 using FluentAssertions;
+using Microsoft.EntityFrameworkCore;
 
 namespace DotDojo.IntegrationTests.Web;
 
@@ -140,8 +142,7 @@ public sealed class PagesTests : BaseIntegrationTest
     [InlineData("/confidentialite", "Un seul cookie, posé quand tu choisis un thème de couleurs")]
     [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]
     [InlineData("/en/question-du-jour", "<dotdojo-question-du-jour lang=\"en\">")]
-    [InlineData("/examen", "Un examen = jusqu'à 20 questions sur un thème, 90 secondes chacune, corrigé à la fin.")]
-    [InlineData("/en/examen", "An exam = up to 20 questions on one theme, 90 seconds each, corrected at the end.")]
+    [InlineData("/", "data-grade-start")]
     public async Task StaticPages_Should_BeServed(string path, string text)
     {
         string html = await PageAsync(path);
@@ -155,13 +156,44 @@ public sealed class PagesTests : BaseIntegrationTest
     [InlineData("/katas/new/dotnet.efcore")]
     [InlineData("/katas/00000000-0000-0000-0000-000000000001")]
     [InlineData("/en/katas/00000000-0000-0000-0000-000000000001")]
-    [InlineData("/examen/new/dotnet.efcore")]
     [InlineData("/examen/00000000-0000-0000-0000-000000000001")]
     public async Task InteractivePages_Should_BeServed(string path)
     {
         string html = await PageAsync(path);
 
         html.Should().Contain("_framework/blazor.web.js", "the page must start the interactive circuit");
+    }
+
+    [Theory]
+    [InlineData("/examen", "/progression")]
+    [InlineData("/en/examen", "/en/progression")]
+    [InlineData("/examen/new/dotnet.efcore", "/progression")]
+    [InlineData("/en/examen/new/dotnet.efcore?niveau=Senior", "/en/progression")]
+    public async Task ThemeExamPages_Should_LeadToTheProgressPage(string path, string location)
+    {
+        // One exam per belt (ADR 0011): the addresses of the exam on one theme are gone.
+        HttpClient client = factory.CreateClient(new() { AllowAutoRedirect = false });
+
+        HttpResponseMessage response = await client.GetAsync(path);
+
+        response.StatusCode.Should().BeOneOf(HttpStatusCode.Redirect, HttpStatusCode.Found);
+        new Uri(new Uri("http://localhost/"), response.Headers.Location!).AbsolutePath.Should().Be(location);
+    }
+
+    [Fact]
+    public async Task NoRoute_Should_StartAnExamOnOneTheme()
+    {
+        await LoadBankAsync();
+
+        HttpResponseMessage started = await Client.PostAsJsonAsync(
+            "api/exams",
+            new { themeCode = "dotnet.efcore", learnerId = Guid.NewGuid(), questionCount = 3, durationInMinutes = 10 });
+
+        started.IsSuccessStatusCode.Should().BeFalse();
+        started.StatusCode.Should().BeOneOf(HttpStatusCode.NotFound, HttpStatusCode.MethodNotAllowed);
+        SessionsDb.ChangeTracker.Clear();
+        (await SessionsDb.Set<QuizSession>().CountAsync(s => s.Mode == SessionMode.Exam && s.ThemeCode == "dotnet.efcore"))
+            .Should().Be(0, "every exam is a grade exam, drawn from every family");
     }
 
     [Theory]

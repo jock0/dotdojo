@@ -1,4 +1,6 @@
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
+using DotDojo.Modules.Sessions.Domain.Grades;
 using DotDojo.Modules.Sessions.Domain.Katas;
 using DotDojo.Modules.Sessions.Domain.Questions;
 using DotDojo.Modules.Sessions.UnitTests.Abstractions;
@@ -10,10 +12,15 @@ public class ExamTests : BaseTest
 {
     private static readonly SessionQuestion First = Question("dotnet.efcore-0001");
     private static readonly SessionQuestion Second = Question("dotnet.efcore-0002");
-    private static readonly TimeSpan Duration = TimeSpan.FromMinutes(30);
+    // The black belt exam, the only timed one (ADR 0011): 90 seconds per question.
+    private static readonly TimeSpan Duration = TimeSpan.FromSeconds(2 * 90);
 
     private static QuizSession TwoQuestionExam() =>
-        QuizSession.StartExam("dotnet.efcore", [First.Id, Second.Id], Now, Duration).Value;
+        QuizSession.StartGradeExam(
+            GradeExams.For(Grade.Black)!,
+            [new DrawnQuestion(First.Id, First.ThemeCode), new DrawnQuestion(Second.Id, Second.ThemeCode)],
+            Now,
+            Guid.NewGuid()).Value;
 
     [Fact]
     public void StartExam_Should_FixTheEndTime_OnTheServer()
@@ -76,10 +83,10 @@ public class ExamTests : BaseTest
         QuizSession exam = TwoQuestionExam();
         exam.RecordExamAnswer(First, ["B"], Now.AddMinutes(1));
 
-        exam.Finish(Now.AddMinutes(5)).IsSuccess.Should().BeTrue();
+        exam.Finish(Now.AddMinutes(2)).IsSuccess.Should().BeTrue();
 
         exam.IsCompleted.Should().BeTrue();
-        exam.CompletedOnUtc.Should().Be(Now.AddMinutes(5));
+        exam.CompletedOnUtc.Should().Be(Now.AddMinutes(2));
         AssertDomainEventWasPublished<QuestionAnsweredDomainEvent>(exam).QuestionId.Should().Be(First.Id);
         AssertDomainEventWasPublished<QuizCompletedDomainEvent>(exam).SessionId.Should().Be(exam.Id);
         exam.CorrectCount.Should().Be(1, "the unanswered question counts as a miss");

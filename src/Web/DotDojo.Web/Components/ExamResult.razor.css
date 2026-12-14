@@ -5,12 +5,34 @@
     gap: 16px;
 }
 
-.score {
-    font-size: 88px;
+.outcome {
+    font-size: 40px;
 }
 
-.message {
-    font-size: 20px;
+.score {
+    font-family: var(--titre);
+    font-weight: 900;
+    font-size: 72px;
+    line-height: 1;
+}
+
+.by-family-title {
+    margin: 0;
+}
+
+.by-family {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.by-family li {
+    border: 2px solid var(--encre);
+    border-radius: 20px;
+    padding: 2px 12px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .next {

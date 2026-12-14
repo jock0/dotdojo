@@ -42,6 +42,11 @@ internal static class UiText
         ? new("1 question", "1 question")
         : new($"{count} questions", $"{count} questions");
 
+    /// <summary>Les questions d'un thème à un niveau : « 2 questions en Junior » ; sans niveau, « 14 questions ».</summary>
+    public static Text QuestionCountAt(int count, string? level) => level is null
+        ? QuestionCount(count)
+        : new($"{QuestionCount(count).En} at {level}", $"{QuestionCount(count).Fr} en {level}");
+
     // Home.
     public static readonly Text HomeBadge = new("Free · no account · FR / EN", "Gratuit · sans compte · FR / EN");
 
@@ -92,17 +97,17 @@ internal static class UiText
     public static readonly Text KatasEyebrow = new("I learn · free training", "J'apprends · entraînement libre");
 
     public static readonly Text KatasIntro = new(
-        "A kata = ten questions on one theme. Choose your level, then your theme. Katas raise your mastery; your belt is earned at the exam.",
-        "Un kata = dix questions sur un thème. Choisis ton niveau, puis ton thème. Les katas font monter ta maîtrise ; ta ceinture se gagne à l'examen.");
+        "A kata = up to 10 questions on one theme. Choose your level, then your theme. Katas raise your mastery; your belt is earned at the exam.",
+        "Un kata = jusqu'à 10 questions sur un thème. Choisis ton niveau, puis ton thème. Les katas font monter ta maîtrise ; ta ceinture se gagne à l'examen.");
 
     public static readonly Text NextGradeLabel = new("Next grade", "Prochain grade");
 
     public static readonly Text NotEnoughAnswers = new("not enough answers yet", "pas encore assez de réponses");
 
-    /// <summary>« Préparation : {0} % », complété dans le navigateur (wwwroot/katas.js).</summary>
+    /// <summary>« Préparation : {0} % », complété dans le navigateur (wwwroot/progress.js).</summary>
     public static readonly Text ReadinessTemplate = new("Readiness: {0} %", "Préparation : {0} %");
 
-    /// <summary>« seuil {0} % », complété dans le navigateur (wwwroot/katas.js).</summary>
+    /// <summary>« seuil {0} % », complété dans le navigateur (wwwroot/progress.js).</summary>
     public static readonly Text ThresholdTemplate = new("pass mark {0} %", "seuil {0} %");
 
     public static readonly Text Begin = new("Start", "Débuter");
@@ -175,18 +180,29 @@ internal static class UiText
 
     public static readonly Text ShareOnLinkedIn = new("Share on LinkedIn", "Partager sur LinkedIn");
 
-    // Exam.
+    // Grade exam: the only exam (ADR 0011), one per belt.
     public static readonly Text Exam = new("Exam", "Examen");
-
-    public static readonly Text ExamIntro = new(
-        $"An exam = up to {ExamFormat.QuestionCount} questions on one theme, 90 seconds each, corrected at the end. Choose your level, then your theme.",
-        $"Un examen = jusqu'à {ExamFormat.QuestionCount} questions sur un thème, 90 secondes chacune, corrigé à la fin. Choisis ton niveau, puis ton thème.");
 
     public static readonly Text CorrectedAtTheEnd = new("corrected at the end", "correction à la fin");
 
-    public static readonly Text PreparingExam = new("Preparing your exam…", "Préparation de ton examen…");
+    /// <summary>Le bouton de la page Progression, au seuil : « Passer ma ceinture jaune ».</summary>
+    public static Text TakeMyBelt(string grade) =>
+        new($"Take my {BeltColor(grade).En} belt", $"Passer ma ceinture {BeltColor(grade).Fr}");
 
-    public static readonly Text BackToExams = new("Back to the exams", "Retour aux examens");
+    /// <summary>Le bouton de l'accueil, au seuil : « Passe ton examen : ceinture jaune ».</summary>
+    public static Text TakeYourExam(string grade) =>
+        new($"Take your exam: {BeltColor(grade).En} belt", $"Passe ton examen : ceinture {BeltColor(grade).Fr}");
+
+    /// <summary>« Passe ton examen : ceinture {0} », complété dans le navigateur (wwwroot/progress.js).</summary>
+    public static readonly Text TakeYourExamTemplate = new("Take your exam: {0} belt", "Passe ton examen : ceinture {0}");
+
+    /// <summary>La fin d'un examen réussi : « Ceinture jaune obtenue ».</summary>
+    public static Text BeltEarned(string grade) =>
+        new($"{char.ToUpperInvariant(BeltColor(grade).En[0])}{BeltColor(grade).En[1..]} belt earned", $"Ceinture {BeltColor(grade).Fr} obtenue");
+
+    public static readonly Text ExamFailed = new("Exam failed, retake in 24 h", "Examen échoué, repassage dans 24 h");
+
+    public static readonly Text ByFamily = new("By family", "Par famille");
 
     public static readonly Text Navigation = new("Navigation", "Navigation");
 
@@ -224,11 +240,6 @@ internal static class UiText
 
     // Progress.
 
-    /// <summary>« 1 juste sur 1 réponse », « 3 justes sur 5 réponses ».</summary>
-    public static Text RightAnswers(int correct, int answered) => new(
-        $"{correct} right out of {answered} {(answered == 1 ? "answer" : "answers")}",
-        $"{correct} {(correct <= 1 ? "juste" : "justes")} sur {answered} {(answered <= 1 ? "réponse" : "réponses")}");
-
     /// <summary>« 1 question maîtrisée sur 14 », « 5 questions maîtrisées sur 14 ».</summary>
     public static Text MasteredQuestions(int mastered, int questions) => new(
         $"{mastered} of {questions} {(questions == 1 ? "question" : "questions")} mastered",
@@ -236,7 +247,7 @@ internal static class UiText
             ? $"{mastered} question maîtrisée sur {questions}"
             : $"{mastered} questions maîtrisées sur {questions}");
 
-    /// <summary>Les réponses qu'il faut à un thème avant que sa préparation ait un sens, comme pour une famille.</summary>
+    /// <summary>Les réponses qu'il faut à une famille, aux niveaux de l'examen, avant que sa préparation compte (ADR 0011).</summary>
     public const int ReadinessMinimumAnswers = 5;
 
     public static readonly Text Readiness = new("Readiness", "Préparation");
@@ -274,8 +285,17 @@ internal static class UiText
         "Taux de réussite de tes 20 dernières réponses de chaque famille, aux niveaux de l'examen, pondéré comme l'examen.");
 
     public static readonly Text AnswerAFewKatas = new(
-        "Answer a few katas of this family",
-        "Réponds à quelques katas de cette famille");
+        "Answer a few katas of these families",
+        "Réponds à quelques katas de ces familles");
+
+    /// <summary>« Préparation 25 % sur 70 % requis ».</summary>
+    public static Text ReadinessOutOf(int readiness, int passPercent) =>
+        new($"Readiness {readiness} % of the {passPercent} % required", $"Préparation {readiness} % sur {passPercent} % requis");
+
+    /// <summary>Une famille sous 5 réponses aux niveaux de l'examen : « 2 réponses sur 5 minimum ».</summary>
+    public static Text AnswersOutOfMinimum(int answers) => new(
+        $"{answers} of the 5 answers needed",
+        $"{answers} {(answers <= 1 ? "réponse" : "réponses")} sur 5 minimum");
 
     public static readonly Text AllGradesPassed = new(
         "Black belt: every grade passed.",
@@ -305,11 +325,6 @@ internal static class UiText
     /// <summary>Le titre et le bouton d'un examen de grade : « Passage de grade : ceinture jaune ».</summary>
     public static Text GradeExamTitle(string grade) =>
         new($"Grade exam: {BeltColor(grade).En} belt", $"Passage de grade : ceinture {BeltColor(grade).Fr}");
-
-    /// <summary>La barre de préparation sous le seuil : « encore 12 % pour débloquer ta ceinture jaune ».</summary>
-    public static Text StillToUnlock(int percent, string grade) =>
-        new($"{percent} % to go to unlock your {BeltColor(grade).En} belt",
-            $"encore {percent} % pour débloquer ta ceinture {BeltColor(grade).Fr}");
 
     /// <summary>Le délai avant de repasser un examen raté, en heures entières (arrondi au-dessus).</summary>
     public static Text RetakeIn(int hours) =>

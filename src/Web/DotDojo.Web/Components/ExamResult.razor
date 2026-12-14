@@ -1,28 +1,22 @@
-@* The end of an exam: the score, then the correction of every question, folded, the misses first. *@
+@* The end of a grade exam: the verdict, the score and its detail by family, then the correction of every question,
+   folded, the misses first. *@
 @if (Exam.Grade is { } grade)
 {
     <section class="bandeau grade-exam">
         <div class="wrap section result-head">
             <img class="grade-sensei" src="_content/DotDojo.Web/@UiText.BeltImage(Exam.Passed == true ? grade : null)" alt="" width="160" height="160" />
             <p class="pill">@UiText.GradeExamTitle(grade).In(Language)</p>
-            <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
-            <p class="message">@UiText.GradeOutcome(grade, Exam.Passed == true).In(Language)</p>
+            <h1 class="outcome">@(Exam.Passed == true ? UiText.BeltEarned(grade).In(Language) : UiText.ExamFailed.In(Language))</h1>
+            <p class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</p>
+            <h2 class="small by-family-title">@UiText.ByFamily.In(Language)</h2>
+            <ul class="by-family">
+                @foreach ((ThemeFamily family, int right, int total) in ByFamily())
+                {
+                    <li class="@ThemeCatalog.CssClass(family)">@UiText.FamilyName(family).In(Language) : @right / @total</li>
+                }
+            </ul>
             <div class="next">
                 <a class="btn" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
-            </div>
-        </div>
-    </section>
-}
-else
-{
-    <section class="bandeau @ThemeCatalog.CssClass(theme.Family)">
-        <div class="wrap section result-head">
-            <p class="pill">@UiText.Exam.In(Language) @theme.Label.In(Language)@(Exam.Level is null ? null : $" · {Exam.Level}")</p>
-            <h1 class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</h1>
-            <p class="message">@UiText.ResultMessage(Exam.CorrectCount ?? 0, Exam.QuestionCount).In(Language)</p>
-            <div class="next">
-                <a class="btn" href="@SiteLanguage.Href(Language, "examen")">@UiText.BackToExams.In(Language)</a>
-                <a class="btn sec" href="@SiteLanguage.Href(Language, "progression")">@UiText.SeeProgress.In(Language)</a>
             </div>
         </div>
     </section>
@@ -56,15 +50,21 @@ else
 </section>
 
 @code {
-    private ThemeEntry theme = null!;
-
     [Parameter, EditorRequired]
     public ExamView Exam { get; set; } = null!;
 
     [Parameter]
     public string Language { get; set; } = Languages.French;
 
-    protected override void OnParametersSet() => theme = ThemeCatalog.Get(Exam.ThemeCode);
+    // Right answers out of the questions drawn, family by family, in the order of the Katas page.
+    private IEnumerable<(ThemeFamily Family, int Right, int Total)> ByFamily() =>
+        ThemeCatalog.Families
+            .Select(family => Exam.Questions.Where(q => ThemeCatalog.Get(q.ThemeCode).Family == family).ToArray())
+            .Where(questions => questions.Length > 0)
+            .Select(questions => (
+                ThemeCatalog.Get(questions[0].ThemeCode).Family,
+                questions.Count(q => q.Correction?.IsCorrect == true),
+                questions.Length));
 
     private static string Mark(ExamQuestionView item) => (item.Correction?.IsCorrect == true, item.SelectedKeys.Count > 0) switch
     {

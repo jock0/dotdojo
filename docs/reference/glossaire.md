@@ -5,8 +5,8 @@
 | **Thème** | Le sujet d'une question : EF Core, C#, événements Scrum… | `Theme`, clé `dotnet.efcore` |
 | **Niveau** | La difficulté d'une question : Junior, Medior, Senior, Expert | `QuestionLevel` |
 | **Kata** | Une série courte de questions sur un thème, corrigée à chaque réponse | `QuizSession`, mode kata |
-| **Examen** | Une série chronométrée, corrigée à la fin | `QuizSession`, mode examen |
-| **Préparation** | Le taux de réussite sur les 20 dernières réponses d'un thème | `ReadinessPercent` |
+| **Examen** | L'examen de grade d'une ceinture : les cinq familles, corrigé à la fin ; chronométré pour la noire seulement | `QuizSession`, mode examen, `Grade` |
+| **Préparation** | Par famille, le taux de réussite des 20 dernières réponses aux niveaux de l'examen visé (0 % sous 5 réponses), puis la moyenne pondérée | `ReadinessPercent`, `FamilyReadiness` |
 | **Question à revoir** | Une question dont la dernière réponse était fausse | `QuestionToReviewResponse` |
 | **Identifiant anonyme** | Un GUID tiré par le navigateur à la première visite, gardé dans son `localStorage` | `LearnerId` |
 | **Copie locale** | Ce que Sessions garde des questions, tenu à jour par les événements de Questions | `SessionQuestion` |

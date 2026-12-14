@@ -151,7 +151,8 @@ internal sealed class GetProgressQueryHandler(IDbConnectionFactory dbConnectionF
                 g.Ready,
                 g.RetakeAvailableOnUtc,
                 g.PriorityThemes,
-                [.. g.FamiliesNeedingAnswers.Select(f => f.ToString())]))
+                [.. g.FamiliesNeedingAnswers.Select(f => f.ToString())],
+                [.. (g.Families ?? []).Select(f => new FamilyReadinessResponse(f.Family.ToString(), f.Weight, f.Answers, f.Percent))]))
         ];
 
         return new ProgressResponse(

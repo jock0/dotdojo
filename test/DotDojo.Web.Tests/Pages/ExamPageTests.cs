@@ -78,13 +78,30 @@ public sealed class ExamPageTests : BunitContext
     }
 
     [Fact]
-    public void StartExam_Should_AskForTheSiteFormat_AndOpenTheExam()
+    public void Failure_Should_GiveTheRetake_AndTheDetailByFamily()
     {
-        NavigationManager navigation = Services.GetRequiredService<NavigationManager>();
+        IRenderedComponent<ExamPage> page = Render<ExamPage>(p => p.Add(c => c.ExamId, FakeDojoApi.ExamId));
+        page.WaitForAssertion(() => page.Find(".statement"));
+        page.Find("input[value=B]").Change(true);
+        page.Find("button.finish").Click();
+        page.Find("button.finish").Click();
 
-        Render<StartExam>(p => p.Add(c => c.ThemeCode, "dotnet.efcore"));
+        page.WaitForAssertion(() => page.Find(".outcome").TextContent.Should().Be("Examen échoué, repassage dans 24 h"));
+        page.FindAll(".by-family li").Select(li => li.TextContent.Trim())
+            .Should().Equal("C# et langage : 0 / 1", "Données : 1 / 1");
+    }
 
-        api.StartedExam.Should().Be((ExamFormat.QuestionCount, ExamFormat.DurationInMinutes));
-        navigation.Uri.Should().EndWith($"examen/{FakeDojoApi.ExamId}");
+    [Fact]
+    public void Success_Should_SayTheBeltIsEarned()
+    {
+        IRenderedComponent<ExamPage> page = Render<ExamPage>(p => p.Add(c => c.ExamId, FakeDojoApi.ExamId));
+        page.WaitForAssertion(() => page.Find(".statement"));
+        page.Find("input[value=B]").Change(true);
+        page.Find("button.following").Click();
+        page.Find("input[value=A]").Change(true);
+        page.Find("input[value=C]").Change(true);
+        page.Find("button.finish").Click();
+
+        page.WaitForAssertion(() => page.Find(".outcome").TextContent.Should().Be("Ceinture noire obtenue"));
     }
 }
