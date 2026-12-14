@@ -22,8 +22,8 @@
       },
       {
         "key": "C",
-        "en": "The stack",
-        "fr": "La pile"
+        "en": "The thread's stack",
+        "fr": "La pile du thread"
       },
       {
         "key": "D",
@@ -35,8 +35,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Gen 0 is collected often and cheaply; survivors are promoted to gen 1 then gen 2 (long-lived objects).",
-      "fr": "La gen 0 est collectée souvent et à faible coût ; les survivants passent en gen 1 puis en gen 2 (objets à longue durée de vie)."
+      "en": "New small objects go to generation 0, which is collected often and cheaply; survivors are promoted to gen 1 then gen 2 (long-lived objects). Only objects of 85,000 bytes or more go to the Large Object Heap, and the GC never allocates objects on a thread's stack.",
+      "fr": "Les nouveaux petits objets vont en génération 0, collectée souvent et à faible coût ; les survivants passent en gen 1 puis en gen 2 (objets à longue durée de vie). Seuls les objets de 85 000 octets ou plus vont dans le Large Object Heap, et le GC n'alloue jamais d'objet sur la pile d'un thread."
     },
     "status": "published"
   },
@@ -53,31 +53,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Objects of 85,000 bytes or more go there; it is collected with gen 2 and not compacted by default",
-        "fr": "Les objets de 85 000 octets ou plus y vont ; il est collecté avec la gen 2 et n'est pas compacté par défaut"
+        "en": "Objects of 85,000 bytes or more go there, and it is collected with gen 2",
+        "fr": "Les objets de 85 000 octets ou plus y vont, et il est collecté avec la gen 2"
       },
       {
         "key": "B",
-        "en": "It stores value types only",
-        "fr": "Il ne stocke que des types valeur"
+        "en": "It stores value types only, never reference types",
+        "fr": "Il ne stocke que des types valeur, jamais de types référence"
       },
       {
         "key": "C",
-        "en": "It is collected at every gen 0 collection",
-        "fr": "Il est collecté à chaque collecte de gen 0"
+        "en": "It is collected and compacted at every gen 0 collection, like small objects",
+        "fr": "Il est collecté et compacté à chaque collecte de gen 0, comme les petits objets"
       },
       {
         "key": "D",
-        "en": "It holds only strings",
-        "fr": "Il ne contient que des chaînes"
+        "en": "It holds only strings, whatever their size",
+        "fr": "Il ne contient que des chaînes, quelle que soit leur taille"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Frequent large allocations cause fragmentation and expensive gen 2 collections: reuse buffers (ArrayPool).",
-      "fr": "Des grosses allocations fréquentes provoquent de la fragmentation et des collectes gen 2 coûteuses : réutiliser les buffers (ArrayPool)."
+      "en": "Objects of 85,000 bytes or more go to the LOH, which is collected only with gen 2 and is not compacted by default. It holds any large object, arrays of value types as well as strings and other reference types, and gen 0 collections leave it alone. Frequent large allocations cause fragmentation and expensive gen 2 collections: reuse buffers (ArrayPool).",
+      "fr": "Les objets de 85 000 octets ou plus vont dans le LOH, collecté seulement avec la gen 2 et non compacté par défaut. Il contient tout gros objet, tableaux de types valeur comme chaînes et autres types référence, et les collectes de gen 0 ne le touchent pas. Des grosses allocations fréquentes provoquent de la fragmentation et des collectes gen 2 coûteuses : réutiliser les buffers (ArrayPool)."
     },
     "status": "published"
   },
@@ -104,8 +104,8 @@
       },
       {
         "key": "C",
-        "en": "var list = new List<int> { 42 };",
-        "fr": "var list = new List<int> { 42 };"
+        "en": "List<int> l = [42];",
+        "fr": "List<int> l = [42];"
       },
       {
         "key": "D",
@@ -135,31 +135,31 @@
     "options": [
       {
         "key": "A",
-        "en": "The resources are already released, so the finalizer need not run and the object is not kept for an extra GC",
-        "fr": "Les ressources sont déjà libérées : le finaliseur n'a pas à s'exécuter et l'objet n'est pas gardé pour un GC de plus"
+        "en": "The finalizer need not run, so the object is not kept for an extra GC",
+        "fr": "Le finaliseur n'a plus à tourner : l'objet n'est pas gardé pour un GC de plus"
       },
       {
         "key": "B",
-        "en": "It forces an immediate garbage collection",
-        "fr": "Il force un garbage collection immédiat"
+        "en": "It forces an immediate garbage collection that frees the object's memory",
+        "fr": "Il force immédiatement un garbage collection qui libère toute la mémoire de l'objet"
       },
       {
         "key": "C",
-        "en": "It is required for every class",
-        "fr": "Il est obligatoire pour toute classe"
+        "en": "It is mandatory in every class, disposable or not",
+        "fr": "Il est obligatoire dans toute classe, jetable ou non"
       },
       {
         "key": "D",
-        "en": "It prevents the object from being collected",
-        "fr": "Il empêche l'objet d'être collecté"
+        "en": "It keeps the object from ever being collected by the GC",
+        "fr": "Il empêche le GC de collecter l'objet, même plus tard"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Finalizers run on a dedicated thread at an unpredictable time; objects with a finalizer survive one more collection.",
-      "fr": "Les finaliseurs s'exécutent sur un thread dédié à un moment imprévisible ; un objet avec finaliseur survit à une collecte de plus."
+      "en": "Dispose has already released the resources, so the finalizer has nothing left to do. Finalizers run on a dedicated thread at an unpredictable time, and objects with a finalizer survive one more collection: suppressing it spares that. It triggers no collection, it is not mandatory in every class, and the object is still collected normally once unreachable.",
+      "fr": "Dispose a déjà libéré les ressources : le finaliseur n'a plus rien à faire. Les finaliseurs s'exécutent sur un thread dédié à un moment imprévisible, et un objet avec finaliseur survit à une collecte de plus : le supprimer évite cela. Il ne déclenche aucune collecte, n'est pas obligatoire dans toute classe, et l'objet est toujours collecté normalement une fois inatteignable."
     },
     "status": "published"
   },
@@ -176,31 +176,31 @@
     "options": [
       {
         "key": "A",
-        "en": "A short-lived object subscribes to a static event and never unsubscribes",
-        "fr": "Un objet de courte durée s'abonne à un événement statique et ne se désabonne jamais"
+        "en": "An object subscribes to a static event and never unsubscribes",
+        "fr": "Un objet s'abonne à un événement statique et ne se désabonne jamais"
       },
       {
         "key": "B",
-        "en": "Allocating many small objects",
-        "fr": "Allouer beaucoup de petits objets"
+        "en": "Allocating many small, short-lived objects on every request",
+        "fr": "Allouer beaucoup de petits objets éphémères à chaque requête"
       },
       {
         "key": "C",
-        "en": "Declaring local variables in a loop",
-        "fr": "Déclarer des variables locales dans une boucle"
+        "en": "Declaring local variables inside a loop that runs millions of times",
+        "fr": "Déclarer des variables locales dans une boucle exécutée des millions de fois"
       },
       {
         "key": "D",
-        "en": "Using async/await",
-        "fr": "Utiliser async/await"
+        "en": "Using async/await in every layer of the application",
+        "fr": "Utiliser async/await dans toutes les couches de l'application"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "The publisher keeps a reference to the subscriber. Other classics: static collections that grow, undisposed timers, caches without eviction.",
-      "fr": "L'émetteur garde une référence vers l'abonné. Autres classiques : collections statiques qui grossissent, timers non libérés, caches sans éviction."
+      "en": "The publisher keeps a reference to the subscriber, and a static event lives as long as the application, so the subscriber is never collected. Other classics: static collections that grow, undisposed timers, caches without eviction. Many short-lived objects, locals declared in a loop and async/await add work for the GC or the JIT, but nothing keeps them reachable, so they do not leak.",
+      "fr": "L'émetteur garde une référence vers l'abonné, et un événement statique vit aussi longtemps que l'application : l'abonné n'est donc jamais collecté. Autres classiques : collections statiques qui grossissent, timers non libérés, caches sans éviction. Beaucoup d'objets éphémères, des variables locales dans une boucle et async/await donnent du travail au GC ou au JIT, mais rien ne les garde atteignables : ils ne fuient pas."
     },
     "status": "published"
   },
@@ -233,15 +233,15 @@
       {
         "key": "D",
         "en": "A ref local",
-        "fr": "Une variable locale ref"
+        "fr": "Un ref local"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Span<T> is a ref struct limited to the stack; Memory<T> can be stored on the heap and get a Span when needed (.Span).",
-      "fr": "Span<T> est un ref struct limité à la pile ; Memory<T> peut être stocké sur le tas et fournir un Span au besoin (.Span)."
+      "en": "Span<T> is a ref struct limited to the stack; Memory<T> can be stored on the heap and get a Span when needed (.Span). Memory from stackalloc and a ref local are also tied to the stack, so they cannot cross an await either.",
+      "fr": "Span<T> est un ref struct limité à la pile ; Memory<T> peut être stocké sur le tas et fournir un Span au besoin (.Span). La mémoire d'un stackalloc et un ref local sont eux aussi liés à la pile : ils ne peuvent pas non plus traverser un await."
     },
     "status": "published"
   },
@@ -273,7 +273,7 @@
       },
       {
         "key": "D",
-        "en": "It allocates a new array on every call",
+        "en": "It allocates a brand-new array on every call",
         "fr": "Il alloue un nouveau tableau à chaque appel"
       }
     ],
@@ -281,8 +281,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Pooling reduces allocations and GC pressure. Track the length you actually use; never touch the array after returning it.",
-      "fr": "Le pooling réduit les allocations et la pression sur le GC. Garder la longueur réellement utilisée ; ne plus toucher au tableau après l'avoir rendu."
+      "en": "Rent returns an array of at least the requested length, often larger, so track the length you actually use, and give the array back with Return(). The pool reuses arrays instead of allocating one on every call, which reduces allocations and GC pressure. A rented array is not cleared by default, and you must never touch it after returning it.",
+      "fr": "Rent renvoie un tableau d'au moins la longueur demandée, souvent plus grand : garder la longueur réellement utilisée, et rendre le tableau avec Return(). Le pool réutilise des tableaux au lieu d'en allouer un à chaque appel, ce qui réduit les allocations et la pression sur le GC. Un tableau loué n'est pas remis à zéro par défaut, et il ne faut plus y toucher après l'avoir rendu."
     },
     "status": "published"
   },
@@ -340,8 +340,8 @@
       },
       {
         "key": "C",
-        "en": "Always, even for two strings",
-        "fr": "Toujours, même pour deux chaînes"
+        "en": "Always, even to join just two strings",
+        "fr": "Toujours, même pour joindre seulement deux chaînes"
       },
       {
         "key": "D",
@@ -353,8 +353,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Strings are immutable: each + in a loop allocates a new string (quadratic cost). A few concatenations or interpolation are fine.",
-      "fr": "Les chaînes sont immuables : chaque + dans une boucle alloue une nouvelle chaîne (coût quadratique). Quelques concaténations ou une interpolation restent correctes."
+      "en": "Strings are immutable: each + in a loop allocates a new string (quadratic cost), so StringBuilder pays off when a string is built through many appends. A few concatenations or interpolation are fine, so it is not needed for two strings. The compiler turns a single expression such as a + b + c into one String.Concat call, but it does not rewrite a loop of + into a StringBuilder. The figure 85,000 is the Large Object Heap threshold, in bytes, and is unrelated to this choice.",
+      "fr": "Les chaînes sont immuables : chaque + dans une boucle alloue une nouvelle chaîne (coût quadratique), d'où l'intérêt de StringBuilder quand une chaîne se construit par de nombreux ajouts. Quelques concaténations ou une interpolation restent correctes : inutile pour deux chaînes. Le compilateur transforme une expression comme a + b + c en un seul appel à String.Concat, mais il ne réécrit pas une boucle de + en StringBuilder. Le chiffre de 85 000 est le seuil du Large Object Heap, en octets, sans rapport avec ce choix."
     },
     "status": "published"
   },
@@ -371,31 +371,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Yes, it halves the response time",
-        "fr": "Oui, il divise le temps de réponse par deux"
+        "en": "Yes, it halves the response time by running in parallel",
+        "fr": "Oui, il divise par deux le temps de réponse en parallélisant"
       },
       {
         "key": "B",
-        "en": "Yes, because Task.Run uses the GPU",
-        "fr": "Oui, car Task.Run utilise le GPU"
+        "en": "Yes, because Task.Run offloads the hash to the GPU",
+        "fr": "Oui, car Task.Run déporte le hash sur le GPU"
       },
       {
         "key": "C",
-        "en": "Yes, it frees the CPU",
-        "fr": "Oui, il libère le CPU"
+        "en": "Yes, it frees the CPU while the hash is computed",
+        "fr": "Oui, il libère le CPU pendant le calcul du hash"
       },
       {
         "key": "D",
-        "en": "No: the work just moves to another thread-pool thread; async helps I/O-bound work",
-        "fr": "Non : le travail passe simplement sur un autre thread du pool ; l'async aide le travail lié aux E/S"
+        "en": "No: the work only moves to another pool thread",
+        "fr": "Non : le travail passe juste sur un autre thread du pool"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "CPU-bound work needs less work, caching, or offloading to a background queue; Task.Run is for keeping a UI thread responsive.",
-      "fr": "Le travail CPU demande moins de calcul, du cache ou un déport vers une file en arrière-plan ; Task.Run sert à garder un thread d'UI réactif."
+      "en": "Task.Run only moves the hash to another thread-pool thread: the request still waits for it, the CPU still does the same work, so nothing is freed and nothing runs twice as fast or on the GPU. Async helps I/O-bound work, where the thread is released while waiting. CPU-bound work needs less work, caching, or offloading to a background queue; Task.Run is for keeping a UI thread responsive.",
+      "fr": "Task.Run ne fait que déplacer le hash sur un autre thread du pool : la requête l'attend toujours, le CPU fait le même travail, donc rien n'est libéré et rien ne va deux fois plus vite ni ne passe sur le GPU. L'async aide le travail lié aux E/S, où le thread est libéré pendant l'attente. Le travail CPU demande moins de calcul, du cache ou un déport vers une file en arrière-plan ; Task.Run sert à garder un thread d'UI réactif."
     },
     "status": "published"
   },
@@ -412,13 +412,13 @@
     "options": [
       {
         "key": "A",
-        "en": "[Benchmark(Baseline = true)]",
-        "fr": "[Benchmark(Baseline = true)]"
+        "en": "[Benchmark]",
+        "fr": "[Benchmark]"
       },
       {
         "key": "B",
-        "en": "[Params]",
-        "fr": "[Params]"
+        "en": "[Params(1, 10, 100)]",
+        "fr": "[Params(1, 10, 100)]"
       },
       {
         "key": "C",
@@ -435,8 +435,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Always run benchmarks in Release, outside the debugger; BenchmarkDotNet handles warm-up and statistics, unlike a Stopwatch.",
-      "fr": "Toujours exécuter en Release, hors débogueur ; BenchmarkDotNet gère le préchauffage et les statistiques, contrairement à un Stopwatch."
+      "en": "[MemoryDiagnoser] adds the allocated bytes per operation to the results. [Benchmark] marks a method to measure, [Params] varies an input value and [GlobalSetup] runs preparation code: none of them reports allocations. Always run benchmarks in Release, outside the debugger; BenchmarkDotNet handles warm-up and statistics, unlike a Stopwatch.",
+      "fr": "[MemoryDiagnoser] ajoute aux résultats les octets alloués par opération. [Benchmark] marque une méthode à mesurer, [Params] fait varier une valeur d'entrée et [GlobalSetup] exécute du code de préparation : aucun n'affiche les allocations. Toujours exécuter en Release, hors débogueur ; BenchmarkDotNet gère le préchauffage et les statistiques, contrairement à un Stopwatch."
     },
     "status": "published"
   },
@@ -458,13 +458,13 @@
       },
       {
         "key": "B",
-        "en": "It is always allocated on the heap",
-        "fr": "Il est toujours alloué sur le tas"
+        "en": "It is always allocated on the heap, like a class",
+        "fr": "Il est toujours alloué sur le tas, comme une classe"
       },
       {
         "key": "C",
-        "en": "It must be larger than 16 bytes",
-        "fr": "Il doit dépasser 16 octets"
+        "en": "It must always be larger than 16 bytes",
+        "fr": "Sa taille doit toujours dépasser 16 octets"
       },
       {
         "key": "D",
@@ -494,13 +494,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Never: interfaces can do everything",
-        "fr": "Jamais : les interfaces font tout"
+        "en": "Never: interfaces can now do everything",
+        "fr": "Jamais : une interface peut tout faire aujourd'hui"
       },
       {
         "key": "B",
-        "en": "When structs must implement it",
-        "fr": "Quand des structs doivent l'implémenter"
+        "en": "When structs must be able to implement it",
+        "fr": "Quand des structs doivent pouvoir l'implémenter"
       },
       {
         "key": "C",
@@ -517,8 +517,8 @@
       "D"
     ],
     "explanation": {
-      "en": "A class inherits from one base class only; it can implement many interfaces. Default interface methods (C# 8) do not hold instance state.",
-      "fr": "Une classe n'hérite que d'une classe de base ; elle peut implémenter plusieurs interfaces. Les méthodes d'interface par défaut (C# 8) ne portent pas d'état d'instance."
+      "en": "An abstract class can hold the state, constructors and code that closely related types share. A class inherits from one base class only; it can implement many interfaces, so several contracts from different hierarchies call for interfaces. Structs cannot inherit from a class, so only an interface works for them. Interfaces cannot do everything: default interface methods (C# 8) do not hold instance state.",
+      "fr": "Une classe abstraite peut porter l'état, les constructeurs et le code que partagent des types proches. Une classe n'hérite que d'une classe de base ; elle peut implémenter plusieurs interfaces : plusieurs contrats issus de hiérarchies différentes appellent donc des interfaces. Un struct ne peut pas hériter d'une classe : pour lui, seule une interface convient. Une interface ne peut pas tout faire : les méthodes d'interface par défaut (C# 8) ne portent pas d'état d'instance."
     },
     "status": "published"
   },
@@ -545,13 +545,13 @@
       },
       {
         "key": "C",
-        "en": "Nothing, it is decoration",
-        "fr": "Rien, c'est décoratif"
+        "en": "Nothing, it is only decoration for readers",
+        "fr": "Rien, c'est une simple décoration pour le lecteur"
       },
       {
         "key": "D",
-        "en": "It allows only one subscriber",
-        "fr": "Il n'autorise qu'un abonné"
+        "en": "It limits the delegate to a single subscriber",
+        "fr": "Il limite le délégué à un seul abonné à la fois"
       }
     ],
     "correct": [
@@ -576,18 +576,18 @@
     "options": [
       {
         "key": "A",
-        "en": "They are resolved at runtime",
-        "fr": "Elles sont résolues à l'exécution"
+        "en": "They are resolved at runtime, like virtual calls",
+        "fr": "Elles sont résolues à l'exécution, comme les appels virtuels"
       },
       {
         "key": "B",
-        "en": "Static methods in a static class, with this on the first parameter, resolved at compile time",
-        "fr": "Des méthodes statiques d'une classe statique, avec this sur le premier paramètre, résolues à la compilation"
+        "en": "They are static methods with this on the first parameter, bound at compile time",
+        "fr": "Ce sont des méthodes statiques avec this sur le premier paramètre, liées à la compilation"
       },
       {
         "key": "C",
-        "en": "They can access private members of the extended type, because the compiler treats them as its own",
-        "fr": "Elles peuvent accéder aux membres privés du type étendu, car le compilateur les traite comme ses propres méthodes"
+        "en": "They can reach the private members of the type they extend, like its own methods",
+        "fr": "Elles peuvent accéder aux membres privés du type qu'elles étendent, comme ses propres méthodes"
       },
       {
         "key": "D",
@@ -599,8 +599,8 @@
       "B"
     ],
     "explanation": {
-      "en": "An extension method is a static method in a static class, with 'this' on its first parameter; the compiler resolves it at compile time, which is how LINQ is built. It sees only the public surface of the extended type, never its private members. And an instance method with the same signature always wins: an extension method never overrides it.",
-      "fr": "Une méthode d'extension est une méthode statique dans une classe statique, avec « this » sur son premier paramètre ; le compilateur la résout à la compilation, et c'est ainsi que LINQ est construit. Elle ne voit que la surface publique du type étendu, jamais ses membres privés. Et une méthode d'instance de même signature l'emporte toujours : une méthode d'extension ne la remplace jamais."
+      "en": "An extension method is a static method in a static class, with 'this' on its first parameter; the compiler binds it at compile time, not at runtime like a virtual call, which is how LINQ is built. It sees only the public surface of the extended type, never its private members. And an instance method with the same signature always wins: an extension method never overrides it.",
+      "fr": "Une méthode d'extension est une méthode statique dans une classe statique, avec « this » sur son premier paramètre ; le compilateur la lie à la compilation, et non à l'exécution comme un appel virtuel, et c'est ainsi que LINQ est construit. Elle ne voit que la surface publique du type étendu, jamais ses membres privés. Et une méthode d'instance de même signature l'emporte toujours : une méthode d'extension ne la remplace jamais."
     },
     "status": "published"
   },
@@ -648,31 +648,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It works only with COM",
-        "fr": "Il ne fonctionne qu'avec COM"
+        "en": "It works only with COM interop objects",
+        "fr": "Il ne fonctionne qu'avec l'interopérabilité COM"
       },
       {
         "key": "B",
         "en": "It is the same as var: the compiler infers the type from the assigned value",
-        "fr": "C'est la même chose que var : le compilateur déduit le type depuis la valeur affectée"
+        "fr": "C'est la même chose que var : le compilateur déduit le type de la valeur affectée"
       },
       {
         "key": "C",
-        "en": "It cannot hold null",
-        "fr": "Il ne peut pas contenir null"
+        "en": "A dynamic variable can never hold null",
+        "fr": "Une variable dynamic ne peut jamais valoir null"
       },
       {
         "key": "D",
-        "en": "No compile-time checking: errors appear at runtime and calls are slower",
-        "fr": "Aucune vérification à la compilation : erreurs à l'exécution et appels plus lents"
+        "en": "Errors move from compile time to runtime, and calls are slower",
+        "fr": "Les erreurs passent de la compilation à l'exécution, et les appels ralentissent"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "var is statically typed and inferred at compile time; dynamic defers binding to runtime (RuntimeBinderException).",
-      "fr": "var est typé statiquement et inféré à la compilation ; dynamic reporte la liaison à l'exécution (RuntimeBinderException)."
+      "en": "dynamic defers binding to runtime: the compiler no longer checks member names or types, a mistake surfaces as a RuntimeBinderException, and each call goes through the runtime binder, which is slower. var is the opposite: statically typed and inferred at compile time. dynamic works with any object, not only COM, and a dynamic variable can hold null.",
+      "fr": "dynamic reporte la liaison à l'exécution : le compilateur ne vérifie plus les noms de membres ni les types, une erreur se manifeste par une RuntimeBinderException, et chaque appel passe par le binder d'exécution, plus lent. var est l'inverse : typé statiquement et inféré à la compilation. dynamic fonctionne avec n'importe quel objet, pas seulement COM, et une variable dynamic peut valoir null."
     },
     "status": "published"
   },
@@ -689,23 +689,28 @@
     "options": [
       {
         "key": "A",
-        "en": "GC handles, e.g. pinned or strong GCHandle",
-        "fr": "Les GC handles, par ex. GCHandle épinglé ou fort"
+        "en": "Strong and pinned GC handles (GCHandle)",
+        "fr": "Les GC handles forts ou épinglés (GCHandle)"
       },
       {
         "key": "B",
-        "en": "Local variables and parameters of methods currently on a thread's stack (and CPU registers)",
-        "fr": "Les variables locales et paramètres des méthodes en cours sur la pile d'un thread (et les registres CPU)"
+        "en": "Locals and arguments on each thread's stack",
+        "fr": "Les locales et paramètres sur la pile des threads"
       },
       {
         "key": "C",
-        "en": "Static fields",
-        "fr": "Les champs statiques"
+        "en": "Static fields of the loaded types",
+        "fr": "Les champs statiques des types chargés"
       },
       {
         "key": "D",
-        "en": "Any object that has a finalizer",
-        "fr": "Tout objet qui possède un finaliseur"
+        "en": "Any object whose class defines a finalizer",
+        "fr": "Tout objet dont la classe définit un finaliseur"
+      },
+      {
+        "key": "E",
+        "en": "Objects held only through a WeakReference",
+        "fr": "Les objets tenus seulement par une WeakReference"
       }
     ],
     "correct": [
@@ -714,8 +719,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Everything reachable from a root is live; the rest is garbage, even if unreachable objects reference each other (cycles are not a problem, unlike reference counting). A static event or static cache keeping objects reachable is the classic 'leak'.",
-      "fr": "Tout ce qui est atteignable depuis une racine est vivant ; le reste est collectable, même si les objets inatteignables se référencent entre eux (les cycles ne posent pas de problème, contrairement au comptage de références). Un événement ou un cache statique qui garde des objets atteignables est la « fuite » classique."
+      "en": "The roots are the strong and pinned GC handles, the locals and arguments of the methods running on each thread's stack (and in CPU registers), and static fields. Having a finalizer does not make an object a root: once unreachable, it is collected, only one collection later, after its finalizer has run. A WeakReference does not keep its target alive either. Everything reachable from a root is live; the rest is garbage, even if unreachable objects reference each other (cycles are not a problem, unlike reference counting). A static event or static cache keeping objects reachable is the classic 'leak'.",
+      "fr": "Les racines sont les GC handles forts ou épinglés, les variables locales et paramètres des méthodes en cours sur la pile de chaque thread (et dans les registres CPU), et les champs statiques. Avoir un finaliseur ne fait pas d'un objet une racine : une fois inatteignable, il est collecté, une collecte plus tard, après l'exécution de son finaliseur. Une WeakReference ne garde pas non plus sa cible en vie. Tout ce qui est atteignable depuis une racine est vivant ; le reste est collectable, même si les objets inatteignables se référencent entre eux (les cycles ne posent pas de problème, contrairement au comptage de références). Un événement ou un cache statique qui garde des objets atteignables est la « fuite » classique."
     },
     "status": "published"
   },
@@ -733,30 +738,30 @@
       {
         "key": "A",
         "en": "It stays in Gen 0 until the next full GC, since only a full collection can promote it",
-        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, car seule une collecte complète peut le faire changer de génération"
+        "fr": "Il reste en Gen 0 jusqu'au prochain GC complet, puisque seule une collecte complète peut le promouvoir"
       },
       {
         "key": "B",
-        "en": "It is finalized",
-        "fr": "Il est finalisé"
+        "en": "Its finalizer runs, and it is then removed from the heap",
+        "fr": "Son finaliseur s'exécute, puis il est retiré du tas"
       },
       {
         "key": "C",
-        "en": "It moves to the Large Object Heap",
-        "fr": "Il passe dans le Large Object Heap"
+        "en": "It moves to the Large Object Heap, where survivors are kept",
+        "fr": "Il passe dans le Large Object Heap, où l'on garde les survivants"
       },
       {
         "key": "D",
         "en": "It is promoted to Gen 1; most objects die young, so collecting Gen 0 often is cheap",
-        "fr": "Il est promu en Gen 1 ; la plupart des objets meurent jeunes, donc collecter souvent la Gen 0 coûte peu"
+        "fr": "Il passe en Gen 1 ; la plupart des objets meurent jeunes, donc collecter souvent la Gen 0 coûte peu"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "A Gen 2 (full) collection also collects Gen 0 and 1 and is the expensive one. Medium-lived objects (caches that expire after minutes) are the worst case: they reach Gen 2 and then die there.",
-      "fr": "Une collecte Gen 2 (complète) collecte aussi Gen 0 et 1 et c'est la plus coûteuse. Les objets à durée de vie moyenne (caches qui expirent après quelques minutes) sont le pire cas : ils atteignent la Gen 2 puis y meurent."
+      "en": "A collection promotes its survivors to the next generation, up to Gen 2: an object that survives a Gen 0 collection moves to Gen 1, without waiting for a full GC. Since most objects die young, collecting the small Gen 0 often frees a lot for little work. Surviving does not trigger finalization, and the Large Object Heap is for objects of 85,000 bytes or more, not for survivors. A Gen 2 (full) collection also collects Gen 0 and 1 and is the expensive one. Medium-lived objects (caches that expire after minutes) are the worst case: they reach Gen 2 and then die there.",
+      "fr": "Une collecte promeut ses survivants dans la génération suivante, jusqu'à la Gen 2 : un objet qui survit à une collecte de Gen 0 passe en Gen 1, sans attendre un GC complet. Comme la plupart des objets meurent jeunes, collecter souvent la petite Gen 0 libère beaucoup pour peu de travail. Survivre ne déclenche pas la finalisation, et le Large Object Heap accueille les objets de 85 000 octets ou plus, pas les survivants. Une collecte Gen 2 (complète) collecte aussi Gen 0 et 1 et c'est la plus coûteuse. Les objets à durée de vie moyenne (caches qui expirent après quelques minutes) sont le pire cas : ils atteignent la Gen 2 puis y meurent."
     },
     "status": "published"
   },
@@ -773,8 +778,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Pinning forces a Gen 2 collection",
-        "fr": "L'épinglage force une collecte Gen 2"
+        "en": "Pinning an object forces a full Gen 2 collection",
+        "fr": "Épingler un objet force une collecte Gen 2 complète"
       },
       {
         "key": "B",
@@ -788,16 +793,16 @@
       },
       {
         "key": "D",
-        "en": "Pinned objects are never collected",
-        "fr": "Les objets épinglés ne sont jamais collectés"
+        "en": "Pinned objects are never collected, even once unpinned",
+        "fr": "Les objets épinglés ne sont jamais collectés, même désépinglés"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "After marking, the GC frees unreachable objects and slides survivors together, updating references. Keep pins short, or use the Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) for long-lived pinned buffers.",
-      "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les buffers épinglés durablement."
+      "en": "After marking, the GC frees unreachable objects and slides survivors together, updating references; a pinned object cannot move, so it leaves holes in the heap. Pinning triggers no collection by itself, copies nothing to native memory, and an unpinned object is collected normally. Keep pins short, or use the Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) for long-lived pinned buffers.",
+      "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références ; un objet épinglé ne peut pas bouger et laisse donc des trous dans le tas. L'épinglage ne déclenche aucune collecte par lui-même, ne copie rien en mémoire native, et un objet désépinglé est collecté normalement. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les buffers épinglés durablement."
     },
     "status": "published"
   },

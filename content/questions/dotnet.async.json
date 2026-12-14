@@ -12,31 +12,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It blocks a thread-pool thread, which hurts scalability and can deadlock where a synchronization context exists",
-        "fr": "Cela bloque un thread du pool, nuit à la montée en charge et peut provoquer un interblocage s'il existe un contexte de synchronisation"
+        "en": "It blocks a pool thread and can deadlock under a synchronization context",
+        "fr": "Cela bloque un thread du pool et peut causer un interblocage avec un contexte de synchronisation"
       },
       {
         "key": "B",
-        "en": "It makes the code run twice",
-        "fr": "Cela exécute le code deux fois"
+        "en": "It runs the awaited work twice, once synchronously and once on the thread pool",
+        "fr": "Cela exécute deux fois le travail attendu, une fois en synchrone et une fois sur le pool de threads"
       },
       {
         "key": "C",
-        "en": "It swallows exceptions",
-        "fr": "Cela avale les exceptions"
+        "en": "It silently swallows any exception thrown by the task",
+        "fr": "Cela avale sans bruit toute exception levée par la tâche"
       },
       {
         "key": "D",
-        "en": "It is not allowed by the compiler",
-        "fr": "Le compilateur l'interdit"
+        "en": "The compiler rejects it inside an async method",
+        "fr": "Le compilateur le refuse à l'intérieur d'une méthode async"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Sync-over-async leads to thread-pool starvation under load. ASP.NET Core has no SynchronizationContext, but libraries or UI code may.",
-      "fr": "Le sync-over-async provoque une famine du pool de threads sous charge. ASP.NET Core n'a pas de SynchronizationContext, mais des bibliothèques ou du code UI peuvent en avoir un."
+      "en": "Sync-over-async blocks a pool thread for the whole wait, which leads to thread-pool starvation under load. ASP.NET Core has no SynchronizationContext, but libraries or UI code may, and there the blocked thread can deadlock with the continuation. Blocking does not run the work twice, does not swallow exceptions (they come back wrapped in an AggregateException), and the compiler accepts it.",
+      "fr": "Le sync-over-async bloque un thread du pool pendant toute l'attente, ce qui provoque une famine du pool de threads sous charge. ASP.NET Core n'a pas de SynchronizationContext, mais des bibliothèques ou du code UI peuvent en avoir un, et le thread bloqué peut alors s'interbloquer avec la continuation. Bloquer n'exécute pas le travail deux fois, n'avale pas les exceptions (elles reviennent enveloppées dans une AggregateException), et le compilateur l'accepte."
     },
     "status": "published"
   },
@@ -94,31 +94,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It cancels the slower task",
-        "fr": "Il annule la tâche la plus lente"
+        "en": "It cancels the slower task once the faster one completes",
+        "fr": "Il annule la tâche la plus lente dès que l'autre se termine"
       },
       {
         "key": "B",
-        "en": "It runs the tasks one after the other, so the total time is the sum of both durations",
-        "fr": "Il exécute les tâches l'une après l'autre, donc la durée totale est la somme des deux durées"
+        "en": "It runs the two tasks one after the other, so the total time is the sum of both",
+        "fr": "Il exécute les deux tâches l'une après l'autre, donc la durée totale est la somme des deux"
       },
       {
         "key": "C",
         "en": "It waits for both and observes every failure; both forms run concurrently",
-        "fr": "Il attend les deux et observe toutes les erreurs ; les deux formes s'exécutent en parallèle"
+        "fr": "Il attend les deux et observe toutes les erreurs ; les deux formes tournent en parallèle"
       },
       {
         "key": "D",
-        "en": "It returns as soon as one task finishes",
-        "fr": "Il rend la main dès qu'une tâche se termine"
+        "en": "It returns as soon as one of the two tasks has finished",
+        "fr": "Il rend la main dès que l'une des deux tâches se termine"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Tasks start when created. WhenAll waits for all; awaiting it rethrows the first exception, the others are in Task.Exception. WhenAny returns on the first.",
-      "fr": "Les tâches démarrent à leur création. WhenAll attend tout ; l'await relance la première exception, les autres sont dans Task.Exception. WhenAny rend la main à la première."
+      "en": "Tasks start when created, so both forms run the two tasks concurrently: neither runs them one after the other. WhenAll waits for both; awaiting it rethrows the first exception, and all of them stay in Task.Exception, whereas with await t1; await t2 a failure of t2 goes unobserved if t1 throws first. WhenAll cancels nothing, and returning as soon as one task finishes is what WhenAny does.",
+      "fr": "Les tâches démarrent à leur création : les deux formes exécutent donc les deux tâches en parallèle, aucune ne les enchaîne l'une après l'autre. WhenAll attend les deux ; l'await relance la première exception, et toutes restent dans Task.Exception, alors qu'avec await t1; await t2 un échec de t2 n'est pas observé si t1 lève d'abord. WhenAll n'annule rien, et rendre la main dès qu'une tâche se termine, c'est ce que fait WhenAny."
     },
     "status": "published"
   },
@@ -135,31 +135,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It tells the await not to resume on the captured synchronization context",
-        "fr": "Il indique à l'await de ne pas reprendre sur le contexte de synchronisation capturé"
+        "en": "The await does not resume on the captured synchronization context",
+        "fr": "L'await ne reprend pas sur le contexte de synchronisation capturé"
       },
       {
         "key": "B",
-        "en": "It disables exceptions",
-        "fr": "Il désactive les exceptions"
+        "en": "It suppresses the exceptions thrown by the awaited task",
+        "fr": "Il supprime les exceptions levées par la tâche attendue"
       },
       {
         "key": "C",
-        "en": "It makes the task cancellable",
-        "fr": "Il rend la tâche annulable"
+        "en": "It makes the task cancellable without a CancellationToken",
+        "fr": "Il rend la tâche annulable sans CancellationToken"
       },
       {
         "key": "D",
-        "en": "It runs the task synchronously",
-        "fr": "Il exécute la tâche de façon synchrone"
+        "en": "It forces the awaited task to run synchronously on the calling thread",
+        "fr": "Il force la tâche attendue à s'exécuter de façon synchrone sur le thread appelant"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Useful in library code. In ASP.NET Core application code it changes little, since there is no SynchronizationContext.",
-      "fr": "Utile dans le code de bibliothèque. Dans une application ASP.NET Core, l'effet est faible car il n'y a pas de SynchronizationContext."
+      "en": "ConfigureAwait(false) only tells the await not to resume on the captured synchronization context. It does not suppress exceptions, add cancellation or make the task run synchronously. Useful in library code. In ASP.NET Core application code it changes little, since there is no SynchronizationContext.",
+      "fr": "ConfigureAwait(false) indique seulement à l'await de ne pas reprendre sur le contexte de synchronisation capturé. Il ne supprime pas les exceptions, n'ajoute pas d'annulation et ne rend pas la tâche synchrone. Utile dans le code de bibliothèque. Dans une application ASP.NET Core, l'effet est faible car il n'y a pas de SynchronizationContext."
     },
     "status": "published"
   },
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It stops automatically when the client disconnects, nothing to do",
-        "fr": "Il s'arrête tout seul quand le client se déconnecte, rien à faire"
+        "en": "The work stops by itself when the client disconnects",
+        "fr": "Le traitement s'arrête tout seul quand le client se déconnecte"
       },
       {
         "key": "B",
@@ -186,21 +186,21 @@
       },
       {
         "key": "C",
-        "en": "Call Thread.Abort",
-        "fr": "Appeler Thread.Abort"
+        "en": "Call Thread.Abort on the request thread once the client is gone",
+        "fr": "Appeler Thread.Abort sur le thread de la requête quand le client part"
       },
       {
         "key": "D",
-        "en": "Use a static flag",
-        "fr": "Utiliser un drapeau statique"
+        "en": "Set a static flag that the work checks in its loop",
+        "fr": "Positionner un drapeau statique que le traitement vérifie en boucle"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "A CancellationToken action parameter is bound to HttpContext.RequestAborted. EF Core, HttpClient and most APIs accept it.",
-      "fr": "Un paramètre CancellationToken est lié à HttpContext.RequestAborted. EF Core, HttpClient et la plupart des API l'acceptent."
+      "en": "A CancellationToken action parameter is bound to HttpContext.RequestAborted. EF Core, HttpClient and most APIs accept it. Without the token the work does not stop by itself: it runs to the end. Thread.Abort is not supported on .NET Core and later, and a static flag is shared by every request.",
+      "fr": "Un paramètre CancellationToken est lié à HttpContext.RequestAborted. EF Core, HttpClient et la plupart des API l'acceptent. Sans le token, le traitement ne s'arrête pas tout seul : il va jusqu'au bout. Thread.Abort n'est pas pris en charge depuis .NET Core, et un drapeau statique est partagé par toutes les requêtes."
     },
     "status": "published"
   },
@@ -253,7 +253,7 @@
       },
       {
         "key": "B",
-        "en": "Always, it is faster in every case",
+        "en": "Always, since it is faster than Task in every case",
         "fr": "Toujours, c'est plus rapide dans tous les cas"
       },
       {
@@ -263,8 +263,8 @@
       },
       {
         "key": "D",
-        "en": "For CPU-bound work",
-        "fr": "Pour du travail lié au processeur"
+        "en": "For CPU-bound work offloaded to the thread pool",
+        "fr": "Pour du travail lié au processeur, déporté sur le pool de threads"
       }
     ],
     "correct": [
@@ -289,13 +289,13 @@
     "options": [
       {
         "key": "A",
-        "en": "lock (obj) { await ... }",
-        "fr": "lock (obj) { await ... }"
+        "en": "lock (obj) { await ... }, as for any other critical section",
+        "fr": "lock (obj) { await ... }, comme pour toute autre section critique"
       },
       {
         "key": "B",
-        "en": "Monitor.Enter around the await",
-        "fr": "Monitor.Enter autour de l'await"
+        "en": "Monitor.Enter before the await, then Monitor.Exit after it in a finally",
+        "fr": "Monitor.Enter avant l'await, puis Monitor.Exit après lui dans un finally"
       },
       {
         "key": "C",
@@ -304,16 +304,16 @@
       },
       {
         "key": "D",
-        "en": "volatile on the shared field",
-        "fr": "volatile sur le champ partagé"
+        "en": "volatile on the shared field, so every thread sees its latest value",
+        "fr": "volatile sur le champ partagé, pour que chaque thread voie sa dernière valeur"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "The compiler forbids await inside a lock, and Monitor is thread-affine: the continuation may run on another thread.",
-      "fr": "Le compilateur interdit await dans un lock, et Monitor est lié au thread : la continuation peut s'exécuter sur un autre thread."
+      "en": "SemaphoreSlim(1, 1) can be awaited: WaitAsync() lets one caller in at a time, and Release() in a finally lets the next one in. The compiler forbids await inside a lock, and Monitor is thread-affine: the continuation may run on another thread, which cannot call Monitor.Exit. volatile only makes writes visible to other threads; it excludes no one.",
+      "fr": "SemaphoreSlim(1, 1) s'attend de façon asynchrone : WaitAsync() laisse entrer un appelant à la fois, et Release() dans un finally laisse entrer le suivant. Le compilateur interdit await dans un lock, et Monitor est lié au thread : la continuation peut s'exécuter sur un autre thread, qui ne peut pas appeler Monitor.Exit. volatile rend seulement les écritures visibles aux autres threads ; il n'exclut personne."
     },
     "status": "published"
   },
@@ -330,31 +330,31 @@
     "options": [
       {
         "key": "A",
-        "en": "They are strictly identical",
-        "fr": "Ils sont strictement identiques"
+        "en": "They are strictly identical with an async lambda",
+        "fr": "Ils sont strictement identiques avec une lambda async"
       },
       {
         "key": "B",
-        "en": "StartNew gives Task<Task> and uses TaskScheduler.Current; Task.Run unwraps and uses the default scheduler",
-        "fr": "StartNew renvoie Task<Task> et utilise TaskScheduler.Current ; Task.Run déballe et utilise le scheduler par défaut"
+        "en": "StartNew returns a Task<Task> on TaskScheduler.Current; Task.Run unwraps it",
+        "fr": "StartNew renvoie une Task<Task> sur TaskScheduler.Current ; Task.Run la déballe"
       },
       {
         "key": "C",
-        "en": "Task.Run creates a dedicated thread",
-        "fr": "Task.Run crée un thread dédié"
+        "en": "Task.Run always creates a dedicated thread for the lambda",
+        "fr": "Task.Run crée toujours un thread dédié pour la lambda"
       },
       {
         "key": "D",
-        "en": "StartNew cannot run async code: an async lambda passed to it fails to compile, so only Task.Run accepts one",
-        "fr": "StartNew ne peut pas exécuter de code async : une lambda async qui lui est passée ne compile pas, seul Task.Run l'accepte"
+        "en": "StartNew does not accept an async lambda: such code fails to compile, unlike Task.Run",
+        "fr": "StartNew n'accepte pas de lambda async : ce code ne compile pas, contrairement à Task.Run"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "With an async lambda, Task.Factory.StartNew returns a Task<Task> (awaiting it only waits for the start of the work) and uses TaskScheduler.Current; Task.Run unwraps the inner task and uses the default scheduler. So they are not identical, StartNew can run async code but easily misleads, and neither creates a dedicated thread by default. Keep StartNew for special options such as TaskCreationOptions.LongRunning.",
-      "fr": "Avec une lambda async, Task.Factory.StartNew renvoie une Task<Task> (l'attendre n'attend que le démarrage du travail) et utilise TaskScheduler.Current ; Task.Run déballe la tâche interne et utilise le planificateur par défaut. Les deux ne sont donc pas identiques, StartNew peut exécuter du code async mais induit facilement en erreur, et aucun des deux ne crée de thread dédié par défaut. On garde StartNew pour des options particulières comme TaskCreationOptions.LongRunning."
+      "en": "With an async lambda, Task.Factory.StartNew returns a Task<Task> (awaiting it only waits for the start of the work) and uses TaskScheduler.Current; Task.Run unwraps the inner task and uses the default scheduler. So they are not identical, StartNew does accept an async lambda (the code compiles) but easily misleads, and neither creates a dedicated thread by default. Keep StartNew for special options such as TaskCreationOptions.LongRunning.",
+      "fr": "Avec une lambda async, Task.Factory.StartNew renvoie une Task<Task> (l'attendre n'attend que le démarrage du travail) et utilise TaskScheduler.Current ; Task.Run déballe la tâche interne et utilise le planificateur par défaut. Les deux ne sont donc pas identiques, StartNew accepte bien une lambda async (le code compile) mais induit facilement en erreur, et aucun des deux ne crée de thread dédié par défaut. On garde StartNew pour des options particulières comme TaskCreationOptions.LongRunning."
     },
     "status": "published"
   },
@@ -371,13 +371,13 @@
     "options": [
       {
         "key": "A",
-        "en": "ToList() is the only way",
-        "fr": "ToList() est la seule façon"
+        "en": "ToList() is the only way to read the sequence",
+        "fr": "ToList() est la seule façon de lire la séquence"
       },
       {
         "key": "B",
-        "en": "Task.WhenAll on the sequence",
-        "fr": "Task.WhenAll sur la séquence"
+        "en": "Task.WhenAll on the sequence to get every item at once",
+        "fr": "Task.WhenAll sur la séquence pour obtenir tous les éléments"
       },
       {
         "key": "C",
@@ -386,16 +386,16 @@
       },
       {
         "key": "D",
-        "en": "foreach with .Result on each item, since each item is a Task",
-        "fr": "foreach avec .Result sur chaque élément, car chaque élément est une Task"
+        "en": "A plain foreach, calling .Result on each item",
+        "fr": "Un foreach classique, avec .Result sur chaque élément"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "An async iterator (async method with yield return) produces it; the producer receives the token through [EnumeratorCancellation].",
-      "fr": "Un itérateur async (méthode async avec yield return) le produit ; le producteur reçoit le token via [EnumeratorCancellation]."
+      "en": "await foreach reads an IAsyncEnumerable<T> item by item, and WithCancellation(token) passes it a token. An async iterator (async method with yield return) produces it; the producer receives the token through [EnumeratorCancellation]. Collecting everything into a list is not the only way and loses the streaming. Task.WhenAll takes tasks, not an async sequence, and a plain foreach does not compile on an IAsyncEnumerable<T>, whose items are not tasks.",
+      "fr": "await foreach lit un IAsyncEnumerable<T> élément par élément, et WithCancellation(token) lui passe un token. Un itérateur async (méthode async avec yield return) le produit ; le producteur reçoit le token via [EnumeratorCancellation]. Tout rassembler dans une liste n'est pas la seule façon et perd le streaming. Task.WhenAll prend des tâches, pas une séquence async, et un foreach classique ne compile pas sur un IAsyncEnumerable<T>, dont les éléments ne sont pas des tâches."
     },
     "status": "published"
   },
@@ -412,31 +412,31 @@
     "options": [
       {
         "key": "A",
-        "en": "ASP.NET Core runs every request on a single thread, so nothing can ever wait on another thread",
-        "fr": "ASP.NET Core exécute tout sur un seul thread, donc aucune continuation ne peut attendre un autre thread"
+        "en": "ASP.NET Core runs each request on a single thread, so there is no other thread to wait for",
+        "fr": "ASP.NET Core exécute chaque requête sur un seul thread, donc il n'y a aucun autre thread à attendre"
       },
       {
         "key": "B",
-        "en": "WinForms does not support Task",
-        "fr": "WinForms ne supporte pas Task"
+        "en": "WinForms does not support Task-based asynchronous code",
+        "fr": "WinForms ne prend pas en charge le code asynchrone basé sur Task"
       },
       {
         "key": "C",
-        "en": "The continuation needs the blocked UI thread's SynchronizationContext; ASP.NET Core has none",
-        "fr": "La continuation a besoin du SynchronizationContext du thread d'UI, bloqué ; ASP.NET Core n'en a pas"
+        "en": "The continuation must resume on the blocked UI thread; ASP.NET Core has no such context",
+        "fr": "La continuation doit reprendre sur le thread d'UI, bloqué ; ASP.NET Core n'a pas ce contexte"
       },
       {
         "key": "D",
-        "en": "ASP.NET Core ignores .Result",
-        "fr": "ASP.NET Core ignore .Result"
+        "en": "ASP.NET Core quietly turns .Result into an await",
+        "fr": "ASP.NET Core transforme discrètement .Result en await"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "In ASP.NET Core, .Result still blocks a pool thread and causes starvation under load: stay async all the way.",
-      "fr": "Dans ASP.NET Core, .Result bloque quand même un thread du pool et provoque une famine sous charge : rester async de bout en bout."
+      "en": "In WinForms, the await captures the UI thread's SynchronizationContext, so the continuation must run on the UI thread, which .Result is blocking: each waits for the other. ASP.NET Core has no SynchronizationContext, so the continuation runs on any pool thread. It does not run a request on a single thread, it does not rewrite .Result, and WinForms supports Task. In ASP.NET Core, .Result still blocks a pool thread and causes starvation under load: stay async all the way.",
+      "fr": "Dans WinForms, l'await capture le SynchronizationContext du thread d'UI : la continuation doit s'exécuter sur ce thread, que .Result bloque, et chacun attend l'autre. ASP.NET Core n'a pas de SynchronizationContext, la continuation s'exécute donc sur n'importe quel thread du pool. Il n'exécute pas une requête sur un seul thread, ne réécrit pas .Result, et WinForms prend bien en charge Task. Dans ASP.NET Core, .Result bloque quand même un thread du pool et provoque une famine sous charge : rester async de bout en bout."
     },
     "status": "published"
   },
@@ -458,8 +458,8 @@
       },
       {
         "key": "B",
-        "en": "task.Wait() in a loop",
-        "fr": "task.Wait() dans une boucle"
+        "en": "Call task.Wait() in a loop until five seconds have passed",
+        "fr": "Appeler task.Wait() en boucle jusqu'à ce que cinq secondes soient passées"
       },
       {
         "key": "C",
@@ -468,8 +468,8 @@
       },
       {
         "key": "D",
-        "en": "ConfigureAwait(false)",
-        "fr": "ConfigureAwait(false)"
+        "en": "ConfigureAwait(false), so that the await gives up after a delay",
+        "fr": "ConfigureAwait(false), pour que l'await abandonne après un délai"
       }
     ],
     "correct": [
@@ -494,31 +494,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Wait for all tasks",
-        "fr": "Attendre toutes les tâches"
+        "en": "Wait until every task in the list has completed",
+        "fr": "Attendre que toutes les tâches de la liste soient terminées"
       },
       {
         "key": "B",
-        "en": "Cancel all tasks",
-        "fr": "Annuler toutes les tâches"
+        "en": "Cancel the remaining tasks when the first one completes",
+        "fr": "Annuler les tâches restantes dès que la première se termine"
       },
       {
         "key": "C",
-        "en": "Race an operation against a timeout, or take the first answer among several replicas",
-        "fr": "Mettre une opération en course contre un délai, ou prendre la première réponse parmi plusieurs répliques"
+        "en": "Race an operation against a timeout, or take the first of several replies",
+        "fr": "Faire courir une opération contre un délai, ou garder la première de plusieurs réponses"
       },
       {
         "key": "D",
-        "en": "Run tasks one after the other, starting each one only when the previous one has completed",
-        "fr": "Exécuter les tâches l'une après l'autre, chacune ne démarrant qu'une fois la précédente entièrement terminée"
+        "en": "Run the tasks one after the other, each starting when the previous one ends",
+        "fr": "Exécuter les tâches l'une après l'autre, chacune démarrant quand la précédente se termine"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Task.WhenAny completes as soon as one of the tasks completes: race an operation against a Task.Delay timeout, or take the first answer among several replicas. The other tasks keep running, so cancel them and observe their exceptions. Waiting for all tasks is WhenAll. WhenAny cancels nothing by itself and does not run tasks one after the other.",
-      "fr": "Task.WhenAny se termine dès qu'une des tâches se termine : on fait la course entre une opération et un délai (Task.Delay), ou on prend la première réponse parmi plusieurs répliques. Les autres tâches continuent de tourner : il faut les annuler et observer leurs exceptions. Attendre toutes les tâches, c'est WhenAll. WhenAny n'annule rien de lui-même et n'exécute pas les tâches l'une après l'autre."
+      "en": "Task.WhenAny completes as soon as one of the tasks completes: race an operation against a Task.Delay timeout, or take the first reply among several replicas. The other tasks keep running, so cancel them yourself and observe their exceptions. Waiting until every task has completed is WhenAll. WhenAny cancels nothing by itself and does not run tasks one after the other.",
+      "fr": "Task.WhenAny se termine dès qu'une des tâches se termine : on fait la course entre une opération et un délai (Task.Delay), ou on prend la première réponse parmi plusieurs répliques. Les autres tâches continuent de tourner : il faut les annuler soi-même et observer leurs exceptions. Attendre que toutes les tâches soient terminées, c'est WhenAll. WhenAny n'annule rien de lui-même et n'exécute pas les tâches l'une après l'autre."
     },
     "status": "published"
   },
@@ -540,26 +540,26 @@
       },
       {
         "key": "B",
-        "en": "Parallel.ForEach with .Result",
-        "fr": "Parallel.ForEach avec .Result"
+        "en": "Parallel.ForEach, calling .Result on each API call",
+        "fr": "Parallel.ForEach, avec .Result sur chaque appel à l'API"
       },
       {
         "key": "C",
         "en": "Task.WhenAll on 10,000 tasks, letting the thread pool limit how many calls run at once",
-        "fr": "Task.WhenAll sur 10 000 tâches, en laissant le pool de threads limiter le nombre d'appels simultanés"
+        "fr": "Task.WhenAll sur 10 000 tâches, en laissant le pool de threads limiter les appels simultanés"
       },
       {
         "key": "D",
-        "en": "10,000 new Thread()",
-        "fr": "10 000 new Thread()"
+        "en": "Start a new Thread for each of the 10,000 ids",
+        "fr": "Démarrer un new Thread pour chacun des 10 000 identifiants"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Parallel.ForEachAsync with MaxDegreeOfParallelism = 10, or a SemaphoreSlim(10) around each call, keeps at most ten calls in flight: bounded concurrency protects the remote service and your connection pool. Parallel.ForEach with .Result blocks thread-pool threads. Task.WhenAll on 10,000 tasks starts them all at once. 10,000 threads waste memory and still have no limit on the calls.",
-      "fr": "Parallel.ForEachAsync avec MaxDegreeOfParallelism = 10, ou un SemaphoreSlim(10) autour de chaque appel, garde au plus dix appels en cours : la concurrence bornée protège le service distant et ton pool de connexions. Parallel.ForEach avec .Result bloque des threads du pool. Task.WhenAll sur 10 000 tâches les lance toutes en même temps. 10 000 threads gaspillent la mémoire, sans limiter les appels pour autant."
+      "en": "Parallel.ForEachAsync with MaxDegreeOfParallelism = 10, or a SemaphoreSlim(10) around each call, keeps at most ten calls in flight: bounded concurrency protects the remote service and your connection pool. Parallel.ForEach with .Result blocks thread-pool threads. Task.WhenAll on 10,000 tasks starts them all at once: the thread pool does not limit calls that are waiting on I/O. 10,000 threads waste memory and still have no limit on the calls.",
+      "fr": "Parallel.ForEachAsync avec MaxDegreeOfParallelism = 10, ou un SemaphoreSlim(10) autour de chaque appel, garde au plus dix appels en cours : la concurrence bornée protège le service distant et ton pool de connexions. Parallel.ForEach avec .Result bloque des threads du pool. Task.WhenAll sur 10 000 tâches les lance toutes en même temps : le pool de threads ne limite pas des appels qui attendent une E/S. 10 000 threads gaspillent la mémoire, sans limiter les appels pour autant."
     },
     "status": "published"
   },
@@ -607,8 +607,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Nothing at all",
-        "fr": "Rien du tout"
+        "en": "Nothing, since the I/O takes just as long",
+        "fr": "Rien, puisque l'E/S prend autant de temps"
       },
       {
         "key": "B",
@@ -618,20 +618,20 @@
       {
         "key": "C",
         "en": "The latency of each request, since the awaited I/O itself completes faster",
-        "fr": "La latence de chaque requête, car l'I/O attendue se termine elle-même plus vite"
+        "fr": "La latence de chaque requête, car l'E/S attendue se termine elle-même plus vite"
       },
       {
         "key": "D",
-        "en": "CPU usage of the database",
-        "fr": "L'usage CPU de la base"
+        "en": "The CPU usage of the database behind the endpoint",
+        "fr": "La charge CPU du serveur de base de données"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Async frees the thread while the I/O is pending, so the server handles more requests at once: throughput under load improves, not the latency of a single request, which still waits for the same I/O. Async does not change the database's CPU usage either, and does not fix a slow query: find the real bottleneck first (database, connection pool, external API).",
-      "fr": "L'asynchrone libère le thread pendant l'attente d'E/S : le serveur traite plus de requêtes à la fois et le débit sous charge s'améliore, pas la latence d'une requête, qui attend toujours la même E/S. L'asynchrone ne change pas non plus la charge processeur de la base et ne corrige pas une requête lente : il faut d'abord trouver le vrai goulot (base, pool de connexions, API externe)."
+      "en": "Async frees the thread while the I/O is pending, so the server handles more requests at once: throughput under load improves, not the latency of a single request, which still waits for the same I/O. So the gain is real even though each I/O takes as long. Async does not change the database's CPU usage either, and does not fix a slow query: find the real bottleneck first (database, connection pool, external API).",
+      "fr": "L'asynchrone libère le thread pendant l'attente d'E/S : le serveur traite plus de requêtes à la fois et le débit sous charge s'améliore, pas la latence d'une requête, qui attend toujours la même E/S. Le gain est donc réel, même si chaque E/S prend autant de temps. L'asynchrone ne change pas non plus la charge processeur de la base et ne corrige pas une requête lente : il faut d'abord trouver le vrai goulot (base, pool de connexions, API externe)."
     },
     "status": "published"
   },
@@ -648,8 +648,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The C# compiler",
-        "fr": "Le compilateur C#"
+        "en": "The C# compiler generating the async state machines",
+        "fr": "Le compilateur C# qui génère les machines à états async"
       },
       {
         "key": "B",
@@ -658,21 +658,21 @@
       },
       {
         "key": "C",
-        "en": "The JSON serializer, always",
-        "fr": "Le sérialiseur JSON, toujours"
+        "en": "The JSON serializer, which always costs more than any database call",
+        "fr": "Le sérialiseur JSON, qui coûte toujours plus que tout appel à la base"
       },
       {
         "key": "D",
-        "en": "The number of async keywords",
-        "fr": "Le nombre de mots-clés async"
+        "en": "The number of async keywords along the call chain",
+        "fr": "Le nombre de mots-clés async le long de la chaîne d'appels"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Async scales the web tier, not the dependencies: also look at external APIs, locks and thread starvation from sync-over-async.",
-      "fr": "L'async fait monter en charge la couche web, pas les dépendances : regarder aussi les API externes, les verrous et la famine causée par le sync-over-async."
+      "en": "Async scales the web tier, not the dependencies: the requests soon queue for a pooled connection or wait on the database itself. Also look at external APIs, locks and thread starvation from sync-over-async. The compiler works at build time, not under load; the number of async keywords sets no limit; and the JSON serializer is rarely the first bottleneck, let alone always more expensive than a database call.",
+      "fr": "L'async fait monter en charge la couche web, pas les dépendances : les requêtes attendent vite une connexion du pool ou la base elle-même. Regarder aussi les API externes, les verrous et la famine causée par le sync-over-async. Le compilateur travaille à la compilation, pas sous la charge ; le nombre de mots-clés async n'impose aucune limite ; et le sérialiseur JSON est rarement le premier goulot, encore moins toujours plus coûteux qu'un appel à la base."
     },
     "status": "published"
   },
@@ -689,31 +689,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Calling Cancel() kills the thread immediately",
-        "fr": "Appeler Cancel() tue le thread immédiatement"
+        "en": "Calling Cancel() immediately kills the thread that runs the task",
+        "fr": "Appeler Cancel() tue immédiatement le thread qui exécute la tâche"
       },
       {
         "key": "B",
-        "en": "The garbage collector stops the task",
-        "fr": "Le garbage collector arrête la tâche"
+        "en": "The garbage collector stops the task once it is cancelled",
+        "fr": "Le garbage collector arrête la tâche une fois annulée"
       },
       {
         "key": "C",
-        "en": "It works only with Thread.Abort",
-        "fr": "Elle ne fonctionne qu'avec Thread.Abort"
+        "en": "It works only together with Thread.Abort",
+        "fr": "Elle ne fonctionne qu'en combinaison avec Thread.Abort"
       },
       {
         "key": "D",
-        "en": "It is cooperative: the code must check the token or pass it to calls that observe it; nothing is aborted by force",
-        "fr": "Elle est coopérative : le code doit vérifier le token ou le transmettre aux appels qui l'observent ; rien n'est interrompu de force"
+        "en": "It is cooperative: the code checks the token or passes it on",
+        "fr": "Elle est coopérative : le code vérifie le token ou le transmet"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Check with ThrowIfCancellationRequested in loops; cancellation surfaces as OperationCanceledException.",
-      "fr": "Vérifier avec ThrowIfCancellationRequested dans les boucles ; l'annulation remonte sous forme d'OperationCanceledException."
+      "en": "Cancellation is cooperative: Cancel() only signals the token. The code checks it (ThrowIfCancellationRequested in loops) or passes it to the calls that observe it, and nothing is aborted by force; cancellation surfaces as OperationCanceledException. Cancel() kills no thread, the garbage collector plays no part, and Thread.Abort is not supported on .NET Core and later.",
+      "fr": "L'annulation est coopérative : Cancel() ne fait que signaler le token. Le code le vérifie (ThrowIfCancellationRequested dans les boucles) ou le transmet aux appels qui l'observent, et rien n'est interrompu de force ; l'annulation remonte sous forme d'OperationCanceledException. Cancel() ne tue aucun thread, le garbage collector n'y joue aucun rôle, et Thread.Abort n'est pas pris en charge depuis .NET Core."
     },
     "status": "published"
   },
@@ -730,8 +730,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Thread.Sleep(10000)",
-        "fr": "Thread.Sleep(10000)"
+        "en": "Thread.Sleep(10000), then check whether the client is still there",
+        "fr": "Thread.Sleep(10000), puis vérifier si le client est toujours là"
       },
       {
         "key": "B",
@@ -740,8 +740,8 @@
       },
       {
         "key": "C",
-        "en": "A static boolean flag",
-        "fr": "Un booléen statique"
+        "en": "A static boolean flag that a timer sets after 10 seconds",
+        "fr": "Un booléen statique qu'un minuteur passe à true après 10 secondes"
       },
       {
         "key": "D",
@@ -753,8 +753,8 @@
       "D"
     ],
     "explanation": {
-      "en": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) combined with CancelAfter(10 s) gives one token that is cancelled when either the client disconnects or the delay expires; dispose the linked source after use. Thread.Sleep blocks a thread and cancels nothing. Two Task.Delay calls do not stop the operation. A static flag is shared by every request and is not thread-safe.",
-      "fr": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) combiné à CancelAfter(10 s) donne un seul jeton, annulé dès que le client se déconnecte ou que le délai expire ; on libère la source liée après usage. Thread.Sleep bloque un thread et n'annule rien. Deux Task.Delay n'arrêtent pas l'opération. Un drapeau statique est partagé par toutes les requêtes et n'est pas thread-safe."
+      "en": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) combined with CancelAfter(10 s) gives one token that is cancelled when either the client disconnects or the delay expires; dispose the linked source after use. Thread.Sleep blocks a thread, cancels nothing and only looks at the client after the full ten seconds. Two Task.Delay calls do not stop the operation. A static flag is shared by every request and is not thread-safe.",
+      "fr": "CancellationTokenSource.CreateLinkedTokenSource(requestToken) combiné à CancelAfter(10 s) donne un seul jeton, annulé dès que le client se déconnecte ou que le délai expire ; on libère la source liée après usage. Thread.Sleep bloque un thread, n'annule rien et ne regarde le client qu'au bout des dix secondes. Deux Task.Delay n'arrêtent pas l'opération. Un drapeau statique est partagé par toutes les requêtes et n'est pas thread-safe."
     },
     "status": "published"
   },
@@ -771,8 +771,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Task is removed in favour of ValueTask",
-        "fr": "Task est supprimé au profit de ValueTask"
+        "en": "Task is removed everywhere in favour of ValueTask",
+        "fr": "Task est supprimé partout au profit de ValueTask"
       },
       {
         "key": "B",
@@ -781,21 +781,21 @@
       },
       {
         "key": "C",
-        "en": "async/await is replaced by a new keyword, and existing async code must be migrated to it to compile on .NET 11",
-        "fr": "async/await est remplacé par un nouveau mot-clé, et le code async existant doit être migré vers lui pour compiler en .NET 11"
+        "en": "async/await gives way to a new keyword, and existing async code must be migrated",
+        "fr": "async/await cède la place à un nouveau mot-clé, et le code async existant doit être migré"
       },
       {
         "key": "D",
-        "en": "The runtime, not a compiler-generated state machine, suspends and resumes async methods; code is unchanged",
-        "fr": "Le runtime, et non une machine à états du compilateur, suspend et reprend les méthodes async ; le code ne change pas"
+        "en": "The runtime, not a generated state machine, suspends and resumes async methods",
+        "fr": "Le runtime, et non une machine à états générée, suspend et reprend les méthodes async"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Microsoft describes it as a step toward replacing compiler-generated state machines with runtime-managed suspension and resumption: cleaner stack traces, better debugging, lower overhead.",
-      "fr": "Microsoft le décrit comme une étape vers le remplacement des machines à états du compilateur par une suspension et une reprise gérées par le runtime : piles d'appels plus lisibles, meilleur débogage, moins de surcoût."
+      "en": "Microsoft describes it as a step toward replacing compiler-generated state machines with runtime-managed suspension and resumption: cleaner stack traces, better debugging, lower overhead. Source code is unchanged: async, await and Task stay, so there is no new keyword and nothing to migrate, Task is not removed, and methods do not get a thread of their own.",
+      "fr": "Microsoft le décrit comme une étape vers le remplacement des machines à états du compilateur par une suspension et une reprise gérées par le runtime : piles d'appels plus lisibles, meilleur débogage, moins de surcoût. Le code source ne change pas : async, await et Task restent, il n'y a donc ni nouveau mot-clé ni migration, Task n'est pas supprimé, et les méthodes n'obtiennent pas de thread propre."
     },
     "status": "published"
   },
@@ -848,8 +848,8 @@
       },
       {
         "key": "B",
-        "en": "Yes, .Result becomes asynchronous",
-        "fr": "Oui, .Result devient asynchrone"
+        "en": "Yes, .Result becomes asynchronous under Runtime Async",
+        "fr": "Oui, .Result devient asynchrone avec Runtime Async"
       },
       {
         "key": "C",
@@ -858,16 +858,16 @@
       },
       {
         "key": "D",
-        "en": "Only in ASP.NET Core",
-        "fr": "Seulement dans ASP.NET Core"
+        "en": "Yes, but only in ASP.NET Core applications",
+        "fr": "Oui, mais seulement dans les applications ASP.NET Core"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "It changes how suspension is implemented, not the semantics of blocking a thread. The rule stays: async all the way.",
-      "fr": "Il change la façon dont la suspension est implémentée, pas ce que signifie bloquer un thread. La règle reste : async de bout en bout."
+      "en": "It changes how suspension is implemented, not the semantics of blocking a thread: .Result still blocks, the runtime does not detect or break deadlocks, and this holds in ASP.NET Core as everywhere else. The rule stays: async all the way.",
+      "fr": "Il change la façon dont la suspension est implémentée, pas ce que signifie bloquer un thread : .Result bloque toujours, le runtime ne détecte ni ne casse les interblocages, et c'est vrai dans ASP.NET Core comme ailleurs. La règle reste : async de bout en bout."
     },
     "status": "published"
   },
@@ -884,8 +884,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Only for public methods",
-        "fr": "Seulement pour les méthodes publiques"
+        "en": "Only for the public methods exposed by a library",
+        "fr": "Seulement pour les méthodes publiques d'une bibliothèque"
       },
       {
         "key": "B",
@@ -899,16 +899,16 @@
       },
       {
         "key": "D",
-        "en": "Yes, Task is obsolete in .NET 11",
-        "fr": "Oui, Task est obsolète en .NET 11"
+        "en": "Yes, because Task is marked obsolete in .NET 11",
+        "fr": "Oui, car Task est marqué comme obsolète en .NET 11"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "The change is in how the compiler and runtime lower async methods, not in their signatures. ValueTask is still for hot paths that often complete synchronously.",
-      "fr": "Le changement porte sur la façon dont le compilateur et le runtime traduisent les méthodes async, pas sur leurs signatures. ValueTask reste réservé aux chemins très sollicités qui se terminent souvent de façon synchrone."
+      "en": "The change is in how the compiler and runtime lower async methods, not in their signatures: Runtime Async applies without any rewrite, public methods included, and Task is not obsolete. ValueTask is still for hot paths that often complete synchronously.",
+      "fr": "Le changement porte sur la façon dont le compilateur et le runtime traduisent les méthodes async, pas sur leurs signatures : Runtime Async s'applique sans réécriture, méthodes publiques comprises, et Task n'est pas obsolète. ValueTask reste réservé aux chemins très sollicités qui se terminent souvent de façon synchrone."
     },
     "status": "published"
   },
@@ -925,31 +925,31 @@
     "options": [
       {
         "key": "A",
-        "en": ".NET 10, an LTS release (3 years of support); .NET 11 is an STS release with 2 years of support",
-        "fr": ".NET 10, une version LTS (3 ans de support) ; .NET 11 est une version STS avec 2 ans de support"
+        "en": ".NET 10, an LTS release supported for three years",
+        "fr": ".NET 10, une version LTS supportée trois ans"
       },
       {
         "key": "B",
-        "en": ".NET Framework 4.8",
-        "fr": "Le .NET Framework 4.8"
+        "en": "Neither: start on .NET Framework 4.8",
+        "fr": "Aucun des deux : partir sur le .NET Framework 4.8"
       },
       {
         "key": "C",
-        "en": ".NET 11, because newer always means longer support",
-        "fr": ".NET 11, car plus récent veut toujours dire support plus long"
+        "en": ".NET 11, because a newer release always has longer support",
+        "fr": ".NET 11, car une version plus récente a toujours un support plus long"
       },
       {
         "key": "D",
-        "en": "Either: all versions get 5 years",
-        "fr": "L'un ou l'autre : toutes les versions ont 5 ans"
+        "en": "Either: every .NET release gets 5 years of support",
+        "fr": "L'un ou l'autre : chaque version de .NET a 5 ans de support"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Even-numbered releases are LTS, odd-numbered ones STS. Teams adopt STS for new features (such as Runtime Async) when they upgrade yearly.",
-      "fr": "Les versions paires sont LTS, les impaires STS. Une équipe choisit une STS pour ses nouveautés (comme Runtime Async) si elle met à jour chaque année."
+      "en": "Even-numbered releases are LTS, with three years of support; odd-numbered ones are STS, with two: .NET 11 is an STS release. A newer release does not mean longer support, and no release gets five years. .NET Framework 4.8 only receives maintenance, not the modern .NET features. Teams adopt STS for new features (such as Runtime Async) when they upgrade yearly.",
+      "fr": "Les versions paires sont LTS, avec trois ans de support ; les impaires sont STS, avec deux : .NET 11 est une version STS. Une version plus récente ne veut pas dire un support plus long, et aucune version n'a cinq ans. Le .NET Framework 4.8 ne reçoit que de la maintenance, pas les nouveautés de .NET. Une équipe choisit une STS pour ses nouveautés (comme Runtime Async) si elle met à jour chaque année."
     },
     "status": "published"
   },
@@ -966,31 +966,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It deadlocks every time",
-        "fr": "Il bloque à chaque fois"
+        "en": "It deadlocks on every call, whatever the context",
+        "fr": "Il provoque un interblocage à chaque appel, quel que soit le contexte"
       },
       {
         "key": "B",
-        "en": "Nothing, it is the recommended pattern for I/O",
-        "fr": "Rien, c'est le pattern recommandé pour les I/O"
+        "en": "Nothing: it is the recommended pattern for I/O calls",
+        "fr": "Rien, c'est le pattern recommandé pour des appels d'E/S"
       },
       {
         "key": "C",
-        "en": "The lambda is async void: Parallel.ForEach returns before the calls end and exceptions are lost",
-        "fr": "La lambda est async void : Parallel.ForEach rend la main avant la fin des appels et les exceptions sont perdues"
+        "en": "The lambda becomes async void: the loop ends before the calls and loses their exceptions",
+        "fr": "La lambda devient async void : la boucle finit avant les appels et perd leurs exceptions"
       },
       {
         "key": "D",
-        "en": "HttpClient cannot be used from several threads at once, so the parallel calls corrupt its connection pool",
-        "fr": "HttpClient ne peut pas être utilisé depuis plusieurs threads à la fois : les appels parallèles corrompent son pool de connexions"
+        "en": "HttpClient cannot be shared across threads, so the parallel calls corrupt its connection pool",
+        "fr": "HttpClient ne se partage pas entre threads : les appels parallèles corrompent son pool de connexions"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Parallel.ForEach is for CPU-bound synchronous work. For async I/O: Parallel.ForEachAsync (.NET 6+, MaxDegreeOfParallelism) or SemaphoreSlim + Task.WhenAll.",
-      "fr": "Parallel.ForEach sert au travail CPU synchrone. Pour des I/O asynchrones : Parallel.ForEachAsync (.NET 6+, MaxDegreeOfParallelism) ou SemaphoreSlim + Task.WhenAll."
+      "en": "Parallel.ForEach takes an Action, so the async lambda becomes async void: each iteration returns at its first await, the loop completes before the HTTP calls do, and their exceptions are not observed by the caller. Parallel.ForEach is for CPU-bound synchronous work, so this is not the recommended pattern. It does not deadlock on every call, and HttpClient is designed to be shared across threads. For async I/O: Parallel.ForEachAsync (.NET 6+, MaxDegreeOfParallelism) or SemaphoreSlim + Task.WhenAll.",
+      "fr": "Parallel.ForEach prend une Action : la lambda async devient donc async void, chaque itération rend la main à son premier await, la boucle se termine avant les appels HTTP, et leurs exceptions ne sont pas observées par l'appelant. Parallel.ForEach sert au travail CPU synchrone : ce n'est donc pas le pattern recommandé. Il ne provoque pas d'interblocage à chaque appel, et HttpClient est conçu pour être partagé entre threads. Pour des E/S asynchrones : Parallel.ForEachAsync (.NET 6+, MaxDegreeOfParallelism) ou SemaphoreSlim + Task.WhenAll."
     },
     "status": "published"
   },
@@ -1007,8 +1007,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Two values are stored for the same key",
-        "fr": "Deux valeurs sont stockées pour la même clé"
+        "en": "Two values end up stored for the same key, one per thread",
+        "fr": "Deux valeurs sont stockées pour la même clé, une par thread"
       },
       {
         "key": "B",
@@ -1017,8 +1017,8 @@
       },
       {
         "key": "C",
-        "en": "A KeyNotFoundException is thrown",
-        "fr": "Une KeyNotFoundException est levée"
+        "en": "A KeyNotFoundException is thrown to the other threads",
+        "fr": "Une KeyNotFoundException est levée dans les autres threads"
       },
       {
         "key": "D",
@@ -1030,8 +1030,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The dictionary operations are thread-safe, but the factory runs outside the lock. GetOrAdd(key, k => new Lazy<T>(() => Create(k))).Value guarantees a single creation.",
-      "fr": "Les opérations du dictionnaire sont thread-safe, mais la fabrique s'exécute hors du verrou. GetOrAdd(key, k => new Lazy<T>(() => Create(k))).Value garantit une seule création."
+      "en": "The dictionary operations are thread-safe, but the factory runs outside the lock: several threads may run it, and only one of the values is stored and returned to all of them. No duplicate key is stored and no exception is thrown; since the factory does not run under a lock, nothing makes the other threads wait for it. GetOrAdd(key, k => new Lazy<T>(() => Create(k))).Value guarantees a single creation.",
+      "fr": "Les opérations du dictionnaire sont thread-safe, mais la fabrique s'exécute hors du verrou : plusieurs threads peuvent la lancer, et une seule des valeurs est stockée puis renvoyée à tous. Aucune clé n'est stockée en double et aucune exception n'est levée ; comme la fabrique ne tourne pas sous un verrou, rien ne fait attendre les autres threads. GetOrAdd(key, k => new Lazy<T>(() => Create(k))).Value garantit une seule création."
     },
     "status": "published"
   },

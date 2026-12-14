@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A class has one reason to change",
-        "fr": "Une classe a une seule raison de changer"
+        "en": "A class has only one reason to change",
+        "fr": "Une classe n'a qu'une seule raison de changer"
       },
       {
         "key": "B",
@@ -54,7 +54,7 @@
       {
         "key": "A",
         "en": "It does not matter, as long as the layers compile",
-        "fr": "Peu importe, tant que les couches compilent"
+        "fr": "Peu importe, tant que toutes les couches compilent"
       },
       {
         "key": "B",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "Both ways, depending on the layer",
-        "fr": "Dans les deux sens, selon la couche"
+        "en": "Both ways, depending on which layer calls which",
+        "fr": "Dans les deux sens, selon la couche qui appelle l'autre"
       }
     ],
     "correct": [
@@ -100,7 +100,7 @@
       {
         "key": "B",
         "en": "Strangler fig",
-        "fr": "Strangler fig (figuier étrangleur)"
+        "fr": "Strangler fig"
       },
       {
         "key": "C",
@@ -110,15 +110,15 @@
       {
         "key": "D",
         "en": "Big-bang rewrite",
-        "fr": "Réécriture complète, livrée en une seule fois"
+        "fr": "Refonte big bang"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "A façade or gateway routes each feature to the old or the new system until the old one can be retired.",
-      "fr": "Une façade ou une passerelle route chaque fonctionnalité vers l'ancien ou le nouveau système jusqu'au retrait de l'ancien."
+      "en": "The strangler fig pattern puts a façade or gateway in front of the legacy system and routes each feature to the old or the new implementation, until the old system can be retired. A big-bang rewrite replaces everything at once, the opposite of an incremental migration. Active Record is a data access pattern and Singleton a creation pattern: neither of them organizes a migration.",
+      "fr": "Le pattern Strangler fig (figuier étrangleur) place une façade ou une passerelle devant le système legacy et route chaque fonctionnalité vers l'ancienne ou la nouvelle implémentation, jusqu'au retrait de l'ancien système. Une refonte big bang remplace tout d'un coup, l'inverse d'une modernisation progressive. Active Record est un pattern d'accès aux données et Singleton un pattern de création : aucun des deux n'organise une migration."
     },
     "status": "published"
   },
@@ -140,26 +140,26 @@
       },
       {
         "key": "B",
-        "en": "Builder",
-        "fr": "Builder"
+        "en": "Builder: assembles the repository step by step",
+        "fr": "Builder : assemble le repository étape par étape"
       },
       {
         "key": "C",
-        "en": "Observer: the repository raises an event on each read and a listener caches the result",
-        "fr": "Observateur : le repository lève un événement à chaque lecture et un abonné met le résultat en cache"
+        "en": "Observer: each read raises an event and a listener caches the result",
+        "fr": "Observateur : chaque lecture lève un événement, un abonné met le résultat en cache"
       },
       {
         "key": "D",
-        "en": "Factory",
-        "fr": "Fabrique"
+        "en": "Factory: picks which repository class to create",
+        "fr": "Fabrique : choisit quelle classe de repository créer"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "A decorator implements IProductRepository and wraps the real repository: it serves from the cache and calls the inner one on a miss, without changing it. Decorators compose cross-cutting behaviour (cache, logging, retry) behind the same interface. A builder assembles a complex object step by step, an observer notifies subscribers of changes, and a factory chooses which object to create.",
-      "fr": "Un décorateur implémente IProductRepository et enveloppe le vrai repository : il sert depuis le cache et appelle le repository interne en cas d'absence, sans le modifier. Les décorateurs composent des comportements transverses (cache, logs, nouvelle tentative) derrière la même interface. Un builder assemble un objet complexe étape par étape, un observer notifie des abonnés, et une factory choisit quel objet créer."
+      "en": "A decorator implements IProductRepository and wraps the real repository: it serves from the cache and calls the inner one on a miss, without changing it. Decorators compose cross-cutting behaviour (cache, logging, retry) behind the same interface. A builder only assembles an object step by step and a factory only chooses which class to create: neither adds behaviour to the calls. An observer notifies subscribers after the fact; it does not let the cache answer in place of the repository.",
+      "fr": "Un décorateur implémente IProductRepository et enveloppe le vrai repository : il sert depuis le cache et appelle le repository interne en cas d'absence, sans le modifier. Les décorateurs composent des comportements transverses (cache, logs, nouvelle tentative) derrière la même interface. Un builder ne fait qu'assembler un objet étape par étape et une fabrique ne fait que choisir quelle classe créer : aucun des deux n'ajoute de comportement aux appels. Un observateur prévient des abonnés après coup ; il ne permet pas au cache de répondre à la place du repository."
     },
     "status": "published"
   },
@@ -176,23 +176,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Development from production",
-        "fr": "Le développement de la production"
+        "en": "The development environment from the production environment",
+        "fr": "L'environnement de développement de l'environnement de production"
       },
       {
         "key": "B",
-        "en": "The model used to change data (commands) from the model used to read it (queries)",
-        "fr": "Le modèle qui modifie les données (commandes) de celui qui les lit (requêtes)"
+        "en": "The write model (commands) from the read model (queries)",
+        "fr": "Le modèle d'écriture (commandes) du modèle de lecture (requêtes)"
       },
       {
         "key": "C",
-        "en": "Classes from interfaces",
-        "fr": "Les classes des interfaces"
+        "en": "Classes from the interfaces they implement",
+        "fr": "Les classes des interfaces qu'elles implémentent"
       },
       {
         "key": "D",
-        "en": "The front-end from the back-end",
-        "fr": "Le front-end du back-end"
+        "en": "The front-end application from the back-end services",
+        "fr": "L'application front-end des services back-end"
       }
     ],
     "correct": [
@@ -217,22 +217,22 @@
     "options": [
       {
         "key": "A",
-        "en": "Interfaces should be small",
-        "fr": "Les interfaces doivent être petites"
+        "en": "Interfaces should be small and focused",
+        "fr": "Les interfaces doivent être petites et ciblées"
       },
       {
         "key": "B",
-        "en": "Use inheritance rather than composition",
-        "fr": "Préférer l'héritage à la composition"
+        "en": "Always use inheritance rather than composition",
+        "fr": "Toujours préférer l'héritage à la composition"
       },
       {
         "key": "C",
-        "en": "A subtype must be usable wherever its base type is expected without breaking behaviour",
-        "fr": "Un sous-type doit pouvoir remplacer son type de base sans casser le comportement"
+        "en": "A subtype can replace its base type without breaking behaviour",
+        "fr": "Un sous-type doit pouvoir remplacer son type de base sans rien casser"
       },
       {
         "key": "D",
-        "en": "Classes should be open for extension, closed for modification",
+        "en": "Classes should be open for extension, but closed for modification",
         "fr": "Les classes doivent être ouvertes à l'extension, fermées à la modification"
       }
     ],
@@ -258,23 +258,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It encrypts calls between services",
-        "fr": "Il chiffre les appels entre services"
+        "en": "It encrypts the calls between services",
+        "fr": "Il chiffre les appels entre les services"
       },
       {
         "key": "B",
-        "en": "It balances load across servers",
-        "fr": "Il répartit la charge entre serveurs"
+        "en": "It balances the load across servers",
+        "fr": "Il répartit la charge entre les serveurs"
       },
       {
         "key": "C",
-        "en": "After repeated failures it stops calling the dependency for a while (open), then tests again (half-open)",
-        "fr": "Après des échecs répétés, il cesse d'appeler la dépendance un moment (ouvert), puis réessaie (semi-ouvert)"
+        "en": "It stops calling a failing dependency for a while",
+        "fr": "Il cesse d'appeler un moment une dépendance défaillante"
       },
       {
         "key": "D",
-        "en": "It retries a call forever",
-        "fr": "Il réessaie un appel indéfiniment"
+        "en": "It retries a failed call forever until it succeeds",
+        "fr": "Il réessaie un appel en échec indéfiniment, jusqu'au succès"
       }
     ],
     "correct": [
@@ -299,23 +299,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Never",
-        "fr": "Jamais"
+        "en": "Never, a failed call must be reported at once",
+        "fr": "Jamais, un appel en échec se signale tout de suite"
       },
       {
         "key": "B",
-        "en": "For every error, immediately",
-        "fr": "Pour toute erreur, immédiatement"
+        "en": "For every error, immediately, until the call succeeds",
+        "fr": "Pour toute erreur, immédiatement, jusqu'à ce que l'appel réussisse"
       },
       {
         "key": "C",
-        "en": "For transient faults on idempotent operations, with exponential backoff and jitter",
-        "fr": "Pour des erreurs transitoires sur des opérations idempotentes, avec un backoff exponentiel et du jitter"
+        "en": "For transient faults on idempotent calls, with backoff and jitter",
+        "fr": "Pour une erreur transitoire d'un appel idempotent, avec backoff et jitter"
       },
       {
         "key": "D",
-        "en": "Only for 400 Bad Request",
-        "fr": "Seulement pour un 400 Bad Request"
+        "en": "Only for a 400 Bad Request, since the server has rejected the request",
+        "fr": "Seulement pour une 400 Bad Request, puisque le serveur a rejeté la requête"
       }
     ],
     "correct": [
@@ -340,23 +340,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Isolating resources (thread pools, connections, concurrency limits) per dependency so one failure cannot exhaust everything",
-        "fr": "Isoler les ressources (pools, connexions, limites de concurrence) par dépendance pour qu'une panne n'épuise pas tout"
+        "en": "Isolating resources per dependency to contain a failure",
+        "fr": "Isoler les ressources par dépendance pour contenir une panne"
       },
       {
         "key": "B",
-        "en": "Splitting a database into shards",
-        "fr": "Découper une base en shards"
+        "en": "Splitting a database into shards spread across several servers",
+        "fr": "Découper une base de données en shards répartis sur plusieurs serveurs"
       },
       {
         "key": "C",
-        "en": "A caching layer",
-        "fr": "Une couche de cache"
+        "en": "A caching layer in front of each dependency",
+        "fr": "Une couche de cache devant chaque dépendance"
       },
       {
         "key": "D",
-        "en": "A retry policy",
-        "fr": "Une politique de retry"
+        "en": "A retry policy applied to every call",
+        "fr": "Une politique de retry appliquée à chaque appel"
       }
     ],
     "correct": [
@@ -381,23 +381,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It requires six layers",
-        "fr": "Elle exige six couches"
+        "en": "It requires six layers, one per side of the hexagon",
+        "fr": "Elle exige six couches, une par côté de l'hexagone"
       },
       {
         "key": "B",
-        "en": "The database is the center of the design",
-        "fr": "La base de données est le centre de la conception"
+        "en": "The database sits at the center and the domain depends on it",
+        "fr": "La base de données est au centre de la conception et le domaine en dépend"
       },
       {
         "key": "C",
-        "en": "Every layer may reference every other",
-        "fr": "Chaque couche peut référencer toutes les autres"
+        "en": "Every layer may reference every other layer directly",
+        "fr": "Chaque couche peut référencer directement toutes les autres"
       },
       {
         "key": "D",
-        "en": "The domain sits at the center and talks through ports (interfaces); adapters connect the database, UI or queues",
-        "fr": "Le domaine est au centre et communique par des ports (interfaces) ; des adaptateurs branchent la base, l'UI ou les files"
+        "en": "The domain sits at the center; adapters plug into its ports",
+        "fr": "Le domaine est au centre ; des adaptateurs se branchent sur ses ports"
       }
     ],
     "correct": [
@@ -422,23 +422,23 @@
     "options": [
       {
         "key": "A",
-        "en": "The events are the source of truth; current state is rebuilt by replaying them",
-        "fr": "Les événements sont la source de vérité ; l'état courant est reconstruit en les rejouant"
+        "en": "The events are the source of truth, and state is rebuilt from them",
+        "fr": "Les événements font foi, et l'état se reconstruit en les rejouant"
       },
       {
         "key": "B",
-        "en": "Publishing events after saving the state",
-        "fr": "Publier des événements après avoir enregistré l'état"
+        "en": "Publishing events to a message broker after saving the state in the database",
+        "fr": "Publier des événements vers un broker de messages après avoir enregistré l'état"
       },
       {
         "key": "C",
-        "en": "A synonym of CQRS",
-        "fr": "Un synonyme de CQRS"
+        "en": "Another name for CQRS, the read and write split",
+        "fr": "Un autre nom de CQRS, la séparation lecture et écriture"
       },
       {
         "key": "D",
-        "en": "Logging every HTTP request",
-        "fr": "Logger chaque requête HTTP"
+        "en": "Logging every HTTP request the application receives",
+        "fr": "Journaliser chaque requête HTTP que reçoit l'application"
       }
     ],
     "correct": [
@@ -463,8 +463,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Local transactions in sequence, each undone by a compensating action on failure",
-        "fr": "Une suite de transactions locales, chacune annulée par une compensation en cas d'échec"
+        "en": "Through local transactions in sequence, each undone by a compensation on failure",
+        "fr": "Par une suite de transactions locales, chacune annulée par une compensation en cas d'échec"
       },
       {
         "key": "B",
@@ -486,8 +486,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Orchestration (a coordinator, e.g. an NServiceBus saga) or choreography (services react to events).",
-      "fr": "Orchestration (un coordinateur, par exemple une saga NServiceBus) ou chorégraphie (les services réagissent aux événements)."
+      "en": "A saga splits the work into a sequence of local transactions, one per service; when a step fails, compensating actions undo the steps already committed. It is coordinated by orchestration (a coordinator, for example an NServiceBus saga) or by choreography (services react to events). It locks no data across services and uses no two-phase commit, which microservices avoid; and a distributed transaction remains possible without one, with eventual consistency instead of a global commit.",
+      "fr": "Une saga découpe le travail en une suite de transactions locales, une par service ; quand une étape échoue, des actions de compensation annulent les étapes déjà validées. Elle est coordonnée par orchestration (un coordinateur, par exemple une saga NServiceBus) ou par chorégraphie (les services réagissent aux événements). Elle ne verrouille pas les données des autres services et n'utilise pas de commit en deux phases, que les microservices évitent ; et une transaction distribuée reste possible sans lui, avec une cohérence à terme au lieu d'un commit global."
     },
     "status": "published"
   },
@@ -504,23 +504,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Kafka is a partitioned log with retention and replay; RabbitMQ routes messages to queues and removes them once acked",
-        "fr": "Kafka est un journal partitionné avec rétention et rejeu ; RabbitMQ route les messages vers des files et les supprime après acquittement"
+        "en": "Kafka keeps messages in a partitioned log for replay; RabbitMQ removes them once acked",
+        "fr": "Kafka garde les messages dans un journal partitionné pour rejeu ; RabbitMQ les supprime après acquittement"
       },
       {
         "key": "B",
-        "en": "RabbitMQ keeps messages for replay by default, so a new consumer can reread the whole history of a queue",
-        "fr": "RabbitMQ garde les messages pour rejeu par défaut, si bien qu'un nouveau consommateur peut relire tout l'historique d'une file"
+        "en": "RabbitMQ keeps messages for replay by default, so a new consumer can reread a queue's history",
+        "fr": "RabbitMQ garde par défaut les messages pour rejeu : un nouveau consommateur peut relire l'historique d'une file"
       },
       {
         "key": "C",
         "en": "They are the same product, sold under two different names",
-        "fr": "C'est le même produit, vendu sous deux noms différents"
+        "fr": "C'est le même produit, commercialisé sous deux noms différents"
       },
       {
         "key": "D",
-        "en": "Kafka cannot guarantee any ordering, not even within a partition, so consumers must always reorder messages themselves",
-        "fr": "Kafka ne peut garantir aucun ordre, même au sein d'une partition, donc les consommateurs doivent toujours remettre eux-mêmes les messages en ordre"
+        "en": "Kafka guarantees no ordering at all, not even within a single partition",
+        "fr": "Kafka ne garantit aucun ordre, pas même au sein d'une seule partition"
       }
     ],
     "correct": [
@@ -550,8 +550,8 @@
       },
       {
         "key": "B",
-        "en": "A small team with unclear domain boundaries: a modular monolith is simpler",
-        "fr": "Une petite équipe aux frontières de domaine floues : un monolithe modulaire est plus simple"
+        "en": "For a small team with unclear domain boundaries: a modular monolith is simpler",
+        "fr": "Pour une petite équipe aux frontières de domaine floues : un monolithe modulaire est plus simple"
       },
       {
         "key": "C",
@@ -568,8 +568,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Microservices bring network failures, distributed data and heavy operations; their main benefit is independent teams and deployments.",
-      "fr": "Les microservices apportent pannes réseau, données distribuées et exploitation lourde ; leur principal intérêt est l'indépendance des équipes et des déploiements."
+      "en": "Microservices bring network failures, distributed data and heavy operations; their main benefit is independent teams and deployments. A small team whose domain boundaries are still unclear pays that cost for little gain: a modular monolith is simpler, and a module can be extracted later. Microservices are not always better than a monolith; the number of users has nothing to do with it, since ten users do not make network calls too slow; and .NET fully supports distributed services.",
+      "fr": "Les microservices apportent pannes réseau, données distribuées et exploitation lourde ; leur principal intérêt est l'indépendance des équipes et des déploiements. Une petite équipe dont les frontières de domaine sont encore floues en paie le prix pour peu de gain : un monolithe modulaire est plus simple, et un module pourra être extrait plus tard. Les microservices ne sont pas toujours meilleurs qu'un monolithe ; le nombre d'utilisateurs n'y est pour rien, dix utilisateurs ne rendent pas les appels réseau trop lents ; et .NET prend pleinement en charge les services distribués."
     },
     "status": "published"
   },
@@ -587,22 +587,22 @@
       {
         "key": "A",
         "en": "It replaces the message broker for asynchronous messages between services",
-        "fr": "Il remplace le broker de messages pour les échanges asynchrones entre services"
+        "fr": "Elle remplace le broker de messages pour les échanges asynchrones entre services"
       },
       {
         "key": "B",
-        "en": "A single entry point: routing, authentication, rate limiting, sometimes aggregation",
-        "fr": "Un point d'entrée unique : routage, authentification, rate limiting, parfois agrégation"
+        "en": "It is the single entry point that routes, authenticates and rate-limits calls",
+        "fr": "C'est le point d'entrée unique qui route, authentifie et limite le débit des appels"
       },
       {
         "key": "C",
         "en": "It compiles the services before each deployment",
-        "fr": "Il compile les services avant chaque déploiement"
+        "fr": "Elle compile les services avant chaque déploiement"
       },
       {
         "key": "D",
         "en": "It stores the data of every service in one central database shared by all the services",
-        "fr": "Il stocke les données de chaque service dans une base centrale partagée par tous les services"
+        "fr": "Elle stocke les données de chaque service dans une base centrale partagée par tous les services"
       }
     ],
     "correct": [
@@ -628,7 +628,7 @@
       {
         "key": "A",
         "en": "Write the code of the main feature",
-        "fr": "Écrire le code de la fonction principale"
+        "fr": "Écrire le code de la fonctionnalité principale"
       },
       {
         "key": "B",
@@ -650,8 +650,8 @@
       "C"
     ],
     "explanation": {
-      "en": "A common 5-step flow: requirements, estimates, high-level design, deep dive on critical parts, trade-offs and bottlenecks.",
-      "fr": "Déroulé courant en 5 étapes : exigences, estimations, conception d'ensemble, approfondissement des parties critiques, compromis et goulots."
+      "en": "Start by clarifying the functional and non-functional requirements (scale, latency, availability): every later choice depends on them. A common 5-step flow: requirements, estimates, high-level design, deep dive on critical parts, trade-offs and bottlenecks. Writing the code of the main feature, choosing a database brand or drawing one microservice per feature all come too early, before you know what the system must do.",
+      "fr": "Commence par clarifier les exigences fonctionnelles et non fonctionnelles (volumétrie, latence, disponibilité) : tous les choix suivants en dépendent. Déroulé courant en 5 étapes : exigences, estimations, conception d'ensemble, approfondissement des parties critiques, compromis et goulots. Écrire le code de la fonctionnalité principale, choisir la marque de la base de données ou dessiner un microservice par fonctionnalité vient trop tôt, avant de savoir ce que le système doit faire."
     },
     "status": "published"
   },
@@ -691,8 +691,8 @@
       "A"
     ],
     "explanation": {
-      "en": "A specific repository per aggregate, exposing business queries, is still a sound choice in DDD or Clean Architecture.",
-      "fr": "Un repository spécifique par agrégat, qui expose des requêtes métier, reste un choix sain en DDD ou en Clean Architecture."
+      "en": "DbSet already acts as a repository and DbContext as a unit of work: a generic repository on top often duplicates them and hides EF features such as Include, projections or AsNoTracking. A specific repository per aggregate, exposing business queries, is still a sound choice in DDD or Clean Architecture. A repository adds no reflection layer that slows every query, EF Core does not forbid wrapping a DbContext, and nothing forces a real database behind every test: code that uses a repository through its interface can be tested with a fake.",
+      "fr": "DbSet joue déjà le rôle de repository et DbContext celui d'unité de travail : un repository générique par-dessus les duplique souvent et masque des fonctions d'EF comme Include, les projections ou AsNoTracking. Un repository spécifique par agrégat, qui expose des requêtes métier, reste un choix sain en DDD ou en Clean Architecture. Un repository n'ajoute pas de couche de réflexion qui ralentirait chaque requête, EF Core n'interdit pas d'envelopper un DbContext, et rien n'impose une vraie base derrière chaque test : le code qui utilise un repository par son interface se teste avec un faux."
     },
     "status": "published"
   },
@@ -732,8 +732,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Single instance = Singleton; behaviour around an object = Decorator; notifying listeners = Observer. In ASP.NET Core, a factory is often a Func<T> or an IXxxFactory registered in DI (IHttpClientFactory).",
-      "fr": "Instance unique = Singleton ; comportement autour d'un objet = Décorateur ; notification d'écouteurs = Observateur. En ASP.NET Core, une fabrique est souvent un Func<T> ou un IXxxFactory enregistré dans la DI (IHttpClientFactory)."
+      "en": "A factory creates the right concrete type when it depends on runtime data or configuration, and hides that choice behind an abstraction. In ASP.NET Core, a factory is often a Func<T> or an IXxxFactory registered in DI (IHttpClientFactory). Notifying several listeners of a state change is the Observer pattern, guaranteeing a single shared instance is the Singleton, and adding behaviour such as logging or caching around an existing object is the Decorator.",
+      "fr": "Une fabrique crée le bon type concret quand il dépend de données ou de la configuration à l'exécution, et cache ce choix derrière une abstraction. En ASP.NET Core, une fabrique est souvent un Func<T> ou un IXxxFactory enregistré dans la DI (IHttpClientFactory). Notifier plusieurs écouteurs d'un changement d'état relève de l'Observateur, garantir une instance unique partagée du Singleton, et ajouter un comportement comme des logs ou un cache autour d'un objet existant du Décorateur."
     },
     "status": "published"
   },
@@ -760,8 +760,8 @@
       },
       {
         "key": "C",
-        "en": "A [ThreadStatic] field",
-        "fr": "Un champ [ThreadStatic]"
+        "en": "A [ThreadStatic] static field initialized on first access",
+        "fr": "Un champ statique [ThreadStatic] initialisé au premier accès"
       },
       {
         "key": "D",
@@ -773,8 +773,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Lazy<T> is thread-safe by default. In ASP.NET Core, prefer AddSingleton: same lifetime, but testable and injectable.",
-      "fr": "Lazy<T> est thread-safe par défaut. En ASP.NET Core, préférer AddSingleton : même durée de vie, mais testable et injectable."
+      "en": "Lazy<T> is thread-safe by default: the factory runs once, on the first access to Value, even when several threads ask at the same time. The null check without any lock can create two instances when two threads race. A [ThreadStatic] field gives one instance per thread, not one for the whole application. A public static field set by every constructor is overwritten by each new instance and is not lazy. In ASP.NET Core, prefer AddSingleton: same lifetime, but testable and injectable.",
+      "fr": "Lazy<T> est thread-safe par défaut : la fabrique s'exécute une seule fois, au premier accès à Value, même si plusieurs threads la demandent en même temps. Le test de null sans aucun verrou peut créer deux instances quand deux threads entrent en concurrence. Un champ [ThreadStatic] donne une instance par thread, pas une pour toute l'application. Un champ statique public affecté par chaque constructeur est écrasé à chaque nouvelle instance et n'est pas paresseux. En ASP.NET Core, préfère AddSingleton : même durée de vie, mais testable et injectable."
     },
     "status": "published"
   },
@@ -791,23 +791,28 @@
     "options": [
       {
         "key": "A",
-        "en": "Modules with explicit boundaries that talk through public contracts or in-process events, never each other's internals",
-        "fr": "Des modules aux frontières explicites qui communiquent par des contrats publics ou des événements in-process, jamais par leurs internes"
+        "en": "Modules talk through public contracts, never each other's internals",
+        "fr": "Les modules communiquent par des contrats publics, jamais par leurs internes"
       },
       {
         "key": "B",
-        "en": "Each module owns its data (own schema or tables), no cross-module joins",
-        "fr": "Chaque module possède ses données (schéma ou tables propres), pas de jointures entre modules"
+        "en": "Each module owns its data, with no cross-module joins",
+        "fr": "Chaque module possède ses données, sans jointure entre modules"
       },
       {
         "key": "C",
-        "en": "One deployable unit (one process, one release)",
-        "fr": "Une seule unité déployable (un processus, une mise en production)"
+        "en": "The whole application ships as one deployable unit",
+        "fr": "Toute l'application est livrée en une seule unité déployable"
       },
       {
         "key": "D",
-        "en": "Each module is deployed in its own container",
-        "fr": "Chaque module est déployé dans son propre conteneur"
+        "en": "Each module is deployed in its own container, on its own schedule",
+        "fr": "Chaque module est déployé dans son propre conteneur, à son rythme"
+      },
+      {
+        "key": "E",
+        "en": "Modules call each other over HTTP, like microservices",
+        "fr": "Les modules s'appellent par HTTP, comme des microservices"
       }
     ],
     "correct": [
@@ -816,8 +821,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Modular monolith = microservice-style boundaries without the distributed system. One deployment; modules isolated by contracts and data ownership, so one can be extracted later if needed. Separate deployment per module is microservices.",
-      "fr": "Monolithe modulaire = des frontières à la microservices sans système distribué. Un seul déploiement ; modules isolés par contrats et propriété des données, ce qui permet d'en extraire un plus tard si nécessaire. Un déploiement par module, ce sont des microservices."
+      "en": "A modular monolith keeps microservice-style boundaries without the distributed system: modules talk through public contracts and each owns its data, while the whole application ships as one deployable unit. Because the modules are isolated, one can be extracted later if needed. Deploying each module in its own container on its own schedule, or having modules call each other over HTTP, is what microservices do.",
+      "fr": "Un monolithe modulaire garde des frontières à la microservices sans système distribué : les modules communiquent par des contrats publics et chacun possède ses données, tandis que toute l'application est livrée en une seule unité déployable. Comme les modules sont isolés, on peut en extraire un plus tard si nécessaire. Déployer chaque module dans son propre conteneur à son rythme, ou faire s'appeler les modules par HTTP, c'est ce que font les microservices."
     },
     "status": "published"
   },
@@ -834,23 +839,28 @@
     "options": [
       {
         "key": "A",
-        "en": "Their recent versions moved to a commercial license (free tier only for small companies)",
-        "fr": "Leurs versions récentes sont passées sous licence commerciale (gratuite seulement pour les petites entreprises)"
+        "en": "Their recent versions moved to a commercial license",
+        "fr": "Leurs versions récentes sont passées sous licence commerciale"
       },
       {
         "key": "B",
-        "en": "They are incompatible with minimal APIs",
-        "fr": "Elles sont incompatibles avec les minimal APIs"
+        "en": "They are incompatible with ASP.NET Core minimal APIs",
+        "fr": "Elles sont incompatibles avec les minimal APIs d'ASP.NET Core"
       },
       {
         "key": "C",
-        "en": "The indirection hides the call flow: 'Go to definition' lands on Send() or Map(), errors appear at runtime instead of compile time",
-        "fr": "L'indirection cache le flux d'appel : « Aller à la définition » tombe sur Send() ou Map(), les erreurs apparaissent à l'exécution au lieu de la compilation"
+        "en": "The indirection hides the call flow and defers errors to runtime",
+        "fr": "L'indirection masque le flux d'appel et repousse les erreurs à l'exécution"
       },
       {
         "key": "D",
-        "en": "Microsoft marked them obsolete in .NET 10",
-        "fr": "Microsoft les a marquées obsolètes dans .NET 10"
+        "en": "Microsoft marked both packages obsolete in .NET 10",
+        "fr": "Microsoft a marqué les deux paquets obsolètes dans .NET 10"
+      },
+      {
+        "key": "E",
+        "en": "NuGet.org removed both packages from its public feed",
+        "fr": "NuGet.org a retiré les deux paquets de son flux public"
       }
     ],
     "correct": [
@@ -858,8 +868,8 @@
       "C"
     ],
     "explanation": {
-      "en": "In 2025 Jimmy Bogard announced commercial licensing for MediatR and AutoMapper. Combined with the long-standing critique (magic indirection, runtime mapping errors), teams replace them with direct handler injection and explicit mapping. They still work with minimal APIs and are not obsolete: it is a choice, not a forced migration.",
-      "fr": "En 2025, Jimmy Bogard a annoncé une licence commerciale pour MediatR et AutoMapper. Ajouté à la critique ancienne (indirection « magique », erreurs de mapping à l'exécution), les équipes les remplacent par l'injection directe des handlers et un mapping explicite. Elles restent compatibles avec les minimal APIs et ne sont pas obsolètes : c'est un choix, pas une migration forcée."
+      "en": "In 2025 Jimmy Bogard announced commercial licensing for the recent versions of MediatR and AutoMapper, with a free tier only for small companies. Added to the long-standing critique of their indirection ('Go to definition' lands on Send() or Map(), and mapping errors appear at runtime instead of compile time), this leads teams to replace them with direct handler injection and explicit mapping. They still work with minimal APIs, Microsoft has not marked them obsolete, and they are still published on NuGet.org: it is a choice, not a forced migration.",
+      "fr": "En 2025, Jimmy Bogard a annoncé une licence commerciale pour les versions récentes de MediatR et AutoMapper, gratuite seulement pour les petites entreprises. Ajouté à la critique ancienne de leur indirection (« Aller à la définition » tombe sur Send() ou Map(), et les erreurs de mapping apparaissent à l'exécution au lieu de la compilation), cela pousse les équipes à les remplacer par l'injection directe des handlers et un mapping explicite. Elles restent compatibles avec les minimal APIs, Microsoft ne les a pas marquées obsolètes, et elles sont toujours publiées sur NuGet.org : c'est un choix, pas une migration forcée."
     },
     "status": "published"
   },
@@ -881,7 +891,7 @@
       },
       {
         "key": "B",
-        "en": "JSON serialize then deserialize into the DTO, which copies matching properties",
+        "en": "Serialize to JSON, then deserialize into the DTO to copy matching properties",
         "fr": "Sérialiser en JSON puis désérialiser dans le DTO, ce qui copie les propriétés de même nom"
       },
       {
@@ -917,32 +927,38 @@
     "options": [
       {
         "key": "A",
-        "en": "A C# lock statement is enough",
-        "fr": "Une instruction lock C# suffit"
+        "en": "A C# lock statement around the job is enough",
+        "fr": "Une instruction lock C# autour du job suffit"
       },
       {
         "key": "B",
-        "en": "The lock needs a lease/expiry so a crashed holder does not block forever, and the job should stay idempotent",
-        "fr": "Le verrou doit avoir un bail/une expiration pour qu'un détenteur planté ne bloque pas indéfiniment, et le job doit rester idempotent"
+        "en": "The lock needs a lease so a crashed holder cannot block it forever",
+        "fr": "Le verrou doit avoir un bail, pour qu'un détenteur planté ne le bloque pas à vie"
       },
       {
         "key": "C",
-        "en": "SemaphoreSlim(1) registered as singleton is enough",
-        "fr": "Un SemaphoreSlim(1) enregistré en singleton suffit"
+        "en": "A SemaphoreSlim(1) registered as a singleton in DI is enough",
+        "fr": "Un SemaphoreSlim(1) enregistré comme singleton dans la DI suffit"
       },
       {
         "key": "D",
-        "en": "A distributed lock is needed: e.g. Redis lock, SQL Server sp_getapplock or PostgreSQL advisory lock",
-        "fr": "Il faut un verrou distribué : ex. verrou Redis, sp_getapplock SQL Server ou advisory lock PostgreSQL"
+        "en": "A distributed lock is needed, in Redis or SQL Server for example",
+        "fr": "Il faut un verrou distribué, dans Redis ou SQL Server par exemple"
+      },
+      {
+        "key": "E",
+        "en": "The job should stay idempotent, since it may still run twice",
+        "fr": "Le job doit rester idempotent, car il peut quand même tourner deux fois"
       }
     ],
     "correct": [
       "B",
-      "D"
+      "D",
+      "E"
     ],
     "explanation": {
-      "en": "lock and SemaphoreSlim only work inside one process. Across instances the lock must live in a shared store. Because a lease can expire while work is still running, the job must tolerate running twice.",
-      "fr": "lock et SemaphoreSlim ne fonctionnent qu'à l'intérieur d'un processus. Entre instances, le verrou doit vivre dans un stockage partagé. Comme un bail peut expirer pendant le traitement, le job doit supporter une double exécution."
+      "en": "A lock statement and a singleton SemaphoreSlim only work inside one process: each of the 3 instances would take its own and run the job. Across instances the lock must live in a shared store, such as a Redis lock, SQL Server sp_getapplock or a PostgreSQL advisory lock. It needs a lease, so that a crashed holder does not block the job forever. Because a lease can expire while work is still running, the job must stay idempotent and tolerate running twice.",
+      "fr": "Une instruction lock et un SemaphoreSlim en singleton ne fonctionnent qu'à l'intérieur d'un processus : chacune des 3 instances prendrait le sien et lancerait le job. Entre instances, le verrou doit vivre dans un stockage partagé, par exemple un verrou Redis, sp_getapplock de SQL Server ou un advisory lock PostgreSQL. Il lui faut un bail, pour qu'un détenteur planté ne bloque pas le job à vie. Comme un bail peut expirer pendant le traitement, le job doit rester idempotent et supporter une double exécution."
     },
     "status": "published"
   },
@@ -964,18 +980,23 @@
       },
       {
         "key": "B",
-        "en": "It gives logical data isolation with a single database to operate, back up and pay for",
-        "fr": "Cela donne une isolation logique des données avec une seule base à exploiter, sauvegarder et payer"
+        "en": "It isolates data logically with one database to operate and back up",
+        "fr": "Cela isole logiquement les données, avec une seule base à exploiter et sauvegarder"
       },
       {
         "key": "C",
-        "en": "A module must never query or join another module's schema; it goes through that module's public API or its own copy of the data",
-        "fr": "Un module ne doit jamais interroger ni joindre le schéma d'un autre module ; il passe par l'API publique de ce module ou par sa propre copie des données"
+        "en": "A module never queries or joins another module's schema directly",
+        "fr": "Un module n'interroge ni ne joint jamais directement le schéma d'un autre"
       },
       {
         "key": "D",
         "en": "Foreign keys between schemas are recommended to keep integrity",
         "fr": "Les clés étrangères entre schémas sont recommandées pour garder l'intégrité"
+      },
+      {
+        "key": "E",
+        "en": "Every module can read all schemas, since they share one database",
+        "fr": "Chaque module peut lire tous les schémas, puisqu'ils partagent une base"
       }
     ],
     "correct": [
@@ -983,8 +1004,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Schema-per-module is the pragmatic middle ground: cheap to run, yet each schema can later move to its own database because nothing crosses the boundary. Cross-schema FKs or joins would re-couple the modules and block that extraction.",
-      "fr": "Un schéma par module est le compromis pragmatique : peu coûteux à exploiter, et chaque schéma peut ensuite partir dans sa propre base puisque rien ne traverse la frontière. Des FK ou jointures entre schémas recoupleraient les modules et bloqueraient cette extraction."
+      "en": "Schema-per-module is the pragmatic middle ground: logical isolation of the data, with a single database to operate, back up and pay for. A module never queries or joins another module's schema: it goes through that module's public API or keeps its own copy of the data. Because nothing crosses the boundary, each schema can later move to its own database, so this layout does not prevent extraction. Cross-schema foreign keys, or letting every module read all schemas because they share a database, would re-couple the modules and block that extraction.",
+      "fr": "Un schéma par module est le compromis pragmatique : une isolation logique des données, avec une seule base à exploiter, sauvegarder et payer. Un module n'interroge ni ne joint le schéma d'un autre : il passe par l'API publique de ce module ou garde sa propre copie des données. Comme rien ne traverse la frontière, chaque schéma peut ensuite partir dans sa propre base : ce découpage n'empêche donc pas l'extraction. Des clés étrangères entre schémas, ou laisser chaque module lire tous les schémas parce qu'ils partagent une base, recoupleraient les modules et bloqueraient cette extraction."
     },
     "status": "published"
   },
@@ -1001,8 +1022,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Users publishes integration events; Ticketing keeps its own Customers copy, eventually consistent",
-        "fr": "Users publie des événements d'intégration ; Ticketing garde sa propre copie Customers, cohérente à terme"
+        "en": "Ticketing keeps its own copy of customers, updated by events Users publishes",
+        "fr": "Ticketing garde sa propre copie des clients, mise à jour par les événements de Users"
       },
       {
         "key": "B",
@@ -1024,8 +1045,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Data duplication through events removes runtime coupling: Ticketing has what it needs locally. The synchronous call is simpler and always up to date but couples availability. Reading the other schema or its domain breaks the boundary.",
-      "fr": "La duplication de données par événements supprime le couplage à l'exécution : Ticketing a localement ce qu'il lui faut. L'appel synchrone est plus simple et toujours à jour, mais couple la disponibilité. Lire l'autre schéma ou son domaine casse la frontière."
+      "en": "Users publishes integration events and Ticketing keeps its own copy of the customer names, eventually consistent: this duplication removes runtime coupling, since Ticketing has what it needs locally even when Users is slow or down. Calling the Users public API synchronously on every request is simpler and always up to date, but ties the availability of Ticketing to that of Users. Referencing the Users.Domain project or reading the users schema directly breaks the module boundary.",
+      "fr": "Users publie des événements d'intégration et Ticketing garde sa propre copie des noms des clients, cohérente à terme : cette duplication supprime le couplage à l'exécution, puisque Ticketing a localement ce qu'il lui faut même si Users est lent ou indisponible. Appeler l'API publique de Users en synchrone à chaque requête est plus simple et toujours à jour, mais lie la disponibilité de Ticketing à celle de Users. Référencer le projet Users.Domain ou lire directement le schéma users casse la frontière du module."
     },
     "status": "published"
   },
@@ -1042,8 +1063,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Keycloak, or another OpenID Connect provider: issues the JWT tokens the API validates",
-        "fr": "Keycloak, ou un autre fournisseur OpenID Connect : émet les jetons JWT que l'API valide"
+        "en": "Keycloak, an OpenID Connect provider: issues the JWTs the API validates",
+        "fr": "Keycloak, fournisseur OpenID Connect : émet les jetons JWT que l'API valide"
       },
       {
         "key": "B",
@@ -1052,13 +1073,18 @@
       },
       {
         "key": "C",
-        "en": "OpenTelemetry with Jaeger: distributed tracing; Seq: search in structured logs",
-        "fr": "OpenTelemetry avec Jaeger : traçage distribué ; Seq : recherche dans les logs structurés"
+        "en": "OpenTelemetry and Jaeger: distributed tracing; Seq: structured log search",
+        "fr": "OpenTelemetry et Jaeger : traçage distribué ; Seq : recherche dans les logs"
       },
       {
         "key": "D",
-        "en": "MassTransit: the database migration tool",
-        "fr": "MassTransit : l'outil de migration de base de données"
+        "en": "MassTransit: the tool that runs each module's database migrations",
+        "fr": "MassTransit : l'outil qui exécute les migrations de base de chaque module"
+      },
+      {
+        "key": "E",
+        "en": "Polly: the scheduler that runs the application's nightly jobs",
+        "fr": "Polly : le planificateur qui lance les tâches nocturnes de l'application"
       }
     ],
     "correct": [
@@ -1067,8 +1093,8 @@
       "C"
     ],
     "explanation": {
-      "en": "MassTransit is a messaging abstraction over a transport (in memory inside one process, RabbitMQ or Azure Service Bus between processes); migrations belong to EF Core. Cross-cutting infrastructure such as identity, cache, tracing and logs is shared, while business data stays inside each module.",
-      "fr": "MassTransit est une abstraction de messagerie au-dessus d'un transport (en mémoire dans un seul processus, RabbitMQ ou Azure Service Bus entre processus) ; les migrations relèvent d'EF Core. L'infrastructure transverse (identité, cache, traçage, logs) est partagée, tandis que les données métier restent dans chaque module."
+      "en": "MassTransit is a messaging abstraction over a transport (in memory inside one process, RabbitMQ or Azure Service Bus between processes); migrations belong to EF Core. Polly is a resilience library (retry, circuit breaker, timeout), not a job scheduler. Cross-cutting infrastructure such as identity, cache, tracing and logs is shared, while business data stays inside each module.",
+      "fr": "MassTransit est une abstraction de messagerie au-dessus d'un transport (en mémoire dans un seul processus, RabbitMQ ou Azure Service Bus entre processus) ; les migrations relèvent d'EF Core. Polly est une bibliothèque de résilience (relance, disjoncteur, délai), pas un planificateur de tâches. L'infrastructure transverse (identité, cache, traçage, logs) est partagée, tandis que les données métier restent dans chaque module."
     },
     "status": "published"
   },

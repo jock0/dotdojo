@@ -17,13 +17,13 @@
       },
       {
         "key": "B",
-        "en": "A table can have several",
-        "fr": "Une table peut en avoir plusieurs"
+        "en": "A table can have several, one per sort order",
+        "fr": "Une table peut en avoir plusieurs, un par ordre de tri"
       },
       {
         "key": "C",
-        "en": "It is created only on foreign keys",
-        "fr": "Il n'est créé que sur les clés étrangères"
+        "en": "It is created only on foreign key columns",
+        "fr": "Il n'est créé que sur les colonnes de clé étrangère"
       },
       {
         "key": "D",
@@ -35,8 +35,8 @@
       "A"
     ],
     "explanation": {
-      "en": "A table has at most one clustered index, because its leaf level is the table itself: the data rows stored in key order. Nonclustered indexes are separate structures that point to the clustered key, or to a row identifier on a heap. It is not stored apart from the data, and SQL Server does not create it on foreign keys: by default it goes with the primary key.",
-      "fr": "Une table a au plus un index cluster, parce que son niveau feuille est la table elle-même : les lignes rangées dans l'ordre de la clé. Les index non cluster sont des structures séparées qui pointent vers la clé cluster, ou vers un identifiant de ligne sur un heap. Il n'est pas stocké à part des données, et SQL Server ne le crée pas sur les clés étrangères : par défaut, il accompagne la clé primaire."
+      "en": "A table has at most one clustered index, because its leaf level is the table itself: the data rows stored in key order, and rows can be stored in only one order. Nonclustered indexes are separate structures that point to the clustered key, or to a row identifier on a heap. It is not stored apart from the data, and SQL Server does not create it on foreign keys: by default it goes with the primary key.",
+      "fr": "Une table a au plus un index cluster, parce que son niveau feuille est la table elle-même : les lignes rangées dans l'ordre de la clé, et des lignes ne se rangent que dans un seul ordre. Les index non cluster sont des structures séparées qui pointent vers la clé cluster, ou vers un identifiant de ligne sur un heap. Il n'est pas stocké à part des données, et SQL Server ne le crée pas sur les clés étrangères : par défaut, il accompagne la clé primaire."
     },
     "status": "published"
   },
@@ -53,8 +53,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Drop the clustered index",
-        "fr": "Supprimer l'index clustered"
+        "en": "Drop the clustered index on the table",
+        "fr": "Supprimer l'index cluster de cette table"
       },
       {
         "key": "B",
@@ -64,12 +64,12 @@
       {
         "key": "C",
         "en": "Rebuild statistics only, so the optimizer picks a better plan",
-        "fr": "Recalculer uniquement les statistiques, pour que l'optimiseur choisisse un meilleur plan"
+        "fr": "Recalculer uniquement les statistiques, pour que l'optimiseur change de plan"
       },
       {
         "key": "D",
-        "en": "Add NOLOCK",
-        "fr": "Ajouter NOLOCK"
+        "en": "Add the NOLOCK hint to the query",
+        "fr": "Ajouter l'indicateur NOLOCK à la requête"
       }
     ],
     "correct": [
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "en": "It is not slow",
-        "fr": "Ce n'est pas lent"
+        "en": "It is not slow: the index is used as usual",
+        "fr": "Ce n'est pas lent : l'index est utilisé normalement"
       },
       {
         "key": "C",
-        "en": "Dates cannot be indexed",
-        "fr": "Les dates ne peuvent pas être indexées"
+        "en": "Date columns cannot be indexed in SQL Server",
+        "fr": "Les colonnes de date ne peuvent pas être indexées"
       },
       {
         "key": "D",
@@ -158,8 +158,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Wrapping the column in a function, YEAR(OrderDate), means SQL Server must compute it for every row: the predicate is no longer SARGable and the index can only be scanned. Write a range on the bare column instead: OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. It is slow on a large table, dates index perfectly well, and YEAR() is allowed in WHERE, it just defeats the index.",
-      "fr": "Envelopper la colonne dans une fonction, YEAR(OrderDate), oblige SQL Server à la calculer pour chaque ligne : le prédicat n'est plus SARGable et l'index ne peut qu'être parcouru en entier. On écrit plutôt une plage sur la colonne nue : OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. C'est bien lent sur une grande table, les dates s'indexent parfaitement, et YEAR() est permis dans WHERE : il empêche seulement l'usage de l'index."
+      "en": "Wrapping the column in a function, YEAR(OrderDate), means SQL Server must compute it for every row: the predicate is no longer SARGable and the index can only be scanned. Write a range on the bare column instead: OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. It is slow on a large table, since the index is not used for a seek; date columns index perfectly well, and YEAR() is allowed in WHERE, it just defeats the index.",
+      "fr": "Envelopper la colonne dans une fonction, YEAR(OrderDate), oblige SQL Server à la calculer pour chaque ligne : le prédicat n'est plus SARGable et l'index ne peut qu'être parcouru en entier. On écrit plutôt une plage sur la colonne nue : OrderDate >= '2026-01-01' AND OrderDate < '2027-01-01'. C'est bien lent sur une grande table, puisque l'index ne sert pas à un seek ; les colonnes de date s'indexent parfaitement, et YEAR() est permis dans WHERE : il empêche seulement l'usage de l'index."
     },
     "status": "published"
   },
@@ -176,31 +176,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Both are committed",
-        "fr": "Les deux sont validées"
+        "en": "Both transactions are committed, one after the other",
+        "fr": "Les deux transactions sont validées, l'une après l'autre"
       },
       {
         "key": "B",
-        "en": "One transaction is chosen as victim and rolled back with error 1205; the application should retry",
-        "fr": "Une transaction est choisie comme victime et annulée avec l'erreur 1205 ; l'application doit réessayer"
+        "en": "One is chosen as the victim and rolled back with error 1205",
+        "fr": "L'une est désignée victime et annulée avec l'erreur 1205"
       },
       {
         "key": "C",
-        "en": "Both transactions wait forever",
-        "fr": "Les deux transactions attendent indéfiniment"
+        "en": "Both transactions wait for each other forever",
+        "fr": "Les deux transactions s'attendent indéfiniment"
       },
       {
         "key": "D",
-        "en": "The server restarts",
-        "fr": "Le serveur redémarre"
+        "en": "The SQL Server service restarts so that all locks are released",
+        "fr": "Le service SQL Server redémarre pour libérer tous les verrous"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Consistent access order and short transactions reduce deadlocks; EF Core's EnableRetryOnFailure handles transient errors.",
-      "fr": "Un ordre d'accès cohérent et des transactions courtes réduisent les interblocages ; EnableRetryOnFailure d'EF Core gère les erreurs transitoires."
+      "en": "SQL Server's deadlock monitor chooses one transaction as the victim and rolls it back with error 1205, so the other can continue; the application should retry the victim. The two transactions are therefore not both committed, they do not wait forever, and the service does not restart. Consistent access order and short transactions reduce deadlocks; EF Core's EnableRetryOnFailure handles transient errors.",
+      "fr": "Le moniteur d'interblocages de SQL Server désigne une transaction comme victime et l'annule avec l'erreur 1205, ce qui laisse l'autre continuer ; l'application doit réessayer la victime. Les deux transactions ne sont donc pas validées toutes les deux, elles ne s'attendent pas indéfiniment, et le service ne redémarre pas. Un ordre d'accès cohérent et des transactions courtes réduisent les interblocages ; EnableRetryOnFailure d'EF Core gère les erreurs transitoires."
     },
     "status": "published"
   },
@@ -227,13 +227,13 @@
       },
       {
         "key": "C",
-        "en": "Too many indexes",
-        "fr": "Trop d'index"
+        "en": "The table has too many indexes for this query",
+        "fr": "La table porte trop d'index pour cette requête"
       },
       {
         "key": "D",
-        "en": "The procedure is not compiled",
-        "fr": "La procédure n'est pas compilée"
+        "en": "The procedure is never compiled by SQL Server",
+        "fr": "La procédure n'est jamais compilée par SQL Server"
       }
     ],
     "correct": [
@@ -263,26 +263,26 @@
       },
       {
         "key": "B",
-        "en": "Only rows without a match",
-        "fr": "Uniquement les lignes sans correspondance"
+        "en": "Only the rows that have no match on the other side",
+        "fr": "Uniquement les lignes sans correspondance de l'autre côté"
       },
       {
         "key": "C",
-        "en": "All left-table rows, with NULLs where the right has no match",
+        "en": "All rows of the left table, with NULLs where the right has no match",
         "fr": "Toutes les lignes de gauche, avec des NULL là où la droite ne correspond pas"
       },
       {
         "key": "D",
-        "en": "Only matching rows",
-        "fr": "Uniquement les lignes correspondantes"
+        "en": "Only the rows that match in both tables",
+        "fr": "Uniquement les lignes qui correspondent dans les deux tables"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only matching rows is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
-      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui correspondent, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
+      "en": "A LEFT JOIN returns every row of the left table, with the matching right-side columns, or NULLs where there is no match. Only the rows that match in both tables is an INNER JOIN, all rows of both tables is a FULL OUTER JOIN, and only the rows without a match is a LEFT JOIN filtered with WHERE right.key IS NULL (an anti-join).",
+      "fr": "Un LEFT JOIN renvoie toutes les lignes de la table de gauche, avec les colonnes correspondantes de droite, ou des NULL quand il n'y a pas de correspondance. Seulement les lignes qui correspondent dans les deux tables, c'est un INNER JOIN ; toutes les lignes des deux tables, un FULL OUTER JOIN ; seulement les lignes sans correspondance, un LEFT JOIN filtré par WHERE droite.cle IS NULL (une anti-jointure)."
     },
     "status": "published"
   },
@@ -309,8 +309,8 @@
       },
       {
         "key": "C",
-        "en": "None of them",
-        "fr": "Aucun"
+        "en": "None of these predicates",
+        "fr": "Aucun de ces prédicats"
       },
       {
         "key": "D",
@@ -322,8 +322,8 @@
       "B"
     ],
     "explanation": {
-      "en": "A composite index on (LastName, FirstName) is sorted by LastName first, so an equality on LastName can seek. FirstName alone is not the leading column: the index can only be scanned. UPPER(LastName) wraps the column in a function and is no longer SARGable. So one of the predicates can seek, not none.",
-      "fr": "Un index composite sur (LastName, FirstName) est trié d'abord par LastName : une égalité sur LastName permet un seek. FirstName seul n'est pas la colonne de tête : l'index ne peut qu'être parcouru en entier. UPPER(LastName) enveloppe la colonne dans une fonction et n'est plus SARGable. Un des prédicats permet donc un seek : la réponse n'est pas « aucun »."
+      "en": "A composite index on (LastName, FirstName) is sorted by LastName first, so an equality on LastName can seek. FirstName alone is not the leading column: the index can only be scanned. UPPER(LastName) wraps the column in a function and is no longer SARGable. So one of these predicates can seek, not none of them.",
+      "fr": "Un index composite sur (LastName, FirstName) est trié d'abord par LastName : une égalité sur LastName permet un seek. FirstName seul n'est pas la colonne de tête : l'index ne peut qu'être parcouru en entier. UPPER(LastName) enveloppe la colonne dans une fonction et n'est plus SARGable. Un des prédicats permet donc un seek : la réponse n'est pas « aucun de ces prédicats »."
     },
     "status": "published"
   },
@@ -340,31 +340,31 @@
     "options": [
       {
         "key": "A",
-        "en": "A table can have several primary keys",
-        "fr": "Une table peut avoir plusieurs clés primaires"
+        "en": "A table can have several primary keys, but only a single unique constraint",
+        "fr": "Une table peut avoir plusieurs clés primaires, mais une seule contrainte unique"
       },
       {
         "key": "B",
-        "en": "They are identical",
-        "fr": "Elles sont identiques"
+        "en": "They behave identically; only the name differs",
+        "fr": "Elles se comportent pareil ; seul le nom diffère"
       },
       {
         "key": "C",
-        "en": "Unique constraints never create an index",
-        "fr": "Les contraintes uniques ne créent jamais d'index"
+        "en": "Unique constraints never create an index, unlike primary keys",
+        "fr": "Les contraintes uniques ne créent jamais d'index, contrairement aux clés primaires"
       },
       {
         "key": "D",
-        "en": "One primary key per table, no NULL, clustered by default; several unique constraints, one NULL allowed",
-        "fr": "Une seule clé primaire par table, sans NULL, clustered par défaut ; plusieurs contraintes uniques, un NULL autorisé"
+        "en": "One primary key per table, with no NULLs, but several unique constraints",
+        "fr": "Une seule clé primaire, sans NULL, mais plusieurs contraintes uniques possibles"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "A table has one primary key, which allows no NULL and is clustered by default; it can have several unique constraints, each allowing one NULL in SQL Server and creating a nonclustered index by default. So a table cannot have several primary keys, the two are not identical, and a unique constraint is always enforced by an index.",
-      "fr": "Une table a une seule clé primaire, qui n'admet aucun NULL et est cluster par défaut ; elle peut avoir plusieurs contraintes d'unicité, qui admettent chacune un NULL dans SQL Server et créent un index non cluster par défaut. Une table ne peut donc pas avoir plusieurs clés primaires, les deux ne sont pas identiques, et une contrainte d'unicité s'appuie toujours sur un index."
+      "en": "A table has one primary key, which allows no NULL and is clustered by default; it can have several unique constraints, each allowing one NULL in SQL Server and creating a nonclustered index by default. So a table cannot have several primary keys and is not limited to one unique constraint; the two do not behave identically, since they differ on NULLs, count and default index; and a unique constraint is always enforced by an index, just like a primary key.",
+      "fr": "Une table a une seule clé primaire, qui n'admet aucun NULL et est cluster par défaut ; elle peut avoir plusieurs contraintes d'unicité, qui admettent chacune un NULL dans SQL Server et créent un index non cluster par défaut. Une table ne peut donc pas avoir plusieurs clés primaires et n'est pas limitée à une seule contrainte unique ; les deux ne se comportent pas pareil, puisqu'elles diffèrent sur les NULL, le nombre et l'index par défaut ; et une contrainte d'unicité s'appuie toujours sur un index, comme une clé primaire."
     },
     "status": "published"
   },
@@ -386,26 +386,26 @@
       },
       {
         "key": "B",
-        "en": "For read-heavy reporting, accepting redundancy and sync costs",
+        "en": "For read-heavy reporting, accepting redundancy and its sync costs",
         "fr": "Pour du reporting très lu, en acceptant redondance et coût de synchronisation"
       },
       {
         "key": "C",
-        "en": "To reduce disk space",
-        "fr": "Pour réduire l'espace disque"
+        "en": "To reduce the disk space the database uses",
+        "fr": "Pour réduire l'espace disque utilisé par la base"
       },
       {
         "key": "D",
-        "en": "To avoid using indexes",
-        "fr": "Pour éviter les index"
+        "en": "To avoid having to create any indexes",
+        "fr": "Pour éviter d'avoir à créer le moindre index"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Normalize the transactional model; denormalize read models (CQRS, materialized views) where joins hurt.",
-      "fr": "Normaliser le modèle transactionnel ; dénormaliser les modèles de lecture (CQRS, vues matérialisées) là où les jointures pèsent."
+      "en": "Normalize the transactional model; denormalize read models (CQRS, materialized views) where joins hurt, accepting the redundancy and the cost of keeping copies in sync. Normalization is not outdated: it still protects the integrity of the data that is written. Denormalizing duplicates data, so it uses more disk space, not less, and it does not remove the need for indexes.",
+      "fr": "Normaliser le modèle transactionnel ; dénormaliser les modèles de lecture (CQRS, vues matérialisées) là où les jointures pèsent, en acceptant la redondance et le coût de synchronisation des copies. La normalisation n'est pas dépassée : elle protège toujours l'intégrité des données écrites. Dénormaliser duplique les données : cela consomme plus d'espace disque, pas moins, et ne dispense pas des index."
     },
     "status": "published"
   },
@@ -463,23 +463,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A deadlock victim is chosen",
-        "fr": "Une victime d'interblocage est choisie"
+        "en": "A deadlock victim is chosen and its transaction rolled back",
+        "fr": "Une victime d'interblocage est choisie et sa transaction annulée"
       },
       {
         "key": "B",
-        "en": "A shared read lock becomes an exclusive write lock when the transaction then updates the row",
+        "en": "A shared read lock becomes an exclusive write lock when the transaction updates the row",
         "fr": "Un verrou de lecture partagé devient un verrou d'écriture exclusif quand la transaction modifie ensuite la ligne"
       },
       {
         "key": "C",
-        "en": "The isolation level is raised",
-        "fr": "Le niveau d'isolation est relevé"
+        "en": "The session's isolation level is raised automatically",
+        "fr": "Le niveau d'isolation de la session est relevé automatiquement"
       },
       {
         "key": "D",
-        "en": "Many row or page locks become a table lock (about 5,000), which can block others",
-        "fr": "Les verrous de ligne ou de page deviennent un verrou de table (vers 5 000), qui peut bloquer les autres"
+        "en": "Around 5,000 row or page locks are replaced by one table lock that can block others",
+        "fr": "Environ 5 000 verrous de ligne ou de page sont remplacés par un verrou de table, qui peut bloquer les autres"
       }
     ],
     "correct": [
@@ -504,8 +504,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Sharding is a type of index",
-        "fr": "Le sharding est un type d'index"
+        "en": "Sharding is a type of index on a partitioned table",
+        "fr": "Le sharding est un type d'index sur une table partitionnée"
       },
       {
         "key": "B",
@@ -514,8 +514,8 @@
       },
       {
         "key": "C",
-        "en": "They are synonyms",
-        "fr": "Ce sont des synonymes"
+        "en": "They are synonyms for the same SQL Server feature",
+        "fr": "Ce sont deux noms pour la même fonctionnalité de SQL Server"
       },
       {
         "key": "D",
@@ -527,8 +527,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Sharding adds routing, cross-shard queries and rebalancing complexity: use it only when one server cannot cope.",
-      "fr": "Le sharding ajoute du routage, des requêtes inter-shards et du rééquilibrage : à réserver au cas où un serveur ne suffit plus."
+      "en": "Partitioning splits a table inside a single database, which needs only one server; sharding spreads the data across several databases. They are therefore not synonyms, and sharding is a way of distributing data, not a type of index. Sharding adds routing, cross-shard queries and rebalancing complexity: use it only when one server cannot cope.",
+      "fr": "Le partitionnement découpe une table à l'intérieur d'une seule base, ce qui ne demande qu'un serveur ; le sharding répartit les données sur plusieurs bases. Ce ne sont donc pas deux noms pour la même chose, et le sharding est une façon de répartir les données, pas un type d'index. Le sharding ajoute du routage, des requêtes inter-shards et du rééquilibrage : à réserver au cas où un serveur ne suffit plus."
     },
     "status": "published"
   },
@@ -545,23 +545,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It doubles write performance",
-        "fr": "Il double les performances d'écriture"
+        "en": "It doubles write performance by sharing writes with the primary",
+        "fr": "Il double les performances d'écriture en se partageant les écritures avec le primaire"
       },
       {
         "key": "B",
-        "en": "It replaces backups",
-        "fr": "Il remplace les sauvegardes"
+        "en": "It replaces the need for regular database backups",
+        "fr": "Il dispense de faire des sauvegardes régulières de la base"
       },
       {
         "key": "C",
-        "en": "It cannot run SELECT queries",
-        "fr": "Il ne peut pas exécuter de SELECT"
+        "en": "It cannot run SELECT queries, only replicate data",
+        "fr": "Il ne peut pas exécuter de SELECT, seulement répliquer les données"
       },
       {
         "key": "D",
-        "en": "Replication lag: a read just after a write may return stale data",
-        "fr": "Le retard de réplication : une lecture juste après une écriture peut renvoyer une donnée périmée"
+        "en": "Replication lag: a read after a write may return stale data",
+        "fr": "Le retard de réplication : lire juste après écrire peut renvoyer une donnée périmée"
       }
     ],
     "correct": [

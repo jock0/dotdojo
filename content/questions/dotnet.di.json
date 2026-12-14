@@ -76,8 +76,8 @@
       "C"
     ],
     "explanation": {
-      "en": "With scope validation (on by default in Development) the container throws. Inject IServiceScopeFactory and create a scope instead.",
-      "fr": "Avec la validation des scopes (active par défaut en Development), le conteneur lève une exception. Injecter IServiceScopeFactory et créer un scope."
+      "en": "The singleton is built once and keeps the scoped instance it received, so that instance lives as long as the application: a captive dependency. The container does not inject a new scoped instance per request into an existing singleton, and the singleton does not become scoped. With scope validation (on by default in Development) the container throws, so the problem shows up in development too, not only under load in production. Inject IServiceScopeFactory and create a scope instead.",
+      "fr": "Le singleton est construit une fois et garde l'instance scoped qu'il a reçue : cette instance vit donc aussi longtemps que l'application, c'est une dépendance captive. Le conteneur ne réinjecte pas une nouvelle instance scoped par requête dans un singleton déjà construit, et le singleton ne devient pas scoped. Avec la validation des scopes (active par défaut en Development), le conteneur lève une exception : le problème apparaît donc aussi en développement, pas seulement sous charge en production. Injecter IServiceScopeFactory et créer un scope."
     },
     "status": "published"
   },
@@ -99,8 +99,8 @@
       },
       {
         "key": "B",
-        "en": "Pooled singleton",
-        "fr": "Singleton mutualisé"
+        "en": "Pooled",
+        "fr": "Mutualisé"
       },
       {
         "key": "C",
@@ -117,8 +117,8 @@
       "C"
     ],
     "explanation": {
-      "en": "A DbContext is a unit of work: one per request. AddDbContextPool reuses instances but keeps scoped semantics.",
-      "fr": "Un DbContext est une unité de travail : un par requête. AddDbContextPool réutilise les instances tout en gardant une sémantique scoped."
+      "en": "A DbContext is a unit of work: one per request, so AddDbContext registers it as Scoped, neither Transient nor Singleton. Pooling is not a lifetime: AddDbContextPool reuses instances but keeps scoped semantics.",
+      "fr": "Un DbContext est une unité de travail : un par requête, donc AddDbContext l'enregistre en Scoped, ni Transient ni Singleton. La mutualisation n'est pas une durée de vie : AddDbContextPool réutilise les instances tout en gardant une sémantique scoped."
     },
     "status": "published"
   },
@@ -222,8 +222,8 @@
       },
       {
         "key": "B",
-        "en": "It must implement IDisposable so the container can release it at application shutdown",
-        "fr": "Il doit implémenter IDisposable pour que le conteneur le libère à l'arrêt de l'application"
+        "en": "It must implement IDisposable so the container can release it at shutdown",
+        "fr": "Il doit implémenter IDisposable pour être libéré à l'arrêt de l'application"
       },
       {
         "key": "C",
@@ -240,8 +240,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Use ConcurrentDictionary, Interlocked, immutable state or locks for shared mutable state, and depend only on singletons (or IServiceScopeFactory).",
-      "fr": "Utiliser ConcurrentDictionary, Interlocked, un état immuable ou des verrous pour l'état partagé modifiable, et ne dépendre que de singletons (ou d'IServiceScopeFactory)."
+      "en": "One singleton instance serves every request at the same time, so it must be thread-safe: use ConcurrentDictionary, Interlocked, immutable state or locks for shared mutable state. It is an ordinary class, not a static one, and it may have dependencies, as long as they are singletons (or IServiceScopeFactory). IDisposable is optional: the container disposes it at shutdown only if it implements it.",
+      "fr": "Une seule instance du singleton sert toutes les requêtes en même temps : elle doit donc être thread-safe, avec ConcurrentDictionary, Interlocked, un état immuable ou des verrous pour l'état partagé modifiable. C'est une classe ordinaire, pas une classe statique, et elle peut avoir des dépendances, à condition que ce soient des singletons (ou IServiceScopeFactory). IDisposable est facultatif : le conteneur la libère à l'arrêt seulement si elle l'implémente."
     },
     "status": "published"
   },
@@ -263,26 +263,26 @@
       },
       {
         "key": "B",
-        "en": "No lifetime: it cannot be injected",
-        "fr": "Aucune : il ne peut pas être injecté"
+        "en": "No lifetime: a stateless class cannot be injected",
+        "fr": "Aucune : une classe sans état ne peut pas être injectée"
       },
       {
         "key": "C",
-        "en": "Transient (Singleton is also fine since it holds no state)",
-        "fr": "Transient (Singleton convient aussi puisqu'il n'a pas d'état)"
+        "en": "Transient, or Singleton since it holds no state",
+        "fr": "Transient, ou Singleton puisqu'il n'a pas d'état"
       },
       {
         "key": "D",
-        "en": "Scoped, always",
-        "fr": "Scoped, toujours"
+        "en": "Scoped, always, whatever its state",
+        "fr": "Scoped, toujours, quel que soit son état"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "What matters is state and dependencies: a stateless service without scoped dependencies can be Transient or Singleton.",
-      "fr": "Ce qui compte, c'est l'état et les dépendances : un service sans état et sans dépendance scoped peut être Transient ou Singleton."
+      "en": "What matters is state and dependencies: a stateless service without scoped dependencies can be Transient or Singleton. Scoped is not required, a static class cannot be registered or injected, and a stateless class is injected like any other.",
+      "fr": "Ce qui compte, c'est l'état et les dépendances : un service sans état et sans dépendance scoped peut être Transient ou Singleton. Scoped n'est pas obligatoire, une classe statique ne peut être ni enregistrée ni injectée, et une classe sans état s'injecte comme toute autre."
     },
     "status": "published"
   },
@@ -353,8 +353,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Trap: disposable Transients resolved from the root provider are kept until shutdown, which leaks memory.",
-      "fr": "Piège : des Transient jetables résolus depuis le provider racine sont conservés jusqu'à l'arrêt, ce qui fait fuir la mémoire."
+      "en": "The container disposes the IDisposable services it created when the scope that resolved them is disposed, at the end of the request for scoped and transient services, or when the root provider is disposed at shutdown for singletons. The garbage collector never calls Dispose, and the class that received the service must not dispose it, since it does not own it. Nothing leaks as long as scopes are disposed. Trap: disposable Transients resolved from the root provider are kept until shutdown, which leaks memory.",
+      "fr": "Le conteneur libère les services IDisposable qu'il a créés quand le scope qui les a résolus est libéré : à la fin de la requête pour les services scoped et transient, ou à la libération du provider racine, à l'arrêt, pour les singletons. Le garbage collector n'appelle jamais Dispose, et la classe qui a reçu le service ne doit pas le libérer, car elle n'en est pas propriétaire. Rien ne fuit tant que les scopes sont libérés. Piège : des Transient jetables résolus depuis le provider racine sont conservés jusqu'à l'arrêt, ce qui fait fuir la mémoire."
     },
     "status": "published"
   },
@@ -371,13 +371,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Use static fields, one per implementation",
-        "fr": "Utiliser des champs statiques, un par implémentation"
+        "en": "Use static fields, one per implementation, set at startup",
+        "fr": "Utiliser des champs statiques, un par implémentation, remplis au démarrage"
       },
       {
         "key": "B",
-        "en": "Register both: the last one registered is always injected, and there is no other way to choose",
-        "fr": "Enregistrer les deux : la dernière enregistrée est toujours injectée, et il n'y a pas d'autre moyen de choisir"
+        "en": "Register both: the container always injects the last one, and nothing lets you choose",
+        "fr": "Enregistrer les deux : le conteneur injecte toujours la dernière, et rien ne permet de choisir"
       },
       {
         "key": "C",
@@ -386,16 +386,16 @@
       },
       {
         "key": "D",
-        "en": "Keyed services: AddKeyedScoped<INotifier, SmsNotifier>(\"sms\") and [FromKeyedServices(\"sms\")]",
-        "fr": "Les keyed services : AddKeyedScoped<INotifier, SmsNotifier>(\"sms\") et [FromKeyedServices(\"sms\")]"
+        "en": "Keyed services, registered with AddKeyedScoped and injected with [FromKeyedServices]",
+        "fr": "Les keyed services, enregistrés avec AddKeyedScoped et injectés avec [FromKeyedServices]"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Without keys, injecting IEnumerable<INotifier> gives all registrations; a single INotifier gives the last one registered.",
-      "fr": "Sans clé, injecter IEnumerable<INotifier> donne toutes les implémentations ; un INotifier seul donne la dernière enregistrée."
+      "en": ".NET 8 adds keyed services: register each implementation with a key, for example AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), and inject it with [FromKeyedServices(\"sms\")]. No third-party container is needed. Without keys, a single INotifier gives the last one registered, but injecting IEnumerable<INotifier> gives all registrations, so the last one is not the only choice. Static fields bypass the container and its lifetimes.",
+      "fr": ".NET 8 ajoute les keyed services : on enregistre chaque implémentation avec une clé, par exemple AddKeyedScoped<INotifier, SmsNotifier>(\"sms\"), et on l'injecte avec [FromKeyedServices(\"sms\")]. Aucun conteneur tiers n'est nécessaire. Sans clé, un INotifier seul donne la dernière enregistrée, mais injecter IEnumerable<INotifier> donne toutes les implémentations : la dernière n'est donc pas le seul choix. Des champs statiques contournent le conteneur et ses durées de vie."
     },
     "status": "published"
   },
@@ -544,8 +544,8 @@
     "options": [
       {
         "key": "A",
-        "en": "So many dependencies hint at too many responsibilities: split the class, no locator",
-        "fr": "Tant de dépendances signalent trop de responsabilités : découper la classe, sans localisateur"
+        "en": "The class does too much: split it instead of hiding its dependencies behind a locator",
+        "fr": "La classe en fait trop : la découper plutôt que cacher ses dépendances derrière un localisateur"
       },
       {
         "key": "B",

@@ -139,7 +139,7 @@
       {
         "key": "A",
         "en": "Remove the database check: a health check never calls a dependency",
-        "fr": "Retirer la vérification de la base : une sonde n'appelle jamais une dépendance"
+        "fr": "Retirer la vérification de la base : une sonde de santé n'appelle jamais une dépendance"
       },
       {
         "key": "B",
@@ -154,7 +154,7 @@
       {
         "key": "D",
         "en": "Tag the database check and run it for the readiness probe only",
-        "fr": "Étiqueter la vérification de la base, réservée à la sonde de disponibilité"
+        "fr": "Étiqueter la vérification de la base pour la réserver à la sonde de disponibilité"
       }
     ],
     "correct": [

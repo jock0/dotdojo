@@ -27,7 +27,7 @@
       },
       {
         "key": "D",
-        "en": "It depends on the list size",
+        "en": "It depends on the size of the list",
         "fr": "Cela dépend de la taille de la liste"
       }
     ],
@@ -53,7 +53,7 @@
     "options": [
       {
         "key": "A",
-        "en": "AsEnumerable() makes the query faster",
+        "en": "AsEnumerable() makes the query run faster",
         "fr": "AsEnumerable() rend la requête plus rapide"
       },
       {
@@ -63,8 +63,8 @@
       },
       {
         "key": "C",
-        "en": "There is no difference",
-        "fr": "Il n'y a aucune différence"
+        "en": "There is no difference: both filter in SQL",
+        "fr": "Il n'y a aucune différence : les deux filtrent en SQL"
       },
       {
         "key": "D",
@@ -76,8 +76,8 @@
       "D"
     ],
     "explanation": {
-      "en": "On an IQueryable, the filter becomes part of an expression tree that EF Core translates to SQL: only the matching rows come back. After AsEnumerable(), the rows are loaded and the filter runs in memory as a delegate. So there is a real difference, AsEnumerable() makes a filtered query slower, not faster, and an IQueryable loads only what the final SQL selects.",
-      "fr": "Sur un IQueryable, le filtre entre dans un arbre d'expressions qu'EF Core traduit en SQL : seules les lignes qui correspondent reviennent. Après AsEnumerable(), les lignes sont chargées et le filtre s'exécute en mémoire comme un délégué. La différence est donc réelle, AsEnumerable() ralentit une requête filtrée au lieu de l'accélérer, et un IQueryable ne charge que ce que le SQL final sélectionne."
+      "en": "On an IQueryable, the filter becomes part of an expression tree that EF Core translates to SQL: only the matching rows come back. After AsEnumerable(), the rows are loaded and the filter runs in memory as a delegate. So there is a real difference, since only the IQueryable filter reaches SQL; AsEnumerable() makes a filtered query slower, not faster, and an IQueryable loads only what the final SQL selects.",
+      "fr": "Sur un IQueryable, le filtre entre dans un arbre d'expressions qu'EF Core traduit en SQL : seules les lignes qui correspondent reviennent. Après AsEnumerable(), les lignes sont chargées et le filtre s'exécute en mémoire comme un délégué. La différence est donc réelle, puisque seul le filtre sur l'IQueryable atteint le SQL ; AsEnumerable() ralentit une requête filtrée au lieu de l'accélérer, et un IQueryable ne charge que ce que le SQL final sélectionne."
     },
     "status": "published"
   },
@@ -94,7 +94,7 @@
     "options": [
       {
         "key": "A",
-        "en": "The second enumeration throws",
+        "en": "The second enumeration throws an exception",
         "fr": "La seconde énumération lève une exception"
       },
       {
@@ -109,16 +109,16 @@
       },
       {
         "key": "D",
-        "en": "Count() returns 0",
-        "fr": "Count() renvoie 0"
+        "en": "Count() returns 0 until the query has been run",
+        "fr": "Count() renvoie 0 tant que la requête n'a pas été exécutée"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "A deferred IEnumerable runs its query again at each enumeration: Count() runs it once, the loop runs it a second time, and the data may even differ between the two. Materialize it once with ToList(). Nothing is cached automatically, the second enumeration does not throw, and Count() returns the real number of rows.",
-      "fr": "Un IEnumerable différé réexécute sa requête à chaque énumération : Count() l'exécute une fois, la boucle une seconde fois, et les données peuvent même différer entre les deux. On le matérialise une fois avec ToList(). Rien n'est mis en cache automatiquement, la seconde énumération ne lève pas d'exception, et Count() renvoie le vrai nombre de lignes."
+      "en": "A deferred IEnumerable runs its query again at each enumeration: Count() runs it once, the loop runs it a second time, and the data may even differ between the two. Materialize it once with ToList(). Nothing is cached automatically, the second enumeration does not throw, and Count() runs the query itself, so it returns the real number of rows.",
+      "fr": "Un IEnumerable différé réexécute sa requête à chaque énumération : Count() l'exécute une fois, la boucle une seconde fois, et les données peuvent même différer entre les deux. On le matérialise une fois avec ToList(). Rien n'est mis en cache automatiquement, la seconde énumération ne lève pas d'exception, et Count() exécute lui-même la requête : il renvoie le vrai nombre de lignes."
     },
     "status": "published"
   },
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Take(1)",
-        "fr": "Take(1)"
+        "en": "source.Take(1)",
+        "fr": "source.Take(1)"
       },
       {
         "key": "B",
-        "en": "FirstOrDefault()",
-        "fr": "FirstOrDefault()"
+        "en": "source.FirstOrDefault()",
+        "fr": "source.FirstOrDefault()"
       },
       {
         "key": "C",
-        "en": "Single()",
-        "fr": "Single()"
+        "en": "source.Single()",
+        "fr": "source.Single()"
       },
       {
         "key": "D",
-        "en": "First()",
-        "fr": "First()"
+        "en": "source.First()",
+        "fr": "source.First()"
       }
     ],
     "correct": [
@@ -176,23 +176,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Selects several properties at once",
-        "fr": "Sélectionne plusieurs propriétés à la fois"
+        "en": "Selects several properties of each element at once",
+        "fr": "Sélectionne plusieurs propriétés de chaque élément à la fois"
       },
       {
         "key": "B",
-        "en": "Runs Select in parallel",
-        "fr": "Exécute Select en parallèle"
+        "en": "Runs the Select projection in parallel across several threads",
+        "fr": "Exécute la projection Select en parallèle sur plusieurs threads"
       },
       {
         "key": "C",
-        "en": "Projects each element to a sequence and flattens the results into one sequence",
-        "fr": "Projette chaque élément en une séquence et aplatit les résultats en une seule"
+        "en": "Maps each element to a sequence and flattens the results",
+        "fr": "Projette chaque élément en une séquence et aplatit le tout"
       },
       {
         "key": "D",
-        "en": "Removes duplicates",
-        "fr": "Supprime les doublons"
+        "en": "Removes duplicates from the projected results",
+        "fr": "Supprime les doublons des résultats projetés"
       }
     ],
     "correct": [
@@ -217,8 +217,8 @@
     "options": [
       {
         "key": "A",
-        "en": "There is no difference",
-        "fr": "Il n'y a aucune différence"
+        "en": "There is no difference in the generated SQL",
+        "fr": "Il n'y a aucune différence dans le SQL généré"
       },
       {
         "key": "B",
@@ -240,8 +240,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Any() translates to EXISTS, which can stop at the first matching row; Count() > 0 translates to COUNT, which has to go through every matching row. Both stay in the database: Any() loads no row into memory. Count() is supported by EF Core, it is simply more work than needed to test existence.",
-      "fr": "Any() se traduit en EXISTS, qui peut s'arrêter à la première ligne trouvée ; Count() > 0 se traduit en COUNT, qui doit parcourir toutes les lignes correspondantes. Les deux restent en base : Any() ne charge aucune ligne en mémoire. Count() est bien supporté par EF Core, il fait simplement plus de travail que nécessaire pour tester l'existence."
+      "en": "Any() translates to EXISTS, which can stop at the first matching row; Count() > 0 translates to COUNT, which has to go through every matching row, so the generated SQL does differ. Both stay in the database: Any() loads no row into memory. Count() is supported by EF Core, it is simply more work than needed to test existence.",
+      "fr": "Any() se traduit en EXISTS, qui peut s'arrêter à la première ligne trouvée ; Count() > 0 se traduit en COUNT, qui doit parcourir toutes les lignes correspondantes : le SQL généré diffère donc bien. Les deux restent en base : Any() ne charge aucune ligne en mémoire. Count() est bien supporté par EF Core, il fait simplement plus de travail que nécessaire pour tester l'existence."
     },
     "status": "published"
   },
@@ -258,13 +258,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Use Union",
-        "fr": "Utiliser Union"
+        "en": "Use Union to combine the two sequences",
+        "fr": "Utiliser Union pour combiner les deux séquences"
       },
       {
         "key": "B",
-        "en": "join … on … equals … only",
-        "fr": "join … on … equals … seulement"
+        "en": "Only a plain join … on … equals … clause",
+        "fr": "Un simple join … on … equals …, sans rien d'autre"
       },
       {
         "key": "C",
@@ -273,16 +273,16 @@
       },
       {
         "key": "D",
-        "en": "It is impossible in LINQ",
-        "fr": "C'est impossible en LINQ"
+        "en": "It is impossible in query syntax, only in method syntax",
+        "fr": "C'est impossible en syntaxe de requête, seulement en méthodes"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "In query syntax, a left join is a group join followed by DefaultIfEmpty: join … into g, then from x in g.DefaultIfEmpty(). In method syntax it is GroupJoin then SelectMany with DefaultIfEmpty, and .NET 10 adds a LeftJoin operator. A plain join … on … equals … is an inner join. Union concatenates two sequences, and the join is entirely possible in LINQ.",
-      "fr": "En syntaxe de requête, une jointure gauche est une jointure groupée suivie de DefaultIfEmpty : join … into g, puis from x in g.DefaultIfEmpty(). En syntaxe de méthodes, c'est GroupJoin puis SelectMany avec DefaultIfEmpty, et .NET 10 ajoute un opérateur LeftJoin. Un simple join … on … equals … est une jointure interne. Union concatène deux séquences, et la jointure est tout à fait possible en LINQ."
+      "en": "In query syntax, a left join is a group join followed by DefaultIfEmpty: join … into g, then from x in g.DefaultIfEmpty(). In method syntax it is GroupJoin then SelectMany with DefaultIfEmpty, and .NET 10 adds a LeftJoin operator. A plain join … on … equals … is an inner join. Union combines two sequences and removes duplicates, which is not a join, and the left join is entirely possible in query syntax, as shown above.",
+      "fr": "En syntaxe de requête, une jointure gauche est une jointure groupée suivie de DefaultIfEmpty : join … into g, puis from x in g.DefaultIfEmpty(). En syntaxe de méthodes, c'est GroupJoin puis SelectMany avec DefaultIfEmpty, et .NET 10 ajoute un opérateur LeftJoin. Un simple join … on … equals … est une jointure interne. Union combine deux séquences en supprimant les doublons, ce qui n'est pas une jointure, et la jointure gauche est tout à fait possible en syntaxe de requête, comme ci-dessus."
     },
     "status": "published"
   },
@@ -299,31 +299,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Expression trees run on the GPU",
-        "fr": "Les arbres d'expressions s'exécutent sur le GPU"
+        "en": "Expression trees run on the GPU, which speeds up the query",
+        "fr": "Les arbres d'expressions s'exécutent sur le GPU, ce qui accélère la requête"
       },
       {
         "key": "B",
-        "en": "There is no difference",
-        "fr": "Il n'y a aucune différence"
+        "en": "There is no difference; EF Core accepts both forms alike",
+        "fr": "Il n'y a aucune différence ; EF Core accepte les deux formes"
       },
       {
         "key": "C",
-        "en": "Func is slower to compile, so EF Core prefers expression trees to keep its queries fast",
-        "fr": "Func est plus lent à compiler, donc EF Core préfère les arbres d'expressions pour garder des requêtes rapides"
+        "en": "A Func is slower to compile, so expression trees keep EF Core queries fast",
+        "fr": "Un Func est plus lent à compiler, les arbres d'expressions gardent les requêtes rapides"
       },
       {
         "key": "D",
-        "en": "An expression tree is data the provider can turn into SQL; a Func runs only in memory",
-        "fr": "Un arbre d'expressions est une donnée que le provider traduit en SQL ; un Func ne s'exécute qu'en mémoire"
+        "en": "It can translate an expression tree into SQL; a Func only runs in memory",
+        "fr": "Il peut traduire un arbre d'expressions en SQL ; un Func ne s'exécute qu'en mémoire"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Passing a Func to Where on an IQueryable selects Enumerable.Where: all rows are loaded, then filtered in memory.",
-      "fr": "Passer un Func à Where sur un IQueryable sélectionne Enumerable.Where : toutes les lignes sont chargées puis filtrées en mémoire."
+      "en": "An Expression<Func<T,bool>> is an expression tree: data that the provider can inspect and translate into SQL. A Func is compiled code that can only run in memory: passing it to Where on an IQueryable selects Enumerable.Where, so all rows are loaded, then filtered in memory. The two forms are therefore not interchangeable. The point is translation to SQL, not compile speed, and expression trees do not run on the GPU.",
+      "fr": "Un Expression<Func<T,bool>> est un arbre d'expressions : une donnée que le provider peut examiner et traduire en SQL. Un Func est du code compilé qui ne peut s'exécuter qu'en mémoire : le passer à Where sur un IQueryable sélectionne Enumerable.Where, et toutes les lignes sont chargées puis filtrées en mémoire. Les deux formes ne sont donc pas interchangeables. L'enjeu est la traduction en SQL, pas la vitesse de compilation, et les arbres d'expressions ne s'exécutent pas sur le GPU."
     },
     "status": "published"
   },

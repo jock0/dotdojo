@@ -12,31 +12,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It cannot contain methods",
-        "fr": "Il ne peut pas contenir de méthodes"
+        "en": "It cannot declare any methods of its own",
+        "fr": "Il ne peut déclarer aucune méthode propre"
       },
       {
         "key": "B",
-        "en": "Value-based equality and non-destructive mutation with 'with'",
-        "fr": "Une égalité par valeur et la copie modifiée avec 'with'"
+        "en": "It compares by value and supports 'with' copies",
+        "fr": "Il se compare par valeur et permet les copies avec 'with'"
       },
       {
         "key": "C",
-        "en": "It is a value type stored on the stack",
-        "fr": "C'est un type valeur stocké sur la pile"
+        "en": "It is a value type, always stored on the stack",
+        "fr": "C'est un type valeur, toujours stocké sur la pile"
       },
       {
         "key": "D",
-        "en": "All its properties are always immutable",
-        "fr": "Toutes ses propriétés sont toujours immuables"
+        "en": "Every property it declares is forced to be immutable",
+        "fr": "Toutes les propriétés qu'il déclare sont forcément immuables"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Records compare by value (Equals/GetHashCode generated) and support 'with' expressions. A record class is still a reference type; positional properties are init-only but you can declare mutable ones.",
-      "fr": "Les records se comparent par valeur (Equals/GetHashCode générés) et supportent 'with'. Un record class reste un type référence ; les propriétés positionnelles sont init-only, mais on peut en déclarer de modifiables."
+      "en": "A record class compares by value (Equals and GetHashCode are generated) and supports 'with' expressions, which copy it with some values changed. It is still a reference type, not a value type on the stack. It can declare methods like any class. Its positional properties are init-only, but you can declare mutable ones, so immutability is not forced.",
+      "fr": "Un record class se compare par valeur (Equals et GetHashCode sont générés) et permet les expressions 'with', qui le copient en changeant certaines valeurs. Il reste un type référence, pas un type valeur sur la pile. Il peut déclarer des méthodes comme toute classe. Ses propriétés positionnelles sont init-only, mais tu peux en déclarer de modifiables : l'immuabilité n'est donc pas imposée."
     },
     "status": "published"
   },
@@ -84,13 +84,13 @@
     "options": [
       {
         "key": "A",
-        "en": "An ArgumentNullException is thrown at runtime",
-        "fr": "Une ArgumentNullException est levée à l'exécution"
+        "en": "The runtime throws an ArgumentNullException at the assignment",
+        "fr": "Le runtime lève une ArgumentNullException au moment de l'affectation"
       },
       {
         "key": "B",
-        "en": "The code does not compile",
-        "fr": "Le code ne compile pas"
+        "en": "The compiler reports an error and the build fails",
+        "fr": "Le compilateur signale une erreur et la compilation échoue"
       },
       {
         "key": "C",
@@ -99,16 +99,16 @@
       },
       {
         "key": "D",
-        "en": "The compiler emits a warning; nothing changes at runtime",
-        "fr": "Le compilateur émet un avertissement ; rien ne change à l'exécution"
+        "en": "The compiler warns; nothing changes at runtime",
+        "fr": "Le compilateur avertit ; rien ne change à l'exécution"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Nullable reference types are a static analysis feature: warnings only (unless you turn warnings into errors).",
-      "fr": "Les types référence nullables sont une analyse statique : uniquement des avertissements (sauf si on les transforme en erreurs)."
+      "en": "Nullable reference types are a static analysis feature: assigning null to a string only produces a warning, and the program runs exactly as before. The build does not fail unless you turn warnings into errors; no exception is thrown and nothing converts the value to string.Empty.",
+      "fr": "Les types référence nullables sont une analyse statique : affecter null à une string ne produit qu'un avertissement, et le programme s'exécute exactement comme avant. La compilation n'échoue pas, sauf si tu transformes les avertissements en erreurs ; aucune exception n'est levée et rien ne convertit la valeur en string.Empty."
     },
     "status": "published"
   },
@@ -181,16 +181,16 @@
       },
       {
         "key": "D",
-        "en": "A compile error",
-        "fr": "Une erreur de compilation"
+        "en": "A compile error, since a struct parameter is read-only",
+        "fr": "Une erreur de compilation, car un paramètre struct est en lecture seule"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Value types are copied when passed by value. Use 'ref' (or return the new value) to change the caller's instance.",
-      "fr": "Les types valeur sont copiés lors d'un passage par valeur. Il faut 'ref' (ou renvoyer la nouvelle valeur) pour modifier l'instance de l'appelant."
+      "en": "Value types are copied when passed by value: the method changes its own copy, which compiles fine since a struct parameter is not read-only, and the caller's instance stays as it was. A struct is not a heap object shared by reference, and its fields belong to each copy. Use 'ref' (or return the new value) to change the caller's instance.",
+      "fr": "Les types valeur sont copiés lors d'un passage par valeur : la méthode modifie sa propre copie, ce qui compile sans problème puisqu'un paramètre struct n'est pas en lecture seule, et l'instance de l'appelant reste inchangée. Un struct n'est pas un objet du tas partagé par référence, et ses champs appartiennent à chaque copie. Il faut 'ref' (ou renvoyer la nouvelle valeur) pour modifier l'instance de l'appelant."
     },
     "status": "published"
   },
@@ -207,31 +207,31 @@
     "options": [
       {
         "key": "A",
-        "en": "readonly is a compile-time constant; const can still be assigned in any constructor of the class",
-        "fr": "readonly est une constante de compilation ; const peut encore être affecté dans n'importe quel constructeur de la classe"
+        "en": "readonly is fixed at compile time; const can be set in any constructor",
+        "fr": "readonly est fixé à la compilation ; const peut être affecté dans un constructeur"
       },
       {
         "key": "B",
-        "en": "const can only be used for strings",
-        "fr": "const ne s'utilise que pour les chaînes"
+        "en": "const can only be used for string fields",
+        "fr": "const ne s'utilise que pour les champs de type string"
       },
       {
         "key": "C",
-        "en": "They are identical",
-        "fr": "Ils sont identiques"
+        "en": "They are identical; only the keyword differs",
+        "fr": "Ils sont identiques, seul le mot-clé change"
       },
       {
         "key": "D",
-        "en": "const is fixed at compile time; readonly is set once at runtime (declaration or constructor)",
-        "fr": "const est fixé à la compilation ; readonly est affecté une fois à l'exécution (déclaration ou constructeur)"
+        "en": "const is fixed at compile time; readonly is set once at runtime",
+        "fr": "const est fixé à la compilation ; readonly est affecté une fois à l'exécution"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "const values are baked into calling assemblies at compile time, which matters when a shared library changes them.",
-      "fr": "Les valeurs const sont copiées dans les assemblies appelantes à la compilation, ce qui compte quand une bibliothèque partagée les modifie."
+      "en": "A const is a compile-time constant: its value is baked into calling assemblies, which matters when a shared library changes it. A readonly field is assigned once at runtime, in its declaration or in a constructor, so it can hold a value computed at startup. The claim that readonly is the compile-time one gets the two the wrong way round, they are not interchangeable, and const is not limited to strings: numbers, bool, char and enums work too.",
+      "fr": "Un const est une constante de compilation : sa valeur est copiée dans les assemblies appelantes, ce qui compte quand une bibliothèque partagée la modifie. Un champ readonly est affecté une fois à l'exécution, dans sa déclaration ou dans un constructeur : il peut donc contenir une valeur calculée au démarrage. Dire que readonly est fixé à la compilation inverse les deux, ils ne sont pas interchangeables, et const ne se limite pas aux chaînes : nombres, bool, char et enums conviennent aussi."
     },
     "status": "published"
   },
@@ -306,6 +306,11 @@
         "key": "D",
         "en": "Every class implementing IDisposable must have a finalizer",
         "fr": "Toute classe implémentant IDisposable doit avoir un finaliseur"
+      },
+      {
+        "key": "E",
+        "en": "Dispose immediately frees the object's managed memory",
+        "fr": "Dispose libère immédiatement la mémoire managée de l'objet"
       }
     ],
     "correct": [
@@ -313,8 +318,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The GC runs finalizers, not Dispose. A finalizer is only needed when you own unmanaged resources directly.",
-      "fr": "Le GC exécute les finaliseurs, pas Dispose. Un finaliseur n'est utile que si l'on possède directement des ressources non managées."
+      "en": "'await using' calls DisposeAsync on an IAsyncDisposable, as 'using' calls Dispose. Dispose should be safe to call more than once: a second call must do no harm. The garbage collector runs finalizers, not Dispose, so it never calls Dispose for you. A finalizer is only needed when you own unmanaged resources directly, not in every IDisposable class. And Dispose releases resources such as handles or connections; the object's managed memory is reclaimed later, by the garbage collector.",
+      "fr": "'await using' appelle DisposeAsync sur un IAsyncDisposable, comme 'using' appelle Dispose. Dispose doit pouvoir être appelé plusieurs fois : un second appel ne doit causer aucun dégât. Le ramasse-miettes exécute les finaliseurs, pas Dispose : il n'appelle jamais Dispose à ta place. Un finaliseur n'est utile que si tu possèdes directement des ressources non managées, pas dans toute classe IDisposable. Enfin, Dispose libère des ressources comme des handles ou des connexions ; la mémoire managée de l'objet est récupérée plus tard, par le ramasse-miettes."
     },
     "status": "published"
   },
@@ -331,31 +336,31 @@
     "options": [
       {
         "key": "A",
-        "en": "A lazy sequence like IEnumerable<T>",
-        "fr": "Une séquence paresseuse comme IEnumerable<T>"
+        "en": "A lazy sequence evaluated on demand, like IEnumerable<T>",
+        "fr": "Une séquence paresseuse, évaluée à la demande comme IEnumerable<T>"
       },
       {
         "key": "B",
-        "en": "Storing data across await points",
-        "fr": "Stocker des données au-delà d'un await"
+        "en": "A buffer for storing data across await points in async methods",
+        "fr": "Un tampon pour conserver des données au-delà d'un await dans du code async"
       },
       {
         "key": "C",
-        "en": "A view over contiguous memory without allocating, for example slicing an array or a string",
-        "fr": "Une vue sur de la mémoire contiguë sans allocation, par exemple pour découper un tableau ou une chaîne"
+        "en": "A view over contiguous memory that slices without allocating",
+        "fr": "Une vue sur de la mémoire contiguë, découpable sans allocation"
       },
       {
         "key": "D",
-        "en": "A thread-safe collection",
-        "fr": "Une collection thread-safe"
+        "en": "A thread-safe collection for sharing data between threads",
+        "fr": "Une collection thread-safe pour partager des données entre threads"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Span<T> is a ref struct: it cannot be stored in a class field or live across an await. Use Memory<T> there.",
-      "fr": "Span<T> est un ref struct : il ne peut pas être stocké dans un champ de classe ni traverser un await. On utilise alors Memory<T>."
+      "en": "Span<T> is a view over contiguous memory, such as an array or a string: slicing it copies nothing and allocates nothing. It is a ref struct, so it cannot be stored in a class field or live across an await: use Memory<T> there. It is not a lazy sequence like IEnumerable<T>, and it is not a collection that makes sharing between threads safe.",
+      "fr": "Span<T> est une vue sur de la mémoire contiguë, comme un tableau ou une chaîne : le découper ne copie rien et n'alloue rien. C'est un ref struct : il ne peut pas être stocké dans un champ de classe ni traverser un await, et il faut alors utiliser Memory<T>. Ce n'est pas une séquence paresseuse comme IEnumerable<T>, ni une collection qui rend sûr le partage entre threads."
     },
     "status": "published"
   },
@@ -372,31 +377,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Only when called explicitly",
-        "fr": "Seulement quand on l'appelle explicitement"
+        "en": "Only when you call it explicitly",
+        "fr": "Seulement quand tu l'appelles explicitement"
       },
       {
         "key": "B",
-        "en": "Once, before the first instance or first static member access",
+        "en": "Once, before the first instance or static member access",
         "fr": "Une fois, avant la première instance ou le premier accès à un membre statique"
       },
       {
         "key": "C",
-        "en": "When the application starts, for every class, even those never used",
+        "en": "When the application starts, for every class, even unused ones",
         "fr": "Au démarrage de l'application, pour chaque classe, même celles jamais utilisées"
       },
       {
         "key": "D",
-        "en": "Every time an instance is created",
-        "fr": "À chaque création d'instance"
+        "en": "Every time a new instance is created",
+        "fr": "Chaque fois qu'une nouvelle instance est créée"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "It is thread-safe, takes no parameters and no access modifier. An exception becomes TypeInitializationException and the type stays unusable.",
-      "fr": "Il est thread-safe, sans paramètre ni modificateur d'accès. Une exception devient TypeInitializationException et le type reste inutilisable."
+      "en": "The runtime runs a static constructor once per type, before the first instance is created or the first static member is accessed. Your code cannot call it explicitly, it does not run again for each new instance, and a class that is never used is never initialized. It is thread-safe and takes no parameters and no access modifier. An exception becomes a TypeInitializationException and the type stays unusable.",
+      "fr": "Le runtime exécute un constructeur statique une fois par type, avant la création de la première instance ou le premier accès à un membre statique. Ton code ne peut pas l'appeler explicitement, il ne se réexécute pas à chaque nouvelle instance, et une classe jamais utilisée n'est jamais initialisée. Il est thread-safe, sans paramètre ni modificateur d'accès. Une exception devient une TypeInitializationException et le type reste inutilisable."
     },
     "status": "published"
   },
@@ -413,31 +418,31 @@
     "options": [
       {
         "key": "A",
-        "en": "ToLookup requires unique keys",
-        "fr": "ToLookup exige des clés uniques"
+        "en": "ToLookup requires unique keys and throws on a duplicate",
+        "fr": "ToLookup exige des clés uniques et lève une exception sur un doublon"
       },
       {
         "key": "B",
-        "en": "ToLookup executes immediately and returns an ILookup; a missing key returns an empty sequence",
-        "fr": "ToLookup s'exécute immédiatement et renvoie un ILookup ; une clé absente renvoie une séquence vide"
+        "en": "ToLookup runs immediately; a missing key gives an empty sequence",
+        "fr": "ToLookup s'exécute aussitôt ; une clé absente donne une séquence vide"
       },
       {
         "key": "C",
-        "en": "ToLookup is deferred like GroupBy",
-        "fr": "ToLookup est différé comme GroupBy"
+        "en": "ToLookup is deferred like GroupBy, and re-runs at each enumeration",
+        "fr": "ToLookup est différé comme GroupBy et se réexécute à chaque énumération"
       },
       {
         "key": "D",
-        "en": "ToLookup only works with strings",
-        "fr": "ToLookup ne fonctionne qu'avec des chaînes"
+        "en": "ToLookup only works with string keys",
+        "fr": "ToLookup ne fonctionne qu'avec des clés de type chaîne"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "ToLookup executes immediately and returns an ILookup: looking up a missing key returns an empty sequence instead of throwing. GroupBy is deferred and runs again at each enumeration. ToLookup does not require unique keys, that is ToDictionary, which also throws on a missing key. It works with any key type, not only strings.",
-      "fr": "ToLookup s'exécute immédiatement et renvoie un ILookup : chercher une clé absente renvoie une séquence vide au lieu de lever une exception. GroupBy est différé et se réexécute à chaque énumération. ToLookup n'exige pas des clés uniques, c'est ToDictionary, qui lève aussi une exception sur une clé absente. Il fonctionne avec tout type de clé, pas seulement des chaînes."
+      "en": "ToLookup executes immediately and returns an ILookup: looking up a missing key returns an empty sequence instead of throwing. GroupBy is deferred and runs again at each enumeration. ToLookup accepts duplicate keys and groups them; requiring unique keys is ToDictionary, which throws on a duplicate and also on a missing key. It works with any key type, not only strings.",
+      "fr": "ToLookup s'exécute immédiatement et renvoie un ILookup : chercher une clé absente renvoie une séquence vide au lieu de lever une exception. GroupBy est différé et se réexécute à chaque énumération. ToLookup accepte les clés en double et les regroupe ; exiger des clés uniques, c'est ToDictionary, qui lève une exception sur un doublon et aussi sur une clé absente. Il fonctionne avec tout type de clé, pas seulement des chaînes."
     },
     "status": "published"
   },
@@ -454,31 +459,31 @@
     "options": [
       {
         "key": "A",
-        "en": "DateTime.UtcNow.Date.AddHours(9)",
-        "fr": "DateTime.UtcNow.Date.AddHours(9)"
+        "en": "DateTime.UtcNow.Date.AddHours(9), since UTC is unambiguous",
+        "fr": "DateTime.UtcNow.Date.AddHours(9), puisque l'UTC n'est pas ambigu"
       },
       {
         "key": "B",
-        "en": "TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), then new DateTimeOffset(dt, tz.GetUtcOffset(dt))",
-        "fr": "TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), puis new DateTimeOffset(dt, tz.GetUtcOffset(dt))"
+        "en": "new DateTimeOffset(dt, tz.GetUtcOffset(dt)), tz = Europe/Brussels",
+        "fr": "new DateTimeOffset(dt, tz.GetUtcOffset(dt)), tz = Europe/Brussels"
       },
       {
         "key": "C",
-        "en": "DateTime.Now.Date.AddHours(9)",
-        "fr": "DateTime.Now.Date.AddHours(9)"
+        "en": "DateTime.Now.Date.AddHours(9), using the server's local clock",
+        "fr": "DateTime.Now.Date.AddHours(9), avec l'horloge locale du serveur"
       },
       {
         "key": "D",
-        "en": "new DateTime(..., DateTimeKind.Local) on the server",
-        "fr": "new DateTime(..., DateTimeKind.Local) sur le serveur"
+        "en": "new DateTime(..., DateTimeKind.Local) on the server, then stored as is",
+        "fr": "new DateTime(..., DateTimeKind.Local) sur le serveur, puis stocké tel quel"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "IANA IDs work on all platforms since .NET 6. DateTime.Now depends on the server's time zone. Store UTC, display local.",
-      "fr": "Les identifiants IANA fonctionnent sur toutes les plateformes depuis .NET 6. DateTime.Now dépend du fuseau du serveur. Stocker en UTC, afficher en local."
+      "en": "Get tz with TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), then build a DateTimeOffset with the offset that zone has on that date, daylight saving time included; IANA IDs work on all platforms since .NET 6. DateTime.UtcNow.Date.AddHours(9) is 09:00 UTC, not 09:00 in Brussels. DateTime.Now and DateTimeKind.Local depend on the server's time zone, and a DateTime stored as is carries no offset. Store UTC, display local.",
+      "fr": "Obtiens tz par TimeZoneInfo.FindSystemTimeZoneById(\"Europe/Brussels\"), puis construis un DateTimeOffset avec le décalage de ce fuseau à cette date, heure d'été comprise ; les identifiants IANA fonctionnent sur toutes les plateformes depuis .NET 6. DateTime.UtcNow.Date.AddHours(9) donne 9 h UTC, pas 9 h à Bruxelles. DateTime.Now et DateTimeKind.Local dépendent du fuseau du serveur, et un DateTime stocké tel quel ne porte aucun décalage. Stocker en UTC, afficher en local."
     },
     "status": "published"
   },
@@ -505,21 +510,21 @@
       },
       {
         "key": "C",
-        "en": "They are interchangeable",
-        "fr": "Ils sont interchangeables"
+        "en": "They are interchangeable for a shared counter",
+        "fr": "Ils sont interchangeables pour un compteur partagé"
       },
       {
         "key": "D",
-        "en": "Interlocked works only on strings",
-        "fr": "Interlocked ne fonctionne que sur des chaînes"
+        "en": "Interlocked only works on fields of type string",
+        "fr": "Interlocked ne fonctionne que sur des champs de type chaîne"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "x++ is read-modify-write: three operations. Use Interlocked.Increment, CompareExchange, or a lock.",
-      "fr": "x++ est une lecture-modification-écriture : trois opérations. Utiliser Interlocked.Increment, CompareExchange ou un lock."
+      "en": "volatile only guarantees the visibility and ordering of each read and write. x++ is still read-modify-write: three operations that another thread can interleave, even if the field is never cached in a register. Interlocked.Increment performs the whole update atomically, so the two are not interchangeable for a shared counter. Interlocked works on numeric types and references, not on strings only. Use Interlocked.Increment, CompareExchange, or a lock.",
+      "fr": "volatile garantit seulement la visibilité et l'ordre de chaque lecture et écriture. x++ reste une lecture-modification-écriture : trois opérations qu'un autre thread peut entrelacer, même si le champ n'est jamais mis en cache dans un registre. Interlocked.Increment effectue toute la mise à jour de façon atomique : les deux ne sont donc pas interchangeables pour un compteur partagé. Interlocked fonctionne sur des types numériques et des références, pas seulement sur des chaînes. Utilise Interlocked.Increment, CompareExchange ou un lock."
     },
     "status": "published"
   },
@@ -536,31 +541,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Auto is asynchronous and can be awaited, Manual is synchronous and blocks the calling thread",
-        "fr": "Auto est asynchrone et peut être attendu avec await, Manual est synchrone et bloque le thread appelant"
+        "en": "Auto is asynchronous and can be awaited; Manual blocks the calling thread",
+        "fr": "Auto est asynchrone et s'attend avec await ; Manual bloque le thread appelant"
       },
       {
         "key": "B",
-        "en": "There is no difference",
-        "fr": "Il n'y a aucune différence"
+        "en": "They behave the same; only the name differs",
+        "fr": "Ils se comportent de la même façon, seul le nom change"
       },
       {
         "key": "C",
-        "en": "Manual can only be used once",
-        "fr": "Manual ne s'utilise qu'une fois"
+        "en": "Manual can only be signaled once, then it is spent",
+        "fr": "Manual ne peut être signalé qu'une fois, puis il est épuisé"
       },
       {
         "key": "D",
-        "en": "Auto releases one waiter, then resets; Manual stays signaled for all until Reset()",
-        "fr": "Auto libère un thread puis se réarme ; Manual reste signalé pour tous jusqu'à Reset()"
+        "en": "Auto releases one waiter and resets; Manual releases all until Reset()",
+        "fr": "Auto libère un thread et se réarme ; Manual les libère tous jusqu'à Reset()"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "An AutoResetEvent releases one waiting thread, then resets itself, like a turnstile; a ManualResetEvent stays signaled and releases every waiting thread until Reset() is called, like a gate. Both are synchronous wait handles, so the difference is not async versus sync. A ManualResetEvent can be set and reset as often as needed. Lighter variants exist: ManualResetEventSlim and SemaphoreSlim.",
-      "fr": "Un AutoResetEvent libère un seul thread en attente puis se réarme, comme un tourniquet ; un ManualResetEvent reste signalé et libère tous les threads en attente jusqu'à l'appel de Reset(), comme une barrière ouverte. Les deux sont des handles d'attente synchrones : la différence n'est pas asynchrone contre synchrone. Un ManualResetEvent peut être signalé et réarmé autant de fois que nécessaire. Il existe des variantes plus légères : ManualResetEventSlim et SemaphoreSlim."
+      "en": "An AutoResetEvent releases one waiting thread, then resets itself, like a turnstile; a ManualResetEvent stays signaled and releases every waiting thread until Reset() is called, like a gate. Both are synchronous wait handles, so the difference is not async versus sync. A ManualResetEvent can be set and reset as often as needed, and the two do behave differently, as the turnstile and the gate show. Lighter variants exist: ManualResetEventSlim and SemaphoreSlim.",
+      "fr": "Un AutoResetEvent libère un seul thread en attente puis se réarme, comme un tourniquet ; un ManualResetEvent reste signalé et libère tous les threads en attente jusqu'à l'appel de Reset(), comme une barrière ouverte. Les deux sont des handles d'attente synchrones : la différence n'est pas asynchrone contre synchrone. Un ManualResetEvent peut être signalé et réarmé autant de fois que nécessaire, et les deux se comportent bien différemment, comme le montrent le tourniquet et la barrière. Il existe des variantes plus légères : ManualResetEventSlim et SemaphoreSlim."
     },
     "status": "published"
   },
@@ -577,23 +582,23 @@
     "options": [
       {
         "key": "A",
-        "en": "ref: initialized, read-write; out: assigned by the method; in: read-only reference",
-        "fr": "ref : initialisé, lu et écrit ; out : assigné par la méthode ; in : référence en lecture seule"
+        "en": "ref needs an initialized variable; out is set by the method; in is read-only",
+        "fr": "ref exige une valeur initiale, out est affecté par la méthode, in est en lecture seule"
       },
       {
         "key": "B",
-        "en": "out requires the variable to be initialized before the call, just like ref, or it won't compile",
-        "fr": "out exige que la variable soit initialisée avant l'appel, comme ref, sinon le code ne compile pas"
+        "en": "out, like ref, needs the variable initialized before the call, or it won't compile",
+        "fr": "out, comme ref, exige une variable initialisée avant l'appel, sinon le code ne compile pas"
       },
       {
         "key": "C",
-        "en": "in must be assigned by the method",
-        "fr": "in doit être assigné par la méthode"
+        "en": "in must be assigned by the method before it returns",
+        "fr": "in doit être affecté par la méthode avant qu'elle ne rende la main"
       },
       {
         "key": "D",
-        "en": "They are all passed by value",
-        "fr": "Ils sont tous passés par valeur"
+        "en": "They are all passed by value, as copies of the variable",
+        "fr": "Ils sont tous passés par valeur, comme des copies de la variable"
       }
     ],
     "correct": [
@@ -618,23 +623,23 @@
     "options": [
       {
         "key": "A",
-        "en": "new and override are identical",
-        "fr": "new et override sont identiques"
+        "en": "new and override are identical when redefining a method",
+        "fr": "new et override sont identiques pour redéfinir une méthode"
       },
       {
         "key": "B",
-        "en": "Overloading: same name, new signature, compile time; overriding: override of a virtual, runtime",
-        "fr": "Surcharge : même nom, autre signature, à la compilation ; redéfinition : override d'un virtual, à l'exécution"
+        "en": "An overload changes the signature, resolved at compile time; an override, at runtime",
+        "fr": "Une surcharge change la signature, résolue à la compilation ; une redéfinition, à l'exécution"
       },
       {
         "key": "C",
-        "en": "Both are resolved at runtime",
-        "fr": "Les deux sont résolues à l'exécution"
+        "en": "Both are resolved at runtime, from the object's actual type",
+        "fr": "Les deux sont résolues à l'exécution, selon le type réel de l'objet"
       },
       {
         "key": "D",
-        "en": "Overriding requires a different signature, otherwise the compiler reports a duplicate member error",
-        "fr": "La redéfinition exige une signature différente de la méthode de base, sinon le compilateur signale un membre en double"
+        "en": "Overriding requires a different signature, or the compiler reports a duplicate member",
+        "fr": "Une redéfinition exige une signature différente, sinon le compilateur signale un membre en double"
       }
     ],
     "correct": [
@@ -664,18 +669,18 @@
       },
       {
         "key": "B",
-        "en": "A record with only init properties of immutable types (string, int, ImmutableList)",
-        "fr": "Un record aux seules propriétés init de types immuables (string, int, ImmutableList)"
+        "en": "A record with only init properties of immutable types, such as string",
+        "fr": "Un record aux seules propriétés init de types immuables, comme string"
       },
       {
         "key": "C",
-        "en": "A record with an init property of type List<string>, since init forbids any change after creation",
-        "fr": "Un record avec une propriété init de type List<string>, car init interdit tout changement après la création"
+        "en": "A record with an init property of type List<string>, since init forbids changes",
+        "fr": "Un record avec une propriété init de type List<string>, car init interdit tout changement"
       },
       {
         "key": "D",
-        "en": "Any class marked sealed",
-        "fr": "Toute classe marquée sealed"
+        "en": "Any class marked sealed, whatever its fields",
+        "fr": "Toute classe marquée sealed, quels que soient ses champs"
       }
     ],
     "correct": [
@@ -701,22 +706,22 @@
       {
         "key": "A",
         "en": "All fields are readonly, so the compiler can skip defensive copies",
-        "fr": "Tous les champs sont readonly : le compilateur peut éviter les copies défensives"
+        "fr": "Ses champs sont tous readonly : le compilateur peut éviter les copies défensives"
       },
       {
         "key": "B",
-        "en": "It cannot be passed to methods",
-        "fr": "Il ne peut pas être passé à des méthodes"
+        "en": "It cannot be passed as an argument to methods",
+        "fr": "Il ne peut pas être passé en argument à une méthode"
       },
       {
         "key": "C",
-        "en": "It is allocated on the heap",
-        "fr": "Il est alloué sur le tas"
+        "en": "It is always allocated on the heap, never on the stack",
+        "fr": "Il est toujours alloué sur le tas, jamais sur la pile"
       },
       {
         "key": "D",
-        "en": "It is thread-safe for writes, since the runtime locks it on every assignment",
-        "fr": "Il est thread-safe en écriture, car le runtime pose un verrou à chaque affectation de ses champs"
+        "en": "It is thread-safe for writes, since the runtime locks every assignment",
+        "fr": "Il est thread-safe en écriture, car le runtime pose un verrou à chaque affectation"
       }
     ],
     "correct": [
@@ -741,31 +746,31 @@
     "options": [
       {
         "key": "A",
-        "en": "They are faster to create",
-        "fr": "Ils sont plus rapides à créer"
+        "en": "They are always faster to create than equivalent mutable objects",
+        "fr": "Ils sont toujours plus rapides à créer que des objets modifiables équivalents"
       },
       {
         "key": "B",
-        "en": "They can be shared between threads without locks, since nobody can change them",
-        "fr": "Ils peuvent être partagés entre threads sans verrou, puisque personne ne peut les modifier"
+        "en": "Threads can share them without locks, as no one can change them",
+        "fr": "Les threads les partagent sans verrou, puisque personne ne les modifie"
       },
       {
         "key": "C",
-        "en": "They use less memory",
-        "fr": "Ils consomment moins de mémoire"
+        "en": "They use less memory, as each change reuses the same instance",
+        "fr": "Ils consomment moins de mémoire, car chaque modification réutilise l'instance"
       },
       {
         "key": "D",
-        "en": "They avoid the garbage collector",
-        "fr": "Ils échappent au garbage collector"
+        "en": "They avoid the garbage collector, which never has to collect them",
+        "fr": "Ils échappent au garbage collector, qui n'a jamais à les collecter"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Changes produce a new instance (with expressions, ImmutableList.Add): easier reasoning, at the cost of extra allocations.",
-      "fr": "Une modification produit une nouvelle instance (expression with, ImmutableList.Add) : raisonnement plus simple, au prix d'allocations supplémentaires."
+      "en": "No one can change an immutable object once created, so threads can read and share it without locks. A change produces a new instance (with expressions, ImmutableList.Add): easier reasoning, at the cost of extra allocations. So immutable objects are not always faster to create, they do not save memory by reusing an instance, and the garbage collector collects them like any other object.",
+      "fr": "Personne ne peut modifier un objet immuable une fois créé : les threads peuvent donc le lire et le partager sans verrou. Une modification produit une nouvelle instance (expression with, ImmutableList.Add) : raisonnement plus simple, au prix d'allocations supplémentaires. Les objets immuables ne sont donc pas toujours plus rapides à créer, n'économisent pas de mémoire en réutilisant une instance, et le garbage collector les collecte comme tout autre objet."
     },
     "status": "published"
   },
@@ -782,31 +787,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Reusing code by copying it",
-        "fr": "Réutiliser du code en le copiant"
+        "en": "Reusing code by copying it from one class into another",
+        "fr": "Réutiliser du code en le copiant d'une classe à une autre"
       },
       {
         "key": "B",
-        "en": "Code written against a base type or interface runs the right derived implementation at runtime",
-        "fr": "Du code écrit contre un type de base ou une interface exécute la bonne implémentation dérivée à l'exécution"
+        "en": "A call through a base type runs the right derived implementation",
+        "fr": "Un appel via un type de base exécute la bonne implémentation dérivée"
       },
       {
         "key": "C",
-        "en": "Hiding fields behind properties",
-        "fr": "Cacher des champs derrière des propriétés"
+        "en": "Hiding fields behind properties so callers cannot touch them directly",
+        "fr": "Cacher des champs derrière des propriétés pour que l'appelant n'y touche pas"
       },
       {
         "key": "D",
-        "en": "Having several constructors",
-        "fr": "Avoir plusieurs constructeurs"
+        "en": "Having several constructors with different parameters",
+        "fr": "Avoir plusieurs constructeurs avec des paramètres différents"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Hiding state behind members is encapsulation; abstraction exposes what an object does, not how; inheritance reuses and specializes a base type.",
-      "fr": "Cacher l'état derrière des membres, c'est l'encapsulation ; l'abstraction expose ce que fait un objet, pas comment ; l'héritage réutilise et spécialise un type de base."
+      "en": "Polymorphism means that code written against a base type or an interface runs the implementation of the object's actual type, chosen at runtime. Hiding fields behind properties is encapsulation. Copying code from class to class is duplication; inheritance is what reuses and specializes a base type. Several constructors with different parameters are overloads of one member: they do not make one call run different implementations.",
+      "fr": "Le polymorphisme, c'est du code écrit contre un type de base ou une interface qui exécute l'implémentation du type réel de l'objet, choisie à l'exécution. Cacher des champs derrière des propriétés, c'est l'encapsulation. Copier du code d'une classe à l'autre, c'est de la duplication ; c'est l'héritage qui réutilise et spécialise un type de base. Plusieurs constructeurs avec des paramètres différents sont des surcharges d'un même membre : ils ne font pas exécuter des implémentations différentes à un même appel."
     },
     "status": "published"
   },
@@ -828,8 +833,8 @@
       },
       {
         "key": "B",
-        "en": "EF Core needs a value converter (HasConversion) to store them as a plain column",
-        "fr": "EF Core a besoin d'un value converter (HasConversion) pour les stocker dans une colonne simple"
+        "en": "EF Core needs a value converter (HasConversion) to store them",
+        "fr": "EF Core a besoin d'un value converter (HasConversion) pour les stocker"
       },
       {
         "key": "C",
@@ -840,6 +845,11 @@
         "key": "D",
         "en": "The compiler rejects passing an OrderId where a CustomerId is expected",
         "fr": "Le compilateur refuse de passer un OrderId là où un CustomerId est attendu"
+      },
+      {
+        "key": "E",
+        "en": "They add a heap allocation for every ID that is created",
+        "fr": "Ils ajoutent une allocation sur le tas pour chaque ID créé"
       }
     ],
     "correct": [
@@ -847,8 +857,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Typed IDs remove 'primitive obsession' bugs (swapped Guid parameters). A readonly record struct gives value equality with no allocation. In the database the column stays a uniqueidentifier/int thanks to a value converter (or ConfigureConventions for all IDs).",
-      "fr": "Les IDs typés éliminent les bugs d'« obsession des primitives » (paramètres Guid inversés). Une readonly record struct donne l'égalité par valeur sans allocation. En base, la colonne reste un uniqueidentifier/int grâce à un value converter (ou ConfigureConventions pour tous les IDs)."
+      "en": "Typed IDs remove 'primitive obsession' bugs: the compiler rejects an OrderId passed where a CustomerId is expected, so swapped Guid parameters no longer compile. A struct works fine: a readonly record struct gives value equality with no heap allocation, so typed IDs need neither a class nor an extra allocation. EF Core stores them through a value converter (HasConversion, or ConfigureConventions for all IDs), and the column stays a plain uniqueidentifier or int, not a custom SQL type.",
+      "fr": "Les IDs typés éliminent les bugs d'« obsession des primitives » : le compilateur refuse un OrderId passé là où un CustomerId est attendu, donc des paramètres Guid inversés ne compilent plus. Une struct convient très bien : une readonly record struct donne l'égalité par valeur sans allocation sur le tas, donc les IDs typés n'exigent ni classe ni allocation supplémentaire. EF Core les stocke grâce à un value converter (HasConversion, ou ConfigureConventions pour tous les IDs), et la colonne reste un simple uniqueidentifier ou int, pas un type SQL personnalisé."
     },
     "status": "published"
   },
@@ -865,8 +875,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It speeds up serialization",
-        "fr": "Il accélère la sérialisation"
+        "en": "It speeds up serialization of the result",
+        "fr": "Il accélère la sérialisation du résultat"
       },
       {
         "key": "B",
@@ -875,21 +885,21 @@
       },
       {
         "key": "C",
-        "en": "It removes the need for interfaces, since each case is a separate type",
-        "fr": "Il supprime le besoin d'interfaces, puisque chaque cas est un type à part"
+        "en": "It removes the need for interfaces, as each case is its own type",
+        "fr": "Il supprime le besoin d'interfaces, chaque cas étant un type à part"
       },
       {
         "key": "D",
-        "en": "It makes objects immutable",
-        "fr": "Il rend les objets immuables"
+        "en": "It makes the objects it holds immutable",
+        "fr": "Il rend immuables les objets qu'il contient"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Unions model 'one of N' results explicitly (Result/OneOf libraries did it before native support, which C# 15 / .NET 11 introduces). Value: exhaustive pattern matching, so adding a case breaks compilation where it is not handled. Check the exact syntax in the current docs before quoting it in an interview.",
-      "fr": "Les unions modélisent explicitement un résultat « un parmi N » (les bibliothèques Result/OneOf le faisaient avant le support natif, introduit avec C# 15 / .NET 11). Intérêt : pattern matching exhaustif, donc ajouter un cas casse la compilation là où il n'est pas traité. Vérifier la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
+      "en": "Unions model 'one of N' results explicitly (Result/OneOf libraries did it before native support, which C# 15 / .NET 11 introduces). Value: exhaustive pattern matching, so adding a case breaks compilation where it is not handled. A union does not speed up serialization, does not make the objects it holds immutable, and does not replace interfaces. Check the exact syntax in the current docs before quoting it in an interview.",
+      "fr": "Les unions modélisent explicitement un résultat « un parmi N » (les bibliothèques Result/OneOf le faisaient avant le support natif, introduit avec C# 15 / .NET 11). Intérêt : pattern matching exhaustif, donc ajouter un cas casse la compilation là où il n'est pas traité. Une union n'accélère pas la sérialisation, ne rend pas immuables les objets qu'elle contient et ne remplace pas les interfaces. Vérifie la syntaxe exacte dans la doc actuelle avant de la citer en entretien."
     },
     "status": "published"
   },
@@ -2130,7 +2140,7 @@
       {
         "key": "C",
         "en": "List<int>: Contains is as fast as a hash lookup at any size",
-        "fr": "List<int> : Contains est aussi rapide qu'une recherche par hachage"
+        "fr": "List<int> : Contains est aussi rapide qu'un hachage, quelle que soit la taille"
       },
       {
         "key": "D",

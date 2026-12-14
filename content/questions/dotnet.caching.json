@@ -12,23 +12,23 @@
     "options": [
       {
         "key": "A",
-        "en": "All reads go to the database",
-        "fr": "Toutes les lectures vont en base"
+        "en": "All reads go straight to the database, never to the cache",
+        "fr": "Toutes les lectures vont directement en base, jamais au cache"
       },
       {
         "key": "B",
-        "en": "The cache writes to the database itself, so the app only ever talks to the cache",
-        "fr": "Le cache écrit lui-même dans la base, et l'application ne s'adresse jamais qu'au cache"
+        "en": "The cache writes to the database itself, so the application only ever talks to the cache",
+        "fr": "Le cache écrit lui-même dans la base, si bien que l'application ne s'adresse jamais qu'au cache"
       },
       {
         "key": "C",
-        "en": "App reads the cache, fills it from the database on a miss, invalidates on write",
-        "fr": "Lecture du cache, remplissage depuis la base si absent, invalidation à l'écriture"
+        "en": "The app reads the cache, fills it from the database on a miss, and invalidates on write",
+        "fr": "L'application lit le cache, le remplit depuis la base si absent et l'invalide à l'écriture"
       },
       {
         "key": "D",
-        "en": "The database pushes changes to the cache",
-        "fr": "La base pousse les changements vers le cache"
+        "en": "The database pushes each change to the cache by itself",
+        "fr": "La base pousse elle-même chaque changement vers le cache"
       }
     ],
     "correct": [
@@ -53,23 +53,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Write-through writes both at once; write-behind persists later and can lose data",
-        "fr": "Write-through écrit les deux à la fois ; write-behind persiste après, au risque de perdre"
+        "en": "Write-through writes cache and database together; write-behind persists later and can lose data",
+        "fr": "Write-through écrit cache et base ensemble ; write-behind persiste plus tard et peut perdre des données"
       },
       {
         "key": "B",
-        "en": "They are identical",
-        "fr": "Ils sont identiques"
+        "en": "They are identical: both write the cache and the database at once",
+        "fr": "Ils sont identiques : les deux écrivent cache et base en même temps"
       },
       {
         "key": "C",
-        "en": "Write-through never touches the database; the cache flushes data to it on eviction",
-        "fr": "Write-through ne touche jamais la base ; le cache n'y écrit ses données qu'au moment de l'éviction"
+        "en": "Write-through never touches the database; the cache only flushes data to it when an entry is evicted",
+        "fr": "Write-through ne touche jamais la base ; le cache n'y écrit ses données qu'au moment où une entrée est évincée"
       },
       {
         "key": "D",
-        "en": "Write-behind is always safer",
-        "fr": "Write-behind est toujours plus sûr"
+        "en": "Write-behind is always safer, since the cache absorbs the failures",
+        "fr": "Write-behind est toujours plus sûr, car le cache absorbe les pannes"
       }
     ],
     "correct": [
@@ -94,23 +94,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Keys collide; change the hash",
-        "fr": "Les clés entrent en collision ; changer le hash"
+        "en": "Two keys collide in the hash table; change the hashing function",
+        "fr": "Deux clés entrent en collision dans la table de hachage ; changer la fonction de hachage"
       },
       {
         "key": "B",
-        "en": "Redis crashes; restart it",
-        "fr": "Redis plante ; le redémarrer"
+        "en": "Redis has crashed under the load; restart it and warm it up",
+        "fr": "Redis a planté sous la charge ; le redémarrer puis le préchauffer"
       },
       {
         "key": "C",
-        "en": "Hot-key expiry sends all misses to the DB; single recompute, early refresh or HybridCache",
-        "fr": "Expiration d'une clé chaude, ratés en masse sur la base ; recalcul unique, refresh anticipé ou HybridCache"
+        "en": "A hot key expires and every miss hits the DB; recompute once or refresh early",
+        "fr": "Une clé chaude expire et chaque raté frappe la base ; recalculer une seule fois ou rafraîchir tôt"
       },
       {
         "key": "D",
-        "en": "The cache is full, so hot keys get evicted under memory pressure; add more memory to the node",
-        "fr": "Le cache est plein, donc les clés chaudes sont évincées sous la pression mémoire ; ajouter de la mémoire au nœud"
+        "en": "The cache is full, so hot keys are evicted under memory pressure; add memory to the node",
+        "fr": "Le cache est plein, donc les clés chaudes sont évincées sous la pression mémoire ; ajouter de la mémoire"
       }
     ],
     "correct": [
@@ -136,22 +136,22 @@
       {
         "key": "A",
         "en": "Cache penetration; cache the negative result briefly or use a Bloom filter",
-        "fr": "Cache penetration ; mettre le résultat négatif en cache un temps ou un filtre de Bloom"
+        "fr": "Cache penetration ; mettre brièvement le résultat négatif en cache ou utiliser un filtre de Bloom"
       },
       {
         "key": "B",
         "en": "Cache warming; restart the app so the cache is preloaded with every possible id",
-        "fr": "Cache warming ; redémarrer l'application pour précharger le cache avec tous les id possibles"
+        "fr": "Cache warming ; redémarrer l'application pour précharger le cache avec tous les identifiants possibles"
       },
       {
         "key": "C",
-        "en": "Cache stampede; lower the TTL",
-        "fr": "Cache stampede ; baisser le TTL"
+        "en": "Cache stampede; lower the TTL so entries refresh more often",
+        "fr": "Cache stampede ; baisser le TTL pour rafraîchir les entrées plus souvent"
       },
       {
         "key": "D",
-        "en": "Cache avalanche; add replicas",
-        "fr": "Cache avalanche ; ajouter des réplicas"
+        "en": "Cache avalanche; add read replicas to the database",
+        "fr": "Cache avalanche ; ajouter des réplicas en lecture à la base"
       }
     ],
     "correct": [
@@ -176,22 +176,22 @@
     "options": [
       {
         "key": "A",
-        "en": "Use the same TTL for every key so expirations stay predictable",
-        "fr": "Utiliser le même TTL pour toutes les clés afin que les expirations restent prévisibles"
+        "en": "Give every key the same TTL so expirations stay predictable",
+        "fr": "Donner le même TTL à toutes les clés pour des expirations prévisibles"
       },
       {
         "key": "B",
-        "en": "Disable the cache",
-        "fr": "Désactiver le cache"
+        "en": "Disable the cache until the database recovers",
+        "fr": "Désactiver le cache jusqu'au rétablissement de la base"
       },
       {
         "key": "C",
-        "en": "Store everything forever",
-        "fr": "Tout stocker indéfiniment"
+        "en": "Store every entry forever, with no expiration",
+        "fr": "Stocker chaque entrée indéfiniment, sans expiration"
       },
       {
         "key": "D",
-        "en": "Add random jitter to TTLs (cache avalanche)",
+        "en": "Add random jitter to the TTLs (cache avalanche)",
         "fr": "Ajouter une variation aléatoire aux TTL (cache avalanche)"
       }
     ],
@@ -222,8 +222,8 @@
       },
       {
         "key": "B",
-        "en": "Redis is always faster than memory",
-        "fr": "Redis est toujours plus rapide que la mémoire"
+        "en": "Redis is always faster than in-process memory",
+        "fr": "Redis est toujours plus rapide que la mémoire du processus"
       },
       {
         "key": "C",
@@ -232,8 +232,8 @@
       },
       {
         "key": "D",
-        "en": "IMemoryCache does not work in ASP.NET Core apps that run behind a load balancer",
-        "fr": "IMemoryCache ne fonctionne pas dans une application ASP.NET Core placée derrière un load balancer"
+        "en": "IMemoryCache does not work in an ASP.NET Core app behind a load balancer",
+        "fr": "IMemoryCache ne fonctionne pas dans une application ASP.NET Core derrière un load balancer"
       }
     ],
     "correct": [
@@ -258,23 +258,28 @@
     "options": [
       {
         "key": "A",
-        "en": "Reference lists such as countries",
-        "fr": "Les listes de référence comme les pays"
+        "en": "Reference lists such as countries, currencies or time zones",
+        "fr": "Les listes de référence comme les pays, les devises ou les fuseaux"
       },
       {
         "key": "B",
-        "en": "Secrets and access tokens",
-        "fr": "Les secrets et les jetons d'accès"
+        "en": "Connection strings, secrets and access tokens",
+        "fr": "Les chaînes de connexion, les secrets et les jetons d'accès"
       },
       {
         "key": "C",
-        "en": "Product catalogue pages",
-        "fr": "Les pages du catalogue produits"
+        "en": "Product catalogue pages read by every visitor",
+        "fr": "Les pages du catalogue produits lues par tous"
       },
       {
         "key": "D",
-        "en": "Data that must be strictly consistent at the moment of use, such as a balance checked before a payment",
-        "fr": "Les données qui doivent être strictement cohérentes au moment de l'usage, comme un solde vérifié avant un paiement"
+        "en": "Strictly consistent data, such as a balance checked before payment",
+        "fr": "Des données strictement cohérentes, comme un solde vérifié avant paiement"
+      },
+      {
+        "key": "E",
+        "en": "Computed results that are expensive to rebuild",
+        "fr": "Des résultats de calcul coûteux à reconstruire"
       }
     ],
     "correct": [
@@ -282,8 +287,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Secrets and access tokens should not sit in a shared cache as they are: anyone with access to the cache can read them. Data that must be strictly consistent at the moment of use, such as a balance checked before a payment, cannot tolerate a stale copy. Reference lists and catalogue pages are typical good candidates. Also beware of per-user data stored under keys that do not include the user id.",
-      "fr": "Les secrets et les jetons d'accès ne doivent pas aller tels quels dans un cache partagé : quiconque accède au cache peut les lire. Les données qui doivent être strictement cohérentes au moment de leur usage, comme un solde vérifié avant un paiement, ne supportent pas une copie périmée. Les listes de référence et les pages de catalogue sont au contraire de bons candidats. Attention aussi aux données propres à un utilisateur rangées sous des clés qui n'incluent pas son identifiant."
+      "en": "Connection strings, secrets and access tokens should not sit in a shared cache as they are: anyone with access to the cache can read them. Data that must be strictly consistent at the moment of use, such as a balance checked before a payment, cannot tolerate a stale copy. Reference lists, catalogue pages and results that are expensive to compute are typical good candidates. Also beware of per-user data stored under keys that do not include the user id.",
+      "fr": "Les chaînes de connexion, les secrets et les jetons d'accès ne doivent pas aller tels quels dans un cache partagé : quiconque accède au cache peut les lire. Les données qui doivent être strictement cohérentes au moment de leur usage, comme un solde vérifié avant un paiement, ne supportent pas une copie périmée. Les listes de référence, les pages de catalogue et les résultats coûteux à calculer sont au contraire de bons candidats. Attention aussi aux données propres à un utilisateur rangées sous des clés qui n'incluent pas son identifiant."
     },
     "status": "published"
   },
@@ -300,23 +305,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Invalidates the entry automatically when the underlying data changes",
-        "fr": "Il invalide automatiquement l'entrée quand la donnée sous-jacente change"
+        "en": "Watches the underlying data and invalidates the entry automatically as soon as it changes",
+        "fr": "Il surveille la donnée sous-jacente et invalide automatiquement l'entrée dès qu'elle change dans la base"
       },
       {
         "key": "B",
-        "en": "Adds HTTP response caching headers",
-        "fr": "Il ajoute des en-têtes HTTP de mise en cache des réponses"
+        "en": "Adds HTTP caching headers to the response, based on Expiration",
+        "fr": "Il ajoute à la réponse des en-têtes HTTP de cache, d'après Expiration"
       },
       {
         "key": "C",
-        "en": "Reads the cache with the query's CacheKey and, on a miss, runs the handler and stores the result for the query's Expiration",
-        "fr": "Il lit le cache avec la CacheKey de la requête et, en cas d'absence, exécute le handler puis stocke le résultat pour la durée Expiration"
+        "en": "Returns the cached value for CacheKey, or runs the handler and caches it for Expiration",
+        "fr": "Il renvoie la valeur en cache pour CacheKey, ou exécute le handler et la met en cache pour Expiration"
       },
       {
         "key": "D",
-        "en": "Turns on the EF Core second-level cache",
-        "fr": "Il active le cache de second niveau d'EF Core"
+        "en": "Turns on the EF Core second-level cache for the query",
+        "fr": "Il active le cache de second niveau d'EF Core pour la requête"
       }
     ],
     "correct": [

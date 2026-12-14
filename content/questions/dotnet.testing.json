@@ -12,31 +12,31 @@
     "options": [
       {
         "key": "A",
-        "en": "[Theory] is ignored by default",
-        "fr": "[Theory] est ignoré par défaut"
+        "en": "[Theory] is ignored by default by the test runner",
+        "fr": "[Theory] est ignoré par défaut par le lanceur de tests"
       },
       {
         "key": "B",
-        "en": "[Fact] runs only in Release",
-        "fr": "[Fact] ne s'exécute qu'en Release"
+        "en": "[Fact] runs only in Release builds",
+        "fr": "[Fact] ne s'exécute qu'en build Release"
       },
       {
         "key": "C",
-        "en": "[Theory] is a parameterized test fed by [InlineData] or [MemberData]",
-        "fr": "[Theory] est un test paramétré alimenté par [InlineData] ou [MemberData]"
+        "en": "[Theory] is a test run once per data set",
+        "fr": "[Theory] s'exécute une fois par jeu de données"
       },
       {
         "key": "D",
-        "en": "There is none",
-        "fr": "Il n'y en a aucune"
+        "en": "None: they are aliases of the same attribute",
+        "fr": "Aucune : ce sont deux alias du même attribut"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "[Fact] is a test without parameters for one scenario; [Theory] is a parameterized test, run once per data set supplied by [InlineData], [MemberData] or [ClassData]. A theory is not ignored by default, a fact runs in any configuration, and the difference is real: one test versus one test per data set.",
-      "fr": "[Fact] est un test sans paramètres pour un scénario unique ; [Theory] est un test paramétré, exécuté une fois par jeu de données fourni par [InlineData], [MemberData] ou [ClassData]. Une théorie n'est pas ignorée par défaut, un fait s'exécute dans toute configuration, et la différence est réelle : un test contre un test par jeu de données."
+      "en": "[Fact] is a test without parameters for one scenario; [Theory] is a parameterized test, run once per data set supplied by [InlineData], [MemberData] or [ClassData]. A theory is not ignored by default, a fact runs in any build configuration, and they are not aliases: one test versus one test per data set.",
+      "fr": "[Fact] est un test sans paramètres pour un scénario unique ; [Theory] est un test paramétré, exécuté une fois par jeu de données fourni par [InlineData], [MemberData] ou [ClassData]. Une théorie n'est pas ignorée par défaut, un fait s'exécute dans toute configuration de build, et ce ne sont pas des alias : un test contre un test par jeu de données."
     },
     "status": "published"
   },
@@ -63,13 +63,13 @@
       },
       {
         "key": "C",
-        "en": "With static fields only",
-        "fr": "Uniquement avec des champs statiques"
+        "en": "Only through static fields of the test class",
+        "fr": "Uniquement avec des champs statiques de la classe"
       },
       {
         "key": "D",
-        "en": "It cannot",
-        "fr": "C'est impossible"
+        "en": "It cannot: each test must rebuild its own setup",
+        "fr": "C'est impossible : chaque test refait sa propre préparation"
       }
     ],
     "correct": [
@@ -99,7 +99,7 @@
       },
       {
         "key": "B",
-        "en": "That Send throws",
+        "en": "That Send throws an exception",
         "fr": "Que Send lève une exception quand on l'appelle"
       },
       {
@@ -140,13 +140,13 @@
       },
       {
         "key": "B",
-        "en": "Mocking HttpClient",
-        "fr": "Simuler HttpClient"
+        "en": "Mocking HttpClient in unit tests",
+        "fr": "Simuler HttpClient dans les tests unitaires"
       },
       {
         "key": "C",
-        "en": "Deploying to Azure",
-        "fr": "Déployer sur Azure"
+        "en": "Deploying the app to an Azure test slot",
+        "fr": "Déployer l'application sur un slot Azure de test"
       },
       {
         "key": "D",
@@ -200,7 +200,7 @@
     ],
     "explanation": {
       "en": "Red, green, refactor: write a failing test (red), make it pass with the simplest code (green), then improve the design while the tests stay green. The test comes first, which is the whole point of TDD. Design, code then test, or code, test then deploy, put the test after the code, and 'test, deploy, fix' describes production firefighting, not TDD.",
-      "fr": "Rouge, vert, refactorisation : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, test » ou « code, test, déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
+      "fr": "Rouge, vert, refactoring : on écrit un test qui échoue (rouge), on le fait passer avec le code le plus simple (vert), puis on améliore la conception en gardant les tests au vert. Le test vient en premier, c'est tout l'intérêt du TDD. « Conception, code, test » ou « code, test, déploiement » placent le test après le code, et « test, déploiement, correction » décrit la gestion d'incidents en production, pas le TDD."
     },
     "status": "published"
   },
@@ -217,23 +217,23 @@
     "options": [
       {
         "key": "A",
-        "en": "It cannot store strings",
-        "fr": "Il ne stocke pas les chaînes"
+        "en": "It cannot store string properties",
+        "fr": "Il ne sait pas stocker les chaînes de caractères"
       },
       {
         "key": "B",
-        "en": "It is too slow",
-        "fr": "Il est trop lent"
+        "en": "It is too slow for a large test suite",
+        "fr": "Il est trop lent pour une grande suite de tests"
       },
       {
         "key": "C",
-        "en": "It is not relational: no SQL, constraints or real transactions, so tests can pass while production fails",
-        "fr": "Il n'est pas relationnel : pas de SQL, de contraintes ni de vraies transactions, les tests peuvent passer alors que la production échoue"
+        "en": "It is not relational: no SQL, constraints or transactions",
+        "fr": "Il n'est pas relationnel : ni SQL, ni contraintes, ni transactions"
       },
       {
         "key": "D",
-        "en": "It requires Docker",
-        "fr": "Il exige Docker"
+        "en": "It needs Docker running on every machine that runs the tests",
+        "fr": "Il exige que Docker tourne sur chaque machine qui lance la suite de tests"
       }
     ],
     "correct": [
@@ -264,25 +264,25 @@
       {
         "key": "B",
         "en": "A code review checklist only, checked by hand by a senior developer on every pull request",
-        "fr": "Seulement une checklist de revue de code, vérifiée à la main par un développeur senior à chaque pull request"
+        "fr": "Seulement une checklist de revue, vérifiée à la main par un développeur senior à chaque pull request"
       },
       {
         "key": "C",
-        "en": "Putting all modules in one project",
-        "fr": "Mettre tous les modules dans un seul projet"
+        "en": "Putting all the modules in one single project",
+        "fr": "Mettre tous les modules dans un seul et même projet"
       },
       {
         "key": "D",
-        "en": "Making all classes sealed",
-        "fr": "Rendre toutes les classes sealed"
+        "en": "Making all classes sealed so nobody can inherit them",
+        "fr": "Rendre toutes les classes sealed pour bloquer l'héritage"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Boundaries that are not enforced erode. Architecture tests turn the rule (only *.IntegrationEvents / public API may be referenced) into a failing build. internal visibility helps too, but tests catch project-level dependencies.",
-      "fr": "Des frontières non contrôlées s'érodent. Les tests d'architecture transforment la règle (seuls *.IntegrationEvents / l'API publique peuvent être référencés) en build en échec. La visibilité internal aide aussi, mais les tests détectent les dépendances entre projets."
+      "en": "Boundaries that are not enforced erode. Architecture tests in CI turn the rule (only *.IntegrationEvents or the public API may be referenced) into a failing build. internal visibility helps too, but tests also catch project-level dependencies. A checklist relies on someone noticing every time, a single project removes the boundaries instead of protecting them, and sealed classes block inheritance, not references.",
+      "fr": "Des frontières non contrôlées s'érodent. Les tests d'architecture en CI transforment la règle (seuls *.IntegrationEvents ou l'API publique peuvent être référencés) en build en échec. La visibilité internal aide aussi, mais les tests détectent en plus les dépendances entre projets. Une checklist compte sur quelqu'un qui le remarque à chaque fois, un projet unique supprime les frontières au lieu de les protéger, et des classes sealed bloquent l'héritage, pas les références."
     },
     "status": "published"
   },

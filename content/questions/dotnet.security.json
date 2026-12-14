@@ -12,8 +12,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Hiding error messages",
-        "fr": "Masquer les messages d'erreur"
+        "en": "Hiding database error messages from users",
+        "fr": "Masquer aux utilisateurs les messages d'erreur de la base"
       },
       {
         "key": "B",
@@ -27,8 +27,8 @@
       },
       {
         "key": "D",
-        "en": "Escaping quotes by hand",
-        "fr": "Échapper les apostrophes à la main"
+        "en": "Escaping single quotes in the input by hand",
+        "fr": "Échapper à la main les apostrophes de la saisie"
       }
     ],
     "correct": [
@@ -53,13 +53,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Signature, issuer, audience and expiry",
-        "fr": "La signature, l'émetteur, l'audience et l'expiration"
+        "en": "Its signature, issuer, audience and expiry",
+        "fr": "Sa signature, son émetteur, son audience et son expiration"
       },
       {
         "key": "B",
-        "en": "Nothing, HTTPS is enough",
-        "fr": "Rien, HTTPS suffit"
+        "en": "Nothing, since HTTPS already protects it",
+        "fr": "Rien, puisque HTTPS le protège déjà"
       },
       {
         "key": "C",
@@ -68,8 +68,8 @@
       },
       {
         "key": "D",
-        "en": "Only the expiry",
-        "fr": "Seulement l'expiration"
+        "en": "Only that its expiry date has not passed",
+        "fr": "Seulement que sa date d'expiration n'est pas dépassée"
       }
     ],
     "correct": [
@@ -125,31 +125,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Broken access control (insecure direct object reference)",
-        "fr": "Contrôle d'accès défaillant (référence directe non sécurisée à un objet)"
+        "en": "Broken access control (IDOR)",
+        "fr": "Contrôle d'accès défaillant (IDOR)"
       },
       {
         "key": "B",
-        "en": "Security misconfiguration of TLS",
-        "fr": "Une mauvaise configuration TLS"
+        "en": "Security misconfiguration of TLS on the server",
+        "fr": "Une mauvaise configuration de TLS sur le serveur"
       },
       {
         "key": "C",
         "en": "Insecure deserialization",
-        "fr": "Désérialisation non sûre"
+        "fr": "La désérialisation non sûre"
       },
       {
         "key": "D",
-        "en": "Cross-site scripting",
-        "fr": "Cross-site scripting"
+        "en": "Cross-site scripting (XSS)",
+        "fr": "Cross-site scripting (XSS)"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Check ownership on the server for every resource (resource-based authorization), not only that the user is logged in.",
-      "fr": "Vérifier côté serveur l'appartenance de chaque ressource (autorisation par ressource), pas seulement que l'utilisateur est connecté."
+      "en": "Reading another user's dossier just by changing the id in the URL is broken access control, here an insecure direct object reference (IDOR): check ownership on the server for every resource (resource-based authorization), not only that the user is logged in. TLS protects the transport, not who may read which dossier; nothing here is deserialized; and no script is injected into a page, so it is not cross-site scripting.",
+      "fr": "Lire le dossier d'un autre utilisateur en changeant simplement l'identifiant dans l'URL relève du contrôle d'accès défaillant, ici une référence directe non sécurisée à un objet (IDOR) : il faut vérifier côté serveur l'appartenance de chaque ressource (autorisation par ressource), pas seulement que l'utilisateur est connecté. TLS protège le transport, pas qui peut lire quel dossier ; rien n'est désérialisé ici ; et aucun script n'est injecté dans une page, donc ce n'est pas du cross-site scripting."
     },
     "status": "published"
   },
@@ -166,8 +166,8 @@
     "options": [
       {
         "key": "A",
-        "en": "OpenID Connect replaces HTTPS",
-        "fr": "OpenID Connect remplace HTTPS"
+        "en": "OpenID Connect replaces HTTPS between the client and the API",
+        "fr": "OpenID Connect remplace HTTPS entre le client et l'API"
       },
       {
         "key": "B",
@@ -181,8 +181,8 @@
       },
       {
         "key": "D",
-        "en": "They are the same protocol",
-        "fr": "C'est le même protocole"
+        "en": "They are one and the same protocol under two names",
+        "fr": "C'est un seul et même protocole, sous deux noms"
       }
     ],
     "correct": [
@@ -207,23 +207,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A console application",
-        "fr": "Une application console"
+        "en": "A console application run from a terminal",
+        "fr": "Une application console lancée depuis un terminal"
       },
       {
         "key": "B",
-        "en": "A service called only by other servers",
-        "fr": "Un service appelé seulement par d'autres serveurs"
+        "en": "A background service called only by other servers",
+        "fr": "Un service d'arrière-plan appelé seulement par d'autres serveurs"
       },
       {
         "key": "C",
-        "en": "An API that requires a bearer token in the Authorization header",
-        "fr": "Une API qui exige un bearer token dans l'en-tête Authorization"
+        "en": "An API that requires a bearer token in the Authorization header of each request",
+        "fr": "Une API qui exige un bearer token dans l'en-tête Authorization de chaque requête"
       },
       {
         "key": "D",
         "en": "One that authenticates with cookies the browser sends automatically",
-        "fr": "Une application qui s'authentifie par des cookies envoyés automatiquement par le navigateur"
+        "fr": "Une application authentifiée par des cookies que le navigateur envoie seul"
       }
     ],
     "correct": [
@@ -248,18 +248,18 @@
     "options": [
       {
         "key": "A",
-        "en": "Always 500 Internal Server Error",
-        "fr": "Toujours 500 Internal Server Error"
+        "en": "Always 500 Internal Server Error, as for any failure",
+        "fr": "Toujours 500 Internal Server Error, comme toute erreur"
       },
       {
         "key": "B",
         "en": "Nothing: it queues every extra request forever, until capacity frees up",
-        "fr": "Rien : il met chaque requête en trop en file indéfiniment, jusqu'à libérer de la place"
+        "fr": "Rien : il met indéfiniment en file chaque requête en trop, jusqu'à ce qu'une place se libère"
       },
       {
         "key": "C",
-        "en": "401 Unauthorized",
-        "fr": "401 Unauthorized"
+        "en": "401 Unauthorized, so the client logs in again",
+        "fr": "401 Unauthorized, pour que le client se reconnecte"
       },
       {
         "key": "D",
@@ -271,8 +271,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Algorithms: fixed window, sliding window, token bucket, concurrency. 429 is the semantically correct code for clients.",
-      "fr": "Algorithmes : fenêtre fixe, fenêtre glissante, token bucket, concurrence. 429 est le code sémantiquement correct pour les clients."
+      "en": "When it rejects a request, the rate limiter returns 503 Service Unavailable by default; set RejectionStatusCode = 429 to return Too Many Requests, the semantically correct code for clients. It does not answer 500, which signals a server fault, nor 401, which is about authentication. Queuing is optional and bounded by QueueLimit: requests beyond it are rejected, not kept forever. Algorithms: fixed window, sliding window, token bucket, concurrency.",
+      "fr": "Quand il rejette une requête, le rate limiter renvoie par défaut 503 Service Unavailable ; on fixe RejectionStatusCode = 429 pour renvoyer Too Many Requests, le code sémantiquement correct pour les clients. Il ne répond ni 500, qui signale une panne du serveur, ni 401, qui concerne l'authentification. La file d'attente est facultative et bornée par QueueLimit : au-delà, les requêtes sont rejetées, pas gardées indéfiniment. Algorithmes : fenêtre fixe, fenêtre glissante, token bucket, concurrence."
     },
     "status": "published"
   },
@@ -294,18 +294,18 @@
       },
       {
         "key": "B",
-        "en": "Add a CAPTCHA",
-        "fr": "Ajouter un CAPTCHA"
+        "en": "Add a CAPTCHA before each payment submission",
+        "fr": "Ajouter un CAPTCHA avant chaque envoi de paiement"
       },
       {
         "key": "C",
-        "en": "Client sends an Idempotency-Key; server replays the stored result on a repeat",
-        "fr": "Une Idempotency-Key du client ; le serveur renvoie le résultat stocké si elle revient"
+        "en": "The client sends an Idempotency-Key; a repeat gets the stored result",
+        "fr": "Le client envoie une Idempotency-Key ; une répétition reçoit le résultat stocké"
       },
       {
         "key": "D",
-        "en": "Use PUT for everything",
-        "fr": "Utiliser PUT pour tout"
+        "en": "Use PUT instead of POST for every endpoint",
+        "fr": "Utiliser PUT au lieu de POST pour tous les endpoints"
       }
     ],
     "correct": [
@@ -330,23 +330,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Blocks SQL injection",
-        "fr": "Bloque l'injection SQL"
+        "en": "Blocks SQL injection attempts in the site's query strings",
+        "fr": "Bloque les tentatives d'injection SQL dans les paramètres d'URL"
       },
       {
         "key": "B",
-        "en": "Replaces the TLS certificate",
-        "fr": "Remplace le certificat TLS"
+        "en": "Replaces the site's TLS certificate with a stronger one",
+        "fr": "Remplace le certificat TLS du site par un certificat plus robuste"
       },
       {
         "key": "C",
-        "en": "Tells browsers to use only HTTPS for the site for a given period",
-        "fr": "Indique aux navigateurs de n'utiliser que HTTPS pour le site pendant une période donnée"
+        "en": "Tells browsers to reach the site over HTTPS only",
+        "fr": "Indique aux navigateurs de ne joindre le site qu'en HTTPS"
       },
       {
         "key": "D",
-        "en": "Encrypts the database",
-        "fr": "Chiffre la base de données"
+        "en": "Encrypts the site's database at rest",
+        "fr": "Chiffre au repos la base de données du site"
       }
     ],
     "correct": [
@@ -372,7 +372,7 @@
       {
         "key": "A",
         "en": "It is only needed for GET requests",
-        "fr": "C'est seulement nécessaire pour les GET"
+        "fr": "C'est seulement nécessaire pour les requêtes GET"
       },
       {
         "key": "B",
@@ -381,8 +381,8 @@
       },
       {
         "key": "C",
-        "en": "Server validation is faster",
-        "fr": "La validation serveur est plus rapide"
+        "en": "Server validation is faster than the browser's",
+        "fr": "La validation côté serveur est plus rapide que celle du navigateur"
       },
       {
         "key": "D",
@@ -394,8 +394,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Client validation is for user experience; server validation is for security and data integrity.",
-      "fr": "La validation côté client sert l'expérience utilisateur ; la validation côté serveur sert la sécurité et l'intégrité des données."
+      "en": "Client validation is for user experience; server validation is for security and data integrity, because anyone can call the API directly, with a script or a tool, and bypass the front-end. It is needed for every request that carries input, not only GET; it is not chosen for speed; and browsers do not turn form validation off by default.",
+      "fr": "La validation côté client sert l'expérience utilisateur ; la validation côté serveur sert la sécurité et l'intégrité des données, car n'importe qui peut appeler l'API directement, avec un script ou un outil, et contourner le front-end. Elle est nécessaire pour toute requête qui porte des données, pas seulement les GET ; on ne la choisit pas pour sa vitesse ; et les navigateurs ne désactivent pas la validation des formulaires par défaut."
     },
     "status": "published"
   },
@@ -412,31 +412,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Roles are checked on the client, policies on the server by the ASP.NET Core authorization middleware",
-        "fr": "Les rôles sont vérifiés côté client, les policies côté serveur par le middleware d'autorisation d'ASP.NET Core"
+        "en": "Roles are checked on the client, policies on the server by the authorization middleware",
+        "fr": "Les rôles sont vérifiés côté client, les policies côté serveur par le middleware d'autorisation"
       },
       {
         "key": "B",
-        "en": "They are the same mechanism with different names",
-        "fr": "C'est le même mécanisme sous deux noms"
+        "en": "They are the same mechanism under two different names",
+        "fr": "C'est le même mécanisme, simplement sous deux noms différents"
       },
       {
         "key": "C",
-        "en": "Roles check role claims only; a policy combines requirements (claims, handlers, resources)",
-        "fr": "Les rôles ne testent que des claims de rôle ; une policy combine des exigences (claims, handlers, ressources)"
+        "en": "Roles check role claims only; a policy combines requirements and handlers",
+        "fr": "Les rôles ne testent que des claims de rôle ; une policy combine exigences et handlers"
       },
       {
         "key": "D",
-        "en": "Policies only work with cookies",
-        "fr": "Les policies ne fonctionnent qu'avec des cookies"
+        "en": "Policies only work with cookie authentication, not tokens",
+        "fr": "Les policies ne fonctionnent qu'avec des cookies, pas avec des jetons"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Claims are facts about the user carried in the identity or token (email, department, role). Authentication says who you are; authorization decides what you may do.",
-      "fr": "Les claims sont des informations sur l'utilisateur portées par l'identité ou le jeton (e-mail, service, rôle). L'authentification dit qui on est ; l'autorisation décide ce qu'on peut faire."
+      "en": "A role check only tests role claims. A policy combines requirements, each evaluated by a handler, and can look at any claim or at the resource being accessed. Both run on the server, in the authorization middleware, and they are distinct mechanisms; policies do not depend on cookies and work just as well with bearer tokens. Claims are facts about the user carried in the identity or token (email, department, role).",
+      "fr": "Une vérification de rôle ne teste que des claims de rôle. Une policy combine des exigences, chacune évaluée par un handler, et peut examiner n'importe quel claim ou la ressource demandée. Les deux s'exécutent côté serveur, dans le middleware d'autorisation, et ce sont deux mécanismes distincts ; les policies ne dépendent pas des cookies et fonctionnent tout aussi bien avec des bearer tokens. Les claims sont des informations sur l'utilisateur portées par l'identité ou le jeton (e-mail, service, rôle)."
     },
     "status": "published"
   },
@@ -453,31 +453,31 @@
     "options": [
       {
         "key": "A",
-        "en": "[HasPermission] is a built-in ASP.NET Core attribute",
-        "fr": "[HasPermission] est un attribut natif d'ASP.NET Core"
+        "en": "[HasPermission] is an attribute built into ASP.NET Core authorization",
+        "fr": "[HasPermission] est un attribut natif de l'autorisation d'ASP.NET Core"
       },
       {
         "key": "B",
-        "en": "A custom IAuthorizationPolicyProvider builds the policy from its name on demand; a handler checks permission claims",
-        "fr": "Un IAuthorizationPolicyProvider personnalisé crée la policy à la demande d'après son nom ; un handler vérifie les claims"
+        "en": "A custom IAuthorizationPolicyProvider builds each policy from its name; a handler checks claims",
+        "fr": "Un IAuthorizationPolicyProvider sur mesure crée la policy d'après son nom ; un handler vérifie les claims"
       },
       {
         "key": "C",
-        "en": "Roles are renamed to permissions in the JWT",
-        "fr": "Les rôles sont renommés en permissions dans le JWT"
+        "en": "Roles are renamed to permissions in the JWT issued at login",
+        "fr": "Les rôles sont renommés en permissions dans le JWT émis à la connexion"
       },
       {
         "key": "D",
-        "en": "The identity provider (for example Keycloak) evaluates the permission and rejects the request before it reaches ASP.NET Core",
-        "fr": "Le fournisseur d'identité (par exemple Keycloak) évalue la permission et rejette la requête avant qu'elle n'atteigne ASP.NET Core"
+        "en": "The identity provider (Keycloak, for example) checks the permission and rejects the request first",
+        "fr": "Le fournisseur d'identité (Keycloak, par exemple) vérifie la permission et rejette la requête avant l'application"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "The identity provider only authenticates (JWT); the permissions live in the application database and are added to the principal by claims transformation. The dynamic policy provider avoids a list of policies registered at startup that drifts from the code. ASP.NET Core has no such attribute built in, and renaming roles would still need one policy each.",
-      "fr": "Le fournisseur d'identité ne fait qu'authentifier (JWT) ; les permissions vivent dans la base de l'application et sont ajoutées au principal par la transformation de claims. Le policy provider dynamique évite une liste de policies enregistrée au démarrage qui diverge du code. ASP.NET Core n'a pas d'attribut de ce genre en natif, et renommer les rôles demanderait toujours une policy chacun."
+      "en": "A custom IAuthorizationPolicyProvider builds the policy on demand from its name, such as users:read, and a handler checks that the user holds the matching permission claim. The identity provider only authenticates (JWT) and does not evaluate permissions: they live in the application database and are added to the principal by claims transformation. The dynamic policy provider avoids a list of policies registered at startup that drifts from the code. ASP.NET Core has no such attribute built in, and renaming roles would still need one policy each.",
+      "fr": "Un IAuthorizationPolicyProvider sur mesure crée la policy à la demande d'après son nom, par exemple users:read, et un handler vérifie que l'utilisateur porte le claim de permission correspondant. Le fournisseur d'identité ne fait qu'authentifier (JWT) et n'évalue pas les permissions : elles vivent dans la base de l'application et sont ajoutées au principal par la transformation de claims. Le policy provider dynamique évite une liste de policies enregistrée au démarrage qui diverge du code. ASP.NET Core n'a pas d'attribut de ce genre en natif, et renommer les rôles demanderait toujours une policy chacun."
     },
     "status": "published"
   },

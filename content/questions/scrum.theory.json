@@ -44,7 +44,7 @@
     "id": "scrum.theory-0002",
     "version": 2,
     "theme": "scrum.theory",
-    "level": "junior",
+    "level": "medior",
     "type": "multiple",
     "statement": {
       "en": "What are the empirical pillars of Scrum?",
@@ -73,11 +73,6 @@
       },
       {
         "key": "E",
-        "en": "Planning",
-        "fr": "Planification"
-      },
-      {
-        "key": "F",
         "en": "Adaptation",
         "fr": "Adaptation"
       }
@@ -85,7 +80,7 @@
     "correct": [
       "A",
       "C",
-      "F"
+      "E"
     ],
     "explanation": {
       "en": "The pillars are transparency, inspection and adaptation. Commitment and respect are Scrum Values, not pillars.",
@@ -178,8 +173,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Pointless",
-        "fr": "Infructueuse"
+        "en": "Ultimately pointless",
+        "fr": "Finalement infructueuse"
       },
       {
         "key": "B",
@@ -201,8 +196,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Transparency enables inspection; without it, inspection is misleading and wasteful. 'Pointless' is what the Guide says of inspection without adaptation.",
-      "fr": "La transparence permet l'inspection ; sans elle, l'inspection est trompeuse et source de gaspillage. « Infructueuse » qualifie l'inspection sans adaptation."
+      "en": "Transparency enables inspection; without it, inspection is misleading and wasteful. 'Pointless' is what the Guide says of inspection without adaptation. Transparency is not left to the Scrum Master alone, and short Sprints do not make an inspection without it acceptable.",
+      "fr": "La transparence permet l'inspection ; sans elle, l'inspection est trompeuse et source de gaspillage. « Infructueuse » qualifie l'inspection sans adaptation. La transparence ne relève pas du seul Scrum Master, et des Sprints courts ne rendent pas acceptable une inspection qui en est privée."
     },
     "status": "published"
   },
@@ -229,8 +224,8 @@
       },
       {
         "key": "C",
-        "en": "Pointless",
-        "fr": "Infructueuse"
+        "en": "Ultimately pointless",
+        "fr": "Finalement infructueuse"
       },
       {
         "key": "D",
@@ -347,16 +342,16 @@
       },
       {
         "key": "D",
-        "en": "It replaces all of them",
-        "fr": "Il les remplace toutes"
+        "en": "It replaces all of them with its own rules",
+        "fr": "Il les remplace toutes par ses propres règles"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Scrum Definition: various processes, techniques and methods can be employed within the framework; Scrum wraps around existing practices or renders them unnecessary.",
-      "fr": "Définition de Scrum : divers processus, techniques et méthodes peuvent être employés dans le cadre ; Scrum englobe les pratiques existantes ou les rend inutiles."
+      "en": "Scrum Definition: various processes, techniques and methods can be employed within the framework; Scrum wraps around existing practices or renders them unnecessary. So it does not replace them all with its own rules, does not forbid practices the Guide does not name, and does not make them depend on the Scrum Master's approval.",
+      "fr": "Définition de Scrum : divers processus, techniques et méthodes peuvent être employés dans le cadre ; Scrum englobe les pratiques existantes ou les rend inutiles. Il ne les remplace donc pas toutes par ses propres règles, n'interdit pas les pratiques que le Guide ne cite pas, et ne les soumet pas à l'approbation du Scrum Master."
     },
     "status": "published"
   },
@@ -405,7 +400,7 @@
     "id": "scrum.theory-0011",
     "version": 2,
     "theme": "scrum.theory",
-    "level": "junior",
+    "level": "medior",
     "type": "multiple",
     "statement": {
       "en": "Which of the following are Scrum Values?",
@@ -429,16 +424,11 @@
       },
       {
         "key": "D",
-        "en": "Transparency",
-        "fr": "Transparence"
-      },
-      {
-        "key": "E",
         "en": "Inspection",
         "fr": "Inspection"
       },
       {
-        "key": "F",
+        "key": "E",
         "en": "Simplicity",
         "fr": "Simplicité"
       }
@@ -449,8 +439,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The five Scrum Values are Commitment, Focus, Openness, Respect and Courage. Transparency and inspection are pillars.",
-      "fr": "Les cinq valeurs Scrum sont l'engagement, le focus, l'ouverture, le respect et le courage. La transparence et l'inspection sont des piliers."
+      "en": "The five Scrum Values are Commitment, Focus, Openness, Respect and Courage, so courage, focus and openness are three of them. Inspection is one of the empirical pillars, not a value, and simplicity, although valued in agile practice, is not one of the Scrum Values.",
+      "fr": "Les cinq valeurs Scrum sont l'engagement, le focus, l'ouverture, le respect et le courage : le courage, le focus et l'ouverture en font donc partie. L'inspection est l'un des piliers empiriques, pas une valeur, et la simplicité, bien qu'appréciée dans les pratiques agiles, ne fait pas partie des valeurs Scrum."
     },
     "status": "published"
   },
@@ -513,7 +503,7 @@
       },
       {
         "key": "B",
-        "en": "Trust",
+        "en": "Mutual trust",
         "fr": "La confiance"
       },
       {
@@ -585,13 +575,13 @@
       },
       {
         "key": "B",
-        "en": "That attendees are prepared to discuss the most important Product Backlog items and how they map to the Product Goal",
-        "fr": "Que les participants sont prêts à discuter des éléments les plus importants du Product Backlog et de leur lien avec l'Objectif de Produit"
+        "en": "That attendees are prepared to discuss the top items and their link to the Product Goal",
+        "fr": "Que les participants sont prêts à parler des éléments clés et de leur lien avec l'Objectif de Produit"
       },
       {
         "key": "C",
-        "en": "That the Developers' projected capacity and past performance are presented as inputs",
-        "fr": "Que la capacité prévue et la performance passée des Developers sont présentées en entrée"
+        "en": "That the Developers' projected capacity and past performance are presented as inputs to the event",
+        "fr": "Que la capacité prévue et la performance passée des Developers sont présentées en entrée de l'événement"
       },
       {
         "key": "D",
@@ -603,8 +593,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The 2017 Guide listed four inputs (Product Backlog, latest Increment, projected capacity, past performance). The 2020 Guide dropped that list and added the Product Goal.",
-      "fr": "Le Guide 2017 listait quatre entrées (Product Backlog, dernier Increment, capacité prévue, performance passée). Le Guide 2020 a supprimé cette liste et ajouté l'Objectif de Produit."
+      "en": "In the 2020 Guide, the Product Owner ensures that attendees are prepared to discuss the most important Product Backlog items and how they map to the Product Goal. The 2017 Guide listed four inputs (Product Backlog, latest Increment, projected capacity, past performance); the 2020 Guide dropped that list and added the Product Goal. The Sprint Goal is defined during Sprint Planning by the whole Scrum Team, not before it, and people invited to Sprint Planning give advice, they do not validate a forecast.",
+      "fr": "Dans le Guide 2020, le Product Owner s'assure que les participants sont prêts à discuter des éléments les plus importants du Product Backlog et de leur lien avec l'Objectif de Produit. Le Guide 2017 listait quatre entrées (Product Backlog, dernier Increment, capacité prévue, performance passée) ; le Guide 2020 a supprimé cette liste et ajouté l'Objectif de Produit. L'Objectif de Sprint est défini pendant le Sprint Planning par toute la Scrum Team, pas avant, et les personnes invitées au Sprint Planning donnent des conseils, elles ne valident pas une prévision."
     },
     "status": "published"
   },
@@ -612,7 +602,7 @@
     "id": "scrum.theory-0016",
     "version": 2,
     "theme": "scrum.theory",
-    "level": "junior",
+    "level": "medior",
     "type": "multiple",
     "statement": {
       "en": "Which words does the 2020 Scrum Guide use to describe how Scrum Teams are structured?",
@@ -626,8 +616,8 @@
       },
       {
         "key": "B",
-        "en": "Flexible, creative and productive",
-        "fr": "Flexible, créative et productive"
+        "en": "Flexible and creative",
+        "fr": "Souple et créative"
       },
       {
         "key": "C",
@@ -650,8 +640,8 @@
       "D"
     ],
     "explanation": {
-      "en": "'Self-organizing' and 'the team model is designed to optimize flexibility, creativity and productivity' are 2017 wordings. In 2020, Scrum Teams are cross-functional and self-managing.",
-      "fr": "« Auto-organisée » et « le modèle d'équipe vise à optimiser la flexibilité, la créativité et la productivité » sont des formulations de 2017. En 2020, les Scrum Teams sont pluridisciplinaires et autogérées."
+      "en": "In 2020, Scrum Teams are cross-functional and self-managing. 'Self-organizing' and the sentence saying that the team model is designed to optimize flexibility, creativity and productivity are 2017 wordings. 'Hierarchical' fits neither version: there are no sub-teams or hierarchies within a Scrum Team.",
+      "fr": "En 2020, les Scrum Teams sont pluridisciplinaires et autogérées. « Auto-organisée » et la phrase selon laquelle le modèle d'équipe vise à optimiser la flexibilité, la créativité et la productivité, sont des formulations de 2017. « Hiérarchique » ne correspond à aucune version : il n'y a ni sous-équipes ni hiérarchie au sein d'une Scrum Team."
     },
     "status": "published"
   },
@@ -700,30 +690,30 @@
       {
         "key": "A",
         "en": "At the Sprint Review",
-        "fr": "À la Sprint Review"
+        "fr": "Lors de la Sprint Review"
       },
       {
         "key": "B",
-        "en": "At the Daily Scrum",
-        "fr": "Au Daily Scrum"
+        "en": "At the Developers' Daily Scrum",
+        "fr": "Lors du Daily Scrum des Developers"
       },
       {
         "key": "C",
-        "en": "In a monthly report prepared by the Product Owner",
-        "fr": "Dans un rapport mensuel préparé par le Product Owner"
+        "en": "In a monthly Product Owner report",
+        "fr": "Dans un rapport mensuel du Product Owner"
       },
       {
         "key": "D",
         "en": "At the Sprint Retrospective",
-        "fr": "À la Sprint Retrospective"
+        "fr": "Lors de la Sprint Retrospective"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "The 2017 section 'Monitoring Progress Toward Goals', where the Product Owner tracked remaining work at every Sprint Review, was removed. In 2020, progress toward the Product Goal is discussed at the Sprint Review.",
-      "fr": "La section 2017 « Suivi de la progression vers les objectifs », où le Product Owner suivait le travail restant à chaque Sprint Review, a été supprimée. En 2020, la progression vers l'Objectif de Produit est discutée à la Sprint Review."
+      "en": "The 2017 section 'Monitoring Progress Toward Goals', where the Product Owner tracked remaining work at every Sprint Review, was removed. In 2020, progress toward the Product Goal is discussed with the stakeholders at the Sprint Review. The Daily Scrum is an event for the Developers about the Sprint Goal, the Sprint Retrospective is about how the Scrum Team works, and no monthly report replaces the Sprint Review.",
+      "fr": "La section 2017 « Suivi de la progression vers les objectifs », où le Product Owner suivait le travail restant à chaque Sprint Review, a été supprimée. En 2020, la progression vers l'Objectif de Produit est discutée avec les parties prenantes lors de la Sprint Review. Le Daily Scrum est un événement des Developers centré sur l'Objectif de Sprint, la Sprint Retrospective porte sur la façon de travailler de la Scrum Team, et aucun rapport mensuel ne remplace la Sprint Review."
     },
     "status": "published"
   },
@@ -740,8 +730,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Whenever the Scrum Master asks for an update of the remaining work",
-        "fr": "Chaque fois que le Scrum Master demande une mise à jour du travail restant"
+        "en": "When the Scrum Master asks for an update",
+        "fr": "Quand le Scrum Master demande une mise à jour"
       },
       {
         "key": "B",
@@ -750,21 +740,21 @@
       },
       {
         "key": "C",
-        "en": "Each day",
-        "fr": "Chaque jour"
+        "en": "Every day, throughout the Sprint",
+        "fr": "Chaque jour, tout au long du Sprint"
       },
       {
         "key": "D",
         "en": "At the Sprint Review",
-        "fr": "À la Sprint Review"
+        "fr": "Lors de la Sprint Review"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Developers accountability (2020): adapting their plan each day toward the Sprint Goal. The 2017 text about tracking total remaining work at least every Daily Scrum is gone.",
-      "fr": "Responsabilité des Developers (2020) : adapter leur plan chaque jour vers l'Objectif de Sprint. Le texte de 2017 sur le suivi du travail restant à chaque Daily Scrum a disparu."
+      "en": "One of the Developers' accountabilities in 2020 is adapting their plan each day toward the Sprint Goal. The 2017 text about tracking total remaining work at least every Daily Scrum is gone. Sprint Planning only sets the initial plan, the Sprint Review inspects the outcome of the Sprint, and the Developers do not wait for the Scrum Master to ask for an update.",
+      "fr": "L'une des responsabilités des Developers en 2020 est d'adapter leur plan chaque jour vers l'Objectif de Sprint. Le texte de 2017 sur le suivi du travail restant à chaque Daily Scrum a disparu. Le Sprint Planning ne fixe que le plan de départ, la Sprint Review inspecte le résultat du Sprint, et les Developers n'attendent pas que le Scrum Master leur demande une mise à jour."
     },
     "status": "published"
   },
@@ -782,30 +772,30 @@
       {
         "key": "A",
         "en": "Two Scrum Teams, each with its own Product Owner",
-        "fr": "Deux Scrum Teams, chacune avec son propre Product Owner"
+        "fr": "Deux Scrum Teams, chacune dotée de son propre Product Owner"
       },
       {
         "key": "B",
         "en": "Two cross-functional Scrum Teams sharing one Product Owner, Product Goal and Product Backlog",
-        "fr": "Deux Scrum Teams pluridisciplinaires partageant Product Owner, Objectif de Produit et Product Backlog"
+        "fr": "Deux Scrum Teams pluridisciplinaires partageant un Product Owner, un Objectif de Produit et un Product Backlog"
       },
       {
         "key": "C",
-        "en": "A development team of 6 and a test team of 4",
+        "en": "A development team of 6 and a separate test team of 4",
         "fr": "Une équipe de développement de 6 et une équipe de test de 4"
       },
       {
         "key": "D",
         "en": "Any split is wrong, because the Scrum Guide requires a Development Team of 3 to 9 members each",
-        "fr": "Toute répartition est fausse, car le Guide Scrum exige que chaque Development Team compte de 3 à 9 membres"
+        "fr": "Aucune répartition n'est valable, car le Guide Scrum exige que chaque Development Team compte entre 3 et 9 membres"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "The 3-to-9 rule is 2017. In 2020 a Scrum Team is typically 10 or fewer people; if it gets too large it reorganizes into several cohesive teams sharing one Product Owner, one Product Goal and one Product Backlog.",
-      "fr": "La règle 3 à 9 date de 2017. En 2020, une Scrum Team compte habituellement dix personnes ou moins ; devenue trop grande, elle se réorganise en plusieurs équipes cohérentes partageant un Product Owner, un Objectif de Produit et un Product Backlog."
+      "en": "The 3-to-9 rule is 2017. In 2020 a Scrum Team is typically 10 or fewer people; if it gets too large it reorganizes into several cohesive teams focused on the same product, sharing one Product Owner, one Product Goal and one Product Backlog. Giving each team its own Product Owner breaks that rule for a single product, and a separate test team is a sub-team, while each Scrum Team must be cross-functional and has no sub-teams.",
+      "fr": "La règle 3 à 9 date de 2017. En 2020, une Scrum Team compte habituellement dix personnes ou moins ; devenue trop grande, elle se réorganise en plusieurs équipes cohérentes centrées sur le même produit, qui partagent un Product Owner, un Objectif de Produit et un Product Backlog. Donner à chaque équipe son propre Product Owner enfreint cette règle pour un seul produit, et une équipe de test séparée est une sous-équipe, alors que chaque Scrum Team doit être pluridisciplinaire et n'a pas de sous-équipes."
     },
     "status": "published"
   },
@@ -930,13 +920,13 @@
       },
       {
         "key": "B",
-        "en": "Functions",
-        "fr": "Fonctions"
+        "en": "Job functions",
+        "fr": "Fonctions métier"
       },
       {
         "key": "C",
-        "en": "Titles",
-        "fr": "Titres"
+        "en": "Official job titles",
+        "fr": "Titres officiels"
       },
       {
         "key": "D",
@@ -948,8 +938,8 @@
       "D"
     ],
     "explanation": {
-      "en": "The 2020 Guide speaks of three accountabilities within the Scrum Team: Developers, Product Owner, Scrum Master. 'Roles' and 'Development Team' are 2017 vocabulary.",
-      "fr": "Le Guide 2020 parle de trois responsabilités au sein de la Scrum Team : Developers, Product Owner, Scrum Master. « Rôles » et « Development Team » relèvent du vocabulaire de 2017."
+      "en": "The 2020 Guide speaks of three accountabilities within the Scrum Team: Developers, Product Owner, Scrum Master. 'Roles' and 'Development Team' are 2017 vocabulary, and the Guide does not describe them as positions, job functions or job titles.",
+      "fr": "Le Guide 2020 parle de trois responsabilités au sein de la Scrum Team : Developers, Product Owner, Scrum Master. « Rôles » et « Development Team » relèvent du vocabulaire de 2017, et le Guide ne les présente ni comme des postes, ni comme des fonctions métier, ni comme des titres."
     },
     "status": "published"
   },
@@ -967,22 +957,22 @@
       {
         "key": "A",
         "en": "A lightweight framework that helps people, teams and organizations generate value through adaptive solutions for complex problems",
-        "fr": "Un cadre de travail léger qui aide les personnes, les équipes et les organisations à générer de la valeur grâce à des solutions adaptatives pour des problèmes complexes"
+        "fr": "Un cadre léger qui aide les personnes, les équipes et les organisations à générer de la valeur grâce à des solutions adaptatives à des problèmes complexes"
       },
       {
         "key": "B",
         "en": "A framework within which people can address complex adaptive problems while productively and creatively delivering products of the highest possible value",
-        "fr": "Un cadre de travail au sein duquel les gens peuvent traiter des problèmes complexes et adaptatifs tout en livrant de manière productive et créative des produits de la plus grande valeur possible"
+        "fr": "Un cadre dans lequel les personnes peuvent aborder des problèmes adaptatifs complexes tout en livrant de manière productive et créative des produits de la plus grande valeur possible"
       },
       {
         "key": "C",
-        "en": "A set of best practices for managing projects",
-        "fr": "Un ensemble de bonnes pratiques de gestion de projet"
+        "en": "A set of best practices for managing software projects, from planning to delivery",
+        "fr": "Un ensemble de bonnes pratiques de gestion de projets logiciels, de la planification à la livraison"
       },
       {
         "key": "D",
-        "en": "A software development methodology intended to improve quality",
-        "fr": "Une méthodologie de développement logiciel destinée à améliorer la qualité"
+        "en": "A software development methodology intended to improve quality and predictability",
+        "fr": "Une méthodologie de développement logiciel destinée à améliorer la qualité et la prévisibilité"
       }
     ],
     "correct": [
@@ -1012,8 +1002,8 @@
       },
       {
         "key": "B",
-        "en": "An Increment exists only at the end of the Sprint",
-        "fr": "Un Increment n'existe qu'à la fin du Sprint"
+        "en": "An Increment exists only at the end of the Sprint, never before",
+        "fr": "Un Increment n'existe qu'à la fin du Sprint, jamais avant"
       },
       {
         "key": "C",
@@ -1030,8 +1020,8 @@
       "D"
     ],
     "explanation": {
-      "en": "'Potentially releasable' is 2017 vocabulary; 2020 says the Increment must be usable, and an Increment is born the moment an item meets the Definition of Done.",
-      "fr": "« Potentiellement livrable » est le vocabulaire de 2017 ; en 2020, l'Increment doit être utilisable, et un Increment naît dès qu'un élément satisfait à la Definition of Done."
+      "en": "The 2020 Guide states that each Increment is additive to all prior Increments and thoroughly verified, ensuring that all Increments work together. 'Potentially releasable' is 2017 vocabulary; 2020 says the Increment must be usable. An Increment is born the moment an item meets the Definition of Done, even before the end of the Sprint, and items that were only started are not part of it.",
+      "fr": "Le Guide 2020 indique que chaque Increment s'ajoute à tous les Increments précédents et est vérifié en profondeur, pour que tous fonctionnent ensemble. « Potentiellement livrable » est le vocabulaire de 2017 ; en 2020, l'Increment doit être utilisable. Un Increment naît dès qu'un élément satisfait à la Definition of Done, même avant la fin du Sprint, et les éléments seulement commencés n'en font pas partie."
     },
     "status": "published"
   },
@@ -1058,8 +1048,8 @@
       },
       {
         "key": "C",
-        "en": "A servant-leader for the Scrum Team",
-        "fr": "Un leader-serviteur pour la Scrum Team"
+        "en": "A servant-leader for the whole Scrum Team",
+        "fr": "Un leader-serviteur pour toute la Scrum Team"
       },
       {
         "key": "D",
@@ -1071,8 +1061,8 @@
       "D"
     ],
     "explanation": {
-      "en": "'Servant-leader' is the 2017 phrase. In 2020 the Scrum Master is also accountable for the Scrum Team's effectiveness.",
-      "fr": "« Leader-serviteur » est la formulation de 2017. En 2020, le Scrum Master est aussi redevable de l'efficacité de la Scrum Team."
+      "en": "The 2020 Guide describes Scrum Masters as true leaders who serve the Scrum Team and the larger organization; 'servant-leader' is the 2017 phrase. In 2020 the Scrum Master is also accountable for the Scrum Team's effectiveness, so not a facilitator without accountability, and is neither the team's manager nor the single point of contact for stakeholders.",
+      "fr": "Le Guide 2020 décrit les Scrum Masters comme de véritables leaders au service de la Scrum Team et de toute l'organisation ; « leader-serviteur » est la formulation de 2017. En 2020, le Scrum Master est aussi redevable de l'efficacité de la Scrum Team : ce n'est donc pas un facilitateur sans responsabilité, et il n'est ni le manager de l'équipe ni le point de contact unique des parties prenantes."
     },
     "status": "published"
   },

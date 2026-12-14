@@ -12,31 +12,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Topics are faster",
-        "fr": "Les topics sont plus rapides"
+        "en": "Topics are faster than queues, because they are designed for high message volumes",
+        "fr": "Les topics sont plus rapides que les queues, car ils sont conçus pour les gros volumes de messages"
       },
       {
         "key": "B",
-        "en": "A queue delivers each message to one consumer; a topic copies each message to every subscription",
-        "fr": "Une queue livre chaque message à un seul consommateur ; un topic copie chaque message dans chaque abonnement"
+        "en": "A queue gives a message to one consumer; a topic copies it to every subscription",
+        "fr": "Une queue livre un message à un seul consommateur ; un topic le copie dans chaque abonnement"
       },
       {
         "key": "C",
-        "en": "There is none",
-        "fr": "Il n'y en a aucune"
+        "en": "There is none: a topic is just another name for a queue",
+        "fr": "Il n'y en a aucune : un topic n'est qu'un autre nom pour une queue"
       },
       {
         "key": "D",
-        "en": "Queues keep messages forever",
-        "fr": "Les queues gardent les messages indéfiniment"
+        "en": "Queues keep every message forever, even after it has been completed",
+        "fr": "Les queues gardent chaque message indéfiniment, même une fois qu'il est traité"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "A queue delivers each message to a single consumer among competing ones (point to point); a topic copies each message to every subscription (publish/subscribe). Neither is faster by nature, the difference is in who receives the message. Queues do not keep messages forever: a message is removed once completed, or expires according to its time to live.",
-      "fr": "Une file livre chaque message à un seul consommateur parmi ceux qui se la partagent (point à point) ; un topic copie chaque message dans chaque abonnement (publication/abonnement). Aucun n'est plus rapide par nature : la différence tient à qui reçoit le message. Les files ne gardent pas les messages pour toujours : un message disparaît une fois traité, ou expire selon sa durée de vie."
+      "en": "A queue delivers each message to a single consumer among competing ones (point to point); a topic copies each message to every subscription (publish/subscribe). They are two different entities, and neither is faster by nature: the difference is in who receives the message. Queues do not keep messages forever: a message is removed once completed, or expires according to its time to live.",
+      "fr": "Une file livre chaque message à un seul consommateur parmi ceux qui se la partagent (point à point) ; un topic copie chaque message dans chaque abonnement (publication/abonnement). Ce sont deux entités distinctes, et aucune n'est plus rapide par nature : la différence tient à qui reçoit le message. Les files ne gardent pas les messages pour toujours : un message disparaît une fois traité, ou expire selon sa durée de vie."
     },
     "status": "published"
   },
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Archiving all processed messages",
-        "fr": "Archiver tous les messages traités"
+        "en": "Archiving every message that was processed successfully, so it can be audited later",
+        "fr": "Archiver tous les messages traités avec succès, pour pouvoir les auditer plus tard"
       },
       {
         "key": "B",
@@ -104,21 +104,21 @@
       },
       {
         "key": "C",
-        "en": "Speeding up delivery",
-        "fr": "Accélérer la livraison"
+        "en": "Speeding up delivery by keeping a second copy of each message",
+        "fr": "Accélérer la livraison en gardant une seconde copie de chaque message"
       },
       {
         "key": "D",
-        "en": "Storing scheduled messages",
-        "fr": "Stocker les messages programmés"
+        "en": "Storing scheduled messages until their delivery time comes",
+        "fr": "Stocker les messages programmés jusqu'à leur heure de livraison"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "The dead-letter queue holds messages that cannot be processed or delivered: too many delivery attempts, expiry when configured, or explicit dead-lettering by the handler. They wait there to be inspected and replayed, so it must be monitored. It does not archive processed messages, does not speed delivery up, and scheduled messages wait in the main queue until their time.",
-      "fr": "La dead-letter queue recueille les messages qui ne peuvent être ni traités ni livrés : trop de tentatives, expiration si elle est configurée, ou rejet explicite par le handler. Ils y attendent d'être inspectés et rejoués, d'où la nécessité de la surveiller. Elle n'archive pas les messages traités, n'accélère pas la livraison, et les messages planifiés attendent dans la file principale jusqu'à leur heure."
+      "en": "The dead-letter queue holds messages that cannot be processed or delivered: too many delivery attempts, expiry when configured, or explicit dead-lettering by the handler. They wait there to be inspected and replayed, so it must be monitored. It does not archive successfully processed messages, keeps no copy to speed delivery up, and scheduled messages wait in the main queue until their time.",
+      "fr": "La dead-letter queue recueille les messages qui ne peuvent être ni traités ni livrés : trop de tentatives, expiration si elle est configurée, ou rejet explicite par le handler. Ils y attendent d'être inspectés et rejoués, d'où la nécessité de la surveiller. Elle n'archive pas les messages traités avec succès, ne garde aucune copie pour accélérer la livraison, et les messages planifiés attendent dans la file principale jusqu'à leur heure."
     },
     "status": "published"
   },
@@ -135,7 +135,7 @@
     "options": [
       {
         "key": "A",
-        "en": "Commands are asynchronous, events are synchronous and block the publisher until every subscriber has handled them",
+        "en": "Commands are asynchronous, events are synchronous and block the publisher until every subscriber is done",
         "fr": "Les commandes sont asynchrones, les événements synchrones et bloquent l'émetteur jusqu'au traitement par tous les abonnés"
       },
       {
@@ -176,31 +176,31 @@
     "options": [
       {
         "key": "A",
-        "en": "A message serializer",
-        "fr": "Un sérialiseur de messages"
+        "en": "A message serializer that converts each message into a compact binary format",
+        "fr": "Un sérialiseur de messages qui convertit chaque message en un format binaire compact"
       },
       {
         "key": "B",
-        "en": "A long-running process whose state is persisted and correlated across several messages",
-        "fr": "Un processus de longue durée dont l'état est persisté et corrélé sur plusieurs messages"
+        "en": "A long-running process whose state is kept and correlated across messages",
+        "fr": "Un processus de longue durée dont l'état est persisté et corrélé entre messages"
       },
       {
         "key": "C",
-        "en": "A retry policy",
-        "fr": "Une politique de retry"
+        "en": "A retry policy that replays failed messages with increasing delays",
+        "fr": "Une politique de retry qui rejoue les messages en échec avec des délais croissants"
       },
       {
         "key": "D",
-        "en": "A batch of messages sent together",
-        "fr": "Un lot de messages envoyés ensemble"
+        "en": "A batch of messages sent together in a single transaction",
+        "fr": "Un lot de messages envoyés ensemble dans une seule transaction"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "A saga is a long-running process whose state is persisted and correlated across several messages: it coordinates steps, handles timeouts (RequestTimeout) and ends with MarkAsComplete(). It is not a serializer, which turns messages into bytes, not a retry policy, which belongs to recoverability, and not a batch of messages sent together.",
-      "fr": "Une saga est un processus de longue durée dont l'état est persisté et corrélé à travers plusieurs messages : elle coordonne des étapes, gère des délais (RequestTimeout) et se termine par MarkAsComplete(). Ce n'est ni un sérialiseur, qui transforme les messages en octets, ni une politique de nouvelle tentative, qui relève de la recoverability, ni un lot de messages envoyés ensemble."
+      "en": "A saga is a long-running process whose state is persisted and correlated across several messages: it coordinates steps, handles timeouts (RequestTimeout) and ends with MarkAsComplete(). It is not a serializer, which turns messages into bytes, not a retry policy that replays failed messages, which belongs to recoverability, and not a batch of messages sent together in one transaction.",
+      "fr": "Une saga est un processus de longue durée dont l'état est persisté et corrélé à travers plusieurs messages : elle coordonne des étapes, gère des délais (RequestTimeout) et se termine par MarkAsComplete(). Ce n'est ni un sérialiseur, qui transforme les messages en octets, ni une politique de nouvelle tentative qui rejoue les messages en échec, ce qui relève de la recoverability, ni un lot de messages envoyés ensemble dans une transaction."
     },
     "status": "published"
   },
@@ -240,8 +240,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Without it you can commit data and fail to send, or send and roll back (ghost messages). NServiceBus has a built-in outbox.",
-      "fr": "Sans lui, on peut valider les données sans envoyer, ou envoyer puis annuler (messages fantômes). NServiceBus a un outbox intégré."
+      "en": "The outbox saves the outgoing messages in the same transaction as the data, and a relay sends them after the commit. Without it you can commit data and fail to send, or send and roll back (ghost messages). NServiceBus has a built-in outbox. It does not encrypt, compress or order messages.",
+      "fr": "L'outbox enregistre les messages sortants dans la même transaction que les données, et un relais les envoie après la validation. Sans lui, on peut valider les données sans envoyer, ou envoyer puis annuler (messages fantômes). NServiceBus a un outbox intégré. Il ne chiffre, ne compresse ni n'ordonne les messages."
     },
     "status": "published"
   },
@@ -340,8 +340,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Store the handled message id in the side effects' transaction, skip ids already seen",
-        "fr": "Stocker l'id du message traité dans la transaction des effets, et ignorer les ids déjà vus"
+        "en": "Store each handled message id in the side effects' transaction and skip known ids",
+        "fr": "Stocker l'id de chaque message traité dans la transaction des effets et ignorer les ids connus"
       },
       {
         "key": "B",
@@ -363,8 +363,8 @@
       "A"
     ],
     "explanation": {
-      "en": "At-least-once delivery means duplicates will happen. Also design operations as naturally idempotent (set state rather than increment).",
-      "fr": "Une livraison au moins une fois implique des doublons. Concevoir aussi des opérations naturellement idempotentes (fixer un état plutôt qu'incrémenter)."
+      "en": "At-least-once delivery means duplicates will happen: storing the handled id with the side effects lets a duplicate be recognized and skipped. Also design operations as naturally idempotent (set state rather than increment). Processing each message twice is the problem, not the cure; a topic also delivers at least once to each subscription; and a higher MaxDeliveryCount only allows more redeliveries.",
+      "fr": "Une livraison au moins une fois implique des doublons : stocker l'id traité avec les effets permet de reconnaître un doublon et de l'ignorer. Concevoir aussi des opérations naturellement idempotentes (fixer un état plutôt qu'incrémenter). Traiter chaque message deux fois est le problème, pas le remède ; un topic livre lui aussi au moins une fois à chaque abonnement ; et augmenter MaxDeliveryCount ne fait qu'autoriser plus de relivraisons."
     },
     "status": "published"
   },
@@ -381,23 +381,28 @@
     "options": [
       {
         "key": "A",
-        "en": "SQL injection",
-        "fr": "De l'injection SQL"
+        "en": "SQL injection in the code that sends the messages",
+        "fr": "De l'injection SQL dans le code qui envoie les messages"
       },
       {
         "key": "B",
-        "en": "Loss of type safety in C#",
-        "fr": "La perte du typage en C#"
+        "en": "Loss of type safety in the C# code that handles messages",
+        "fr": "La perte du typage dans le code C# qui traite les messages"
       },
       {
         "key": "C",
-        "en": "Duplicate deliveries and ordering issues",
-        "fr": "Des livraisons en double et des problèmes d'ordre"
+        "en": "Duplicate deliveries and messages handled out of order",
+        "fr": "Des livraisons en double et des messages traités dans le désordre"
       },
       {
         "key": "D",
         "en": "Eventual consistency and poison messages to monitor",
         "fr": "De la cohérence à terme et des messages empoisonnés à surveiller"
+      },
+      {
+        "key": "E",
+        "en": "Tighter coupling: the sender now waits for each consumer",
+        "fr": "Un couplage plus fort : l'émetteur attend désormais chaque consommateur"
       }
     ],
     "correct": [
@@ -405,8 +410,8 @@
       "D"
     ],
     "explanation": {
-      "en": "A queue brings at-least-once delivery, hence duplicates and ordering issues, and eventual consistency between the sender and the consumers, plus poison messages to watch in the dead-letter queue. Plan idempotency, dead-letter monitoring, correlation ids and tracing from the start. SQL injection is about building queries from input, and messages are typed contracts that keep type safety.",
-      "fr": "Une file apporte la livraison « au moins une fois », donc des doublons et des problèmes d'ordre, ainsi que la cohérence à terme entre l'émetteur et les consommateurs, et des messages empoisonnés à surveiller dans la dead-letter queue. On prévoit dès le départ l'idempotence, la surveillance de la dead-letter queue, des identifiants de corrélation et le traçage. L'injection SQL vient de requêtes construites à partir de la saisie, et les messages sont des contrats typés qui gardent la sûreté de typage."
+      "en": "A queue brings at-least-once delivery, hence duplicates and ordering issues, and eventual consistency between the sender and the consumers, plus poison messages to watch in the dead-letter queue. Plan idempotency, dead-letter monitoring, correlation ids and tracing from the start. SQL injection is about building queries from input, messages are typed contracts that keep type safety, and a queue decouples the sender from the consumers: it does not wait for them.",
+      "fr": "Une file apporte la livraison « au moins une fois », donc des doublons et des problèmes d'ordre, ainsi que la cohérence à terme entre l'émetteur et les consommateurs, et des messages empoisonnés à surveiller dans la dead-letter queue. On prévoit dès le départ l'idempotence, la surveillance de la dead-letter queue, des identifiants de corrélation et le traçage. L'injection SQL vient de requêtes construites à partir de la saisie, les messages sont des contrats typés qui gardent la sûreté de typage, et une file découple l'émetteur des consommateurs : il ne les attend pas."
     },
     "status": "published"
   },
@@ -423,31 +428,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Transactional outbox: write the event to an outbox table in the same DB transaction, a background relay publishes it afterwards",
-        "fr": "Outbox transactionnelle : écrire l'événement dans une table outbox dans la même transaction, un relais en arrière-plan le publie ensuite"
+        "en": "Write the event to an outbox table in the same transaction; a relay publishes it",
+        "fr": "Écrire l'événement dans une table outbox, dans la même transaction ; un relais le publie"
       },
       {
         "key": "B",
-        "en": "Publish first, then save the order",
-        "fr": "Publier d'abord, puis enregistrer la commande"
+        "en": "Publish the event first, then save the order once the broker has confirmed it",
+        "fr": "Publier d'abord l'événement, puis enregistrer la commande une fois confirmé par le broker"
       },
       {
         "key": "C",
-        "en": "Increase the broker's retry count",
-        "fr": "Augmenter le nombre de retries du broker"
+        "en": "Increase the broker's retry count so the publish is attempted more times",
+        "fr": "Augmenter le nombre de retries du broker pour que la publication soit retentée plus souvent"
       },
       {
         "key": "D",
-        "en": "Wrap the DB save and the publish in a TransactionScope",
-        "fr": "Englober l'enregistrement et la publication dans un TransactionScope"
+        "en": "Wrap the database save and the publish in a single TransactionScope so both commit together",
+        "fr": "Englober l'enregistrement en base et la publication dans un même TransactionScope, pour tout valider ensemble"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "The DB and the broker cannot share a transaction (no distributed transaction in practice). The outbox makes the write atomic with the business data; the relay retries until published, so delivery is at-least-once. MassTransit, NServiceBus and Wolverine all ship an outbox.",
-      "fr": "La base et le broker ne partagent pas de transaction (pas de transaction distribuée en pratique). L'outbox rend l'écriture atomique avec les données métier ; le relais réessaie jusqu'à publication, d'où une livraison au moins une fois. MassTransit, NServiceBus et Wolverine fournissent tous une outbox."
+      "en": "The database and the broker cannot share a transaction (no distributed transaction in practice), so a TransactionScope cannot commit both together. The outbox makes the write atomic with the business data; the relay retries until published, so delivery is at-least-once. MassTransit, NServiceBus and Wolverine all ship an outbox. Publishing first can announce an order that is never saved, and more broker retries do nothing once the process has crashed.",
+      "fr": "La base et le broker ne partagent pas de transaction (pas de transaction distribuée en pratique) : un TransactionScope ne peut pas valider les deux ensemble. L'outbox rend l'écriture atomique avec les données métier ; le relais réessaie jusqu'à publication, d'où une livraison au moins une fois. MassTransit, NServiceBus et Wolverine fournissent tous une outbox. Publier d'abord peut annoncer une commande jamais enregistrée, et plus de retries côté broker ne servent à rien une fois le processus tombé."
     },
     "status": "published"
   },
@@ -464,13 +469,13 @@
     "options": [
       {
         "key": "A",
-        "en": "Configure the broker for exactly-once delivery: it then never delivers a message twice to any consumer",
-        "fr": "Configurer le broker en livraison « exactement une fois » : il ne livre alors jamais deux fois un message à un consommateur"
+        "en": "Configure the broker for exactly-once delivery: it then never delivers a message twice to a consumer",
+        "fr": "Configurer le broker en livraison « exactement une fois » : il ne livre alors jamais un message deux fois"
       },
       {
         "key": "B",
-        "en": "Idempotent consumer: record handled IDs (inbox) in the side effects' transaction, skip duplicates",
-        "fr": "Consommateur idempotent : stocker les IDs traités (inbox) dans la transaction des effets, ignorer les doublons"
+        "en": "Record each handled message ID in the same transaction as its effects, and skip known IDs",
+        "fr": "Enregistrer l'ID de chaque message traité dans la transaction de ses effets, et ignorer les IDs connus"
       },
       {
         "key": "C",
@@ -479,16 +484,16 @@
       },
       {
         "key": "D",
-        "en": "Disable retries on the receiver",
-        "fr": "Désactiver les retries côté récepteur"
+        "en": "Disable retries on the receiver so a failed message is never delivered again",
+        "fr": "Désactiver les retries côté récepteur pour qu'un message en échec ne soit jamais relivré"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Outbox (no loss) + inbox/idempotent consumer (no double processing) is the standard pair. Broker-side 'exactly once' is limited (e.g. duplicate detection windows) and never covers your own side effects. Disabling retries trades duplicates for lost messages.",
-      "fr": "Outbox (pas de perte) + inbox/consommateur idempotent (pas de double traitement), c'est la paire standard. Le « exactement une fois » côté broker est limité (ex. fenêtres de détection des doublons) et ne couvre jamais tes propres effets. Désactiver les retries échange les doublons contre des pertes."
+      "en": "Recording each handled ID in the same transaction as the side effects (an inbox) makes the consumer idempotent: a duplicate finds its ID and is skipped. With the outbox (no loss), it is the standard pair. Broker-side 'exactly once' is limited (e.g. duplicate detection windows) and never covers your own side effects. A shorter lock only makes the broker redeliver sooner, and disabling retries trades duplicates for lost messages.",
+      "fr": "Enregistrer l'ID de chaque message traité dans la même transaction que ses effets (une inbox) rend le consommateur idempotent : un doublon retrouve son ID et est ignoré. Avec l'outbox (pas de perte), c'est la paire standard. Le « exactement une fois » côté broker est limité (par exemple, des fenêtres de détection des doublons) et ne couvre jamais tes propres effets. Un verrou plus court ne fait que relivrer plus tôt, et désactiver les retries échange les doublons contre des pertes."
     },
     "status": "published"
   },
@@ -546,23 +551,28 @@
     "options": [
       {
         "key": "A",
-        "en": "[DisallowConcurrentExecution] stops two runs of the job from overlapping in the same scheduler",
-        "fr": "[DisallowConcurrentExecution] empêche deux exécutions du job de se chevaucher dans le même scheduler"
+        "en": "[DisallowConcurrentExecution] stops two runs of the job from overlapping in one scheduler",
+        "fr": "[DisallowConcurrentExecution] empêche deux exécutions du job de se chevaucher dans un même scheduler"
       },
       {
         "key": "B",
-        "en": "The row lock stops another instance of the application from processing the same messages at the same time",
-        "fr": "Le verrou de lignes empêche une autre instance de l'application de traiter les mêmes messages en même temps"
+        "en": "The row lock stops another instance of the application from processing the same messages",
+        "fr": "Le verrou de lignes empêche une autre instance de l'application de traiter les mêmes messages"
       },
       {
         "key": "C",
-        "en": "The row lock makes processing exactly-once",
-        "fr": "Le verrou de lignes rend le traitement « exactement une fois »"
+        "en": "The row lock makes the processing exactly-once, so handlers need not be idempotent",
+        "fr": "Le verrou de lignes rend le traitement « exactement une fois » : plus besoin de handlers idempotents"
       },
       {
         "key": "D",
-        "en": "[DisallowConcurrentExecution] coordinates every instance of the application",
-        "fr": "[DisallowConcurrentExecution] coordonne toutes les instances de l'application"
+        "en": "[DisallowConcurrentExecution] alone coordinates every instance of the application",
+        "fr": "[DisallowConcurrentExecution] coordonne à lui seul toutes les instances de l'application"
+      },
+      {
+        "key": "E",
+        "en": "[DisallowConcurrentExecution] persists the job's data between runs, so each run resumes the last batch",
+        "fr": "[DisallowConcurrentExecution] conserve les données du job entre deux exécutions pour reprendre le dernier lot"
       }
     ],
     "correct": [
@@ -570,8 +580,8 @@
       "B"
     ],
     "explanation": {
-      "en": "The attribute works per scheduler, so per process unless Quartz is clustered; the row lock covers several instances. Neither gives exactly-once: a crash after handling but before the commit replays the message, hence the idempotent handlers.",
-      "fr": "L'attribut agit par scheduler, donc par processus sauf si Quartz est en cluster ; le verrou de lignes couvre plusieurs instances. Aucun des deux ne garantit l'« exactement une fois » : un crash après le traitement mais avant le commit rejoue le message, d'où les handlers idempotents."
+      "en": "The attribute works per scheduler, so per process unless Quartz is clustered: alone, it does not coordinate the instances of the application; the row lock covers several instances. Neither gives exactly-once: a crash after handling but before the commit replays the message, hence the idempotent handlers. Keeping the job's data between runs is the role of [PersistJobDataAfterExecution], not of this attribute.",
+      "fr": "L'attribut agit par scheduler, donc par processus sauf si Quartz est en cluster : à lui seul, il ne coordonne pas les instances de l'application ; le verrou de lignes couvre plusieurs instances. Aucun des deux ne garantit l'« exactement une fois » : un crash après le traitement mais avant le commit rejoue le message, d'où les handlers idempotents. Conserver les données du job entre deux exécutions est le rôle de [PersistJobDataAfterExecution], pas de cet attribut."
     },
     "status": "published"
   },
@@ -594,7 +604,7 @@
       {
         "key": "B",
         "en": "To route the message to the right module when it is replayed",
-        "fr": "Pour router le message vers le bon module lors d'un rejeu"
+        "fr": "Pour router le message vers le bon module au moment où il est rejoué"
       },
       {
         "key": "C",
@@ -611,8 +621,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Idempotency at handler level, not message level: a flag per message would either skip the failed handler forever or run the successful ones again. It is the decorator pattern applied to reliability, and the same design works on the inbox side. Routing is the broker's job, and message ids are unique by design.",
-      "fr": "Idempotence au niveau du handler, pas du message : un indicateur par message sauterait pour toujours le handler en échec ou réexécuterait ceux qui ont réussi. C'est le pattern décorateur appliqué à la fiabilité, et le même design vaut côté inbox. Le routage relève du broker, et les ids de message sont uniques par construction."
+      "en": "Idempotency at handler level, not message level: a flag per message would either skip the failed handler forever or run the successful ones again. It is the decorator pattern applied to reliability, and the same design works on the inbox side. Routing is the broker's job, message ids are unique by design, and the name is part of the key, not just a detail for the logs.",
+      "fr": "Idempotence au niveau du handler, pas du message : un indicateur par message sauterait pour toujours le handler en échec ou réexécuterait ceux qui ont réussi. C'est le pattern décorateur appliqué à la fiabilité, et le même design vaut côté inbox. Le routage relève du broker, les ids de message sont uniques par construction, et le nom fait partie de la clé, ce n'est pas un simple détail pour les logs."
     },
     "status": "published"
   },
@@ -634,7 +644,7 @@
       },
       {
         "key": "B",
-        "en": "A single SaveChanges on a DbContext shared by both modules",
+        "en": "A single SaveChanges call on a DbContext shared by both modules",
         "fr": "Un seul SaveChanges sur un DbContext partagé par les deux modules"
       },
       {
@@ -680,21 +690,21 @@
       },
       {
         "key": "C",
-        "en": "Business-level idempotency: a unique business key (e.g. InspectionRequestId) enforced when processing",
-        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId) imposée au traitement"
+        "en": "Business idempotency: a unique business key, e.g. InspectionRequestId, is enforced when processing",
+        "fr": "L'idempotence métier : une clé métier unique (ex. InspectionRequestId) est imposée au traitement"
       },
       {
         "key": "D",
-        "en": "Increasing RetryCount on the consumer",
-        "fr": "Augmenter RetryCount côté consommateur"
+        "en": "Increasing RetryCount on the consumer, so failed attempts are retried",
+        "fr": "Augmenter RetryCount côté consommateur, pour retenter les essais en échec"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Message deduplication (same message delivered twice) and business idempotency (same intent sent twice) are two different problems. A reliable consumer handles both.",
-      "fr": "La déduplication de messages (le même message livré deux fois) et l'idempotence métier (la même intention envoyée deux fois) sont deux problèmes différents. Un consommateur fiable traite les deux."
+      "en": "Message deduplication (same message delivered twice) and business idempotency (same intent sent twice) are two different problems. A reliable consumer handles both. The inbox constraint only catches a repeated EventId, and the retry carries a new one; publisher confirms acknowledge publishes without deduplicating them; and a higher RetryCount only retries failures, it does not detect a repeated request.",
+      "fr": "La déduplication de messages (le même message livré deux fois) et l'idempotence métier (la même intention envoyée deux fois) sont deux problèmes différents. Un consommateur fiable traite les deux. La contrainte de l'inbox n'attrape qu'un EventId répété, et le renvoi en porte un nouveau ; les publisher confirms accusent réception des publications sans les dédoublonner ; et augmenter RetryCount ne fait que retenter les échecs, sans détecter une demande répétée."
     },
     "status": "published"
   },

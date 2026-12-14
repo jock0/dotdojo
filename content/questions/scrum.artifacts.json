@@ -3,7 +3,7 @@
     "id": "scrum.artifacts-0001",
     "version": 3,
     "theme": "scrum.artifacts",
-    "level": "junior",
+    "level": "medior",
     "type": "multiple",
     "statement": {
       "en": "What are the Scrum artifacts?",
@@ -17,38 +17,33 @@
       },
       {
         "key": "B",
-        "en": "Burn-down chart",
-        "fr": "Burn-down chart"
-      },
-      {
-        "key": "C",
         "en": "Increment",
         "fr": "Increment"
       },
       {
-        "key": "D",
+        "key": "C",
         "en": "Product Backlog",
         "fr": "Product Backlog"
       },
       {
-        "key": "E",
+        "key": "D",
         "en": "Definition of Done",
         "fr": "Definition of Done"
       },
       {
-        "key": "F",
+        "key": "E",
         "en": "Sprint Backlog",
         "fr": "Sprint Backlog"
       }
     ],
     "correct": [
+      "B",
       "C",
-      "D",
-      "F"
+      "E"
     ],
     "explanation": {
-      "en": "The three Scrum artifacts are the Product Backlog, the Sprint Backlog and the Increment. The Sprint Goal and the Definition of Done are commitments attached to artifacts (the Sprint Backlog and the Increment), not artifacts themselves. A burn-down chart is an optional practice some teams use; Scrum does not require it.",
-      "fr": "Les trois artefacts de Scrum sont le Product Backlog, le Sprint Backlog et l'Increment. L'Objectif de Sprint et la Definition of Done sont des engagements rattachés à des artefacts (le Sprint Backlog et l'Increment), pas des artefacts eux-mêmes. Un burn-down chart est une pratique facultative que certaines équipes utilisent ; Scrum ne l'impose pas."
+      "en": "The three Scrum artifacts are the Product Backlog, the Sprint Backlog and the Increment. The Sprint Goal and the Definition of Done are commitments attached to artifacts (the Sprint Backlog and the Increment), not artifacts themselves.",
+      "fr": "Les trois artefacts de Scrum sont le Product Backlog, le Sprint Backlog et l'Increment. L'Objectif de Sprint et la Definition of Done sont des engagements rattachés à des artefacts (le Sprint Backlog et l'Increment), pas des artefacts eux-mêmes."
     },
     "status": "published"
   },
@@ -306,8 +301,8 @@
       },
       {
         "key": "B",
-        "en": "All Product Backlog items that are ready",
-        "fr": "Tous les éléments du Product Backlog qui sont prêts"
+        "en": "All Product Backlog items that are ready for selection",
+        "fr": "Tous les éléments du Product Backlog prêts à être sélectionnés"
       },
       {
         "key": "C",
@@ -316,8 +311,8 @@
       },
       {
         "key": "D",
-        "en": "The Sprint Goal and the Definition of Done",
-        "fr": "L'Objectif de Sprint et la Definition of Done"
+        "en": "The Sprint Goal and the product's Definition of Done",
+        "fr": "L'Objectif de Sprint et la Definition of Done du produit"
       }
     ],
     "correct": [
@@ -383,8 +378,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Cancel the Sprint and plan a new one",
-        "fr": "Annuler le Sprint et en planifier un nouveau"
+        "en": "Cancel the Sprint and plan a new one at once",
+        "fr": "Annuler le Sprint et en planifier aussitôt un nouveau"
       },
       {
         "key": "B",
@@ -393,8 +388,8 @@
       },
       {
         "key": "C",
-        "en": "Ask the Scrum Master to extend the Sprint",
-        "fr": "Demander au Scrum Master de prolonger le Sprint"
+        "en": "Ask the Scrum Master to extend the Sprint by a few days",
+        "fr": "Demander au Scrum Master de prolonger le Sprint de quelques jours"
       },
       {
         "key": "D",
@@ -406,8 +401,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Sprint Goal: scope is negotiated with the Product Owner within the Sprint without affecting the Sprint Goal. Sprint length is fixed and quality does not decrease.",
-      "fr": "Objectif de Sprint : le périmètre est négocié avec le Product Owner sans affecter l'Objectif de Sprint. La durée du Sprint est fixe et la qualité ne baisse pas."
+      "en": "When the work turns out different than expected, scope is negotiated with the Product Owner within the Sprint, without affecting the Sprint Goal. This is no reason to cancel the Sprint, whose goal is still valid. Sprint length is fixed, so the Scrum Master does not extend it, and quality does not decrease, so the Definition of Done is not lowered.",
+      "fr": "Quand le travail se révèle différent de ce qui était prévu, le périmètre se négocie avec le Product Owner pendant le Sprint, sans affecter l'Objectif de Sprint. Ce n'est pas une raison d'annuler le Sprint, dont l'objectif reste valable. La durée du Sprint est fixe, le Scrum Master ne le prolonge donc pas, et la qualité ne baisse pas : la Definition of Done n'est pas abaissée."
     },
     "status": "published"
   },
@@ -491,13 +486,13 @@
       },
       {
         "key": "B",
-        "en": "Usable",
-        "fr": "Utilisable"
+        "en": "Usable, even if it is not released yet",
+        "fr": "Utilisable, même s'il n'est pas livré"
       },
       {
         "key": "C",
-        "en": "Released to production",
-        "fr": "Mis en production"
+        "en": "Released to production for its users",
+        "fr": "Mis en production pour les utilisateurs"
       },
       {
         "key": "D",
@@ -509,8 +504,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Increment: in order to provide value, the Increment must be usable. Releasing it is a separate decision.",
-      "fr": "Increment : afin de fournir une valeur, l'Increment doit être utilisable. Sa mise en production est une décision distincte."
+      "en": "In order to provide value, the Increment must be usable. Releasing it to production is a separate decision. An Increment does not need the Product Owner's approval, and it is a step toward the Product Goal, not the completion of it.",
+      "fr": "Afin de fournir de la valeur, l'Increment doit être utilisable. Sa mise en production est une décision distincte. Un Increment n'a pas à être approuvé par le Product Owner, et il est une étape vers l'Objectif de Produit, pas son achèvement."
     },
     "status": "published"
   },
@@ -527,8 +522,8 @@
     "options": [
       {
         "key": "A",
-        "en": "The Sprint is extended until it is Done",
-        "fr": "Le Sprint est prolongé jusqu'à ce qu'il soit Fini"
+        "en": "The Sprint is extended by a few days until the item is Done",
+        "fr": "Le Sprint est prolongé de quelques jours jusqu'à ce qu'il soit Fini"
       },
       {
         "key": "B",
@@ -550,8 +545,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Definition of Done: such an item cannot be released or even presented at the Sprint Review. It returns to the Product Backlog.",
-      "fr": "Definition of Done : un tel élément ne peut pas être publié ni même présenté lors de la Sprint Review. Il est renvoyé au Product Backlog."
+      "en": "An item that does not meet the Definition of Done cannot be released or even presented at the Sprint Review, not even as partially done. It returns to the Product Backlog for future consideration: it is not carried automatically into the next Sprint, and the Sprint is never extended to finish it.",
+      "fr": "Un élément qui ne satisfait pas à la Definition of Done ne peut pas être publié ni même présenté lors de la Sprint Review, pas même comme partiellement fini. Il est renvoyé au Product Backlog pour être reconsidéré : il n'est pas reporté automatiquement dans le prochain Sprint, et le Sprint n'est jamais prolongé pour le finir."
     },
     "status": "published"
   },
@@ -651,30 +646,30 @@
       {
         "key": "A",
         "en": "The moment a Product Backlog item meets the Definition of Done",
-        "fr": "Dès qu'un élément du Product Backlog satisfait à la Definition of Done"
+        "fr": "Dès qu'un élément du Product Backlog satisfait la Definition of Done"
       },
       {
         "key": "B",
-        "en": "When the Product Owner accepts it at the Sprint Review",
-        "fr": "Quand le Product Owner l'accepte à la Sprint Review"
+        "en": "When the Product Owner formally accepts it at the Sprint Review",
+        "fr": "Quand le Product Owner l'accepte formellement lors de la Sprint Review"
       },
       {
         "key": "C",
-        "en": "When it is released to users",
-        "fr": "Quand il est livré aux utilisateurs"
+        "en": "When it is released to users in production",
+        "fr": "Quand il est livré aux utilisateurs en production"
       },
       {
         "key": "D",
-        "en": "At the end of the Sprint",
-        "fr": "À la fin du Sprint"
+        "en": "At the end of the Sprint, once its timebox expires",
+        "fr": "À la fin du Sprint, quand sa timebox expire"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Definition of Done: the moment a Product Backlog item meets the Definition of Done, an Increment is born.",
-      "fr": "Definition of Done : dès qu'un élément du Product Backlog satisfait à la Definition of Done, il se transforme en Increment."
+      "en": "The moment a Product Backlog item meets the Definition of Done, an Increment is born. It does not wait for the Product Owner's acceptance at the Sprint Review, for a release to users or for the end of the Sprint.",
+      "fr": "Dès qu'un élément du Product Backlog satisfait la Definition of Done, un Increment naît. Il n'attend ni l'acceptation du Product Owner à la Sprint Review, ni une livraison aux utilisateurs, ni la fin du Sprint."
     },
     "status": "published"
   },
@@ -691,8 +686,8 @@
     "options": [
       {
         "key": "A",
-        "en": "By documenting the Sprint Goal",
-        "fr": "En documentant l'Objectif de Sprint"
+        "en": "By documenting the Sprint Goal for the whole team",
+        "fr": "En documentant l'Objectif de Sprint pour toute l'équipe"
       },
       {
         "key": "B",
@@ -714,8 +709,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product.",
-      "fr": "La Definition of Done est une description formelle de l'état de l'Increment lorsqu'il satisfait les mesures de qualité requises pour le produit."
+      "en": "The Definition of Done is a formal description of the state of the Increment when it meets the quality measures required for the product; it gives everyone a shared understanding of what work was completed as part of the Increment. It does not document the Sprint Goal, which belongs to the Sprint Backlog, track the tasks of each Developer, or hold the acceptance criteria of individual items.",
+      "fr": "La Definition of Done est une description formelle de l'état de l'Increment lorsqu'il satisfait les mesures de qualité requises pour le produit ; elle donne à chacun une compréhension commune du travail Fini dans l'Increment. Elle ne documente pas l'Objectif de Sprint, qui relève du Sprint Backlog, ne suit pas les tâches de chaque Developer et ne contient pas les critères d'acceptation de chaque élément."
     },
     "status": "published"
   },
@@ -785,8 +780,8 @@
       },
       {
         "key": "B",
-        "en": "No Increment exists yet: each must be verified to work with all the others",
-        "fr": "Pas encore d'Increment : chacun doit être vérifié avec tous les autres"
+        "en": "There is no Increment yet: each part must be verified to work with the others",
+        "fr": "Il n'y a pas encore d'Increment : les parties doivent être vérifiées ensemble"
       },
       {
         "key": "C",

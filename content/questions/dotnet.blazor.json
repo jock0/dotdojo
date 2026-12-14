@@ -17,8 +17,8 @@
       },
       {
         "key": "B",
-        "en": "MVC and Razor Pages",
-        "fr": "MVC et Razor Pages"
+        "en": "MVC and Razor Pages, rendered on the server",
+        "fr": "MVC et Razor Pages, avec un rendu côté serveur"
       },
       {
         "key": "C",
@@ -27,16 +27,16 @@
       },
       {
         "key": "D",
-        "en": "Hybrid and Native",
-        "fr": "Hybrid et Native"
+        "en": "Hybrid and Native, for desktop and mobile apps",
+        "fr": "Hybrid et Native, pour les applications de bureau et mobiles"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": ".NET 8 Blazor Web Apps bring four render modes: static SSR, Interactive Server, Interactive WebAssembly and Interactive Auto, which starts on the server and switches to WebAssembly once the runtime is downloaded. 'Server and Client only' misses static SSR and Auto. MVC and Razor Pages are other ASP.NET Core frameworks, and Hybrid refers to Blazor in native apps (MAUI), not a render mode.",
-      "fr": "Les Blazor Web Apps de .NET 8 apportent quatre modes de rendu : SSR statique, Interactive Server, Interactive WebAssembly et Interactive Auto, qui démarre sur le serveur puis bascule en WebAssembly une fois le runtime téléchargé. « Serveur et client seulement » oublie le SSR statique et Auto. MVC et Razor Pages sont d'autres frameworks d'ASP.NET Core, et Hybrid désigne Blazor dans des applications natives (MAUI), pas un mode de rendu."
+      "en": ".NET 8 Blazor Web Apps bring four render modes: static SSR, Interactive Server, Interactive WebAssembly and Interactive Auto, which starts on the server and switches to WebAssembly once the runtime is downloaded. 'Server and Client only' misses static SSR and Auto, and the render mode can be set per page or per component, not only once for the whole app. MVC and Razor Pages are other ASP.NET Core frameworks, and Hybrid refers to Blazor in native desktop and mobile apps (MAUI), not a render mode.",
+      "fr": "Les Blazor Web Apps de .NET 8 apportent quatre modes de rendu : SSR statique, Interactive Server, Interactive WebAssembly et Interactive Auto, qui démarre sur le serveur puis bascule en WebAssembly une fois le runtime téléchargé. « Server et Client uniquement » oublie le SSR statique et Auto, et le mode de rendu peut se choisir par page ou par composant, pas seulement une fois pour toute l'application. MVC et Razor Pages sont d'autres frameworks d'ASP.NET Core, et Hybrid désigne Blazor dans des applications natives de bureau et mobiles (MAUI), pas un mode de rendu."
     },
     "status": "published"
   },
@@ -53,23 +53,23 @@
     "options": [
       {
         "key": "A",
-        "en": "On the server; UI events and DOM updates travel over a SignalR circuit",
-        "fr": "Sur le serveur ; les événements et les mises à jour du DOM passent par un circuit SignalR"
+        "en": "On the server; UI events travel over a SignalR circuit",
+        "fr": "Sur le serveur ; les événements passent par un circuit SignalR"
       },
       {
         "key": "B",
-        "en": "In a service worker",
-        "fr": "Dans un service worker"
+        "en": "In a service worker running in the browser",
+        "fr": "Dans un service worker qui tourne dans le navigateur"
       },
       {
         "key": "C",
-        "en": "In a separate API",
-        "fr": "Dans une API séparée"
+        "en": "In a separate API that the component calls",
+        "fr": "Dans une API séparée que le composant appelle"
       },
       {
         "key": "D",
-        "en": "In the browser via WebAssembly",
-        "fr": "Dans le navigateur via WebAssembly"
+        "en": "In the browser, via WebAssembly, after downloading the runtime",
+        "fr": "Dans le navigateur, via WebAssembly, après téléchargement du runtime"
       }
     ],
     "correct": [
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Through a static field",
-        "fr": "Par un champ statique"
+        "en": "Through a static field shared with the child",
+        "fr": "Par un champ statique partagé avec l'enfant"
       },
       {
         "key": "B",
@@ -104,13 +104,13 @@
       },
       {
         "key": "C",
-        "en": "Through dependency injection only, by registering the value as a service",
-        "fr": "Uniquement par injection de dépendances, en enregistrant la valeur comme service"
+        "en": "Only through dependency injection, as a registered service",
+        "fr": "Uniquement par injection de dépendances, comme service enregistré"
       },
       {
         "key": "D",
-        "en": "Through the query string only",
-        "fr": "Uniquement par la query string"
+        "en": "Only through the query string of the URL",
+        "fr": "Uniquement par la query string de l'URL"
       }
     ],
     "correct": [
@@ -118,7 +118,7 @@
     ],
     "explanation": {
       "en": "A parent passes a value to a child through a public property marked [Parameter] on the child, set as an attribute in the parent's markup. For a value shared by many descendants, use [CascadingParameter]. A static field is shared by every user and every instance. Dependency injection provides services, not per-component values, and the query string concerns routable pages only.",
-      "fr": "Un parent transmet une valeur à un enfant par une propriété publique marquée [Parameter] sur l'enfant, renseignée comme attribut dans le balisage du parent. Pour une valeur partagée par de nombreux descendants, on utilise [CascadingParameter]. Un champ statique est partagé par tous les utilisateurs et toutes les instances. L'injection de dépendances fournit des services, pas des valeurs propres à un composant, et la query string ne concerne que les pages routables."
+      "fr": "Un parent transmet une valeur à un enfant par une propriété publique marquée [Parameter] sur l'enfant, renseignée comme attribut dans le balisage du parent. Pour une valeur partagée par de nombreux descendants, tu utilises [CascadingParameter]. Un champ statique est partagé par tous les utilisateurs et toutes les instances. L'injection de dépendances fournit des services, pas des valeurs propres à un composant, et la query string ne concerne que les pages routables."
     },
     "status": "published"
   },

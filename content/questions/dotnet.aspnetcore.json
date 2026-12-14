@@ -17,8 +17,8 @@
       },
       {
         "key": "B",
-        "en": "The order does not matter",
-        "fr": "L'ordre n'a pas d'importance"
+        "en": "The order does not matter in the pipeline",
+        "fr": "L'ordre n'a aucune importance dans le pipeline"
       },
       {
         "key": "C",
@@ -35,8 +35,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Middlewares run in registration order: authorization needs the authenticated user and the selected endpoint.",
-      "fr": "Les middlewares s'exécutent dans l'ordre d'enregistrement : l'autorisation a besoin de l'utilisateur authentifié et de l'endpoint choisi."
+      "en": "Middlewares run in the order they are registered, so the order matters: routing selects the endpoint, authentication identifies the user, and authorization needs both before the endpoint runs. Registering the endpoints first, or authorization before authentication and routing, leaves each step without what it needs.",
+      "fr": "Les middlewares s'exécutent dans l'ordre d'enregistrement, donc l'ordre compte : le routage choisit l'endpoint, l'authentification identifie l'utilisateur, et l'autorisation a besoin des deux avant que l'endpoint s'exécute. Enregistrer les endpoints d'abord, ou l'autorisation avant l'authentification et le routage, prive chaque étape de ce qu'il lui faut."
     },
     "status": "published"
   },
@@ -53,18 +53,18 @@
     "options": [
       {
         "key": "A",
-        "en": "Authentication of every request",
-        "fr": "L'authentification de chaque requête"
+        "en": "Authentication of every request with the default scheme",
+        "fr": "L'authentification de chaque requête avec le schéma par défaut"
       },
       {
         "key": "B",
-        "en": "Automatic caching of responses",
-        "fr": "La mise en cache automatique des réponses"
+        "en": "Automatic caching of the responses of GET actions",
+        "fr": "La mise en cache automatique des réponses des actions GET"
       },
       {
         "key": "C",
-        "en": "Automatic 400 ProblemDetails on invalid models, binding source inference, attribute routing",
-        "fr": "400 ProblemDetails automatiques si modèle invalide, inférence des sources de binding, routage par attributs"
+        "en": "Automatic 400 ProblemDetails, binding source inference and attribute routing",
+        "fr": "Des 400 ProblemDetails automatiques, l'inférence des sources de binding et le routage par attributs"
       },
       {
         "key": "D",
@@ -94,8 +94,8 @@
     "options": [
       {
         "key": "A",
-        "en": "An exception type",
-        "fr": "Un type d'exception"
+        "en": "An exception type that controllers throw on errors",
+        "fr": "Un type d'exception que lèvent les contrôleurs en cas d'erreur"
       },
       {
         "key": "B",
@@ -109,16 +109,16 @@
       },
       {
         "key": "D",
-        "en": "A logging library",
-        "fr": "Une bibliothèque de logs"
+        "en": "A logging library for structured error messages",
+        "fr": "Une bibliothèque de logs pour les messages d'erreur structurés"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "builder.Services.AddProblemDetails() plus UseExceptionHandler returns consistent error bodies with type, title, status, detail.",
-      "fr": "builder.Services.AddProblemDetails() avec UseExceptionHandler renvoie des erreurs homogènes avec type, title, status, detail."
+      "en": "ProblemDetails is the standard JSON format for HTTP API errors defined by RFC 9457, with fields such as type, title, status and detail. In ASP.NET Core, builder.Services.AddProblemDetails() plus UseExceptionHandler returns errors in this format. It is not an exception type, a logging library or a health check endpoint: it only describes the body of an error response.",
+      "fr": "ProblemDetails est le format JSON standard des erreurs d'API HTTP, défini par la RFC 9457, avec des champs comme type, title, status et detail. Dans ASP.NET Core, builder.Services.AddProblemDetails() avec UseExceptionHandler renvoie les erreurs dans ce format. Ce n'est ni un type d'exception, ni une bibliothèque de logs, ni un endpoint de health check : il décrit seulement le corps d'une réponse d'erreur."
     },
     "status": "published"
   },
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "en": "They are the same thing",
-        "fr": "C'est la même chose"
+        "en": "They are the same mechanism under two names",
+        "fr": "C'est le même mécanisme sous deux noms différents"
       },
       {
         "key": "B",
         "en": "Middlewares cannot short-circuit a request: only filters can stop it before the action",
-        "fr": "Les middlewares ne peuvent pas court-circuiter une requête : seuls les filtres peuvent l'arrêter avant l'action"
+        "fr": "Un middleware ne peut pas court-circuiter une requête : seul un filtre l'arrête avant l'action"
       },
       {
         "key": "C",
-        "en": "Filters run before middlewares",
-        "fr": "Les filtres s'exécutent avant les middlewares"
+        "en": "Filters run before every middleware in the pipeline",
+        "fr": "Les filtres s'exécutent avant tous les middlewares"
       },
       {
         "key": "D",
         "en": "A middleware runs for every request; a filter runs inside MVC with the action context",
-        "fr": "Un middleware s'exécute pour chaque requête ; un filtre s'exécute dans MVC avec le contexte de l'action"
+        "fr": "Un middleware traite chaque requête ; un filtre agit dans MVC, avec le contexte de l'action"
       }
     ],
     "correct": [
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "IOptionsFactory<T> only",
-        "fr": "IOptionsFactory<T> seulement"
+        "en": "IOptionsFactory<T>",
+        "fr": "IOptionsFactory<T>"
       },
       {
         "key": "D",
@@ -199,8 +199,8 @@
       "A"
     ],
     "explanation": {
-      "en": "IOptions is a singleton read once; IOptionsSnapshot is scoped; IOptionsMonitor is a singleton with change notifications.",
-      "fr": "IOptions est un singleton lu une fois ; IOptionsSnapshot est scoped ; IOptionsMonitor est un singleton avec notifications de changement."
+      "en": "IOptionsSnapshot<T> is scoped: it is recomputed for each request and sees configuration changes. IOptions<T> is a singleton read once, and IOptionsMonitor<T> is a singleton with change notifications. IOptionsFactory<T> only creates option instances for these interfaces, and IConfigurationSection is raw configuration, not an options interface.",
+      "fr": "IOptionsSnapshot<T> est scoped : il est recalculé à chaque requête et voit les changements de configuration. IOptions<T> est un singleton lu une fois, et IOptionsMonitor<T> un singleton avec notifications de changement. IOptionsFactory<T> ne fait que créer les instances d'options pour ces interfaces, et IConfigurationSection est de la configuration brute, pas une interface d'options."
     },
     "status": "published"
   },
@@ -217,31 +217,31 @@
     "options": [
       {
         "key": "A",
-        "en": "204 No Content",
-        "fr": "204 No Content"
+        "en": "204 No Content, as the client already sent the data",
+        "fr": "204 No Content, puisque le client a déjà envoyé les données"
       },
       {
         "key": "B",
-        "en": "200 OK with an empty body",
-        "fr": "200 OK avec un corps vide"
+        "en": "200 OK with an empty body to save bandwidth",
+        "fr": "200 OK avec un corps vide pour économiser la bande passante"
       },
       {
         "key": "C",
-        "en": "201 Created with a Location header pointing to the new resource",
-        "fr": "201 Created avec un en-tête Location vers la nouvelle ressource"
+        "en": "201 Created with a Location header",
+        "fr": "201 Created avec un en-tête Location"
       },
       {
         "key": "D",
-        "en": "302 Found",
-        "fr": "302 Found"
+        "en": "302 Found pointing to the new resource",
+        "fr": "302 Found vers la nouvelle ressource"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "A POST that creates a resource returns 201 Created with a Location header pointing to it, usually with its representation: CreatedAtAction in a controller, Results.Created in a minimal API. 204 No Content and an empty 200 OK hide the new resource's address. 302 Found is a redirect, meant for browsers, not for an API.",
-      "fr": "Un POST qui crée une ressource renvoie 201 Created avec un en-tête Location qui pointe vers elle, généralement avec sa représentation : CreatedAtAction dans un contrôleur, Results.Created en minimal API. 204 No Content et un 200 OK vide cachent l'adresse de la nouvelle ressource. 302 Found est une redirection, destinée aux navigateurs, pas à une API."
+      "en": "A POST that creates a resource returns 201 Created with a Location header pointing to it, usually with its representation: CreatedAtAction in a controller, Results.Created in a minimal API. 204 No Content and an empty 200 OK hide the new resource's address, even though the client sent its data. 302 Found is a redirect, meant for browsers, not for an API, even when it points to the new resource.",
+      "fr": "Un POST qui crée une ressource renvoie 201 Created avec un en-tête Location qui pointe vers elle, généralement avec sa représentation : CreatedAtAction dans un contrôleur, Results.Created en minimal API. 204 No Content et un 200 OK vide cachent l'adresse de la nouvelle ressource, même si le client a envoyé ses données. 302 Found est une redirection, destinée aux navigateurs, pas à une API, même quand il pointe vers la nouvelle ressource."
     },
     "status": "published"
   },
@@ -299,31 +299,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It disables TLS checks in development",
-        "fr": "Il désactive les contrôles TLS en développement"
+        "en": "It disables TLS certificate checks in development",
+        "fr": "Il désactive les contrôles de certificat TLS en développement"
       },
       {
         "key": "B",
-        "en": "It makes requests synchronous",
-        "fr": "Il rend les requêtes synchrones"
+        "en": "It makes every request synchronous and blocking",
+        "fr": "Il rend chaque requête synchrone et bloquante"
       },
       {
         "key": "C",
-        "en": "It pools and recycles message handlers, avoiding socket exhaustion and stale DNS",
-        "fr": "Il mutualise et recycle les handlers, ce qui évite l'épuisement des sockets et un DNS périmé"
+        "en": "It pools and recycles handlers to avoid socket exhaustion and stale DNS",
+        "fr": "Il mutualise et recycle les handlers : pas d'épuisement des sockets ni de DNS périmé"
       },
       {
         "key": "D",
-        "en": "HttpClient cannot be instantiated directly",
-        "fr": "HttpClient ne peut pas être instancié directement"
+        "en": "HttpClient cannot be instantiated directly; only the factory can create one",
+        "fr": "HttpClient ne peut pas être instancié directement : seule la fabrique sait en créer un"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "IHttpClientFactory pools and recycles message handlers: reusing them avoids exhausting sockets, and recycling them picks up DNS changes. Typed clients (AddHttpClient<TClient>) also centralize base addresses and resilience policies. It does not disable TLS checks, requests stay asynchronous, and HttpClient can be instantiated directly; the problem is creating one per call.",
-      "fr": "IHttpClientFactory mutualise et recycle les handlers de messages : les réutiliser évite d'épuiser les sockets, et les recycler prend en compte les changements de DNS. Les clients typés (AddHttpClient<TClient>) centralisent aussi les adresses de base et les politiques de résilience. Il ne désactive pas les contrôles TLS, les requêtes restent asynchrones, et HttpClient peut s'instancier directement ; le problème est d'en créer un par appel."
+      "en": "IHttpClientFactory pools and recycles message handlers: reusing them avoids exhausting sockets, and recycling them picks up DNS changes. Typed clients (AddHttpClient<TClient>) also centralize base addresses and resilience policies. It does not disable TLS certificate checks, requests stay asynchronous, and HttpClient can be instantiated directly; the problem is creating one per call.",
+      "fr": "IHttpClientFactory mutualise et recycle les handlers de messages : les réutiliser évite d'épuiser les sockets, et les recycler prend en compte les changements de DNS. Les clients typés (AddHttpClient<TClient>) centralisent aussi les adresses de base et les politiques de résilience. Il ne désactive pas les contrôles de certificat TLS, les requêtes restent asynchrones, et HttpClient peut s'instancier directement ; le problème est d'en créer un par appel."
     },
     "status": "published"
   },
@@ -345,7 +345,7 @@
       },
       {
         "key": "B",
-        "en": "User secrets",
+        "en": "The user secrets",
         "fr": "Les user secrets"
       },
       {
@@ -363,8 +363,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Order: appsettings.json, appsettings.{Environment}.json, user secrets (Development), environment variables, command line. The last provider added wins.",
-      "fr": "Ordre : appsettings.json, appsettings.{Environment}.json, user secrets (Development), variables d'environnement, ligne de commande. Le dernier fournisseur ajouté gagne."
+      "en": "The default builder adds the configuration providers in this order: appsettings.json, appsettings.{Environment}.json, the user secrets (in Development only), environment variables, then command-line arguments. When a key is defined in several sources, the last provider added wins, so the command line overrides all the others.",
+      "fr": "Le builder par défaut ajoute les fournisseurs de configuration dans cet ordre : appsettings.json, appsettings.{Environment}.json, les user secrets (en Development seulement), les variables d'environnement, puis la ligne de commande. Quand une clé est définie dans plusieurs sources, le dernier fournisseur ajouté l'emporte : la ligne de commande passe donc avant toutes les autres."
     },
     "status": "published"
   },
@@ -381,8 +381,8 @@
     "options": [
       {
         "key": "A",
-        "en": "IConfiguration only, read once in the constructor",
-        "fr": "IConfiguration seulement, lu une fois dans le constructeur"
+        "en": "IConfiguration, read at startup",
+        "fr": "IConfiguration, lu au démarrage"
       },
       {
         "key": "B",
@@ -396,16 +396,16 @@
       },
       {
         "key": "D",
-        "en": "IOptions<T>",
-        "fr": "IOptions<T>"
+        "en": "Plain IOptions<T>",
+        "fr": "Le simple IOptions<T>"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "IOptionsSnapshot is scoped and cannot go into a singleton; IOptions never reloads. IOptionsMonitor.CurrentValue is always current and OnChange notifies changes.",
-      "fr": "IOptionsSnapshot est scoped et ne peut pas aller dans un singleton ; IOptions ne recharge jamais. IOptionsMonitor.CurrentValue est toujours à jour et OnChange notifie les changements."
+      "en": "IOptionsMonitor<T> is a singleton: its CurrentValue is always current and OnChange notifies changes. IOptionsSnapshot is scoped and cannot go into a singleton; plain IOptions never reloads, and a value read from IConfiguration at startup does not change afterwards either.",
+      "fr": "IOptionsMonitor<T> est un singleton : son CurrentValue est toujours à jour et OnChange notifie les changements. IOptionsSnapshot est scoped et ne peut pas aller dans un singleton ; le simple IOptions ne recharge jamais, et une valeur lue dans IConfiguration au démarrage ne change pas non plus ensuite."
     },
     "status": "published"
   },
@@ -422,8 +422,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Throw in the controller that uses it",
-        "fr": "Lever une exception dans le contrôleur qui l'utilise"
+        "en": "Throw an exception in the controller that first uses it",
+        "fr": "Lever une exception dans le contrôleur qui l'utilise en premier"
       },
       {
         "key": "B",
@@ -437,16 +437,16 @@
       },
       {
         "key": "D",
-        "en": "AddOptions<T>().Bind(...).ValidateDataAnnotations().ValidateOnStart()",
-        "fr": "AddOptions<T>().Bind(...).ValidateDataAnnotations().ValidateOnStart()"
+        "en": "Call ValidateOnStart() after ValidateDataAnnotations()",
+        "fr": "Appeler ValidateOnStart() après ValidateDataAnnotations()"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Without ValidateOnStart, validation runs at first access. IValidateOptions<T> and the .NET 8 [OptionsValidator] source generator are alternatives.",
-      "fr": "Sans ValidateOnStart, la validation se fait au premier accès. IValidateOptions<T> et le générateur [OptionsValidator] de .NET 8 sont des alternatives."
+      "en": "AddOptions<T>().Bind(...).ValidateDataAnnotations() validates the options, and ValidateOnStart() runs that validation when the host starts, so an invalid setting stops the application. Without ValidateOnStart, validation runs only at first access. IValidateOptions<T> and the .NET 8 [OptionsValidator] source generator are alternatives. Throwing in a controller fails only when a request reaches it, IOptionsSnapshot changes the lifetime, not the validation, and options can be validated.",
+      "fr": "AddOptions<T>().Bind(...).ValidateDataAnnotations() valide les options, et ValidateOnStart() lance cette validation au démarrage de l'hôte : un réglage invalide arrête l'application. Sans ValidateOnStart, la validation se fait seulement au premier accès. IValidateOptions<T> et le générateur [OptionsValidator] de .NET 8 sont des alternatives. Lever une exception dans un contrôleur n'échoue qu'à l'arrivée d'une requête, IOptionsSnapshot change la durée de vie, pas la validation, et les options se valident très bien."
     },
     "status": "published"
   },
@@ -468,26 +468,26 @@
       },
       {
         "key": "B",
-        "en": "The server keeps no state at all",
-        "fr": "Le serveur ne garde aucun état"
+        "en": "The server keeps no state about the tokens at all",
+        "fr": "Le serveur ne garde aucun état sur les tokens émis"
       },
       {
         "key": "C",
-        "en": "Each refresh returns a new refresh token and revokes the old one; reuse of a revoked token signals theft",
-        "fr": "Chaque rafraîchissement renvoie un nouveau refresh token et révoque l'ancien ; la réutilisation d'un token révoqué signale un vol"
+        "en": "Each refresh issues a new refresh token and revokes the old one",
+        "fr": "Chaque rafraîchissement émet un nouveau refresh token et révoque l'ancien"
       },
       {
         "key": "D",
-        "en": "The access token is re-signed with a new key every hour",
-        "fr": "L'access token est re-signé avec une nouvelle clé toutes les heures"
+        "en": "The access token is re-signed with a fresh signing key every hour",
+        "fr": "L'access token est re-signé avec une nouvelle clé de signature toutes les heures"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Short access JWT plus long opaque refresh token stored hashed on the server (HttpOnly cookie on the client). On reuse of a revoked token, revoke the whole token family.",
-      "fr": "Access JWT court plus refresh token opaque et long, stocké haché côté serveur (cookie HttpOnly côté client). En cas de réutilisation d'un token révoqué, révoquer toute la famille."
+      "en": "With rotation, each refresh issues a new refresh token and revokes the old one, so the reuse of a revoked token signals theft: revoke the whole token family. The usual setup is a short access JWT plus a long opaque refresh token stored hashed on the server (HttpOnly cookie on the client). Rotation is not about the refresh token's format or expiry, it requires the server to keep state about the tokens it issued, and it concerns refresh tokens, not the key that signs access tokens.",
+      "fr": "Avec la rotation, chaque rafraîchissement émet un nouveau refresh token et révoque l'ancien : la réutilisation d'un token révoqué signale donc un vol, et on révoque alors toute la famille de tokens. Le montage habituel associe un access JWT court à un refresh token opaque et long, stocké haché côté serveur (cookie HttpOnly côté client). La rotation ne porte ni sur le format ni sur l'expiration du refresh token, elle oblige le serveur à garder un état sur les tokens émis, et elle concerne les refresh tokens, pas la clé qui signe les access tokens."
     },
     "status": "published"
   },
@@ -504,8 +504,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Tag the endpoints (\"produits\") and call IOutputCacheStore.EvictByTagAsync",
-        "fr": "Taguer les endpoints (\"produits\") et appeler IOutputCacheStore.EvictByTagAsync"
+        "en": "Tag the endpoints and call IOutputCacheStore.EvictByTagAsync",
+        "fr": "Taguer les endpoints et appeler IOutputCacheStore.EvictByTagAsync"
       },
       {
         "key": "B",
@@ -514,21 +514,21 @@
       },
       {
         "key": "C",
-        "en": "Send a Cache-Control: no-cache header from the server",
-        "fr": "Envoyer un en-tête Cache-Control: no-cache depuis le serveur"
+        "en": "Send a Cache-Control: no-cache header in every server response",
+        "fr": "Envoyer un en-tête Cache-Control: no-cache dans chaque réponse du serveur"
       },
       {
         "key": "D",
-        "en": "Restart the application",
-        "fr": "Redémarrer l'application"
+        "en": "Restart the application after each update",
+        "fr": "Redémarrer l'application après chaque mise à jour"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Output caching is server-side and does not depend on client headers, unlike response caching. Redis can be used as store since .NET 8.",
-      "fr": "L'output caching est côté serveur et ne dépend pas des en-têtes du client, contrairement au response caching. Redis peut servir de stockage depuis .NET 8."
+      "en": "Give the cached product endpoints a tag, for example 'products', then call IOutputCacheStore.EvictByTagAsync with that tag after the update: every entry carrying it is evicted. Output caching is server-side and, unlike response caching, does not depend on HTTP headers, so a Cache-Control: no-cache header evicts nothing. Entries can be invalidated, and restarting the application is not an invalidation strategy. Redis can be used as store since .NET 8.",
+      "fr": "On donne un tag aux endpoints de produits mis en cache, par exemple 'produits', puis on appelle IOutputCacheStore.EvictByTagAsync avec ce tag après la mise à jour : toutes les entrées qui le portent sont évincées. L'output caching est côté serveur et, contrairement au response caching, ne dépend pas des en-têtes HTTP : un en-tête Cache-Control: no-cache n'évince rien. Les entrées peuvent être invalidées, et redémarrer l'application n'est pas une stratégie d'invalidation. Redis peut servir de stockage depuis .NET 8."
     },
     "status": "published"
   },
@@ -545,8 +545,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A new domain name per version",
-        "fr": "Un nouveau nom de domaine par version"
+        "en": "A new subdomain per version, such as v2.api.example.com",
+        "fr": "Un nouveau sous-domaine par version, comme v2.api.example.com"
       },
       {
         "key": "B",
@@ -560,8 +560,13 @@
       },
       {
         "key": "D",
-        "en": "A /v2/ segment in the path",
-        "fr": "Un segment /v2/ dans le chemin"
+        "en": "A /v2/ segment in the path of each route",
+        "fr": "Un segment /v2/ dans le chemin de chaque route"
+      },
+      {
+        "key": "E",
+        "en": "A separate port number for each version",
+        "fr": "Un numéro de port distinct pour chaque version"
       }
     ],
     "correct": [
@@ -569,8 +574,8 @@
       "C"
     ],
     "explanation": {
-      "en": "With Asp.Versioning, also set AssumeDefaultVersionWhenUnspecified so existing clients keep working.",
-      "fr": "Avec Asp.Versioning, activer aussi AssumeDefaultVersionWhenUnspecified pour que les clients existants continuent à fonctionner."
+      "en": "A version header or a version in the media type leaves every URL unchanged: the version travels in the request headers. A /v2/ path segment, a new subdomain and a separate port all change the URL that clients call. With Asp.Versioning, also set AssumeDefaultVersionWhenUnspecified so existing clients, which send no version, keep working.",
+      "fr": "Un en-tête de version ou une version dans le media type laissent toutes les URL intactes : la version voyage dans les en-têtes de la requête. Un segment /v2/ dans le chemin, un nouveau sous-domaine et un port distinct changent tous l'URL qu'appellent les clients. Avec Asp.Versioning, il faut aussi activer AssumeDefaultVersionWhenUnspecified pour que les clients existants, qui n'envoient aucune version, continuent à fonctionner."
     },
     "status": "published"
   },
@@ -587,8 +592,8 @@
     "options": [
       {
         "key": "A",
-        "en": "It makes the service a singleton",
-        "fr": "Il rend le service singleton"
+        "en": "It forces the service lifetime to singleton",
+        "fr": "Il force la durée de vie du service à singleton"
       },
       {
         "key": "B",
@@ -610,8 +615,8 @@
       "D"
     ],
     "explanation": {
-      "en": "Since .NET 7 the attribute is inferred for registered services. Constructor injection serves the whole controller.",
-      "fr": "Depuis .NET 7, l'attribut est inféré pour les services enregistrés. L'injection par constructeur sert tout le contrôleur."
+      "en": "[FromServices] binds the parameter from the DI container: the service is injected into that action only, which suits a dependency that a single action needs, while constructor injection serves the whole controller. Since .NET 7 the attribute is inferred for registered services. It does not change the service's lifetime, registers nothing in the container, and does not read the request body, which is the job of [FromBody].",
+      "fr": "[FromServices] lie le paramètre depuis le conteneur d'injection : le service n'est injecté que dans cette action, ce qui convient à une dépendance dont une seule action a besoin, alors que l'injection par constructeur sert tout le contrôleur. Depuis .NET 7, l'attribut est inféré pour les services enregistrés. Il ne change pas la durée de vie du service, n'enregistre rien dans le conteneur et ne lit pas le corps de la requête, ce qui est le rôle de [FromBody]."
     },
     "status": "published"
   },
@@ -633,26 +638,26 @@
       },
       {
         "key": "B",
-        "en": "Return a Stream with File(stream, contentType, enableRangeProcessing: true)",
-        "fr": "Renvoyer un Stream avec File(stream, contentType, enableRangeProcessing: true)"
+        "en": "Return File(stream, contentType, enableRangeProcessing: true)",
+        "fr": "Renvoyer File(stream, contentType, enableRangeProcessing: true)"
       },
       {
         "key": "C",
-        "en": "Split it into 2,000 endpoints",
-        "fr": "Le découper en 2 000 endpoints"
+        "en": "Split it into 2,000 endpoints of 1 MB each",
+        "fr": "Le découper en 2 000 endpoints de 1 Mo chacun"
       },
       {
         "key": "D",
-        "en": "Read it into a byte[] and return File(bytes, contentType)",
-        "fr": "Le lire dans un byte[] et renvoyer File(bytes, contentType)"
+        "en": "Read the whole file into a byte[] and return File(bytes, contentType)",
+        "fr": "Lire tout le fichier dans un byte[] et renvoyer File(bytes, contentType)"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Streaming avoids loading the file in memory; range processing allows 206 Partial Content for resume.",
-      "fr": "Le streaming évite de charger le fichier en mémoire ; le range processing permet le 206 Partial Content pour la reprise."
+      "en": "Returning a stream with File(stream, ...) sends the file without loading it in memory, and range processing allows 206 Partial Content so that a client can resume a download. A byte[] loads all 2 GB in memory, Base64 in JSON also buffers the whole file and makes it a third larger, and splitting it into thousands of endpoints only moves the problem to the client.",
+      "fr": "Renvoyer un flux avec File(stream, ...) envoie le fichier sans le charger en mémoire, et le range processing permet le 206 Partial Content pour qu'un client reprenne un téléchargement. Un byte[] charge les 2 Go en mémoire, le Base64 dans du JSON met aussi tout le fichier en mémoire et le grossit d'un tiers, et le découper en milliers d'endpoints ne fait que reporter le problème sur le client."
     },
     "status": "published"
   },
@@ -669,31 +674,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Liveness: is the process alive (restart if not); readiness: can it serve traffic now (database reachable, warm-up done)",
-        "fr": "Liveness : le processus est-il vivant (redémarrage sinon) ; readiness : peut-il servir du trafic maintenant (base joignable, préchauffage terminé)"
+        "en": "Liveness: is the process alive; readiness: can it take traffic",
+        "fr": "Liveness : le processus vit-il ; readiness : peut-il servir du trafic"
       },
       {
         "key": "B",
-        "en": "Liveness checks every dependency",
-        "fr": "La liveness vérifie chaque dépendance"
+        "en": "Liveness must check every dependency, starting with the database",
+        "fr": "La liveness doit vérifier chaque dépendance, à commencer par la base de données"
       },
       {
         "key": "C",
-        "en": "They are the same check",
-        "fr": "C'est le même contrôle"
+        "en": "They are the same check exposed under two names",
+        "fr": "C'est le même contrôle exposé sous deux noms"
       },
       {
         "key": "D",
-        "en": "Readiness restarts the container",
-        "fr": "La readiness redémarre le conteneur"
+        "en": "Readiness restarts the container when a dependency fails",
+        "fr": "La readiness redémarre le conteneur quand une dépendance tombe"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "In ASP.NET Core: AddHealthChecks with tags and MapHealthChecks with a filter per endpoint. Don't put the database in liveness, or a DB outage restarts every instance.",
-      "fr": "En ASP.NET Core : AddHealthChecks avec des tags et MapHealthChecks filtré par endpoint. Ne pas mettre la base dans la liveness, sinon une panne de base redémarre toutes les instances."
+      "en": "Liveness tells whether the process is alive: when it fails, the orchestrator restarts it. Readiness tells whether the instance can take traffic now (database reachable, warm-up done): when it fails, the instance stops receiving traffic but is not restarted. They are two different checks, and liveness should not include the database, or a database outage restarts every instance. In ASP.NET Core: AddHealthChecks with tags and MapHealthChecks with a filter per endpoint.",
+      "fr": "La liveness dit si le processus est vivant : quand elle échoue, l'orchestrateur le redémarre. La readiness dit si l'instance peut servir du trafic maintenant (base joignable, préchauffage terminé) : quand elle échoue, l'instance ne reçoit plus de trafic mais n'est pas redémarrée. Ce sont deux contrôles différents, et la liveness ne doit pas inclure la base, sinon une panne de base redémarre toutes les instances. En ASP.NET Core : AddHealthChecks avec des tags et MapHealthChecks filtré par endpoint."
     },
     "status": "published"
   },
@@ -733,8 +738,8 @@
       "A"
     ],
     "explanation": {
-      "en": "Microsoft.Extensions.Http.Resilience is built on Polly v8: rate limiter, total timeout, retry, circuit breaker, attempt timeout.",
-      "fr": "Microsoft.Extensions.Http.Resilience s'appuie sur Polly v8 : rate limiter, délai total, retry, circuit breaker, délai par tentative."
+      "en": "AddStandardResilienceHandler, from Microsoft.Extensions.Http.Resilience, is built on Polly v8 and adds a standard pipeline: rate limiter, total timeout, retry, circuit breaker, attempt timeout. A new HttpClient per retry risks exhausting sockets, a try/catch loop with Thread.Sleep blocks threads and has no circuit breaker, and an infinite timeout lets a call hang forever.",
+      "fr": "AddStandardResilienceHandler, de Microsoft.Extensions.Http.Resilience, s'appuie sur Polly v8 et ajoute un pipeline standard : rate limiter, délai total, retry, circuit breaker, délai par tentative. Un nouveau HttpClient à chaque retry risque d'épuiser les sockets, une boucle try/catch avec Thread.Sleep bloque des threads et n'a pas de circuit breaker, et un délai infini laisse un appel bloqué indéfiniment."
     },
     "status": "published"
   },
@@ -756,8 +761,8 @@
       },
       {
         "key": "B",
-        "en": "In the README",
-        "fr": "Dans le README"
+        "en": "In the README, next to the deployment steps",
+        "fr": "Dans le README, à côté des étapes de déploiement"
       },
       {
         "key": "C",
@@ -766,8 +771,8 @@
       },
       {
         "key": "D",
-        "en": "In a code constant",
-        "fr": "Dans une constante du code"
+        "en": "In a constant of the data access layer code",
+        "fr": "Dans une constante du code de la couche d'accès aux données"
       }
     ],
     "correct": [
@@ -792,31 +797,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Use adds a middleware that can call next; Run is terminal and never calls next; Map branches the pipeline on a path prefix",
-        "fr": "Use ajoute un middleware qui peut appeler next ; Run est terminal et n'appelle jamais next ; Map crée une branche du pipeline selon un préfixe de chemin"
+        "en": "Use can call next, Run ends the pipeline, Map branches it by path",
+        "fr": "Use peut appeler next, Run termine le pipeline, Map le divise par chemin"
       },
       {
         "key": "B",
-        "en": "They are aliases",
-        "fr": "Ce sont des alias"
+        "en": "They are three aliases of the same method",
+        "fr": "Ce sont trois alias d'une seule et même méthode"
       },
       {
         "key": "C",
-        "en": "Run executes the middleware asynchronously, Use synchronously",
-        "fr": "Run exécute le middleware en asynchrone, Use en synchrone"
+        "en": "Run executes the middleware asynchronously, while Use runs it synchronously",
+        "fr": "Run exécute le middleware en asynchrone, alors que Use l'exécute en synchrone"
       },
       {
         "key": "D",
-        "en": "Map registers a controller",
-        "fr": "Map enregistre un contrôleur"
+        "en": "Map registers a controller for a path prefix",
+        "fr": "Map enregistre un contrôleur pour un préfixe de chemin"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "Anything registered after app.Run never executes. MapWhen branches on any predicate; UseWhen branches and rejoins the main pipeline.",
-      "fr": "Tout ce qui est enregistré après app.Run ne s'exécute jamais. MapWhen crée une branche selon un prédicat ; UseWhen crée une branche qui rejoint ensuite le pipeline principal."
+      "en": "app.Use adds a middleware that can call next; app.Run adds a terminal middleware that never calls next, so anything registered after it never executes; app.Map branches the pipeline on a path prefix. They are not aliases, none of them decides between synchronous and asynchronous execution, and Map registers no controller. MapWhen branches on any predicate; UseWhen branches and rejoins the main pipeline.",
+      "fr": "app.Use ajoute un middleware qui peut appeler next ; app.Run ajoute un middleware terminal qui n'appelle jamais next, donc tout ce qui est enregistré après lui ne s'exécute jamais ; app.Map crée une branche du pipeline selon un préfixe de chemin. Ce ne sont pas des alias, aucune ne choisit entre exécution synchrone et asynchrone, et Map n'enregistre aucun contrôleur. MapWhen crée une branche selon un prédicat ; UseWhen crée une branche qui rejoint ensuite le pipeline principal."
     },
     "status": "published"
   },

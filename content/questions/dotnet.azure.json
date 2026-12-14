@@ -22,13 +22,13 @@
       },
       {
         "key": "C",
-        "en": "Hosting databases",
-        "fr": "Héberger des bases de données"
+        "en": "Hosting relational databases with automatic backups",
+        "fr": "Héberger des bases de données relationnelles avec sauvegardes automatiques"
       },
       {
         "key": "D",
-        "en": "Storing secrets",
-        "fr": "Stocker des secrets"
+        "en": "Storing the secrets, keys and certificates of apps",
+        "fr": "Stocker les secrets, les clés et les certificats des applications"
       }
     ],
     "correct": [
@@ -58,13 +58,13 @@
       },
       {
         "key": "B",
-        "en": "Jobs contain pipelines",
-        "fr": "Des jobs contiennent des pipelines"
+        "en": "Jobs contain pipelines, which contain stages",
+        "fr": "Des jobs contiennent des pipelines, qui contiennent des stages"
       },
       {
         "key": "C",
-        "en": "Steps contain stages",
-        "fr": "Des steps contiennent des stages"
+        "en": "Steps contain stages, which contain jobs",
+        "fr": "Des steps contiennent des stages, qui contiennent des jobs"
       },
       {
         "key": "D",
@@ -76,8 +76,8 @@
       "D"
     ],
     "explanation": {
-      "en": "An Azure DevOps YAML pipeline nests stages, which contain jobs, which contain steps (tasks or scripts); environments and approvals attach to deployment jobs. A pipeline is more than a list of scripts, and the nesting goes the other way round: jobs do not contain pipelines, and steps do not contain stages.",
-      "fr": "Un pipeline YAML Azure DevOps imbrique des stages, qui contiennent des jobs, qui contiennent des steps (tâches ou scripts) ; les environnements et les approbations se rattachent aux jobs de déploiement. Un pipeline est plus qu'une liste de scripts, et l'imbrication va dans l'autre sens : les jobs ne contiennent pas de pipelines, et les steps ne contiennent pas de stages."
+      "en": "An Azure DevOps YAML pipeline nests stages, which contain jobs, which contain steps (tasks or scripts); environments and approvals attach to deployment jobs. A pipeline is more than a list of scripts, and the nesting goes the other way round: jobs do not contain pipelines, and steps do not contain stages or jobs.",
+      "fr": "Un pipeline YAML Azure DevOps imbrique des stages, qui contiennent des jobs, qui contiennent des steps (tâches ou scripts) ; les environnements et les approbations se rattachent aux jobs de déploiement. Un pipeline est plus qu'une liste de scripts, et l'imbrication va dans l'autre sens : les jobs ne contiennent pas de pipelines, et les steps ne contiennent ni stages ni jobs."
     },
     "status": "published"
   },
@@ -99,18 +99,18 @@
       },
       {
         "key": "B",
-        "en": "A public IP address",
-        "fr": "Une adresse IP publique"
+        "en": "A fixed public IP address for the app",
+        "fr": "Une adresse IP publique fixe pour l'application"
       },
       {
         "key": "C",
-        "en": "A free SSL certificate",
-        "fr": "Un certificat SSL gratuit"
+        "en": "A free SSL certificate for the app's domain",
+        "fr": "Un certificat SSL gratuit pour le domaine de l'application"
       },
       {
         "key": "D",
         "en": "User login for the app, so that its own users can sign in with Entra ID",
-        "fr": "La connexion des utilisateurs à l'application, qui peuvent ainsi se connecter avec Entra ID"
+        "fr": "La connexion des propres utilisateurs de l'application, avec leur compte Entra ID"
       }
     ],
     "correct": [
@@ -135,23 +135,23 @@
     "options": [
       {
         "key": "A",
-        "en": "Build with the SDK image, then copy the published output into the smaller runtime image",
-        "fr": "Compiler avec l'image SDK, puis copier le résultat publié dans l'image runtime, plus petite"
+        "en": "Build with the SDK, then copy the output into a smaller runtime image",
+        "fr": "Compiler avec le SDK, puis copier le résultat dans une image runtime allégée"
       },
       {
         "key": "B",
-        "en": "To include the source code in production",
-        "fr": "Pour inclure le code source en production"
+        "en": "To ship the source code with the app so it can be debugged in production",
+        "fr": "Pour livrer le code source avec l'application afin de la déboguer en production"
       },
       {
         "key": "C",
-        "en": "To run several apps in one container",
-        "fr": "Pour exécuter plusieurs applications dans un conteneur"
+        "en": "To run several apps side by side in a single container",
+        "fr": "Pour exécuter plusieurs applications côte à côte dans un seul conteneur"
       },
       {
         "key": "D",
-        "en": "It is required by Docker",
-        "fr": "Docker l'exige"
+        "en": "Because Docker refuses to build a .NET image in a single stage",
+        "fr": "Parce que Docker refuse de construire une image .NET en une seule étape"
       }
     ],
     "correct": [
@@ -176,8 +176,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A container orchestrator",
-        "fr": "Un orchestrateur de conteneurs"
+        "en": "A container orchestrator that schedules pods across nodes",
+        "fr": "Un orchestrateur de conteneurs qui répartit les pods sur des nœuds"
       },
       {
         "key": "B",
@@ -186,8 +186,8 @@
       },
       {
         "key": "C",
-        "en": "A .NET testing framework",
-        "fr": "Un framework de test .NET"
+        "en": "A .NET testing framework for Azure Functions",
+        "fr": "Un framework de test .NET pour les Azure Functions"
       },
       {
         "key": "D",
@@ -227,8 +227,8 @@
       },
       {
         "key": "C",
-        "en": "The .sln file stores package versions",
-        "fr": "Le fichier .sln stocke les versions des packages"
+        "en": "The .sln file stores the package versions of every project",
+        "fr": "Le fichier .sln stocke les versions des packages de chaque projet"
       },
       {
         "key": "D",
@@ -240,8 +240,8 @@
       "A"
     ],
     "explanation": {
-      "en": "One file at the solution root, one version per package for every project: no drift between projects, simpler upgrades. A project can still override with VersionOverride when strictly needed.",
-      "fr": "Un fichier à la racine de la solution, une version par package pour tous les projets : plus de divergence entre projets, mises à jour simplifiées. Un projet peut encore surcharger avec VersionOverride si c'est strictement nécessaire."
+      "en": "With Central Package Management, Directory.Packages.props at the solution root declares one PackageVersion per package, and the projects' PackageReference items carry no Version: one version per package for every project, no drift between projects, simpler upgrades. A project can still override with VersionOverride when strictly needed. NuGet does not move projects to the latest version on its own, the .sln file holds no package versions, and packages.config is the older per-project format, not a shared file.",
+      "fr": "Avec la gestion centralisée des packages, Directory.Packages.props, à la racine de la solution, déclare une PackageVersion par package, et les PackageReference des projets n'ont pas de Version : une version par package pour tous les projets, plus de divergence entre projets, mises à jour simplifiées. Un projet peut encore surcharger avec VersionOverride si c'est strictement nécessaire. NuGet ne fait pas passer les projets à la dernière version de lui-même, le fichier .sln ne contient aucune version de package, et packages.config est l'ancien format propre à chaque projet, pas un fichier partagé."
     },
     "status": "published"
   },

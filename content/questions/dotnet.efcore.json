@@ -12,31 +12,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Saves changes automatically",
-        "fr": "Sauvegarde automatiquement les changements"
+        "en": "Saves the changes made to the loaded entities automatically after the query",
+        "fr": "Sauvegarde automatiquement les modifications des entités chargées après la requête"
       },
       {
         "key": "B",
-        "en": "Disables the SQL cache",
-        "fr": "Désactive le cache SQL"
+        "en": "Disables the SQL Server query plan cache for this query",
+        "fr": "Désactive le cache des plans d'exécution SQL Server pour cette requête"
       },
       {
         "key": "C",
-        "en": "Loads entities without registering them in the change tracker, which is faster for read-only queries",
-        "fr": "Charge les entités sans les enregistrer dans le change tracker, plus rapide pour les lectures seules"
+        "en": "Loads entities without the change tracker, for faster read-only queries",
+        "fr": "Charge les entités sans le change tracker, pour des lectures seules plus rapides"
       },
       {
         "key": "D",
-        "en": "Prevents the query from using indexes",
-        "fr": "Empêche la requête d'utiliser les index"
+        "en": "Prevents the query from using the table's indexes",
+        "fr": "Empêche la requête d'utiliser les index de la table"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "AsNoTracking loads entities without registering them in the change tracker: no snapshot is taken, so read-only queries are cheaper. Changes to such entities are not saved unless you attach them. It does not save anything automatically, has nothing to do with a SQL cache, and does not change how the database uses its indexes.",
-      "fr": "AsNoTracking charge les entités sans les inscrire dans le change tracker : aucun instantané n'est pris, donc les lectures seules coûtent moins cher. Les modifications de ces entités ne sont pas sauvegardées sauf si on les attache. Il ne sauvegarde rien automatiquement, n'a rien à voir avec un cache SQL et ne change pas la façon dont la base utilise ses index."
+      "en": "AsNoTracking loads entities without registering them in the change tracker: no snapshot is taken, so read-only queries are cheaper. Changes to such entities are not saved unless you attach them. It does not save anything automatically, has nothing to do with the SQL Server plan cache, and does not change how the database uses its indexes.",
+      "fr": "AsNoTracking charge les entités sans les inscrire dans le change tracker : aucun instantané n'est pris, donc les lectures seules coûtent moins cher. Les modifications de ces entités ne sont pas sauvegardées sauf si on les attache. Il ne sauvegarde rien automatiquement, n'a rien à voir avec le cache des plans de SQL Server et ne change pas la façon dont la base utilise ses index."
     },
     "status": "published"
   },
@@ -53,31 +53,31 @@
     "options": [
       {
         "key": "A",
-        "en": "N+1 queries; use Include or a Select projection",
-        "fr": "N+1 requêtes ; utiliser Include ou une projection Select"
+        "en": "An N+1 query problem; load the customers with Include or a projection",
+        "fr": "Un problème de N+1 requêtes ; charger les clients avec Include ou une projection"
       },
       {
         "key": "B",
-        "en": "Nothing, EF Core batches it",
-        "fr": "Aucun, EF Core regroupe automatiquement"
+        "en": "Nothing, EF Core batches the customer queries into one",
+        "fr": "Aucun, EF Core regroupe les requêtes des clients en une seule"
       },
       {
         "key": "C",
-        "en": "A deadlock between the loop's queries; use a transaction",
-        "fr": "Un interblocage entre les requêtes de la boucle ; utiliser une transaction"
+        "en": "A deadlock between the loop's queries; wrap the whole loop in a transaction",
+        "fr": "Un interblocage entre les requêtes de la boucle ; mettre toute la boucle dans une transaction"
       },
       {
         "key": "D",
-        "en": "Memory leak; call Dispose",
-        "fr": "Fuite mémoire ; appeler Dispose"
+        "en": "A memory leak; call Dispose on the context after the loop",
+        "fr": "Une fuite mémoire ; appeler Dispose sur le contexte après la boucle"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "One query for the orders plus one per order for the customer. Projection to a DTO often gives the leanest SQL.",
-      "fr": "Une requête pour les commandes, puis une par commande pour le client. Une projection vers un DTO donne souvent le SQL le plus léger."
+      "en": "Lazy loading runs one query for the orders, then one per order for its customer: N+1 queries. Include loads the customers in the same query, and a projection to a DTO often gives the leanest SQL. EF Core does not batch these lazy loads into one query; the queries run one after another, so there is no deadlock for a transaction to fix; and nothing leaks: disposing the context does not reduce the number of queries.",
+      "fr": "Le lazy loading exécute une requête pour les commandes, puis une par commande pour son client : N+1 requêtes. Include charge les clients dans la même requête, et une projection vers un DTO donne souvent le SQL le plus léger. EF Core ne regroupe pas ces chargements différés en une seule requête ; les requêtes s'exécutent l'une après l'autre, sans interblocage qu'une transaction corrigerait ; et rien ne fuit : libérer le contexte ne réduit pas le nombre de requêtes."
     },
     "status": "published"
   },
@@ -94,31 +94,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Lazy loading",
-        "fr": "Le lazy loading"
+        "en": "Lazy loading of both collections instead of Include",
+        "fr": "Le lazy loading des deux collections à la place d'Include"
       },
       {
         "key": "B",
-        "en": "AsSplitQuery(): one query per collection",
-        "fr": "AsSplitQuery() : une requête par collection"
+        "en": "AsSplitQuery(), which loads each collection in its own query",
+        "fr": "AsSplitQuery(), qui charge chaque collection dans sa propre requête"
       },
       {
         "key": "C",
-        "en": "AsNoTracking()",
-        "fr": "AsNoTracking()"
+        "en": "AsNoTracking(), to skip the change tracker on the result",
+        "fr": "AsNoTracking(), pour ne pas suivre les entités du résultat"
       },
       {
         "key": "D",
-        "en": "A larger command timeout so the big result set can finish",
-        "fr": "Un délai de commande plus long pour laisser finir le gros résultat"
+        "en": "A longer command timeout, so the large result set has time to finish",
+        "fr": "Un délai de commande plus long, pour laisser au gros résultat le temps de finir"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Joining several collections produces a cartesian explosion; split queries avoid it at the cost of several round trips.",
-      "fr": "Joindre plusieurs collections produit une explosion cartésienne ; les requêtes séparées l'évitent au prix de plusieurs allers-retours."
+      "en": "Including two collections in one query joins them, and the rows multiply: a cartesian explosion. AsSplitQuery loads each collection in its own query, at the cost of extra round trips. Lazy loading would trade the large result for N+1 queries, AsNoTracking skips tracking but returns the same rows, and a longer timeout lets the oversized result finish without making it smaller.",
+      "fr": "Inclure deux collections dans une même requête les joint, et les lignes se multiplient : c'est l'explosion cartésienne. AsSplitQuery charge chaque collection dans sa propre requête, au prix de quelques allers-retours de plus. Le lazy loading échangerait le gros résultat contre N+1 requêtes, AsNoTracking évite le suivi mais renvoie les mêmes lignes, et un délai plus long laisse finir le résultat démesuré sans le réduire."
     },
     "status": "published"
   },
@@ -135,31 +135,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Use EnsureCreated()",
-        "fr": "Utiliser EnsureCreated()"
+        "en": "Call EnsureCreated() when the application starts",
+        "fr": "Appeler EnsureCreated() au démarrage de l'application"
       },
       {
         "key": "B",
-        "en": "Run 'dotnet ef database update' from a developer machine",
-        "fr": "Lancer 'dotnet ef database update' depuis un poste de développeur"
+        "en": "Run 'dotnet ef database update' from a developer machine against production",
+        "fr": "Lancer 'dotnet ef database update' depuis un poste de développeur vers la production"
       },
       {
         "key": "C",
-        "en": "Call Database.Migrate() at every application start",
+        "en": "Call Database.Migrate() each time the application starts",
         "fr": "Appeler Database.Migrate() à chaque démarrage de l'application"
       },
       {
         "key": "D",
-        "en": "Generate an idempotent SQL script (or a migration bundle) and run it in the deployment pipeline",
-        "fr": "Générer un script SQL idempotent (ou un bundle de migration) et l'exécuter dans le pipeline de déploiement"
+        "en": "Run an idempotent SQL script or a migration bundle in the pipeline",
+        "fr": "Exécuter un script SQL idempotent ou un bundle de migration dans le pipeline"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "'dotnet ef migrations script --idempotent' can be reviewed and applied by the DBA; Migrate() at startup races when several instances start.",
-      "fr": "'dotnet ef migrations script --idempotent' peut être relu et appliqué par le DBA ; Migrate() au démarrage pose problème quand plusieurs instances démarrent."
+      "en": "An idempotent script ('dotnet ef migrations script --idempotent') can be reviewed and applied by the DBA, and a migration bundle runs as a pipeline step; both apply the migrations once, at deployment. Migrate() at startup races when several instances start, EnsureCreated() bypasses migrations altogether, and an update run from a developer machine is neither reviewed nor reproducible.",
+      "fr": "Un script idempotent ('dotnet ef migrations script --idempotent') peut être relu et appliqué par le DBA, et un bundle de migration s'exécute comme une étape du pipeline ; les deux appliquent les migrations une fois, au déploiement. Migrate() au démarrage pose problème quand plusieurs instances démarrent, EnsureCreated() contourne complètement les migrations, et une mise à jour lancée depuis un poste de développeur n'est ni relue ni reproductible."
     },
     "status": "published"
   },
@@ -176,23 +176,23 @@
     "options": [
       {
         "key": "A",
-        "en": "A rowversion token; SaveChanges throws DbUpdateConcurrencyException on conflict",
-        "fr": "Un jeton rowversion ; SaveChanges lève DbUpdateConcurrencyException en cas de conflit"
+        "en": "Add a rowversion token; SaveChanges then throws DbUpdateConcurrencyException",
+        "fr": "Ajouter un jeton rowversion ; SaveChanges lève alors DbUpdateConcurrencyException"
       },
       {
         "key": "B",
-        "en": "Lock the table before reading",
-        "fr": "Verrouiller la table avant la lecture"
+        "en": "Lock the table before reading the row to edit",
+        "fr": "Verrouiller la table avant de lire la ligne à modifier"
       },
       {
         "key": "C",
-        "en": "EF Core prevents it automatically on every SaveChanges, without any configuration",
-        "fr": "EF Core l'empêche automatiquement à chaque SaveChanges, sans la moindre configuration de ta part"
+        "en": "Nothing to do: EF Core prevents it on every SaveChanges, without any configuration",
+        "fr": "Rien à faire : EF Core l'empêche automatiquement à chaque SaveChanges, sans configuration"
       },
       {
         "key": "D",
-        "en": "Use AsNoTracking",
-        "fr": "Utiliser AsNoTracking"
+        "en": "Use AsNoTracking when loading the row to edit",
+        "fr": "Utiliser AsNoTracking en chargeant la ligne à modifier"
       }
     ],
     "correct": [
@@ -248,8 +248,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Both",
-        "fr": "Les deux"
+        "en": "Both, since EF Core parameterizes all raw SQL",
+        "fr": "Les deux, car EF Core paramètre tout le SQL brut"
       },
       {
         "key": "B",
@@ -258,8 +258,8 @@
       },
       {
         "key": "C",
-        "en": "Neither",
-        "fr": "Aucun"
+        "en": "Neither: both put name inside the SQL text",
+        "fr": "Aucun : les deux mettent name dans le texte SQL"
       },
       {
         "key": "D",
@@ -271,8 +271,8 @@
       "D"
     ],
     "explanation": {
-      "en": "FromSql with an interpolated string turns {name} into a DbParameter: the value is sent apart from the SQL text and can never change the query. Concatenating the value into FromSqlRaw builds the SQL text from user input, which is exactly SQL injection. So the answer is neither 'both' nor 'neither': one call is safe, the other is not.",
-      "fr": "FromSql avec une chaîne interpolée transforme {name} en DbParameter : la valeur est envoyée à part du texte SQL et ne peut jamais modifier la requête. Concaténer la valeur dans FromSqlRaw construit le texte SQL à partir de la saisie, ce qui est précisément l'injection SQL. La réponse n'est donc ni « les deux » ni « aucun » : un appel est sûr, l'autre non."
+      "en": "FromSql with an interpolated string turns {name} into a DbParameter: the value is sent apart from the SQL text and can never change the query. Concatenating the value into FromSqlRaw builds the SQL text from user input, which is exactly SQL injection. So EF Core does not parameterize every raw SQL call, and the two calls do not both put the value in the SQL text: one call is safe, the other is not.",
+      "fr": "FromSql avec une chaîne interpolée transforme {name} en DbParameter : la valeur est envoyée à part du texte SQL et ne peut jamais modifier la requête. Concaténer la valeur dans FromSqlRaw construit le texte SQL à partir de la saisie, ce qui est précisément l'injection SQL. EF Core ne paramètre donc pas tout le SQL brut, et les deux appels ne mettent pas tous deux la valeur dans le texte SQL : un appel est sûr, l'autre non."
     },
     "status": "published"
   },
@@ -289,8 +289,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Update the change tracker only",
-        "fr": "Mettent à jour uniquement le change tracker"
+        "en": "Update the tracked entities in the change tracker only",
+        "fr": "Mettent à jour uniquement les entités du change tracker"
       },
       {
         "key": "B",
@@ -299,8 +299,8 @@
       },
       {
         "key": "C",
-        "en": "Generate a migration",
-        "fr": "Génèrent une migration"
+        "en": "Generate a migration that applies the change to the schema",
+        "fr": "Génèrent une migration qui applique le changement au schéma"
       },
       {
         "key": "D",
@@ -361,18 +361,18 @@
     "options": [
       {
         "key": "A",
-        "en": "Split query",
+        "en": "A split query",
         "fr": "La requête séparée (split query)"
       },
       {
         "key": "B",
-        "en": "Eager loading with Include",
+        "en": "Eager loading via Include",
         "fr": "Le chargement anticipé (eager)"
       },
       {
         "key": "C",
-        "en": "Lazy loading",
-        "fr": "Le lazy loading"
+        "en": "Proxy-based lazy loading",
+        "fr": "Le chargement différé (lazy)"
       },
       {
         "key": "D",
@@ -385,7 +385,7 @@
     ],
     "explanation": {
       "en": "Explicit loading loads a navigation later, when you ask for it, with a call such as Entry(order).Collection(o => o.Lines).LoadAsync(). Eager loading uses Include in the original query. Lazy loading loads on property access through proxies, without an explicit call, with an N+1 risk. A split query is a way to run eager loading as several queries, not a later load.",
-      "fr": "Le chargement explicite charge une navigation plus tard, quand on le demande, avec un appel comme Entry(order).Collection(o => o.Lines).LoadAsync(). Le chargement anticipé utilise Include dans la requête d'origine. Le chargement différé (lazy) charge à l'accès à la propriété, via des proxies et sans appel explicite, avec un risque de N+1. Une requête fractionnée (split query) exécute un chargement anticipé en plusieurs requêtes, ce n'est pas un chargement ultérieur."
+      "fr": "Le chargement explicite charge une navigation plus tard, quand on le demande, avec un appel comme Entry(order).Collection(o => o.Lines).LoadAsync(). Le chargement anticipé utilise Include dans la requête d'origine. Le chargement différé (lazy) charge à l'accès à la propriété, via des proxies et sans appel explicite, avec un risque de N+1. Une requête séparée (split query) exécute un chargement anticipé en plusieurs requêtes, ce n'est pas un chargement ultérieur."
     },
     "status": "published"
   },
@@ -407,13 +407,13 @@
       },
       {
         "key": "B",
-        "en": "A navigation that is never loaded",
-        "fr": "Une navigation jamais chargée"
+        "en": "A navigation property that is never loaded",
+        "fr": "Une propriété de navigation jamais chargée"
       },
       {
         "key": "C",
-        "en": "A computed column",
-        "fr": "Une colonne calculée"
+        "en": "A column whose value the database computes",
+        "fr": "Une colonne dont la base calcule la valeur"
       },
       {
         "key": "D",
@@ -426,7 +426,7 @@
     ],
     "explanation": {
       "en": "A shadow property exists in the EF Core model and in the table but not in the CLR class; you read it with EF.Property<T>(entity, name). Typical uses are audit columns and foreign keys you do not want to expose. An ignored property is the opposite: it is in the class but not in the model. A computed column is computed by the database, and a never-loaded navigation is unrelated.",
-      "fr": "Une propriété fantôme (shadow property) existe dans le modèle EF Core et dans la table, mais pas dans la classe CLR ; on la lit avec EF.Property<T>(entity, name). Usages typiques : colonnes d'audit et clés étrangères qu'on ne veut pas exposer. Une propriété ignorée est l'inverse : présente dans la classe, absente du modèle. Une colonne calculée l'est par la base, et une navigation jamais chargée est un autre sujet."
+      "fr": "Une propriété fantôme (shadow property) existe dans le modèle EF Core et dans la table, mais pas dans la classe C# ; on la lit avec EF.Property<T>(entity, name). Usages typiques : colonnes d'audit et clés étrangères qu'on ne veut pas exposer. Une propriété ignorée est l'inverse : présente dans la classe, absente du modèle. Une colonne calculée l'est par la base, et une navigation jamais chargée est un autre sujet."
     },
     "status": "published"
   },
@@ -443,23 +443,23 @@
     "options": [
       {
         "key": "A",
-        "en": "To validate data before SaveChanges",
-        "fr": "Pour valider les données avant SaveChanges"
+        "en": "To validate every entity's data before SaveChanges sends it to the database",
+        "fr": "Pour valider les données de chaque entité avant que SaveChanges les envoie en base"
       },
       {
         "key": "B",
-        "en": "To log SQL",
-        "fr": "Pour logger le SQL"
+        "en": "To log the SQL text of every query sent to the database",
+        "fr": "Pour journaliser le texte SQL de chaque requête envoyée à la base"
       },
       {
         "key": "C",
-        "en": "To speed up all queries",
-        "fr": "Pour accélérer toutes les requêtes"
+        "en": "To speed up all queries on the entity with a cached plan",
+        "fr": "Pour accélérer toutes les requêtes sur l'entité avec un plan en cache"
       },
       {
         "key": "D",
-        "en": "Soft delete and multi-tenancy, with IgnoreQueryFilters() to bypass them",
-        "fr": "Soft delete et multi-tenant, avec IgnoreQueryFilters() pour les contourner"
+        "en": "Soft delete and multi-tenancy; IgnoreQueryFilters() bypasses them",
+        "fr": "Soft delete et multi-tenant ; IgnoreQueryFilters() les contourne"
       }
     ],
     "correct": [
@@ -484,31 +484,31 @@
     "options": [
       {
         "key": "A",
-        "en": "A query filter",
-        "fr": "Un query filter"
+        "en": "A global query filter on Customer",
+        "fr": "Un query filter global sur Customer"
       },
       {
         "key": "B",
-        "en": "A separate entity with its own key and table",
-        "fr": "Une entité séparée avec sa propre clé et sa table"
+        "en": "A separate entity with its own key and its own table",
+        "fr": "Une entité séparée, avec sa propre clé et sa propre table"
       },
       {
         "key": "C",
-        "en": "A shadow property",
-        "fr": "Une shadow property"
+        "en": "A shadow property on Customer",
+        "fr": "Une shadow property sur Customer"
       },
       {
         "key": "D",
-        "en": "Owned type (OwnsOne) or complex type",
-        "fr": "Owned type (OwnsOne) ou complex type"
+        "en": "An owned type (OwnsOne) or a complex type",
+        "fr": "Un owned type (OwnsOne) ou un complex type"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "OwnsMany stores the collection in a linked table; complex types (EF 8+) are the newer alternative for value objects.",
-      "fr": "OwnsMany stocke la collection dans une table liée ; les complex types (EF 8+) sont l'alternative récente pour les value objects."
+      "en": "An owned type, mapped with OwnsOne, has no identity of its own and is stored in its owner's table, here Customer; complex types (EF 8+) are the newer alternative for value objects. A separate entity with its own key and table would give Address an identity it should not have. A query filter restricts the rows a query returns, and a shadow property is a single column absent from the class: neither maps a value object.",
+      "fr": "Un owned type, mappé avec OwnsOne, n'a pas d'identité propre et est stocké dans la table de son propriétaire, ici Customer ; les complex types (EF 8+) sont l'alternative récente pour les value objects. Une entité séparée, avec sa propre clé et sa propre table, donnerait à Address une identité qu'il ne doit pas avoir. Un query filter restreint les lignes que renvoie une requête, et une shadow property est une seule colonne absente de la classe : aucun des deux ne mappe un value object."
     },
     "status": "published"
   },
@@ -548,8 +548,8 @@
       "D"
     ],
     "explanation": {
-      "en": "TPT needs joins (slowest); TPC (EF 7) avoids joins for concrete types but needs UNION for base-type queries and unique keys across tables.",
-      "fr": "TPT exige des jointures (le plus lent) ; TPC (EF 7) évite les jointures pour les types concrets mais demande des UNION pour le type de base et des clés uniques entre tables."
+      "en": "TPH, one table with a discriminator column, is EF Core's default and usually the fastest: no joins and no UNION. TPT needs joins on every query, which makes it the slowest; TPC (EF 7) avoids joins for concrete types but needs UNION for base-type queries and unique keys across tables. EF Core does support inheritance mapping, with these three strategies.",
+      "fr": "TPH, une seule table avec une colonne discriminateur, est la stratégie par défaut d'EF Core et en général la plus rapide : ni jointure ni UNION. TPT exige des jointures à chaque requête, ce qui en fait la plus lente ; TPC (EF 7) évite les jointures pour les types concrets mais demande des UNION pour les requêtes sur le type de base et des clés uniques entre tables. EF Core prend bien en charge le mapping d'héritage, avec ces trois stratégies."
     },
     "status": "published"
   },
@@ -566,31 +566,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It runs the query in parallel",
-        "fr": "Il exécute la requête en parallèle"
+        "en": "It runs the query in parallel on several threads",
+        "fr": "Il exécute la requête en parallèle sur plusieurs threads"
       },
       {
         "key": "B",
-        "en": "It caches the query results",
+        "en": "It caches the query results between calls",
         "fr": "Il met en cache les résultats de la requête"
       },
       {
         "key": "C",
-        "en": "The LINQ query is translated once; each call skips expression-tree processing",
-        "fr": "La requête LINQ est traduite une fois ; chaque appel évite le traitement de l'arbre d'expressions"
+        "en": "Each call skips the processing of the LINQ expression tree",
+        "fr": "Chaque appel évite le traitement de l'arbre d'expressions LINQ"
       },
       {
         "key": "D",
         "en": "It precompiles the SQL in the database as a stored procedure",
-        "fr": "Il précompile le SQL en base sous forme de procédure stockée"
+        "fr": "Il précompile le SQL dans la base, sous forme de procédure stockée"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "The gain matters for simple queries called very often; EF already caches translations, compiled queries skip the cache lookup too.",
-      "fr": "Le gain compte pour des requêtes simples appelées très souvent ; EF met déjà les traductions en cache, les requêtes compilées évitent aussi la recherche en cache."
+      "en": "A compiled query is translated once: each call then skips the processing of the LINQ expression tree. The gain matters for simple queries called very often; EF already caches translations, and compiled queries skip the cache lookup too. It does not run the query in parallel, does not cache results, and creates no stored procedure in the database.",
+      "fr": "Une requête compilée est traduite une seule fois : chaque appel évite ensuite le traitement de l'arbre d'expressions LINQ. Le gain compte pour des requêtes simples appelées très souvent ; EF met déjà les traductions en cache, et les requêtes compilées évitent aussi la recherche en cache. Elle ne s'exécute pas en parallèle, ne met pas les résultats en cache et ne crée aucune procédure stockée dans la base."
     },
     "status": "published"
   },
@@ -617,21 +617,21 @@
       },
       {
         "key": "C",
-        "en": "AddDbContextPool disables connection pooling",
-        "fr": "AddDbContextPool désactive le pool de connexions"
+        "en": "AddDbContextPool disables ADO.NET connection pooling",
+        "fr": "AddDbContextPool désactive le pool de connexions ADO.NET"
       },
       {
         "key": "D",
-        "en": "They are the same thing",
-        "fr": "C'est la même chose"
+        "en": "They are the same pool, configured in two places",
+        "fr": "C'est un seul et même pool, configuré à deux endroits"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "EF opens and closes the connection per operation; it returns to the SqlClient pool (100 by default per connection string).",
-      "fr": "EF ouvre et ferme la connexion à chaque opération ; elle retourne au pool SqlClient (100 par défaut par chaîne de connexion)."
+      "en": "AddDbContextPool reuses DbContext instances, which saves their setup cost; the SqlClient pool reuses physical connections. EF opens and closes the connection per operation, and it returns to the SqlClient pool (100 by default per connection string). The two pools are distinct and work together: context pooling does not disable connection pooling, and the connection pool is configured in the connection string, not in EF Core.",
+      "fr": "AddDbContextPool réutilise des instances de DbContext, ce qui évite leur coût de création ; le pool SqlClient réutilise les connexions physiques. EF ouvre et ferme la connexion à chaque opération, et elle retourne au pool SqlClient (100 par défaut par chaîne de connexion). Les deux pools sont distincts et fonctionnent ensemble : le pool de contextes ne désactive pas le pool de connexions, et ce dernier se configure dans la chaîne de connexion, pas dans EF Core."
     },
     "status": "published"
   },
@@ -653,8 +653,8 @@
       },
       {
         "key": "B",
-        "en": "Restrict",
-        "fr": "Restrict"
+        "en": "Restrict, which refuses to delete the principal",
+        "fr": "Restrict, qui refuse de supprimer le principal"
       },
       {
         "key": "C",
@@ -663,8 +663,8 @@
       },
       {
         "key": "D",
-        "en": "Cascade",
-        "fr": "Cascade"
+        "en": "Cascade, which deletes the dependents too",
+        "fr": "Cascade, qui supprime aussi les dépendants"
       }
     ],
     "correct": [
@@ -689,31 +689,31 @@
     "options": [
       {
         "key": "A",
-        "en": "It validates data annotations on every entity",
-        "fr": "Il valide les data annotations de chaque entité"
+        "en": "It validates the data annotations of every tracked entity",
+        "fr": "Il valide les data annotations de chaque entité suivie"
       },
       {
         "key": "B",
-        "en": "It clears the change tracker before saving",
-        "fr": "Il vide le change tracker avant d'enregistrer"
+        "en": "It clears the change tracker before sending the commands",
+        "fr": "Il vide le change tracker avant d'envoyer les commandes"
       },
       {
         "key": "C",
-        "en": "It reloads all entities from the database",
-        "fr": "Il recharge toutes les entités depuis la base"
+        "en": "It reloads every tracked entity from the database to get fresh values",
+        "fr": "Il recharge chaque entité suivie depuis la base pour avoir des valeurs fraîches"
       },
       {
         "key": "D",
-        "en": "DetectChanges compares tracked entities with their snapshots, then the commands run in a transaction",
-        "fr": "DetectChanges compare les entités suivies à leurs instantanés, puis les commandes s'exécutent dans une transaction"
+        "en": "DetectChanges compares tracked entities with their snapshots",
+        "fr": "DetectChanges compare les entités suivies à leurs instantanés"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "Entity states: Added, Modified, Deleted, Unchanged, Detached. Commands are batched; interceptors and SavingChanges events run around it.",
-      "fr": "États : Added, Modified, Deleted, Unchanged, Detached. Les commandes sont regroupées en lots ; intercepteurs et événements SavingChanges s'exécutent autour."
+      "en": "SaveChanges first calls DetectChanges, which compares the tracked entities with their snapshots to set their states (Added, Modified, Deleted, Unchanged); then it sends the commands, batched, in a transaction, with interceptors and SavingChanges events around it. EF Core does not validate data annotations, does not clear the change tracker before saving, and does not reload entities from the database.",
+      "fr": "SaveChanges appelle d'abord DetectChanges, qui compare les entités suivies à leurs instantanés pour fixer leur état (Added, Modified, Deleted, Unchanged) ; il envoie ensuite les commandes, regroupées en lots, dans une transaction, avec les intercepteurs et les événements SavingChanges autour. EF Core ne valide pas les data annotations, ne vide pas le change tracker avant d'enregistrer et ne recharge pas les entités depuis la base."
     },
     "status": "published"
   },
@@ -730,31 +730,31 @@
     "options": [
       {
         "key": "A",
-        "en": "One SaveChanges per row",
-        "fr": "Un SaveChanges par ligne"
+        "en": "Add each row, then call SaveChanges after each one",
+        "fr": "Ajouter chaque ligne et appeler SaveChanges après chacune"
       },
       {
         "key": "B",
-        "en": "SqlBulkCopy or a bulk library, not SaveChanges row by row",
-        "fr": "SqlBulkCopy ou une bibliothèque de bulk, pas SaveChanges ligne par ligne"
+        "en": "SqlBulkCopy or a bulk insert library",
+        "fr": "SqlBulkCopy ou une bibliothèque de bulk insert"
       },
       {
         "key": "C",
-        "en": "Lazy loading",
-        "fr": "Le lazy loading"
+        "en": "Lazy loading enabled, so the rows are written on demand",
+        "fr": "Le lazy loading activé, pour écrire les lignes à la demande"
       },
       {
         "key": "D",
-        "en": "AsNoTracking",
-        "fr": "AsNoTracking"
+        "en": "AsNoTracking on the context before adding the rows",
+        "fr": "AsNoTracking sur le contexte avant d'ajouter les lignes"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "For a few thousand rows, AddRange plus one SaveChanges (batched) is enough; for very large volumes, bulk copy is orders of magnitude faster.",
-      "fr": "Pour quelques milliers de lignes, AddRange plus un seul SaveChanges (en lots) suffit ; pour de gros volumes, le bulk copy est des ordres de grandeur plus rapide."
+      "en": "For very large volumes, SqlBulkCopy or a bulk library is orders of magnitude faster than SaveChanges; for a few thousand rows, AddRange plus one SaveChanges (batched) is enough. One SaveChanges per row makes 500,000 round trips. AsNoTracking only affects queries, and lazy loading loads navigations when they are read: neither writes rows faster.",
+      "fr": "Pour de très gros volumes, SqlBulkCopy ou une bibliothèque de bulk est des ordres de grandeur plus rapide que SaveChanges ; pour quelques milliers de lignes, AddRange plus un seul SaveChanges (en lots) suffit. Un SaveChanges par ligne fait 500 000 allers-retours. AsNoTracking ne concerne que les requêtes, et le lazy loading charge les navigations quand on les lit : aucun des deux n'écrit les lignes plus vite."
     },
     "status": "published"
   },
@@ -771,8 +771,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Read the C# code only",
-        "fr": "Lire seulement le code C#"
+        "en": "Read the C# code alone, looking for loops",
+        "fr": "Lire seulement le code C# en cherchant les boucles"
       },
       {
         "key": "B",
@@ -781,8 +781,8 @@
       },
       {
         "key": "C",
-        "en": "Disable the change tracker",
-        "fr": "Désactiver le change tracker"
+        "en": "Disable the change tracker and compare timings",
+        "fr": "Désactiver le change tracker et comparer les temps"
       },
       {
         "key": "D",
@@ -794,8 +794,8 @@
       "B"
     ],
     "explanation": {
-      "en": "N+1 shows in the generated SQL: log it (LogTo, logging category Database.Command) or use a profiler or APM, and count the queries per request. A number of queries that grows with the number of rows is the signature. Reading the C# code alone misses lazy loading hidden behind a property. Disabling the change tracker or raising the command timeout hides nothing and fixes nothing.",
-      "fr": "Le N+1 se voit dans le SQL généré : on le journalise (LogTo, catégorie Database.Command) ou on utilise un profileur ou un APM, et on compte les requêtes par appel. Un nombre de requêtes qui croît avec le nombre de lignes en est la signature. Lire seulement le code C# rate le chargement différé caché derrière une propriété. Désactiver le change tracker ou allonger le délai de commande ne révèle ni ne corrige rien."
+      "en": "N+1 shows in the generated SQL: log it (LogTo, logging category Database.Command) or use a profiler or APM, and count the queries per request. A number of queries that grows with the number of rows is the signature. Reading the C# code alone, even looking for loops, misses lazy loading hidden behind a property. Disabling the change tracker does not change the number of queries, and raising the command timeout only hides the slowness.",
+      "fr": "Le N+1 se voit dans le SQL généré : on le journalise (LogTo, catégorie Database.Command) ou on utilise un profileur ou un APM, et on compte les requêtes par appel. Un nombre de requêtes qui croît avec le nombre de lignes en est la signature. Lire seulement le code C#, même en cherchant les boucles, rate le chargement différé caché derrière une propriété. Désactiver le change tracker ne change pas le nombre de requêtes, et allonger le délai de commande ne fait que masquer la lenteur."
     },
     "status": "published"
   },
@@ -817,8 +817,8 @@
       },
       {
         "key": "B",
-        "en": "Add AsNoTracking everywhere",
-        "fr": "Ajouter AsNoTracking partout"
+        "en": "Add AsNoTracking to every query in the app",
+        "fr": "Ajouter AsNoTracking à toutes les requêtes de l'application"
       },
       {
         "key": "C",
@@ -827,16 +827,16 @@
       },
       {
         "key": "D",
-        "en": "Increase the command timeout",
-        "fr": "Augmenter le délai de commande"
+        "en": "Increase the command timeout in production",
+        "fr": "Augmenter le délai de commande en production"
       }
     ],
     "correct": [
       "C"
     ],
     "explanation": {
-      "en": "Usual causes: missing index on real volumes, scans, parameter sniffing, data skew, N+1 multiplied by real row counts.",
-      "fr": "Causes habituelles : index manquant sur les vrais volumes, scans, parameter sniffing, données déséquilibrées, N+1 multiplié par le vrai nombre de lignes."
+      "en": "The first step is to measure: capture the SQL EF Core generates and its actual execution plan on production-sized data. Usual causes are a missing index on real volumes, scans, parameter sniffing, data skew, or N+1 multiplied by real row counts. Rewriting the query as a stored procedure, adding AsNoTracking everywhere or raising the timeout acts before knowing the cause, and the SQL EF Core generates is not slow by nature.",
+      "fr": "La première étape est de mesurer : capturer le SQL généré par EF Core et son plan d'exécution réel sur un volume de production. Les causes habituelles sont un index manquant sur les vrais volumes, des scans, le parameter sniffing, des données déséquilibrées ou un N+1 multiplié par le vrai nombre de lignes. Réécrire la requête en procédure stockée, ajouter AsNoTracking partout ou allonger le délai agit avant de connaître la cause, et le SQL généré par EF Core n'est pas lent par nature."
     },
     "status": "published"
   },
@@ -853,8 +853,8 @@
     "options": [
       {
         "key": "A",
-        "en": "A global query filter",
-        "fr": "Un global query filter"
+        "en": "A global query filter on every entity type",
+        "fr": "Un global query filter sur chaque type d'entité"
       },
       {
         "key": "B",
@@ -868,16 +868,16 @@
       },
       {
         "key": "D",
-        "en": "Set the values in every controller",
-        "fr": "Renseigner les valeurs dans chaque contrôleur"
+        "en": "Set the values by hand in every controller action",
+        "fr": "Renseigner les valeurs à la main dans chaque action de contrôleur"
       }
     ],
     "correct": [
       "B"
     ],
     "explanation": {
-      "en": "Register interceptors with AddInterceptors; they can take injected services (current user, TimeProvider).",
-      "fr": "Enregistrer les intercepteurs avec AddInterceptors ; ils peuvent recevoir des services injectés (utilisateur courant, TimeProvider)."
+      "en": "A SaveChangesInterceptor sees every save: it walks the ChangeTracker entries in the Added and Modified states and fills the audit fields in one place. Register it with AddInterceptors; it can take injected services (current user, TimeProvider). A query filter only restricts reads, setting the values in every controller repeats the code and is easily forgotten, and a trigger alone does not know the application's current user.",
+      "fr": "Un SaveChangesInterceptor voit chaque enregistrement : il parcourt les entrées Added et Modified du ChangeTracker et renseigne les champs d'audit à un seul endroit. On l'enregistre avec AddInterceptors ; il peut recevoir des services injectés (utilisateur courant, TimeProvider). Un query filter ne fait que restreindre les lectures, renseigner les valeurs dans chaque contrôleur répète le code et s'oublie facilement, et un trigger seul ne connaît pas l'utilisateur courant de l'application."
     },
     "status": "published"
   },
@@ -894,31 +894,31 @@
     "options": [
       {
         "key": "A",
-        "en": "Nothing, Skip/Take always returns stable pages",
-        "fr": "Rien, Skip/Take renvoie toujours des pages stables"
+        "en": "Nothing: Skip/Take always returns stable pages, and OFFSET stays fast",
+        "fr": "Rien : Skip/Take renvoie toujours des pages stables, et OFFSET reste rapide même loin"
       },
       {
         "key": "B",
-        "en": "Use Distinct before Skip",
-        "fr": "Utiliser Distinct avant Skip"
+        "en": "Distinct before Skip, so that no row appears twice",
+        "fr": "Distinct avant Skip, pour qu'aucune ligne n'apparaisse deux fois"
       },
       {
         "key": "C",
-        "en": "Load everything and page in memory",
-        "fr": "Tout charger puis paginer en mémoire"
+        "en": "Load every row once, then page through them in memory",
+        "fr": "Tout charger une fois, puis paginer en mémoire"
       },
       {
         "key": "D",
-        "en": "A deterministic OrderBy (with a unique tiebreaker); keyset pagination (WHERE Id > lastId) for deep pages",
-        "fr": "Un OrderBy déterministe (avec un critère unique en départage) ; la pagination par clé (WHERE Id > dernierId) pour les pages lointaines"
+        "en": "An OrderBy ending on a unique key; keyset pagination for deep pages",
+        "fr": "Un OrderBy qui finit par une clé unique ; la pagination par clé pour aller loin"
       }
     ],
     "correct": [
       "D"
     ],
     "explanation": {
-      "en": "OFFSET still scans the skipped rows: page 10,000 gets slow. Keyset pagination seeks directly with an index.",
-      "fr": "OFFSET parcourt quand même les lignes sautées : la page 10 000 devient lente. La pagination par clé fait un seek direct grâce à un index."
+      "en": "Without a deterministic order, Skip/Take can return a row twice or skip one between pages: the OrderBy must end on a unique key, as a tiebreaker. OFFSET still scans the skipped rows, so page 10,000 gets slow; keyset pagination (WHERE Id > lastId) seeks directly with an index. Distinct does not make the order stable, and loading every row to page in memory does not scale.",
+      "fr": "Sans ordre déterministe, Skip/Take peut renvoyer une ligne deux fois ou en sauter une d'une page à l'autre : l'OrderBy doit finir par une clé unique, qui départage. OFFSET parcourt quand même les lignes sautées, donc la page 10 000 devient lente ; la pagination par clé (WHERE Id > dernierId) fait un seek direct grâce à un index. Distinct ne rend pas l'ordre stable, et tout charger pour paginer en mémoire ne tient pas la charge."
     },
     "status": "published"
   },
@@ -940,13 +940,13 @@
       },
       {
         "key": "B",
-        "en": "dotnet build, then dotnet run",
-        "fr": "dotnet build, puis dotnet run"
+        "en": "dotnet build, then dotnet run on the project",
+        "fr": "dotnet build, puis dotnet run sur le projet"
       },
       {
         "key": "C",
-        "en": "dotnet ef dbcontext scaffold",
-        "fr": "dotnet ef dbcontext scaffold"
+        "en": "dotnet ef dbcontext scaffold on the local database",
+        "fr": "dotnet ef dbcontext scaffold sur la base locale"
       },
       {
         "key": "D",
@@ -976,8 +976,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Simple CRUD on a few tables",
-        "fr": "Du CRUD simple sur quelques tables"
+        "en": "Simple CRUD on a few tables of the domain",
+        "fr": "Du CRUD simple sur quelques tables du domaine"
       },
       {
         "key": "B",
@@ -986,8 +986,8 @@
       },
       {
         "key": "C",
-        "en": "Any query with a WHERE clause",
-        "fr": "Toute requête avec une clause WHERE"
+        "en": "Any query that filters rows with a WHERE clause",
+        "fr": "Toute requête qui filtre les lignes avec une clause WHERE"
       },
       {
         "key": "D",
@@ -999,8 +999,8 @@
       "B"
     ],
     "explanation": {
-      "en": "Both can live in the same app: EF Core for the domain and writes, Dapper or FromSql/SqlQuery for specific reads.",
-      "fr": "Les deux cohabitent dans la même application : EF Core pour le domaine et les écritures, Dapper ou FromSql/SqlQuery pour des lectures ciblées."
+      "en": "EF Core expresses complex reporting, hot read paths and bulk work poorly: raw SQL or Dapper fit them better. Both can live in the same app: EF Core for the domain and writes, Dapper or FromSql/SqlQuery for specific reads. Simple CRUD and queries with a WHERE clause are exactly what EF Core does well, and SQL Server is one of its main providers, whatever the query.",
+      "fr": "EF Core exprime mal le reporting complexe, les lectures critiques et les traitements de masse : le SQL brut ou Dapper s'y prêtent mieux. Les deux cohabitent dans la même application : EF Core pour le domaine et les écritures, Dapper ou FromSql/SqlQuery pour des lectures ciblées. Le CRUD simple et les requêtes avec une clause WHERE sont justement ce qu'EF Core fait bien, et SQL Server est l'un de ses principaux fournisseurs, quelle que soit la requête."
     },
     "status": "published"
   },
@@ -1028,20 +1028,20 @@
       {
         "key": "C",
         "en": "One shared DbContext with all entities, split into modules by table naming convention",
-        "fr": "Un seul DbContext partagé avec toutes les entités, réparties en modules par convention de nommage des tables"
+        "fr": "Un seul DbContext partagé avec toutes les entités, réparties en modules par nommage des tables"
       },
       {
         "key": "D",
-        "en": "EF Core does it automatically per assembly",
-        "fr": "EF Core le fait automatiquement par assembly"
+        "en": "EF Core does it automatically, one schema per assembly",
+        "fr": "EF Core le fait automatiquement, un schéma par assembly"
       }
     ],
     "correct": [
       "A"
     ],
     "explanation": {
-      "en": "With a default schema each context owns its tables; with its own __EFMigrationsHistory table each module applies and tracks its migrations independently. Without it, all contexts would share one history table in the default schema.",
-      "fr": "Avec un schéma par défaut, chaque contexte possède ses tables ; avec sa propre table __EFMigrationsHistory, chaque module applique et suit ses migrations indépendamment. Sans cela, tous les contextes partageraient une seule table d'historique dans le schéma par défaut."
+      "en": "HasDefaultSchema gives each context its own schema, so it owns its tables; with its own __EFMigrationsHistory table in that schema, each module applies and tracks its migrations independently. Without it, all contexts would share one history table in the default schema. Separate connection strings to the same schema change nothing, EF Core does not separate contexts per assembly on its own, and one shared DbContext puts every module's migrations back in a single history.",
+      "fr": "HasDefaultSchema donne à chaque contexte son propre schéma, où il possède ses tables ; avec sa propre table __EFMigrationsHistory dans ce schéma, chaque module applique et suit ses migrations indépendamment. Sans cela, tous les contextes partageraient une seule table d'historique dans le schéma par défaut. Des chaînes de connexion différentes vers le même schéma ne changent rien, EF Core ne sépare pas les contextes par assembly de lui-même, et un seul DbContext partagé remet les migrations de tous les modules dans un seul historique."
     },
     "status": "published"
   },
@@ -1063,18 +1063,23 @@
       },
       {
         "key": "B",
-        "en": "IApplicationDbContext makes Application depend on EF Core, in exchange for typed LINQ queries and no repository for reads",
-        "fr": "IApplicationDbContext rend Application dépendante d'EF Core, en échange de requêtes LINQ typées et d'aucun repository pour les lectures"
+        "en": "IApplicationDbContext couples Application to EF Core, for typed LINQ without repositories",
+        "fr": "IApplicationDbContext lie Application à EF Core, pour du LINQ typé sans repository"
       },
       {
         "key": "C",
-        "en": "Dapper gives full control of the SQL and maps straight to response DTOs, but column names are not checked at compile time",
-        "fr": "Dapper donne le contrôle total du SQL et mappe directement vers les DTO de réponse, mais les noms de colonnes ne sont pas vérifiés à la compilation"
+        "en": "Dapper gives full control of the SQL, but column names are not checked at compile time",
+        "fr": "Dapper donne tout le contrôle du SQL, sans vérifier les noms de colonnes à la compilation"
       },
       {
         "key": "D",
-        "en": "With Dapper on the read side, writes must also be done in SQL",
-        "fr": "Avec Dapper côté lecture, les écritures doivent aussi se faire en SQL"
+        "en": "With Dapper on the read side, writes must also go through raw SQL",
+        "fr": "Avec Dapper côté lecture, les écritures doivent aussi passer en SQL brut"
+      },
+      {
+        "key": "E",
+        "en": "IApplicationDbContext lets Application switch ORM without changing its queries",
+        "fr": "IApplicationDbContext permet de changer d'ORM sans toucher aux requêtes d'Application"
       }
     ],
     "correct": [
@@ -1082,8 +1087,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Both options keep CQRS: writes still go through the domain and the repositories with EF Core, only the read side changes. SaveChanges remains the unit of work. A 'pragmatic' Clean Architecture accepts the EF Core dependency in Application when the team never plans to change ORM.",
-      "fr": "Les deux options gardent CQRS : les écritures passent toujours par le domaine et les repositories avec EF Core, seul le côté lecture change. SaveChanges reste l'unité de travail. Une Clean Architecture « pragmatique » accepte la dépendance à EF Core dans Application quand l'équipe n'envisage pas de changer d'ORM."
+      "en": "IApplicationDbContext exposes DbSet<>, which couples Application to EF Core: in exchange, the read side gets typed LINQ queries and needs no repository. Those queries are EF Core queries, so switching ORM means rewriting them; a 'pragmatic' Clean Architecture accepts this dependency when the team never plans to change ORM. The interface does not remove the unit of work: SaveChanges remains it. Dapper gives full control of the SQL, but a misspelled column name only shows up at run time. Both options keep CQRS: writes still go through the domain and the repositories with EF Core, only the read side changes, so Dapper for reads does not force raw SQL for writes.",
+      "fr": "IApplicationDbContext expose des DbSet<>, ce qui lie Application à EF Core : en échange, le côté lecture obtient des requêtes LINQ typées et se passe de repository. Ces requêtes sont des requêtes EF Core : changer d'ORM oblige à les réécrire ; une Clean Architecture « pragmatique » accepte cette dépendance quand l'équipe n'envisage pas de changer d'ORM. L'interface ne supprime pas l'unité de travail : SaveChanges la joue toujours. Dapper donne tout le contrôle du SQL, mais un nom de colonne mal orthographié ne se voit qu'à l'exécution. Les deux options gardent CQRS : les écritures passent toujours par le domaine et les repositories avec EF Core, seul le côté lecture change, donc Dapper en lecture n'impose pas le SQL brut pour les écritures."
     },
     "status": "published"
   },
@@ -1105,18 +1110,23 @@
       },
       {
         "key": "B",
-        "en": "Disable the concurrency token for that entity",
-        "fr": "Désactiver le jeton de concurrence pour cette entité"
+        "en": "Disable the concurrency token for that entity so the update goes through",
+        "fr": "Désactiver le jeton de concurrence de cette entité pour que la mise à jour passe"
       },
       {
         "key": "C",
-        "en": "Get ex.Entries[0].GetDatabaseValues(), merge or reload, set the new original values and retry SaveChanges",
-        "fr": "Récupérer ex.Entries[0].GetDatabaseValues(), fusionner ou recharger, fixer les nouvelles valeurs originales et réessayer SaveChanges"
+        "en": "Read GetDatabaseValues(), merge or reload, reset the original values, retry",
+        "fr": "Lire GetDatabaseValues(), fusionner ou recharger, mettre à jour les valeurs originales, réessayer"
       },
       {
         "key": "D",
         "en": "Catch it and call SaveChanges again unchanged",
         "fr": "L'intercepter et rappeler SaveChanges sans rien changer"
+      },
+      {
+        "key": "E",
+        "en": "Log the exception and move on: the changes are already saved",
+        "fr": "Journaliser l'exception et continuer : les changements sont déjà enregistrés"
       }
     ],
     "correct": [
@@ -1124,8 +1134,8 @@
       "C"
     ],
     "explanation": {
-      "en": "Retrying unchanged fails again (same stale version). Either let the user decide (409, usual for editing screens) or resolve in code (client wins / store wins / merge). On PostgreSQL the token is usually xmin; on SQL Server rowversion via [Timestamp].",
-      "fr": "Réessayer sans rien changer échoue à nouveau (même version périmée). Soit laisser l'utilisateur décider (409, habituel pour les écrans d'édition), soit résoudre dans le code (client gagne / base gagne / fusion). Sous PostgreSQL le jeton est souvent xmin ; sous SQL Server rowversion via [Timestamp]."
+      "en": "Either let the user decide, with 409 Conflict so the client reloads and retries (usual for editing screens), or resolve in code: read the database values from the exception's entry, merge or reload (client wins, store wins or merge), set them as the new original values, then retry SaveChanges. Retrying unchanged fails again, since the entity still carries the same stale version. Disabling the concurrency token only hides the conflict and lets one update silently overwrite the other. SaveChanges saved nothing when it threw, so logging the exception and moving on loses the update. On PostgreSQL the token is usually xmin; on SQL Server rowversion via [Timestamp].",
+      "fr": "Soit laisser l'utilisateur décider, avec un 409 Conflict pour que le client recharge et réessaie (habituel pour les écrans d'édition), soit résoudre dans le code : lire les valeurs en base depuis l'entrée de l'exception, fusionner ou recharger (client gagne, base gagne ou fusion), en faire les nouvelles valeurs originales, puis réessayer SaveChanges. Réessayer sans rien changer échoue à nouveau, car l'entité porte toujours la même version périmée. Désactiver le jeton de concurrence ne fait que masquer le conflit et laisse une mise à jour écraser l'autre sans bruit. SaveChanges n'a rien enregistré quand il a levé l'exception : la journaliser et continuer perd la mise à jour. Sous PostgreSQL le jeton est souvent xmin ; sous SQL Server rowversion via [Timestamp]."
     },
     "status": "published"
   },
@@ -1142,8 +1152,8 @@
     "options": [
       {
         "key": "A",
-        "en": "Use AsNoTracking for the read",
-        "fr": "Utiliser AsNoTracking pour la lecture"
+        "en": "Use AsNoTracking when reading the product",
+        "fr": "Utiliser AsNoTracking pour lire le produit"
       },
       {
         "key": "B",
@@ -1165,8 +1175,8 @@
       "C"
     ],
     "explanation": {
-      "en": "The database applies 'Quantity = Quantity - qty' atomically, so both decrements count (result 5) and the WHERE clause refuses negative stock (0 rows = out of stock). Note: ExecuteUpdate bypasses the change tracker and concurrency tokens.",
-      "fr": "La base applique « Quantity = Quantity - qty » de façon atomique, donc les deux retraits comptent (résultat 5) et la clause WHERE refuse un stock négatif (0 ligne = rupture). Attention : ExecuteUpdate contourne le change tracker et les jetons de concurrence."
+      "en": "The database applies 'Quantity = Quantity - qty' atomically, so both decrements count (result 5) and the WHERE clause refuses negative stock (0 rows = out of stock). Note: ExecuteUpdate bypasses the change tracker and concurrency tokens. Reading the product, subtracting in C# and calling SaveChanges lets one order overwrite the other when there is no row version; AsNoTracking changes nothing for the write; and a C# lock only protects one process, not several instances of the app.",
+      "fr": "La base applique « Quantity = Quantity - qty » de façon atomique, donc les deux retraits comptent (résultat 5) et la clause WHERE refuse un stock négatif (0 ligne = rupture). Attention : ExecuteUpdate contourne le change tracker et les jetons de concurrence. Lire le produit, soustraire en C# puis appeler SaveChanges laisse une commande écraser l'autre faute de version de ligne ; AsNoTracking ne change rien à l'écriture ; et un lock C# ne protège qu'un processus, pas plusieurs instances de l'application."
     },
     "status": "published"
   },
