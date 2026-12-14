@@ -1035,5 +1035,1139 @@
     },
     "source": { "title": "Microsoft Learn — Response compression in ASP.NET Core: compression with HTTPS", "url": "https://learn.microsoft.com/aspnet/core/performance/response-compression#explore-compression-with-https" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0027",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A fixed window limiter allows 100 requests per 60-second window. A client sends 100 requests in the last second of one window, then 100 more in the first second of the next one. What happens to these 200 requests?",
+      "fr": "Un limiteur à fenêtre fixe autorise 100 requêtes par fenêtre de 60 secondes. Un client envoie 100 requêtes dans la dernière seconde d'une fenêtre, puis 100 autres dans la première seconde de la suivante. Que deviennent ces 200 requêtes ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The second batch is rejected: the limiter counts the last 60 seconds",
+        "fr": "Le second lot est rejeté : le limiteur compte les 60 dernières secondes"
+      },
+      {
+        "key": "B",
+        "en": "The second batch waits in a queue until a full minute has passed",
+        "fr": "Le second lot attend en file qu'une minute entière soit écoulée"
+      },
+      {
+        "key": "C",
+        "en": "All 200 get through, as the count resets when a window starts",
+        "fr": "Les 200 passent, car le compteur repart de zéro à chaque fenêtre"
+      },
+      {
+        "key": "D",
+        "en": "Half of each batch is rejected to spread the load evenly",
+        "fr": "La moitié de chaque lot est rejetée pour lisser la charge"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A fixed window limiter keeps one counter per window: when the window expires, a new one starts and the limit resets. The first 100 requests fit in the ending window and the next 100 fit in the new one, so the client gets 200 requests through in about two seconds, twice the intended rate. Counting over the last 60 seconds is what a sliding window limiter approximates: it splits the window into segments and carries the requests of recent segments forward, which smooths this edge. Nothing waits in a queue here, since the new window has room, and no limiter rejects a fixed share of each batch to spread the load.",
+      "fr": "Un limiteur à fenêtre fixe tient un compteur par fenêtre : quand la fenêtre expire, une nouvelle commence et la limite repart de zéro. Les 100 premières requêtes tiennent dans la fenêtre qui se termine, les 100 suivantes dans la nouvelle : le client fait passer 200 requêtes en deux secondes environ, le double du débit voulu. Compter sur les 60 dernières secondes, c'est ce qu'approche le limiteur à fenêtre glissante : il découpe la fenêtre en segments et reporte les requêtes des segments récents, ce qui lisse cette frontière. Rien n'attend en file ici, puisque la nouvelle fenêtre a de la place, et aucun limiteur ne rejette une part fixe de chaque lot pour lisser la charge."
+    },
+    "source": { "title": "Microsoft Learn — Rate limiting middleware in ASP.NET Core: Fixed window limiter", "url": "https://learn.microsoft.com/aspnet/core/performance/rate-limit#fixed-window-limiter" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0028",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A class implements IHostedService directly and, in StartAsync, awaits a three-minute cache warm-up before returning. Other hosted services are registered after it, and the host keeps its default settings. What is the effect?",
+      "fr": "Une classe implémente directement IHostedService et, dans StartAsync, attend la fin d'un préchargement de cache de trois minutes avant de rendre la main. D'autres services hébergés sont enregistrés après elle, et l'hôte garde ses réglages par défaut. Quel est l'effet ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Startup stalls: later hosted services wait for StartAsync to end",
+        "fr": "Le démarrage cale : les services suivants attendent StartAsync"
+      },
+      {
+        "key": "B",
+        "en": "Nothing visible: the host runs StartAsync on a background thread",
+        "fr": "Rien de visible : l'hôte lance StartAsync sur un thread d'arrière-plan"
+      },
+      {
+        "key": "C",
+        "en": "Only this service is late, since hosted services start in parallel",
+        "fr": "Seul ce service est en retard, les services démarrant en parallèle"
+      },
+      {
+        "key": "D",
+        "en": "The host fails, since StartAsync must return within five seconds",
+        "fr": "L'hôte échoue, car StartAsync doit rendre la main en cinq secondes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Hosted services start one after the other, and the host starts no further service until the current StartAsync has completed, so a three-minute warm-up holds up everything registered after it. That is why StartAsync should stay short. Long work belongs in a BackgroundService: its ExecuteAsync is called on the thread pool and returns a Task that covers the whole life of the service, so startup carries on. The host does not move StartAsync to a background thread on its own. Starting services concurrently is possible, but only when the app opts in through HostOptions. No five-second rule applies to StartAsync.",
+      "fr": "Les services hébergés démarrent l'un après l'autre, et l'hôte ne démarre aucun autre service tant que le StartAsync en cours n'est pas terminé : un préchargement de trois minutes bloque tout ce qui est enregistré après lui. C'est pourquoi StartAsync doit rester court. Un travail long a sa place dans un BackgroundService : son ExecuteAsync est appelé sur le pool de threads et renvoie une Task qui couvre toute la vie du service, et le démarrage continue. L'hôte ne déplace pas StartAsync sur un thread d'arrière-plan de lui-même. Démarrer les services en parallèle est possible, mais seulement si l'application le demande par HostOptions. Aucune règle de cinq secondes ne s'applique à StartAsync."
+    },
+    "source": { "title": "Microsoft Learn — Background tasks with hosted services in ASP.NET Core: StartAsync", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/host/hosted-services#startasync" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0029",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An app calls AddExceptionHandler<TimeoutHandler>(), then AddExceptionHandler<DefaultHandler>(), and its pipeline calls UseExceptionHandler(). For a TimeoutException, TimeoutHandler writes a 504 response and its TryHandleAsync returns true. What does DefaultHandler do with this exception?",
+      "fr": "Une application appelle AddExceptionHandler<TimeoutHandler>(), puis AddExceptionHandler<DefaultHandler>(), et son pipeline appelle UseExceptionHandler(). Pour une TimeoutException, TimeoutHandler écrit une réponse 504 et son TryHandleAsync renvoie true. Que fait DefaultHandler de cette exception ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It runs next, and may overwrite the 504 with its own response",
+        "fr": "Il s'exécute ensuite et peut remplacer la 504 par sa propre réponse"
+      },
+      {
+        "key": "B",
+        "en": "It is never called: returning true stops the handler chain",
+        "fr": "Il n'est jamais appelé : renvoyer true arrête la chaîne"
+      },
+      {
+        "key": "C",
+        "en": "It runs first, because handlers are called in reverse order",
+        "fr": "Il passe en premier, les gestionnaires étant appelés à rebours"
+      },
+      {
+        "key": "D",
+        "en": "It runs alongside TimeoutHandler, and the first to write wins",
+        "fr": "Il s'exécute en parallèle, et le premier qui écrit l'emporte"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The exception handling middleware goes through the registered IExceptionHandler implementations in the order they were added, and stops at the first one whose TryHandleAsync returns true, which means the exception is handled. TimeoutHandler is registered first and returns true, so DefaultHandler never sees this exception; it only gets a turn when every handler before it returns false. That is why a catch-all handler goes last. The order is not reversed, unlike the stop order of hosted services, and handlers never run in parallel: they are called one at a time. Note that none of them runs if UseExceptionHandler is missing from the pipeline.",
+      "fr": "Le middleware de gestion des exceptions parcourt les implémentations d'IExceptionHandler dans l'ordre où elles ont été ajoutées, et s'arrête à la première dont TryHandleAsync renvoie true, signe que l'exception est traitée. TimeoutHandler est enregistré en premier et renvoie true : DefaultHandler ne voit jamais cette exception ; il n'a son tour que si tous les gestionnaires avant lui renvoient false. C'est pourquoi un gestionnaire fourre-tout se place en dernier. L'ordre n'est pas inversé, contrairement à l'ordre d'arrêt des services hébergés, et les gestionnaires ne tournent jamais en parallèle : ils sont appelés un par un. Aucun d'eux ne s'exécute si UseExceptionHandler manque dans le pipeline."
+    },
+    "source": { "title": "Microsoft Learn — Handle errors in ASP.NET Core: IExceptionHandler", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/error-handling#iexceptionhandler" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0030",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An app mixes controllers and Minimal API endpoints. The team wants one piece of logic, which times each call, to wrap both kinds of endpoints. What does ASP.NET Core offer for this?",
+      "fr": "Une application mélange contrôleurs et endpoints Minimal API. L'équipe veut qu'une même logique, qui chronomètre chaque appel, entoure les deux sortes d'endpoints. Que propose ASP.NET Core pour cela ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A global IActionFilter in AddControllers, which also wraps route handlers",
+        "fr": "Un IActionFilter global dans AddControllers, qui entoure aussi les handlers"
+      },
+      {
+        "key": "B",
+        "en": "Nothing: Minimal API endpoints accept no filters, only middleware",
+        "fr": "Rien : les endpoints Minimal API n'acceptent aucun filtre, que des middlewares"
+      },
+      {
+        "key": "C",
+        "en": "A [ServiceFilter] attribute placed on each Minimal API lambda",
+        "fr": "Un attribut [ServiceFilter] posé sur chaque lambda Minimal API"
+      },
+      {
+        "key": "D",
+        "en": "An endpoint filter, also added with AddEndpointFilter on MapControllers()",
+        "fr": "Un filtre d'endpoint, ajouté aussi par AddEndpointFilter sur MapControllers()"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Minimal APIs have their own filters, endpoint filters, which run code before and after the handler and can inspect its arguments. AddEndpointFilter also works on the builder returned by MapControllers(), so the same filter logic can wrap controller actions and route handlers alike. MVC filters such as IActionFilter, whether global or applied through [ServiceFilter], belong to the filter pipeline that surrounds controller actions and Razor Pages handlers; a Minimal API handler does not go through that pipeline, so they do not run for it. Middleware remains possible for timing, but Minimal APIs do have filters: endpoint filters are their extension point.",
+      "fr": "Les Minimal APIs ont leurs propres filtres, les filtres d'endpoint, qui exécutent du code avant et après le handler et peuvent examiner ses arguments. AddEndpointFilter fonctionne aussi sur le builder renvoyé par MapControllers() : la même logique de filtre peut entourer les actions de contrôleur comme les handlers de route. Les filtres MVC comme IActionFilter, globaux ou posés par [ServiceFilter], appartiennent au pipeline de filtres qui entoure les actions de contrôleur et les handlers Razor Pages ; un handler Minimal API ne passe pas par ce pipeline, ils ne s'exécutent donc pas pour lui. Un middleware reste possible pour chronométrer, mais les Minimal APIs ont bien des filtres : les filtres d'endpoint sont leur point d'extension."
+    },
+    "source": { "title": "Microsoft Learn — Filters in Minimal API apps: Register a filter on controller actions", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/min-api-filters#register-a-filter-on-controller-actions" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0031",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An MVC app keeps the route of the template: app.MapControllerRoute(\"default\", \"{controller=Home}/{action=Index}/{id?}\"). Which action handles a request to /Products/Details/5?",
+      "fr": "Une application MVC garde la route du modèle de projet : app.MapControllerRoute(\"default\", \"{controller=Home}/{action=Index}/{id?}\"). Quelle action traite une requête vers /Products/Details/5 ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Details on ProductsController, with id set to 5",
+        "fr": "Details de ProductsController, avec id égal à 5"
+      },
+      {
+        "key": "B",
+        "en": "Index on HomeController, with 5 passed as a query value",
+        "fr": "Index de HomeController, avec 5 passé dans la chaîne de requête"
+      },
+      {
+        "key": "C",
+        "en": "None, until the action carries a [Route] attribute",
+        "fr": "Aucune, tant que l'action n'a pas d'attribut [Route]"
+      },
+      {
+        "key": "D",
+        "en": "Details on HomeController, the default controller",
+        "fr": "Details de HomeController, le contrôleur par défaut"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "This is conventional routing: one template, declared once, applies to every controller. The path is split into segments that fill the route values controller = Products, action = Details and id = 5, so the request reaches the Details action of ProductsController. The defaults Home and Index only apply when those segments are missing, as for the root URL, and id is optional. Attribute routing, with [Route] or [HttpGet(\"...\")] on the controller or the action, is the other approach, the usual one for REST APIs; conventional routes work without it. The id comes from the path here, not from the query string.",
+      "fr": "C'est le routage conventionnel : un seul modèle, déclaré une fois, s'applique à tous les contrôleurs. Le chemin est découpé en segments qui remplissent les valeurs de route controller = Products, action = Details et id = 5 : la requête arrive sur l'action Details de ProductsController. Les valeurs par défaut Home et Index ne servent que si ces segments manquent, comme pour l'URL racine, et id est facultatif. Le routage par attributs, avec [Route] ou [HttpGet(\"...\")] sur le contrôleur ou l'action, est l'autre approche, habituelle pour les API REST ; les routes conventionnelles fonctionnent sans lui. Ici, id vient du chemin, pas de la chaîne de requête."
+    },
+    "source": { "title": "Microsoft Learn — Routing to controller actions in ASP.NET Core: Set up conventional route", "url": "https://learn.microsoft.com/aspnet/core/mvc/controllers/routing#set-up-conventional-route" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0032",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In a Razor Pages app, the page Pages/Orders.cshtml lists orders. Where does the code that loads the orders for a GET request usually go?",
+      "fr": "Dans une application Razor Pages, la page Pages/Orders.cshtml affiche une liste de commandes. Où se place d'habitude le code qui charge les commandes pour une requête GET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In an OrdersController action that returns the Orders view",
+        "fr": "Dans une action d'un OrdersController qui renvoie la vue Orders"
+      },
+      {
+        "key": "B",
+        "en": "In a middleware mapped to the /Orders path",
+        "fr": "Dans un middleware associé au chemin /Orders"
+      },
+      {
+        "key": "C",
+        "en": "In the OnGet method of the page model, in Orders.cshtml.cs",
+        "fr": "Dans la méthode OnGet du modèle de page, dans Orders.cshtml.cs"
+      },
+      {
+        "key": "D",
+        "en": "In Program.cs, in a MapGet that renders Orders.cshtml",
+        "fr": "Dans Program.cs, par un MapGet qui affiche Orders.cshtml"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "With Razor Pages, a page is its own endpoint: the @page directive lets the .cshtml file handle requests directly, without a controller. Its logic goes in a PageModel class, by convention in the matching .cshtml.cs file, and handler methods are picked by HTTP verb: OnGet, or OnGetAsync, prepares the data for a GET, while OnPost handles a form post. A controller whose actions return views is the MVC pattern, a valid alternative but not how a Razor Page works. Neither a middleware nor a MapGet is where a page's logic goes: both bypass the page model and its handlers.",
+      "fr": "Avec Razor Pages, une page est son propre endpoint : la directive @page permet au fichier .cshtml de traiter les requêtes directement, sans contrôleur. Sa logique va dans une classe PageModel, par convention dans le fichier .cshtml.cs correspondant, et les méthodes de traitement sont choisies selon le verbe HTTP : OnGet, ou OnGetAsync, prépare les données d'un GET, tandis que OnPost traite l'envoi d'un formulaire. Un contrôleur dont les actions renvoient des vues, c'est le modèle MVC, une alternative valable mais pas le fonctionnement d'une Razor Page. Ni un middleware ni un MapGet ne reçoivent la logique d'une page : les deux contournent le modèle de page et ses méthodes."
+    },
+    "source": { "title": "Microsoft Learn — Razor Pages architecture and concepts in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/razor-pages/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0033",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A singleton buffers metrics in memory. They must be flushed during a graceful shutdown, before the shutdown process begins, while some requests may still be running. What should the singleton use?",
+      "fr": "Un singleton garde des métriques en mémoire. Elles doivent être vidées lors d'un arrêt propre, avant que le processus d'arrêt commence, alors que des requêtes peuvent encore tourner. Que doit utiliser le singleton ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IHostApplicationLifetime.ApplicationStarted, which fires again when stopping",
+        "fr": "IHostApplicationLifetime.ApplicationStarted, qui se redéclenche à l'arrêt"
+      },
+      {
+        "key": "B",
+        "en": "A callback registered on IHostApplicationLifetime.ApplicationStopping",
+        "fr": "Un rappel enregistré sur IHostApplicationLifetime.ApplicationStopping"
+      },
+      {
+        "key": "C",
+        "en": "A call to IHostApplicationLifetime.StopApplication() in its constructor",
+        "fr": "Un appel à IHostApplicationLifetime.StopApplication() dans son constructeur"
+      },
+      {
+        "key": "D",
+        "en": "The Dispose method of the controller that records the metrics",
+        "fr": "La méthode Dispose du contrôleur qui enregistre les métriques"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "IHostApplicationLifetime exposes three cancellation tokens for the life of the app. ApplicationStopping is triggered during a graceful shutdown, before the shutdown process begins, so a callback registered on it can flush the buffer while requests may still be in flight. ApplicationStarted fires once, when the host has fully started, and never at shutdown. StopApplication does not react to a shutdown, it asks for one: called in a constructor, it would stop the app as soon as the singleton is created. A controller is created and disposed for each request, so its Dispose runs at the end of every call, not when the app stops.",
+      "fr": "IHostApplicationLifetime expose trois jetons d'annulation pour la vie de l'application. ApplicationStopping se déclenche lors d'un arrêt propre, avant que le processus d'arrêt commence : un rappel enregistré dessus peut vider le tampon alors que des requêtes sont peut-être encore en cours. ApplicationStarted se déclenche une fois, quand l'hôte a fini de démarrer, et jamais à l'arrêt. StopApplication ne réagit pas à un arrêt, il en demande un : appelé dans un constructeur, il arrêterait l'application dès la création du singleton. Un contrôleur est créé puis libéré à chaque requête : son Dispose s'exécute à la fin de chaque appel, pas à l'arrêt de l'application."
+    },
+    "source": { "title": "Microsoft Learn — .NET Generic Host in ASP.NET Core: IHostApplicationLifetime", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host#ihostapplicationlifetime" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0034",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "appsettings.json contains { \"Smtp\": { \"Port\": 587 } }. Which call reads this port as an int?",
+      "fr": "appsettings.json contient { \"Smtp\": { \"Port\": 587 } }. Quel appel lit ce port sous forme d'int ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "configuration.GetValue<int>(\"Smtp.Port\")",
+        "fr": "configuration.GetValue<int>(\"Smtp.Port\")"
+      },
+      {
+        "key": "B",
+        "en": "configuration.GetValue<int>(\"Smtp/Port\")",
+        "fr": "configuration.GetValue<int>(\"Smtp/Port\")"
+      },
+      {
+        "key": "C",
+        "en": "configuration.GetValue<int>(\"Smtp__Port\")",
+        "fr": "configuration.GetValue<int>(\"Smtp__Port\")"
+      },
+      {
+        "key": "D",
+        "en": "configuration.GetValue<int>(\"Smtp:Port\")",
+        "fr": "configuration.GetValue<int>(\"Smtp:Port\")"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The configuration API flattens hierarchical data into keys whose levels are joined by a colon, on every platform: the Port value nested under Smtp becomes Smtp:Port, and GetValue<int> reads it and converts it to an int. The same colon works with GetSection(\"Smtp\")[\"Port\"], or when the whole section is bound to an options class. A dot is part of a key name, not a separator, so Smtp.Port finds nothing and GetValue returns the default, 0. A slash is no separator either. The double underscore is only a spelling for environment variables, where a colon does not work on every platform: that provider turns Smtp__Port into Smtp:Port when it loads them.",
+      "fr": "L'API de configuration aplatit les données hiérarchiques en clés dont les niveaux sont reliés par deux-points, sur toutes les plateformes : la valeur Port imbriquée sous Smtp devient Smtp:Port, et GetValue<int> la lit puis la convertit en int. Les mêmes deux-points servent avec GetSection(\"Smtp\")[\"Port\"], ou quand toute la section est liée à une classe d'options. Un point fait partie du nom d'une clé, ce n'est pas un séparateur : Smtp.Port ne trouve rien et GetValue renvoie la valeur par défaut, 0. La barre oblique n'est pas un séparateur non plus. Le double tiret bas n'est qu'une graphie pour les variables d'environnement, où les deux-points ne marchent pas partout : ce fournisseur transforme Smtp__Port en Smtp:Port au chargement."
+    },
+    "source": { "title": "Microsoft Learn — Configuration in ASP.NET Core: Hierarchical keys", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/configuration/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0035",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A booking model has StartDate and EndDate, each marked [Required]. A new rule says EndDate must come after StartDate. With the built-in MVC validation, where does this rule fit best?",
+      "fr": "Un modèle de réservation a StartDate et EndDate, chacune marquée [Required]. Une nouvelle règle impose que EndDate soit postérieure à StartDate. Avec la validation intégrée de MVC, où cette règle trouve-t-elle le mieux sa place ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In IValidatableObject.Validate, implemented by the model class",
+        "fr": "Dans IValidatableObject.Validate, implémentée par la classe du modèle"
+      },
+      {
+        "key": "B",
+        "en": "In a [Range] attribute on EndDate that names StartDate as minimum",
+        "fr": "Dans un attribut [Range] sur EndDate qui nomme StartDate comme minimum"
+      },
+      {
+        "key": "C",
+        "en": "Nowhere on the server: comparing fields is client-side work",
+        "fr": "Nulle part côté serveur : comparer des champs se fait côté client"
+      },
+      {
+        "key": "D",
+        "en": "In [Required] on EndDate, which also checks the order of dates",
+        "fr": "Dans le [Required] de EndDate, qui vérifie aussi l'ordre des dates"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Attributes such as [Required] or [StringLength] check one property on its own. A rule that spans several properties is class-level validation: the model implements IValidatableObject, and its Validate method returns a ValidationResult naming EndDate when the dates are in the wrong order. MVC calls it during model validation, and the error lands in ModelState like any other. A custom validation attribute on the class is another built-in way, and libraries built on dedicated rule classes exist too. [Range] takes fixed bounds, not the name of another property. [Required] only checks that a value is present. Client-side checks help the user but never replace validation on the server.",
+      "fr": "Les attributs comme [Required] ou [StringLength] vérifient une propriété isolée. Une règle qui porte sur plusieurs propriétés relève de la validation au niveau de la classe : le modèle implémente IValidatableObject, et sa méthode Validate renvoie un ValidationResult qui désigne EndDate quand les dates sont dans le mauvais ordre. MVC l'appelle pendant la validation du modèle, et l'erreur arrive dans ModelState comme les autres. Un attribut de validation personnalisé posé sur la classe est une autre voie intégrée, et des bibliothèques à classes de règles dédiées existent aussi. [Range] prend des bornes fixes, pas le nom d'une autre propriété. [Required] vérifie seulement qu'une valeur est présente. Les contrôles côté client aident l'utilisateur, mais ne remplacent jamais la validation côté serveur."
+    },
+    "source": { "title": "Microsoft Learn — Model validation in ASP.NET Core MVC and Razor Pages: IValidatableObject", "url": "https://learn.microsoft.com/aspnet/core/mvc/models/validation#ivalidatableobject" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0036",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In an MVC app, a filter must return a cached response for some requests before model binding runs, so that binding is skipped entirely. Which kind of filter fits?",
+      "fr": "Dans une application MVC, un filtre doit renvoyer une réponse en cache pour certaines requêtes avant la liaison de modèle, pour que la liaison soit entièrement évitée. Quel type de filtre convient ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An action filter, in OnActionExecuting",
+        "fr": "Un filtre d'action, dans OnActionExecuting"
+      },
+      {
+        "key": "B",
+        "en": "A result filter, in OnResultExecuting",
+        "fr": "Un filtre de résultat, dans OnResultExecuting"
+      },
+      {
+        "key": "C",
+        "en": "A resource filter, in OnResourceExecuting",
+        "fr": "Un filtre de ressource, dans OnResourceExecuting"
+      },
+      {
+        "key": "D",
+        "en": "An exception filter, in OnException",
+        "fr": "Un filtre d'exception, dans OnException"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "MVC filters run in stages: authorization filters first, then resource filters, then model binding, then action filters around the action method, and result filters around the execution of the result; exception filters only react to unhandled exceptions. A resource filter's OnResourceExecuting runs before model binding, so setting a result there short-circuits the rest of the pipeline, which is what a caching filter needs on a hit. An action filter comes too late: by the time OnActionExecuting runs, the arguments are already bound. A result filter runs later still, around the result. An exception filter is not called at all on a request that succeeds.",
+      "fr": "Les filtres MVC s'exécutent par étapes : d'abord les filtres d'autorisation, puis les filtres de ressource, puis la liaison de modèle, puis les filtres d'action autour de la méthode d'action, et les filtres de résultat autour de l'exécution du résultat ; les filtres d'exception ne réagissent qu'aux exceptions non gérées. Le OnResourceExecuting d'un filtre de ressource s'exécute avant la liaison de modèle : y fixer un résultat court-circuite la suite du pipeline, ce qu'il faut à un filtre de cache quand l'entrée existe. Un filtre d'action arrive trop tard : quand OnActionExecuting s'exécute, les arguments sont déjà liés. Un filtre de résultat vient plus tard encore, autour du résultat. Un filtre d'exception n'est pas appelé du tout pour une requête qui réussit."
+    },
+    "source": { "title": "Microsoft Learn — Filters in ASP.NET Core: Filter types", "url": "https://learn.microsoft.com/aspnet/core/mvc/controllers/filters#filter-types" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0037",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An action takes an IFormFile parameter, and the app runs on Kestrel with its default limits. Small files upload fine, but a 50 MB file is rejected before the action runs. Why?",
+      "fr": "Une action prend un paramètre IFormFile, et l'application tourne sur Kestrel avec ses limites par défaut. Les petits fichiers passent, mais un fichier de 50 Mo est rejeté avant que l'action s'exécute. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IFormFile only accepts files up to 64 KB, kept in memory",
+        "fr": "IFormFile n'accepte que des fichiers de 64 Ko au plus, gardés en mémoire"
+      },
+      {
+        "key": "B",
+        "en": "The body is over Kestrel's default limit of about 28.6 MB",
+        "fr": "Le corps dépasse la limite par défaut de Kestrel, environ 28,6 Mo"
+      },
+      {
+        "key": "C",
+        "en": "50 MB is over the 32 MB default of MultipartBodyLengthLimit",
+        "fr": "50 Mo dépasse les 32 Mo par défaut de MultipartBodyLengthLimit"
+      },
+      {
+        "key": "D",
+        "en": "Every upload needs [DisableRequestSizeLimit], whatever its size",
+        "fr": "Tout envoi exige [DisableRequestSizeLimit], quelle que soit sa taille"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Kestrel caps the request body at 30,000,000 bytes by default, about 28.6 MB, so a 50 MB upload fails before model binding. The limit can be raised for one action with [RequestSizeLimit], or for the server through Kestrel's MaxRequestBodySize. Even then, IFormFile buffers the whole file before the action runs, so for large files, streaming the multipart body is the better choice. The 64 KB figure is the memory threshold: a larger file is moved to a temporary file on disk, not refused. MultipartBodyLengthLimit defaults to 128 MB, not 32 MB. Small files already work, so no attribute is needed on every upload.",
+      "fr": "Kestrel limite par défaut le corps de requête à 30 000 000 octets, environ 28,6 Mo : un envoi de 50 Mo échoue avant la liaison de modèle. La limite se relève pour une action avec [RequestSizeLimit], ou pour le serveur par le MaxRequestBodySize de Kestrel. Même alors, IFormFile met tout le fichier en tampon avant l'action : pour les gros fichiers, lire le corps multipart en flux est le meilleur choix. Les 64 Ko sont le seuil de mémoire : un fichier plus gros passe dans un fichier temporaire sur disque, il n'est pas refusé. MultipartBodyLengthLimit vaut 128 Mo par défaut, pas 32 Mo. Les petits fichiers passent déjà : aucun attribut n'est nécessaire sur chaque envoi."
+    },
+    "source": { "title": "Microsoft Learn — Upload files in ASP.NET Core: Kestrel maximum request body size", "url": "https://learn.microsoft.com/aspnet/core/mvc/models/file-uploads" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0038",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An endpoint is mapped with app.MapGet(\"/products/{id}\", (int id, int page) => ...). A client calls GET /products/42?page=3. Where do the two parameter values come from?",
+      "fr": "Un endpoint est déclaré avec app.MapGet(\"/products/{id}\", (int id, int page) => ...). Un client appelle GET /products/42?page=3. D'où viennent les valeurs des deux paramètres ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both come from the route, in the order of the parameters",
+        "fr": "Les deux viennent de la route, dans l'ordre des paramètres"
+      },
+      {
+        "key": "B",
+        "en": "id from the route, page from a request header",
+        "fr": "id de la route, page d'un en-tête de la requête"
+      },
+      {
+        "key": "C",
+        "en": "id from the route, page from a JSON body to send",
+        "fr": "id de la route, page d'un corps JSON à envoyer"
+      },
+      {
+        "key": "D",
+        "en": "id from the route, page from the query string",
+        "fr": "id de la route, page de la chaîne de requête"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Without explicit attributes, Minimal APIs infer where each parameter comes from. id matches the {id} placeholder of the route template, so it takes 42 from the path. page appears nowhere in the template and is a simple type, so it binds from the query string: ?page=3 sets it to 3. Since int is not nullable, page is required here; a call without it fails with a bad request, while int? or a default value would make it optional. A header is read only when the parameter carries [FromHeader]. An int is never read from a JSON body, and a GET request has no body to bind. Binding does not follow parameter order.",
+      "fr": "Sans attribut explicite, les Minimal APIs déduisent la provenance de chaque paramètre. id correspond à l'espace réservé {id} du modèle de route : il prend 42 dans le chemin. page n'apparaît pas dans le modèle et c'est un type simple : il se lie à la chaîne de requête, et ?page=3 lui donne 3. Comme int n'accepte pas null, page est obligatoire ici ; un appel sans lui échoue en requête invalide, alors qu'un int? ou une valeur par défaut le rendrait facultatif. Un en-tête n'est lu que si le paramètre porte [FromHeader]. Un int n'est jamais lu dans un corps JSON, et une requête GET n'a pas de corps à lier. La liaison ne suit pas l'ordre des paramètres."
+    },
+    "source": { "title": "Microsoft Learn — Parameter binding in Minimal API apps", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/parameter-binding" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0039",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "var outer = app.MapGroup(\"/outer\"); var inner = outer.MapGroup(\"/inner\"); inner.AddEndpointFilter(LogInner); outer.AddEndpointFilter(LogOuter); inner.MapGet(\"/\", handler).AddEndpointFilter(LogEndpoint); For a request to /outer/inner/, in what order do the filters run?",
+      "fr": "var outer = app.MapGroup(\"/outer\"); var inner = outer.MapGroup(\"/inner\"); inner.AddEndpointFilter(LogInner); outer.AddEndpointFilter(LogOuter); inner.MapGet(\"/\", handler).AddEndpointFilter(LogEndpoint); Pour une requête vers /outer/inner/, dans quel ordre les filtres s'exécutent-ils ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "LogOuter, then LogInner, then LogEndpoint",
+        "fr": "LogOuter, puis LogInner, puis LogEndpoint"
+      },
+      {
+        "key": "B",
+        "en": "LogInner, then LogOuter, then LogEndpoint",
+        "fr": "LogInner, puis LogOuter, puis LogEndpoint"
+      },
+      {
+        "key": "C",
+        "en": "LogEndpoint, then LogInner, then LogOuter",
+        "fr": "LogEndpoint, puis LogInner, puis LogOuter"
+      },
+      {
+        "key": "D",
+        "en": "LogInner and LogEndpoint only: nested groups skip outer filters",
+        "fr": "LogInner et LogEndpoint seuls : un sous-groupe ignore les filtres parents"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A route group gives a common prefix and conventions to every endpoint it contains, nested groups included: this endpoint answers on /outer/inner/ and receives the filters of both groups, as if each had been added to it one by one. Group filters are ordered from the outside in, whatever the order of the calls in the code: the outer group's filter runs first, then the inner group's, then the filter added on the endpoint itself, and finally the handler. Registering the inner filter earlier in the code does not move it ahead of the outer one, and the endpoint's own filter, being the innermost, runs last rather than first.",
+      "fr": "Un groupe de routes donne un préfixe et des conventions communes à tous les endpoints qu'il contient, sous-groupes compris : cet endpoint répond sur /outer/inner/ et reçoit les filtres des deux groupes, comme s'ils lui avaient été ajoutés un à un. Les filtres de groupe s'ordonnent de l'extérieur vers l'intérieur, quel que soit l'ordre des appels dans le code : le filtre du groupe externe passe d'abord, puis celui du groupe interne, puis le filtre ajouté sur l'endpoint lui-même, et enfin le handler. Enregistrer le filtre interne plus tôt dans le code ne le fait pas passer avant le filtre externe, et le filtre propre à l'endpoint, le plus intérieur, passe en dernier et non en premier."
+    },
+    "source": { "title": "Microsoft Learn — Route handlers in Minimal API apps: Route groups", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/minimal-apis/route-handlers#route-groups" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0040",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A .NET 9 web API calls builder.Services.AddOpenApi() and app.MapOpenApi(). What does a browser get at /openapi/v1.json?",
+      "fr": "Une API web .NET 9 appelle builder.Services.AddOpenApi() et app.MapOpenApi(). Qu'obtient un navigateur sur /openapi/v1.json ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An interactive page for trying each endpoint, such as Swagger UI",
+        "fr": "Une page interactive pour essayer chaque endpoint, type Swagger UI"
+      },
+      {
+        "key": "B",
+        "en": "A JSON description of the endpoints, parameters and responses",
+        "fr": "Une description JSON des endpoints, paramètres et réponses"
+      },
+      {
+        "key": "C",
+        "en": "The C# source code of a client generated for the API",
+        "fr": "Le code source C# d'un client généré pour l'API"
+      },
+      {
+        "key": "D",
+        "en": "A JSON report of the latest requests and their timings",
+        "fr": "Un rapport JSON des dernières requêtes et de leurs durées"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "OpenAPI is a standard, language-neutral description of an HTTP API: its paths, operations, parameters, request bodies and responses. Since .NET 9, the Microsoft.AspNetCore.OpenApi package builds this document from the app's endpoints, and MapOpenApi serves it, by default at /openapi/{documentName}.json, hence v1.json for the default document. Tools then consume it: client generators, test tools, interactive explorers. Such an explorer, like Swagger UI or Scalar, is not included by default and must be added separately. Client code is what a generator may produce from the document, not what the endpoint returns. The document describes the API's contract, not its traffic or its timings.",
+      "fr": "OpenAPI est une description standard, indépendante du langage, d'une API HTTP : ses chemins, opérations, paramètres, corps de requête et réponses. Depuis .NET 9, le package Microsoft.AspNetCore.OpenApi construit ce document à partir des endpoints de l'application, et MapOpenApi le sert, par défaut sur /openapi/{documentName}.json, d'où v1.json pour le document par défaut. Des outils l'exploitent ensuite : générateurs de clients, outils de test, explorateurs interactifs. Un tel explorateur, comme Swagger UI ou Scalar, n'est pas inclus par défaut et s'ajoute à part. Du code client, c'est ce qu'un générateur peut tirer du document, pas ce que renvoie l'endpoint. Le document décrit le contrat de l'API, pas son trafic ni ses durées."
+    },
+    "source": { "title": "Microsoft Learn — Generate OpenAPI documents", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/aspnetcore-openapi" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0041",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A .NET 10 API generates its document with Microsoft.AspNetCore.OpenApi. Its handler methods and request types carry /// <summary> comments, yet the OpenAPI document shows none of them. What is missing?",
+      "fr": "Une API .NET 10 génère son document avec Microsoft.AspNetCore.OpenApi. Ses méthodes de traitement et ses types de requête portent des commentaires /// <summary>, mais le document OpenAPI n'en montre aucun. Que manque-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Swashbuckle, as the built-in generator never reads XML comments",
+        "fr": "Swashbuckle, car le générateur intégré ne lit jamais les commentaires XML"
+      },
+      {
+        "key": "B",
+        "en": "A Release build, as comments are read only from optimized builds",
+        "fr": "Une compilation Release, seule version dont les commentaires sont lus"
+      },
+      {
+        "key": "C",
+        "en": "GenerateDocumentationFile set to true in the project file",
+        "fr": "GenerateDocumentationFile réglé à true dans le fichier projet"
+      },
+      {
+        "key": "D",
+        "en": "A call to IncludeXmlComments in the options of AddOpenApi",
+        "fr": "Un appel à IncludeXmlComments dans les options d'AddOpenApi"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In .NET 10, Microsoft.AspNetCore.OpenApi ships a source generator that reads XML documentation comments at compile time and adds them to the generated document, with nothing to configure in code. It relies on the compiler producing the XML documentation, which GenerateDocumentationFile turns on in the project file; referenced projects that enable it contribute their comments too. Swashbuckle is not needed, since the built-in generator reads the comments itself. IncludeXmlComments belongs to Swashbuckle's options and does not exist on AddOpenApi. The build configuration plays no part: a Debug build carries the comments as well. Without XML comments, WithSummary and WithDescription set the same metadata in code.",
+      "fr": "En .NET 10, Microsoft.AspNetCore.OpenApi fournit un générateur de source qui lit les commentaires de documentation XML à la compilation et les ajoute au document généré, sans rien configurer dans le code. Il a besoin que le compilateur produise la documentation XML, ce qu'active GenerateDocumentationFile dans le fichier projet ; les projets référencés qui l'activent apportent aussi leurs commentaires. Swashbuckle n'est pas nécessaire : le générateur intégré lit les commentaires lui-même. IncludeXmlComments appartient aux options de Swashbuckle et n'existe pas sur AddOpenApi. La configuration de compilation ne joue aucun rôle : une compilation Debug porte aussi les commentaires. Sans commentaires XML, WithSummary et WithDescription posent les mêmes métadonnées dans le code."
+    },
+    "source": { "title": "Microsoft Learn — OpenAPI XML documentation comment support in ASP.NET Core: Enable XML documentation", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/openapi/openapi-comments#enable-xml-documentation-in-an-aspnet-core-api-project" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0042",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Code calls builder.Configuration.GetConnectionString(\"Orders\"). Which configuration key does it read?",
+      "fr": "Le code appelle builder.Configuration.GetConnectionString(\"Orders\"). Quelle clé de configuration lit-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Orders:ConnectionString",
+        "fr": "Orders:ConnectionString"
+      },
+      {
+        "key": "B",
+        "en": "Database:ConnectionStrings:Orders",
+        "fr": "Database:ConnectionStrings:Orders"
+      },
+      {
+        "key": "C",
+        "en": "ConnectionStrings:Default",
+        "fr": "ConnectionStrings:Default"
+      },
+      {
+        "key": "D",
+        "en": "ConnectionStrings:Orders",
+        "fr": "ConnectionStrings:Orders"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "GetConnectionString is a shorthand: it looks in the ConnectionStrings section and returns the value stored under the given name, so GetConnectionString(\"Orders\") reads the same value as configuration[\"ConnectionStrings:Orders\"]. The section name is fixed and sits at the root of the configuration, which is why appsettings.json usually has a top-level ConnectionStrings object. Like any key, it can come from any source: an environment variable named ConnectionStrings__Orders overrides the file. Putting the name first, as in Orders:ConnectionString, or nesting the section under another one, as in Database:ConnectionStrings:Orders, finds nothing and returns null. The name is used as given, with no fallback to an entry called Default.",
+      "fr": "GetConnectionString est un raccourci : il cherche dans la section ConnectionStrings et renvoie la valeur rangée sous le nom donné, donc GetConnectionString(\"Orders\") lit la même valeur que configuration[\"ConnectionStrings:Orders\"]. Le nom de section est fixe et se trouve à la racine de la configuration, d'où l'objet ConnectionStrings au premier niveau d'appsettings.json. Comme toute clé, elle peut venir de n'importe quelle source : une variable d'environnement nommée ConnectionStrings__Orders l'emporte sur le fichier. Mettre le nom devant, comme dans Orders:ConnectionString, ou imbriquer la section sous une autre, comme dans Database:ConnectionStrings:Orders, ne trouve rien et renvoie null. Le nom est pris tel quel, sans repli sur une entrée appelée Default."
+    },
+    "source": { "title": "Microsoft Learn — ConfigurationExtensions.GetConnectionString Method", "url": "https://learn.microsoft.com/dotnet/api/microsoft.extensions.configuration.configurationextensions.getconnectionstring" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0043",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Logging:LogLevel:Default is Warning and Logging:LogLevel:MyApp.Orders is Debug. The class MyApp.Orders.Checkout logs through ILogger<Checkout> and calls LogInformation. Is the message written?",
+      "fr": "Logging:LogLevel:Default vaut Warning et Logging:LogLevel:MyApp.Orders vaut Debug. La classe MyApp.Orders.Checkout journalise par ILogger<Checkout> et appelle LogInformation. Le message est-il écrit ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes: MyApp.Orders applies, as the longest matching category prefix",
+        "fr": "Oui : MyApp.Orders s'applique, plus long préfixe de catégorie qui correspond"
+      },
+      {
+        "key": "B",
+        "en": "No: Default applies, since no rule names MyApp.Orders.Checkout",
+        "fr": "Non : Default s'applique, aucune règle ne nomme MyApp.Orders.Checkout"
+      },
+      {
+        "key": "C",
+        "en": "No: the strictest of the matching rules, Warning, wins",
+        "fr": "Non : la plus stricte des règles qui correspondent, Warning, l'emporte"
+      },
+      {
+        "key": "D",
+        "en": "Yes, but only for the providers that have their own LogLevel section",
+        "fr": "Oui, mais seulement pour les fournisseurs qui ont leur propre section LogLevel"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "ILogger<Checkout> uses the full type name, MyApp.Orders.Checkout, as its category. When the logger is created, the filtering rules are matched against that category, and among those that match, the rule with the longest category prefix is kept. MyApp.Orders is a prefix of the category and longer than Default, which matches every category, so the minimum level is Debug and an Information message passes. A rule does not need to name the class exactly: a namespace prefix is enough. The matching rules are not combined to keep the strictest level; one rule wins. A LogLevel section directly under Logging applies to every provider without a section of its own.",
+      "fr": "ILogger<Checkout> prend le nom complet du type, MyApp.Orders.Checkout, comme catégorie. À la création du logger, les règles de filtrage sont comparées à cette catégorie, et parmi celles qui correspondent, la règle au plus long préfixe de catégorie est retenue. MyApp.Orders est un préfixe de la catégorie, plus long que Default, qui correspond à toutes les catégories : le niveau minimal est Debug, et un message Information passe. Une règle n'a pas besoin de nommer la classe exactement : un préfixe d'espace de noms suffit. Les règles qui correspondent ne se combinent pas pour garder le niveau le plus strict ; une seule l'emporte. Une section LogLevel placée directement sous Logging vaut pour tout fournisseur qui n'a pas la sienne."
+    },
+    "source": { "title": "Microsoft Learn — Logging in .NET and ASP.NET Core: How filtering rules are applied", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/logging/#how-filtering-rules-are-applied" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0044",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A controller action returns IAsyncEnumerable<Product> straight from an EF Core query, and the app keeps the default System.Text.Json formatter. How is the response written?",
+      "fr": "Une action de contrôleur renvoie IAsyncEnumerable<Product> directement depuis une requête EF Core, et l'application garde le formateur System.Text.Json par défaut. Comment la réponse est-elle écrite ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "MVC first copies every product into a list, and only then serializes it",
+        "fr": "MVC copie d'abord tous les produits dans une liste, puis la sérialise"
+      },
+      {
+        "key": "B",
+        "en": "Items are serialized as they arrive, without buffering the whole list",
+        "fr": "Les éléments sont sérialisés à leur arrivée, sans tamponner la liste"
+      },
+      {
+        "key": "C",
+        "en": "Each product goes out as a separate server-sent event",
+        "fr": "Chaque produit part comme un événement server-sent distinct"
+      },
+      {
+        "key": "D",
+        "en": "MVC throws, since it cannot serialize an async sequence",
+        "fr": "MVC lève une exception, faute de savoir sérialiser une séquence async"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "With System.Text.Json, MVC relies on the serializer's own support for IAsyncEnumerable<T>: it iterates the sequence asynchronously and writes each item into the JSON array as it comes, without holding the whole result in memory first. The client still receives one ordinary JSON array in a single response; streaming changes how the server produces it, not the format. Buffering into a list is what happens to an action returning IEnumerable<T>, and to IAsyncEnumerable<T> as well when the formatter is Newtonsoft.Json or XML. Server-sent events are a different format, which the endpoint would have to produce explicitly. MVC handles async sequences, so nothing throws.",
+      "fr": "Avec System.Text.Json, MVC s'appuie sur la prise en charge d'IAsyncEnumerable<T> par le sérialiseur : il parcourt la séquence de façon asynchrone et écrit chaque élément dans le tableau JSON à son arrivée, sans garder d'abord tout le résultat en mémoire. Le client reçoit toujours un tableau JSON ordinaire dans une seule réponse ; le flux change la façon dont le serveur le produit, pas le format. La mise en tampon dans une liste, c'est le sort d'une action qui renvoie IEnumerable<T>, et aussi d'IAsyncEnumerable<T> quand le formateur est Newtonsoft.Json ou XML. Les server-sent events sont un autre format, que l'endpoint devrait produire explicitement. MVC sait traiter les séquences async : rien ne lève d'exception."
+    },
+    "source": { "title": "Microsoft Learn — Controller action return types in ASP.NET Core web API: Return IEnumerable<T> or IAsyncEnumerable<T>", "url": "https://learn.microsoft.com/aspnet/core/web-api/action-return-types#return-ienumerablet-or-iasyncenumerablet" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0045",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team deploys an ASP.NET Core app served by Kestrel to production. Must a reverse proxy such as Nginx or IIS sit in front of it?",
+      "fr": "Une équipe déploie en production une application ASP.NET Core servie par Kestrel. Un proxy inverse comme Nginx ou IIS doit-il obligatoirement se placer devant ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Yes: Kestrel is a development server, not meant for production",
+        "fr": "Oui : Kestrel est un serveur de développement, pas de production"
+      },
+      {
+        "key": "B",
+        "en": "Yes: Kestrel cannot do HTTPS, so the proxy must handle TLS",
+        "fr": "Oui : Kestrel ne gère pas HTTPS, le proxy doit assurer TLS"
+      },
+      {
+        "key": "C",
+        "en": "No: Kestrel can face the Internet alone or sit behind a proxy",
+        "fr": "Non : Kestrel peut être exposé seul ou placé derrière un proxy"
+      },
+      {
+        "key": "D",
+        "en": "No: Kestrel is itself a reverse proxy in front of the app",
+        "fr": "Non : Kestrel est lui-même un proxy inverse devant l'application"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Kestrel is the cross-platform web server that ASP.NET Core templates use by default, and it is built for production. Both setups are supported: Kestrel as the edge server facing the Internet, or Kestrel behind a reverse proxy such as IIS, Nginx, Apache or YARP. A proxy is a choice, useful for instance when several apps must share one IP address and port, which Kestrel alone does not support, or to centralize TLS and load balancing. Kestrel handles HTTPS itself, with its own certificates. It is the server that runs the app's request pipeline, not a proxy forwarding requests to another server.",
+      "fr": "Kestrel est le serveur web multiplateforme qu'utilisent par défaut les modèles ASP.NET Core, et il est conçu pour la production. Les deux montages sont pris en charge : Kestrel en serveur de périphérie exposé à Internet, ou Kestrel derrière un proxy inverse comme IIS, Nginx, Apache ou YARP. Le proxy est un choix, utile par exemple quand plusieurs applications doivent partager une même adresse IP et un même port, ce que Kestrel seul ne permet pas, ou pour centraliser TLS et la répartition de charge. Kestrel gère HTTPS lui-même, avec ses propres certificats. C'est le serveur qui exécute le pipeline de requêtes de l'application, pas un proxy qui transmet les requêtes à un autre serveur."
+    },
+    "source": { "title": "Microsoft Learn — When to use a reverse proxy with the ASP.NET Core Kestrel web server", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/servers/kestrel/when-to-use-a-reverse-proxy" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0046",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A middleware works out the tenant from the host name and stores it in HttpContext.Items[\"Tenant\"]; an endpoint further down reads it. How long does this value live?",
+      "fr": "Un middleware déduit le tenant du nom d'hôte et le range dans HttpContext.Items[\"Tenant\"] ; un endpoint plus loin le lit. Combien de temps cette valeur vit-elle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The user's session: it is kept across that user's requests",
+        "fr": "La session de l'utilisateur : elle survit d'une de ses requêtes à l'autre"
+      },
+      {
+        "key": "B",
+        "en": "The application: every request then sees the last tenant set",
+        "fr": "L'application : chaque requête voit ensuite le dernier tenant écrit"
+      },
+      {
+        "key": "C",
+        "en": "The connection: requests on one keep-alive connection share it",
+        "fr": "La connexion : les requêtes d'une même connexion keep-alive la partagent"
+      },
+      {
+        "key": "D",
+        "en": "The current request: it is discarded once the request is done",
+        "fr": "La requête en cours : elle est jetée une fois la requête traitée"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "HttpContext.Items is a dictionary attached to the HttpContext of one request. Components along the pipeline, middleware, filters and endpoints, use it to share data while that request is processed, and its contents are discarded afterwards. Each new request starts with an empty collection, so the tenant is worked out again every time and requests never see each other's value, even from the same user or over the same connection. Keeping data between a user's requests is what session state or cookies are for, and data for the whole application belongs in a singleton or a cache. Using a private object as the key, rather than a string, avoids clashes between components.",
+      "fr": "HttpContext.Items est un dictionnaire attaché au HttpContext d'une requête. Les composants du pipeline, middlewares, filtres et endpoints, s'en servent pour partager des données pendant le traitement de cette requête, et son contenu est jeté ensuite. Chaque nouvelle requête part d'une collection vide : le tenant est donc redéterminé à chaque fois, et les requêtes ne voient jamais la valeur des autres, même pour un même utilisateur ou sur une même connexion. Garder des données d'une requête à l'autre pour un utilisateur, c'est le rôle de l'état de session ou des cookies, et les données de toute l'application relèvent d'un singleton ou d'un cache. Prendre un objet privé comme clé, plutôt qu'une chaîne, évite les collisions entre composants."
+    },
+    "source": { "title": "Microsoft Learn — Session and state management in ASP.NET Core: HttpContext.Items", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/app-state#httpcontextitems" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0047",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team compares an old SOAP service with a new REST API. Which statement describes SOAP correctly?",
+      "fr": "Une équipe compare un ancien service SOAP avec une nouvelle API REST. Quelle affirmation décrit correctement SOAP ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "SOAP is an architectural style built around resources, URIs and HTTP verbs",
+        "fr": "SOAP est un style d'architecture fondé sur les ressources, les URI et les verbes HTTP"
+      },
+      {
+        "key": "B",
+        "en": "SOAP is a protocol of XML envelopes, carried over HTTP or other transports",
+        "fr": "SOAP est un protocole d'enveloppes XML, transportées par HTTP ou un autre transport"
+      },
+      {
+        "key": "C",
+        "en": "SOAP sends JSON documents, and only through HTTP GET and POST",
+        "fr": "SOAP envoie des documents JSON, et seulement par HTTP GET et POST"
+      },
+      {
+        "key": "D",
+        "en": "SOAP is the binary format that gRPC uses to encode its messages",
+        "fr": "SOAP est le format binaire qu'utilise gRPC pour encoder ses messages"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "SOAP is a messaging protocol standardised by the W3C: every message is an XML envelope, with an optional header and a body, and a binding framework lets it travel over HTTP or over other transports. REST, by contrast, is an architectural style, not a protocol: it is organised around resources named by URIs and the standard HTTP verbs, and it imposes no format. Resources, URIs and verbs are therefore REST's vocabulary, not SOAP's. SOAP messages are XML, never JSON, and SOAP over HTTP usually relies on POST. gRPC encodes its messages with Protocol Buffers, a binary format unrelated to SOAP.",
+      "fr": "SOAP est un protocole de messagerie normalisé par le W3C : chaque message est une enveloppe XML, avec un en-tête facultatif et un corps, et un cadre de liaison lui permet de circuler sur HTTP ou sur d'autres transports. REST, à l'inverse, est un style d'architecture, pas un protocole : il s'organise autour de ressources nommées par des URI et des verbes HTTP standard, et n'impose aucun format. Ressources, URI et verbes sont donc le vocabulaire de REST, pas celui de SOAP. Les messages SOAP sont en XML, jamais en JSON, et SOAP sur HTTP passe en général par POST. gRPC encode ses messages avec Protocol Buffers, un format binaire sans lien avec SOAP."
+    },
+    "source": { "title": "W3C — SOAP Version 1.2 Part 1: Messaging Framework", "url": "https://www.w3.org/TR/soap12-part1/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0048",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An API keeps each client's current page in server memory between calls, so a request only works on the server that handled the previous one. Which REST constraint does this break?",
+      "fr": "Une API garde en mémoire serveur la page courante de chaque client entre deux appels : une requête ne marche que sur le serveur qui a traité la précédente. Quelle contrainte REST est enfreinte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Uniform interface: every resource must be reachable by a URI",
+        "fr": "Interface uniforme : chaque ressource doit être joignable par une URI"
+      },
+      {
+        "key": "B",
+        "en": "Layered system: a client must never go through a load balancer",
+        "fr": "Système en couches : un client ne doit jamais passer par un répartiteur"
+      },
+      {
+        "key": "C",
+        "en": "Statelessness: each request carries all that the server needs",
+        "fr": "Absence d'état : chaque requête porte tout ce dont le serveur a besoin"
+      },
+      {
+        "key": "D",
+        "en": "Cacheability: every response must be stored by the client",
+        "fr": "Mise en cache : chaque réponse doit être stockée par le client"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "REST APIs use a stateless request model: requests are independent, may arrive in any order, and each one carries what the server needs to process it. Keeping the client's position in one server's memory breaks this and ties the client to that server, which defeats scaling out behind a load balancer. The position belongs in the request, for example as a page parameter or a link to the next page. A uniform interface concerns how resources are identified and handled through standard verbs, and it is not what fails here. A layered system lets intermediaries such as load balancers sit between client and server; it does not forbid them. Cacheability means responses state whether they may be cached, not that clients must store them all.",
+      "fr": "Les API REST suivent un modèle de requêtes sans état : les requêtes sont indépendantes, peuvent arriver dans n'importe quel ordre, et chacune porte ce dont le serveur a besoin pour la traiter. Garder la position du client dans la mémoire d'un serveur enfreint cette règle et lie le client à ce serveur, ce qui ruine la montée en charge derrière un répartiteur. La position doit voyager dans la requête, par exemple en paramètre de page. L'interface uniforme porte sur l'identification des ressources et leurs verbes standard : elle n'est pas en défaut ici. Un système en couches autorise des intermédiaires comme un répartiteur ; il ne les interdit pas. La mise en cache veut dire que les réponses indiquent si elles peuvent être cachées, pas que le client doit toutes les garder."
+    },
+    "source": { "title": "Microsoft Learn — Best practices for RESTful web API design", "url": "https://learn.microsoft.com/azure/architecture/best-practices/api-design" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0049",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "You create a controller for a web API that only returns JSON, with no views. Which base class should it derive from?",
+      "fr": "Tu crées un contrôleur pour une web API qui ne renvoie que du JSON, sans vue. De quelle classe de base doit-il dériver ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "ControllerBase, which handles HTTP requests without view support",
+        "fr": "ControllerBase, qui traite les requêtes HTTP sans gérer les vues"
+      },
+      {
+        "key": "B",
+        "en": "Controller, the only base class that model binding can work with",
+        "fr": "Controller, seule classe de base compatible avec la liaison de modèle"
+      },
+      {
+        "key": "C",
+        "en": "ApiController, a base class kept apart from the MVC one",
+        "fr": "ApiController, une classe de base distincte de celle de MVC"
+      },
+      {
+        "key": "D",
+        "en": "PageModel, since Razor Pages and web APIs share one model",
+        "fr": "PageModel, car Razor Pages et les web API partagent un modèle"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In ASP.NET Core, MVC and web API share one framework. ControllerBase provides what an API needs: helpers such as Ok, NotFound and CreatedAtAction, access to the request, and model binding. Controller derives from ControllerBase and adds view support, such as View() and ViewBag, which a JSON API never uses; that is why API controllers should derive from ControllerBase. Model binding works with both classes, since it belongs to the shared framework. [ApiController] is an attribute that adds API behaviours such as automatic 400 responses, not a base class. PageModel belongs to Razor Pages, which render HTML pages, not API endpoints.",
+      "fr": "Dans ASP.NET Core, MVC et web API partagent un même framework. ControllerBase fournit ce dont une API a besoin : des méthodes comme Ok, NotFound et CreatedAtAction, l'accès à la requête et la liaison de modèle. Controller dérive de ControllerBase et ajoute la gestion des vues, comme View() et ViewBag, dont une API JSON ne se sert jamais ; c'est pourquoi un contrôleur d'API dérive de ControllerBase. La liaison de modèle marche avec les deux classes, puisqu'elle appartient au framework commun. [ApiController] est un attribut qui ajoute des comportements d'API, comme les réponses 400 automatiques, pas une classe de base. PageModel appartient à Razor Pages, qui produit des pages HTML, pas des endpoints d'API."
+    },
+    "source": { "title": "Microsoft Learn — Create web APIs with ASP.NET Core: ControllerBase class", "url": "https://learn.microsoft.com/aspnet/core/web-api/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0050",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An API exposes POST /api/createOrder and POST /api/deleteOrder?id=5. How would a REST design expose these two operations?",
+      "fr": "Une API expose POST /api/createOrder et POST /api/deleteOrder?id=5. Comment un design REST exposerait-il ces deux opérations ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "POST /api/orders/create and POST /api/orders/5/delete",
+        "fr": "POST /api/orders/create et POST /api/orders/5/delete"
+      },
+      {
+        "key": "B",
+        "en": "GET /api/createOrder and GET /api/deleteOrder/5",
+        "fr": "GET /api/createOrder et GET /api/deleteOrder/5"
+      },
+      {
+        "key": "C",
+        "en": "POST /api/orders?action=create and POST /api/orders?action=delete&id=5",
+        "fr": "POST /api/orders?action=create et POST /api/orders?action=delete&id=5"
+      },
+      {
+        "key": "D",
+        "en": "POST /api/orders and DELETE /api/orders/5",
+        "fr": "POST /api/orders et DELETE /api/orders/5"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "In a REST API, the URI names a resource with a noun, and the HTTP method says what to do with it. Orders form a collection, /api/orders: a POST on it creates an order, and a DELETE on /api/orders/5 removes order 5. Putting create or delete in the path, even after the resource, still encodes the verb in the URI, and every call remains a POST. Moving the action to a query string is the same design hidden in a parameter. Switching to GET is worse: GET must be safe, so a GET that creates or deletes data can be triggered by a crawler, a link prefetch or a cache.",
+      "fr": "Dans une API REST, l'URI nomme une ressource par un nom, et la méthode HTTP dit quoi en faire. Les commandes forment une collection, /api/orders : un POST sur elle crée une commande, et un DELETE sur /api/orders/5 supprime la commande 5. Mettre create ou delete dans le chemin, même après la ressource, code toujours le verbe dans l'URI, et chaque appel reste un POST. Déplacer l'action dans la chaîne de requête, c'est le même design caché dans un paramètre. Passer à GET est pire : GET doit être sûr, donc un GET qui crée ou supprime des données peut être déclenché par un robot d'indexation, un préchargement de lien ou un cache."
+    },
+    "source": { "title": "Microsoft Learn — Best practices for RESTful web API design", "url": "https://learn.microsoft.com/azure/architecture/best-practices/api-design" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0051",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A client posts a JSON body to an ASP.NET Core API and wants the response in XML. Which headers express this?",
+      "fr": "Un client envoie un corps JSON à une API ASP.NET Core et veut la réponse en XML. Quels en-têtes l'expriment ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Accept: application/json and Content-Type: application/xml",
+        "fr": "Accept: application/json et Content-Type: application/xml"
+      },
+      {
+        "key": "B",
+        "en": "Content-Type: application/json and Accept: application/xml",
+        "fr": "Content-Type: application/json et Accept: application/xml"
+      },
+      {
+        "key": "C",
+        "en": "Content-Type: application/json; response=xml, with no Accept",
+        "fr": "Content-Type: application/json; response=xml, sans Accept"
+      },
+      {
+        "key": "D",
+        "en": "Accept: application/xml alone, since the body type is inferred",
+        "fr": "Accept: application/xml seul, car le type du corps est déduit"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Content-Type describes the body the request carries, so it says application/json; ASP.NET Core chooses the input formatter that reads the body from it. Accept states which formats the client wants back, so it says application/xml; content negotiation then picks an output formatter able to write XML, provided the XML formatters were added, for example with AddXmlSerializerFormatters. Swapping the two headers declares an XML body that is really JSON, and asks for JSON in return. A made-up response parameter in Content-Type plays no part in negotiation. The server does not guess the body's format: it relies on Content-Type to pick the input formatter.",
+      "fr": "Content-Type décrit le corps que porte la requête, il vaut donc application/json ; ASP.NET Core s'en sert pour choisir le formateur d'entrée qui lit le corps. Accept indique les formats que le client veut recevoir, il vaut donc application/xml ; la négociation de contenu choisit alors un formateur de sortie capable d'écrire du XML, à condition que les formateurs XML aient été ajoutés, par exemple avec AddXmlSerializerFormatters. Inverser les deux en-têtes déclare un corps XML qui est en fait du JSON, et demande du JSON en retour. Un paramètre response inventé dans Content-Type ne joue aucun rôle dans la négociation. Le serveur ne devine pas le format du corps : il s'appuie sur Content-Type pour choisir le formateur d'entrée."
+    },
+    "source": { "title": "Microsoft Learn — Format response data in ASP.NET Core Web API: content negotiation", "url": "https://learn.microsoft.com/aspnet/core/web-api/advanced/formatting" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0052",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In an ASP.NET Core MVC app, which component handles the user's request, works with the model and chooses the view to render?",
+      "fr": "Dans une application ASP.NET Core MVC, quel composant traite la requête de l'utilisateur, travaille avec le modèle et choisit la vue à afficher ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The view, which reads the request and loads the data it shows",
+        "fr": "La vue, qui lit la requête et charge les données qu'elle affiche"
+      },
+      {
+        "key": "B",
+        "en": "The model, which holds the state and routes each request",
+        "fr": "Le modèle, qui porte l'état et route chaque requête"
+      },
+      {
+        "key": "C",
+        "en": "The controller, which coordinates the model and the view",
+        "fr": "Le contrôleur, qui coordonne le modèle et la vue"
+      },
+      {
+        "key": "D",
+        "en": "The middleware pipeline, which replaces controllers in MVC",
+        "fr": "Le pipeline de middlewares, qui remplace les contrôleurs en MVC"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In MVC, the controller handles user interaction: it receives the request, works with the model, and selects the view to render. The model represents the application's state and the business logic that acts on it; routing requests is not its job. The view only presents content: it should hold little logic and display the data the controller passes to it, not load that data itself. Middleware runs before the request reaches a controller and handles cross-cutting concerns such as authentication or logging; it does not replace controllers. Keeping these roles apart lets the business logic change and be tested without touching the user interface.",
+      "fr": "En MVC, le contrôleur gère l'interaction avec l'utilisateur : il reçoit la requête, travaille avec le modèle et choisit la vue à afficher. Le modèle représente l'état de l'application et la logique métier qui agit dessus ; router les requêtes n'est pas son rôle. La vue se contente de présenter le contenu : elle porte peu de logique et affiche les données que le contrôleur lui passe, sans les charger elle-même. Les middlewares s'exécutent avant que la requête n'atteigne un contrôleur et traitent des préoccupations transverses comme l'authentification ou la journalisation ; ils ne remplacent pas les contrôleurs. Séparer ces rôles permet de faire évoluer et de tester la logique métier sans toucher à l'interface."
+    },
+    "source": { "title": "Microsoft Learn — Overview of ASP.NET Core MVC", "url": "https://learn.microsoft.com/aspnet/core/mvc/overview" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.aspnetcore-0053",
+    "version": 1,
+    "theme": "dotnet.aspnetcore",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An ASP.NET Core app hosted on IIS moves from out-of-process hosting to in-process hosting, the default. What changes for each request?",
+      "fr": "Une application ASP.NET Core hébergée sous IIS passe de l'hébergement out-of-process à l'hébergement in-process, le mode par défaut. Qu'est-ce qui change pour chaque requête ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The app runs in the IIS worker process, on IIS HTTP Server instead of Kestrel",
+        "fr": "L'application tourne dans le processus de travail IIS, sur IIS HTTP Server et non Kestrel"
+      },
+      {
+        "key": "B",
+        "en": "IIS still forwards each request to Kestrel, now over a named pipe, not TCP",
+        "fr": "IIS transmet toujours chaque requête à Kestrel, mais par un canal nommé, pas en TCP"
+      },
+      {
+        "key": "C",
+        "en": "The ASP.NET Core Module is dropped: IIS loads the app by itself",
+        "fr": "Le module ASP.NET Core disparaît : IIS charge l'application lui-même"
+      },
+      {
+        "key": "D",
+        "en": "Each request gets its own worker process, which isolates failures",
+        "fr": "Chaque requête reçoit son propre processus de travail, ce qui isole les pannes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "With in-process hosting, the app runs in the same process as the IIS worker, w3wp.exe. The ASP.NET Core Module still loads it, receives each native request and passes it to IIS HTTP Server (IISHttpServer), which takes the place of Kestrel and hands the request to the middleware pipeline. Since nothing is proxied over the loopback adapter any more, throughput is clearly higher than out-of-process, where IIS acts as a reverse proxy in front of a separate Kestrel process. Kestrel is not used in-process, over a pipe or otherwise. The module remains the piece that lets IIS host the app. There is one worker process per application pool, never one per request.",
+      "fr": "En hébergement in-process, l'application tourne dans le même processus que le processus de travail IIS, w3wp.exe. Le module ASP.NET Core la charge toujours, reçoit chaque requête native et la passe à IIS HTTP Server (IISHttpServer), qui prend la place de Kestrel et transmet la requête au pipeline de middlewares. Comme plus rien ne transite par l'interface de bouclage, le débit est nettement plus élevé qu'en out-of-process, où IIS sert de proxy inverse devant un processus Kestrel séparé. Kestrel n'est pas utilisé en in-process, ni par un canal ni autrement. Le module reste la pièce qui permet à IIS d'héberger l'application. Il y a un processus de travail par pool d'applications, jamais un par requête."
+    },
+    "source": { "title": "Microsoft Learn — In-process hosting with IIS and ASP.NET Core: differences between in-process and out-of-process hosting", "url": "https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/in-process-hosting#differences-between-in-process-and-out-of-process-hosting" },
+    "status": "draft"
   }
 ]

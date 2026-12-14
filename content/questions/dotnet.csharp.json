@@ -1055,5 +1055,2453 @@
     },
     "source": { "title": "Microsoft Learn — Exception-handling statements: exception filters", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements#exception-filters-vs-traditional-exception-handling" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0028",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "string a = \"order\"; string b = new string(\"order\".ToCharArray()); The two variables hold distinct string instances with the same characters. What does a == b return?",
+      "fr": "string a = \"order\"; string b = new string(\"order\".ToCharArray()); Les deux variables désignent deux instances distinctes qui ont les mêmes caractères. Que renvoie a == b ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "false, because == compares the two object references",
+        "fr": "false, car == compare les deux références d'objet"
+      },
+      {
+        "key": "B",
+        "en": "true, because == on strings compares the characters",
+        "fr": "true, car == sur des chaînes compare les caractères"
+      },
+      {
+        "key": "C",
+        "en": "true, but only when both strings were interned",
+        "fr": "true, mais seulement si les deux chaînes sont internées"
+      },
+      {
+        "key": "D",
+        "en": "It does not compile: strings need Equals",
+        "fr": "Ça ne compile pas : les chaînes exigent Equals"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The string type overloads ==: two strings are equal when both are null or when they have the same length and the same character at each position. So a == b is true even though b is a separate instance built at run time. Reference comparison is the default only for reference types that do not overload ==; string does, so its operator agrees with Equals. Interning plays no part, since the operator reads the characters, not the addresses. The code compiles: == is defined for strings. The trap appears when both sides are typed as object: then the object operator applies and compares references, which gives false here.",
+      "fr": "Le type string surcharge == : deux chaînes sont égales quand elles sont toutes deux null, ou quand elles ont la même longueur et le même caractère à chaque position. a == b vaut donc true, même si b est une instance distincte créée à l'exécution. La comparaison de références n'est le comportement par défaut que pour les types référence qui ne surchargent pas == ; string le fait, et son opérateur rejoint Equals. L'internement ne joue aucun rôle, puisque l'opérateur lit les caractères et non les adresses. Le code compile : == est défini pour les chaînes. Le piège apparaît quand les deux côtés sont typés object : c'est alors l'opérateur d'object qui s'applique et compare les références, ce qui donne false ici."
+    },
+    "source": { "title": "Microsoft Learn — Equality operators: string equality", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/equality-operators#string-equality" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0029",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "int? discount = null; What happens when the code then reads discount.Value?",
+      "fr": "int? discount = null; Que se passe-t-il quand le code lit ensuite discount.Value ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It returns 0, the default value of int",
+        "fr": "Il renvoie 0, la valeur par défaut de int"
+      },
+      {
+        "key": "B",
+        "en": "It returns null, typed as int?",
+        "fr": "Il renvoie null, typé en int?"
+      },
+      {
+        "key": "C",
+        "en": "It throws an InvalidOperationException",
+        "fr": "Il lève une InvalidOperationException"
+      },
+      {
+        "key": "D",
+        "en": "It throws a NullReferenceException",
+        "fr": "Il lève une NullReferenceException"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "int? is Nullable<int>, a struct with two read-only members: HasValue tells whether a value is present, and Value returns it. When HasValue is false, reading Value throws an InvalidOperationException. Nothing is substituted silently: to get 0 instead, call GetValueOrDefault() or write discount ?? 0. Value is typed int, not int?, so it can never return null. And the exception is not a NullReferenceException, because the variable is a struct, not a null reference: the struct exists, it just holds no value. Check HasValue first, or use a pattern such as discount is int d.",
+      "fr": "int? est Nullable<int>, une struct avec deux membres en lecture seule : HasValue indique si une valeur est présente, et Value la renvoie. Quand HasValue vaut false, lire Value lève une InvalidOperationException. Rien n'est remplacé en silence : pour obtenir 0, il faut appeler GetValueOrDefault() ou écrire discount ?? 0. Value est typé int, pas int?, il ne peut donc jamais renvoyer null. Et l'exception n'est pas une NullReferenceException, car la variable est une struct et non une référence nulle : la struct existe, elle ne contient simplement pas de valeur. Teste HasValue d'abord, ou utilise un motif comme discount is int d."
+    },
+    "source": { "title": "Microsoft Learn — Nullable value types: examination of an instance of a nullable value type", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/nullable-value-types#examination-of-an-instance-of-a-nullable-value-type" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0030",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In the chain IEnumerable<T> → ICollection<T> → IList<T>, a method needs to read items with items[i]. Which is the smallest interface that offers it?",
+      "fr": "Dans la chaîne IEnumerable<T> → ICollection<T> → IList<T>, une méthode doit lire des éléments avec items[i]. Quelle est la plus petite interface qui le permet ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IEnumerable<T>, since foreach already walks the items in order",
+        "fr": "IEnumerable<T>, puisque foreach parcourt déjà les éléments dans l'ordre"
+      },
+      {
+        "key": "B",
+        "en": "ICollection<T>, since it knows the Count of the items",
+        "fr": "ICollection<T>, puisqu'elle connaît le Count des éléments"
+      },
+      {
+        "key": "C",
+        "en": "IReadOnlyCollection<T>, since reading needs no Add",
+        "fr": "IReadOnlyCollection<T>, puisque lire n'exige pas Add"
+      },
+      {
+        "key": "D",
+        "en": "IList<T>, the first one that adds an indexer",
+        "fr": "IList<T>, la première qui ajoute un indexeur"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Each level adds one capability. IEnumerable<T> only lets you walk the items, one after the other, with foreach. ICollection<T> adds Count, Add, Remove, Contains and Clear, but still no position. IList<T> is the one that represents items reachable individually by index: it adds the indexer, IndexOf, Insert and RemoveAt. Walking in order is not random access: reaching item i through IEnumerable<T> means enumerating everything before it. Knowing the Count does not give access by position either. IReadOnlyCollection<T> only adds Count on top of enumeration; the read-only interface with an indexer is IReadOnlyList<T>.",
+      "fr": "Chaque niveau ajoute une capacité. IEnumerable<T> permet seulement de parcourir les éléments, l'un après l'autre, avec foreach. ICollection<T> ajoute Count, Add, Remove, Contains et Clear, mais toujours aucune position. IList<T> est celle qui représente des éléments accessibles un à un par index : elle ajoute l'indexeur, IndexOf, Insert et RemoveAt. Parcourir dans l'ordre n'est pas un accès direct : atteindre l'élément i par IEnumerable<T> oblige à énumérer tout ce qui le précède. Connaître le Count ne donne pas non plus d'accès par position. IReadOnlyCollection<T> n'ajoute que Count à l'énumération ; l'interface en lecture seule munie d'un indexeur est IReadOnlyList<T>."
+    },
+    "source": { "title": "Microsoft Learn — IList<T> Interface", "url": "https://learn.microsoft.com/dotnet/api/system.collections.generic.ilist-1" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0031",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A method contains try { return Load(); } finally { _busy = false; } and Load() returns normally. When does the finally block run?",
+      "fr": "Une méthode contient try { return Load(); } finally { _busy = false; } et Load() se termine normalement. Quand le bloc finally s'exécute-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "On leaving the try, before the caller gets the value",
+        "fr": "En quittant le try, avant que l'appelant reçoive la valeur"
+      },
+      {
+        "key": "B",
+        "en": "Never: the return statement jumps over the finally block",
+        "fr": "Jamais : l'instruction return saute par-dessus le bloc finally"
+      },
+      {
+        "key": "C",
+        "en": "Only if Load() throws, the way a catch block would",
+        "fr": "Seulement si Load() lève une exception, comme le ferait un catch"
+      },
+      {
+        "key": "D",
+        "en": "Later, when the garbage collector finalizes the object",
+        "fr": "Plus tard, quand le ramasse-miettes finalise l'objet"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A finally block runs whenever control leaves its try block: at the normal end, on a jump statement such as return, break, continue or goto, or when an exception propagates out. Here, Load() is evaluated, then finally resets _busy, and only then does the method hand the value back to its caller. A return does not bypass finally; that guarantee is what makes the block useful for cleanup. Running only on failure is the job of catch, not finally. And finally has nothing to do with finalizers: it runs at once, on the same thread, not when the garbage collector reclaims an object.",
+      "fr": "Un bloc finally s'exécute dès que le contrôle quitte son try : à la fin normale, sur une instruction de saut comme return, break, continue ou goto, ou quand une exception en sort. Ici, Load() est évalué, puis finally remet _busy à false, et seulement ensuite la méthode rend la valeur à l'appelant. Un return ne contourne pas finally ; c'est cette garantie qui rend le bloc utile pour le nettoyage. S'exécuter uniquement en cas d'échec, c'est le rôle de catch, pas de finally. Et finally n'a rien à voir avec les finaliseurs : il s'exécute tout de suite, sur le même thread, et non quand le ramasse-miettes récupère un objet."
+    },
+    "source": { "title": "Microsoft Learn — Exception-handling statements: the try-finally statement", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/exception-handling-statements#the-try-finally-statement" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0032",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } With Report r = new Invoice();, what do r.Title() and r.Footer() return?",
+      "fr": "class Report { public virtual string Title() => \"base\"; public string Footer() => \"base\"; } class Invoice : Report { public override string Title() => \"invoice\"; public new string Footer() => \"invoice\"; } Avec Report r = new Invoice();, que renvoient r.Title() et r.Footer() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"invoice\" and \"invoice\": the object is an Invoice",
+        "fr": "\"invoice\" et \"invoice\" : l'objet est un Invoice"
+      },
+      {
+        "key": "B",
+        "en": "\"base\" and \"base\": the variable is typed Report",
+        "fr": "\"base\" et \"base\" : la variable est typée Report"
+      },
+      {
+        "key": "C",
+        "en": "\"invoice\" for Title, \"base\" for Footer",
+        "fr": "\"invoice\" pour Title, \"base\" pour Footer"
+      },
+      {
+        "key": "D",
+        "en": "\"base\" for Title, \"invoice\" for Footer",
+        "fr": "\"base\" pour Title, \"invoice\" pour Footer"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "override extends a virtual method: the call is resolved at run time on the actual object, so r.Title() runs the Invoice version even through a Report reference. new only hides the base method: it creates an unrelated method with the same name, chosen at compile time from the declared type. Through a Report variable, r.Footer() therefore runs Report.Footer and returns \"base\". Expecting both to follow the object ignores that hiding is not polymorphic. Expecting both to follow the variable ignores what virtual and override do. The reverse pairing swaps the two mechanisms.",
+      "fr": "override étend une méthode virtual : l'appel est résolu à l'exécution sur l'objet réel, si bien que r.Title() exécute la version d'Invoice même à travers une référence Report. new ne fait que masquer la méthode de base : il crée une méthode sans lien, de même nom, choisie à la compilation d'après le type déclaré. À travers une variable Report, r.Footer() exécute donc Report.Footer et renvoie \"base\". Attendre que les deux suivent l'objet, c'est oublier que le masquage n'est pas polymorphe. Attendre que les deux suivent la variable, c'est oublier ce que font virtual et override. L'association inverse intervertit les deux mécanismes."
+    },
+    "source": { "title": "Microsoft Learn — Knowing when to use override and new keywords", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/knowing-when-to-use-override-and-new-keywords" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0033",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A class declares public string Sku { get; init; }. Where can code outside the class assign Sku?",
+      "fr": "Une classe déclare public string Sku { get; init; }. Où du code extérieur à la classe peut-il affecter Sku ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Anywhere, like a property with a public set",
+        "fr": "Partout, comme une propriété avec un set public"
+      },
+      {
+        "key": "B",
+        "en": "In an object initializer, while the object is built",
+        "fr": "Dans un initialiseur d'objet, pendant la construction"
+      },
+      {
+        "key": "C",
+        "en": "Nowhere: only the class's own constructor can set it",
+        "fr": "Nulle part : seul le constructeur de la classe peut l'affecter"
+      },
+      {
+        "key": "D",
+        "en": "Once, at any time, then never again",
+        "fr": "Une seule fois, à tout moment, puis plus jamais"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An init accessor is a setter restricted to object construction. Callers can write new Product { Sku = \"A-12\" }, but a later product.Sku = \"B-7\" does not compile. A public set would allow that later assignment, which init exists to prevent. Unlike a get-only property, init does not limit assignment to the constructor: object initializers, and with expressions on records, may set it too. The rule is checked by the compiler on where the code sits, not counted at run time: there is no single assignment allowed at any moment, only assignments during construction.",
+      "fr": "Un accesseur init est un setter réservé à la construction de l'objet. Un appelant peut écrire new Product { Sku = \"A-12\" }, mais un product.Sku = \"B-7\" ultérieur ne compile pas. Un set public autoriserait cette affectation tardive, qu'init sert justement à empêcher. Contrairement à une propriété en get seul, init ne limite pas l'affectation au constructeur : les initialiseurs d'objet, et les expressions with sur les records, peuvent aussi la renseigner. La règle est vérifiée par le compilateur selon l'endroit du code, pas comptée à l'exécution : il n'existe pas d'affectation unique permise à tout moment, seulement des affectations pendant la construction."
+    },
+    "source": { "title": "Microsoft Learn — init keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/init" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0034",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The values 1, 2 and 3 are added in that order to a Stack<int> with Push and to a Queue<int> with Enqueue. What do the first Pop() and the first Dequeue() return?",
+      "fr": "Les valeurs 1, 2 et 3 sont ajoutées dans cet ordre à une Stack<int> par Push et à une Queue<int> par Enqueue. Que renvoient le premier Pop() et le premier Dequeue() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Pop returns 1, Dequeue returns 3",
+        "fr": "Pop renvoie 1, Dequeue renvoie 3"
+      },
+      {
+        "key": "B",
+        "en": "Both return 1, the first value added",
+        "fr": "Les deux renvoient 1, la première valeur ajoutée"
+      },
+      {
+        "key": "C",
+        "en": "Both return 3, the last value added",
+        "fr": "Les deux renvoient 3, la dernière valeur ajoutée"
+      },
+      {
+        "key": "D",
+        "en": "Pop returns 3, Dequeue returns 1",
+        "fr": "Pop renvoie 3, Dequeue renvoie 1"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Stack<T> is a last-in, first-out collection: Pop removes the item pushed most recently, here 3, like taking the top plate of a pile. Queue<T> is first-in, first-out: Dequeue removes the item that has waited longest, here 1, like the head of a line. The pairing that gives 1 for Pop and 3 for Dequeue swaps the two orders. Returning the same value from both would mean the two collections share one ordering rule, which is exactly what tells them apart. Use a stack for undo or nested work, a queue for jobs handled in arrival order.",
+      "fr": "Stack<T> est une collection dernier entré, premier sorti : Pop retire l'élément empilé le plus récemment, ici 3, comme l'assiette du dessus d'une pile. Queue<T> est premier entré, premier sorti : Dequeue retire l'élément qui attend depuis le plus longtemps, ici 1, comme la tête d'une file d'attente. L'association qui donne 1 pour Pop et 3 pour Dequeue intervertit les deux ordres. Renvoyer la même valeur des deux côtés supposerait que les deux collections partagent une même règle d'ordre, alors que c'est justement ce qui les distingue. Une pile sert à l'annulation ou au travail imbriqué, une file aux tâches traitées dans l'ordre d'arrivée."
+    },
+    "source": { "title": "Microsoft Learn — Stack<T> Class", "url": "https://learn.microsoft.com/dotnet/api/system.collections.generic.stack-1" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0035",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "static int Sum(params int[] values) => values.Length; What does Sum() return when it is called with no argument at all?",
+      "fr": "static int Sum(params int[] values) => values.Length; Que renvoie Sum() quand on l'appelle sans aucun argument ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "0, because values is an empty array",
+        "fr": "0, car values est un tableau vide"
+      },
+      {
+        "key": "B",
+        "en": "It throws, because values is null",
+        "fr": "Une exception, car values vaut null"
+      },
+      {
+        "key": "C",
+        "en": "It does not compile: one argument is required",
+        "fr": "Ça ne compile pas : un argument est requis"
+      },
+      {
+        "key": "D",
+        "en": "1, because an array with a 0 is passed",
+        "fr": "1, car un tableau contenant un 0 est passé"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A params parameter accepts zero or more arguments. With none, the compiler passes an empty collection, so values.Length is 0. The parameter is not null in that case: it only becomes null if a caller explicitly passes null as the array. A params parameter never makes an argument mandatory; that is what lets Sum(), Sum(4) and Sum(4, 5, 6) all compile. Nor does the compiler invent a default element: nothing is added to the array. Remember the declaration rules too: params must be the last parameter, and a method can have only one.",
+      "fr": "Un paramètre params accepte zéro argument ou plus. Sans argument, le compilateur passe une collection vide : values.Length vaut 0. Le paramètre ne vaut pas null dans ce cas : il ne devient null que si un appelant passe explicitement null comme tableau. Un paramètre params ne rend jamais un argument obligatoire ; c'est ce qui permet à Sum(), Sum(4) et Sum(4, 5, 6) de compiler. Le compilateur n'invente pas non plus d'élément par défaut : rien n'est ajouté au tableau. Retiens aussi les règles de déclaration : params doit être le dernier paramètre, et une méthode n'en a qu'un."
+    },
+    "source": { "title": "Microsoft Learn — Method parameters: params modifier", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/method-parameters#params-modifier" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0036",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "object item = \"hello\"; var list = item as List<int>; What is the result?",
+      "fr": "object item = \"hello\"; var list = item as List<int>; Quel est le résultat ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An InvalidCastException is thrown",
+        "fr": "Une InvalidCastException est levée"
+      },
+      {
+        "key": "B",
+        "en": "list is null, and nothing is thrown",
+        "fr": "list vaut null, sans exception"
+      },
+      {
+        "key": "C",
+        "en": "list is an empty List<int>",
+        "fr": "list est une List<int> vide"
+      },
+      {
+        "key": "D",
+        "en": "A compile error: string is not a list",
+        "fr": "Une erreur de compilation : string n'est pas une liste"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The as operator tries a reference or boxing conversion and returns null when the run-time type does not fit. Unlike a cast such as (List<int>)item, it never throws: the InvalidCastException belongs to the cast. as does not create anything either, so no empty list appears; the caller must test the result for null. It compiles because item is typed object, and an object could hold a List<int>; the check happens at run time. When you only need to know the type, is works as a test, and item is List<int> l tests and assigns in one step.",
+      "fr": "L'opérateur as tente une conversion de référence ou de boxing et renvoie null quand le type à l'exécution ne convient pas. Contrairement à un cast comme (List<int>)item, il ne lève jamais d'exception : l'InvalidCastException est celle du cast. as ne crée rien non plus, aucune liste vide n'apparaît ; l'appelant doit tester le résultat contre null. Ça compile, car item est typé object et un object pourrait contenir une List<int> ; la vérification a lieu à l'exécution. Pour seulement connaître le type, is sert de test, et item is List<int> l teste et affecte en une étape."
+    },
+    "source": { "title": "Microsoft Learn — Type-testing operators and cast expressions: the as operator", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/type-testing-and-cast#the-as-operator" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0037",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "var json = $$\"\"\"{ \"id\": {{id}} }\"\"\"; with id equal to 42. How is this raw string literal read?",
+      "fr": "var json = $$\"\"\"{ \"id\": {{id}} }\"\"\"; avec id égal à 42. Comment ce littéral de chaîne brute est-il lu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Every brace is literal: the result contains {{id}}",
+        "fr": "Toutes les accolades sont littérales : le résultat contient {{id}}"
+      },
+      {
+        "key": "B",
+        "en": "It does not compile: the inner quotes need escaping",
+        "fr": "Ça ne compile pas : les guillemets intérieurs doivent être échappés"
+      },
+      {
+        "key": "C",
+        "en": "{ starts an interpolation, so the outer braces fail",
+        "fr": "{ ouvre une interpolation, donc les accolades externes échouent"
+      },
+      {
+        "key": "D",
+        "en": "Single braces stay literal, {{id}} inserts 42",
+        "fr": "Les accolades simples restent, {{id}} insère 42"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "In an interpolated raw string literal, the number of $ signs sets how many braces open and close an interpolation. With $$, a single { or } is plain text and {{id}} is replaced by the value, so the result is { \"id\": 42 }. That is why $$ suits JSON. With a single $, a lone brace would open an interpolation, but this literal has two. Nothing in a raw literal is escaped: the triple quotes delimit it, so inner double quotes are fine. {{id}} would stay as text only with no $ prefix, or with three or more.",
+      "fr": "Dans un littéral de chaîne brute interpolé, le nombre de signes $ fixe combien d'accolades ouvrent et ferment une interpolation. Avec $$, une { ou } seule est du texte, et {{id}} est remplacé par la valeur : le résultat est { \"id\": 42 }. C'est pourquoi $$ convient au JSON. Avec un seul $, une accolade isolée ouvrirait une interpolation, mais ce littéral en a deux. Rien ne s'échappe dans un littéral brut : les triples guillemets le délimitent, les guillemets intérieurs sont donc permis. {{id}} ne resterait du texte que sans préfixe $, ou avec trois ou plus."
+    },
+    "source": { "title": "Microsoft Learn — Raw string literals", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/tokens/raw-string" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0038",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "string city = order?.Customer?.City ?? \"unknown\"; What is city when order is null?",
+      "fr": "string city = order?.Customer?.City ?? \"unknown\"; Que vaut city quand order est null ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A NullReferenceException is thrown on Customer",
+        "fr": "Une NullReferenceException est levée sur Customer"
+      },
+      {
+        "key": "B",
+        "en": "null, because ?? only checks the last member",
+        "fr": "null, car ?? ne teste que le dernier membre"
+      },
+      {
+        "key": "C",
+        "en": "\"unknown\", with no exception thrown",
+        "fr": "\"unknown\", sans aucune exception"
+      },
+      {
+        "key": "D",
+        "en": "An empty string, the default for string",
+        "fr": "Une chaîne vide, la valeur par défaut de string"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The null-conditional operator ?. stops the chain as soon as its left side is null: order?.Customer evaluates to null without reading Customer, and the rest of the chain short-circuits. The whole expression is therefore null, and ?? returns its right operand when the left one is null, so city is \"unknown\". No member is read on a null reference, so there is no NullReferenceException. ?? applies to the result of the whole chain on its left, whatever link produced the null. And C# never substitutes an empty string for null: the fallback is whatever you write after ??.",
+      "fr": "L'opérateur conditionnel null ?. arrête la chaîne dès que son côté gauche est null : order?.Customer vaut null sans lire Customer, et le reste de la chaîne est court-circuité. L'expression entière vaut donc null, et ?? renvoie son opérande de droite quand celle de gauche est null : city vaut \"unknown\". Aucun membre n'est lu sur une référence nulle, il n'y a donc pas de NullReferenceException. ?? s'applique au résultat de toute la chaîne à sa gauche, quel que soit le maillon qui a produit le null. Et C# ne remplace jamais null par une chaîne vide : la valeur de repli est ce que tu écris après ??."
+    },
+    "source": { "title": "Microsoft Learn — ?? and ??= operators: the null-coalescing operators", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/null-coalescing-operator" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0039",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "if (order is { Status: \"Paid\", Lines: [_, ..] }) Ship(order); Lines is a List<Line>. When is Ship called?",
+      "fr": "if (order is { Status: \"Paid\", Lines: [_, ..] }) Ship(order); Lines est une List<Line>. Quand Ship est-il appelé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "When order is not null, is Paid, and has one line or more",
+        "fr": "Quand order n'est pas null, est payée et a au moins une ligne"
+      },
+      {
+        "key": "B",
+        "en": "When order is Paid and has exactly two lines",
+        "fr": "Quand order est payée et a exactement deux lignes"
+      },
+      {
+        "key": "C",
+        "en": "When order is Paid; a null order throws first",
+        "fr": "Quand order est payée ; un order null lève une exception"
+      },
+      {
+        "key": "D",
+        "en": "When order is Paid, whatever the number of lines",
+        "fr": "Quand order est payée, quel que soit le nombre de lignes"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A property pattern matches only a non-null value whose nested patterns all match, so { ... } doubles as a null check: a null order simply fails the test, without any exception. Status: \"Paid\" is a constant pattern on the property. The list pattern [_, ..] needs one element for the discard, then the slice .. accepts zero or more further elements, so it means at least one line. The slice is not an element, so the pattern does not demand exactly two. And the list pattern is a real condition: an order with an empty Lines list does not match.",
+      "fr": "Un motif de propriété ne correspond qu'à une valeur non null dont tous les motifs imbriqués correspondent : { ... } sert donc aussi de test de nullité, et un order null fait simplement échouer le test, sans exception. Status: \"Paid\" est un motif constant sur la propriété. Le motif de liste [_, ..] exige un élément pour le discard, puis la tranche .. accepte zéro élément ou plus : il signifie donc au moins une ligne. La tranche n'est pas un élément, le motif n'exige donc pas exactement deux lignes. Et le motif de liste est une vraie condition : une commande dont Lines est vide ne correspond pas."
+    },
+    "source": { "title": "Microsoft Learn — Pattern matching: list patterns", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/patterns#list-patterns" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0040",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "IEnumerable<int> Evens() { Console.WriteLine(\"start\"); for (int i = 0; ; i += 2) yield return i; } The caller writes var e = Evens(); and nothing else yet. What has happened?",
+      "fr": "IEnumerable<int> Evens() { Console.WriteLine(\"start\"); for (int i = 0; ; i += 2) yield return i; } L'appelant écrit var e = Evens(); et rien d'autre pour l'instant. Que s'est-il passé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"start\" is printed, then the loop waits",
+        "fr": "\"start\" s'affiche, puis la boucle attend"
+      },
+      {
+        "key": "B",
+        "en": "The loop runs forever and the call never returns",
+        "fr": "La boucle tourne sans fin et l'appel ne revient pas"
+      },
+      {
+        "key": "C",
+        "en": "It fails to compile: the loop has no end",
+        "fr": "Ça ne compile pas : la boucle n'a pas de fin"
+      },
+      {
+        "key": "D",
+        "en": "Nothing runs yet: the body waits for enumeration",
+        "fr": "Rien ne s'exécute : le corps attend l'énumération"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A method containing yield return is an iterator: calling it does not run its body, it returns an object that produces values on demand. The code only starts when someone enumerates, at the first MoveNext of a foreach or of a LINQ operator such as Take(3). Then it runs up to the next yield return, hands out one value, and pauses there. So not even \"start\" is printed at the call. An endless loop is fine in an iterator, since the caller decides how many values to pull; it neither blocks the call nor stops compilation. The flip side: argument checks inside an iterator also wait for enumeration.",
+      "fr": "Une méthode qui contient yield return est un itérateur : l'appeler n'exécute pas son corps, cela renvoie un objet qui produit les valeurs à la demande. Le code ne démarre que lorsque quelqu'un énumère, au premier MoveNext d'un foreach ou d'un opérateur LINQ comme Take(3). Il s'exécute alors jusqu'au yield return suivant, livre une valeur et s'y met en pause. Même \"start\" ne s'affiche donc pas à l'appel. Une boucle sans fin est permise dans un itérateur, puisque l'appelant décide du nombre de valeurs à tirer ; elle ne bloque pas l'appel et n'empêche pas la compilation. Revers : les contrôles d'arguments dans un itérateur attendent eux aussi l'énumération."
+    },
+    "source": { "title": "Microsoft Learn — yield statement: execution of an iterator", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/yield#execution-of-an-iterator" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0041",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); The code then writes a.Id = 2; and t.Id = 2;. What does the compiler say?",
+      "fr": "var a = new { Id = 1, Name = \"pen\" }; var t = (Id: 1, Name: \"pen\"); Le code écrit ensuite a.Id = 2; et t.Id = 2;. Que dit le compilateur ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both lines compile: both members are writable",
+        "fr": "Les deux lignes compilent : les deux membres sont modifiables"
+      },
+      {
+        "key": "B",
+        "en": "a.Id = 2 is an error, t.Id = 2 compiles",
+        "fr": "a.Id = 2 est une erreur, t.Id = 2 compile"
+      },
+      {
+        "key": "C",
+        "en": "t.Id = 2 is an error, a.Id = 2 compiles",
+        "fr": "t.Id = 2 est une erreur, a.Id = 2 compile"
+      },
+      {
+        "key": "D",
+        "en": "Both lines fail: both members are read-only",
+        "fr": "Les deux lignes échouent : les deux membres sont en lecture seule"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An anonymous type is a compiler-generated class whose properties are public and always read-only, so a.Id = 2 is rejected. A tuple such as (Id: 1, Name: \"pen\") is a System.ValueTuple, a mutable value type whose elements are public fields, so t.Id = 2 compiles. Thinking both are writable misses that anonymous types have no setters. Thinking both are read-only confuses ValueTuple with the older System.Tuple class, which is immutable. The two also differ in scope: a tuple can appear in a method signature, whereas an anonymous type has no name you can write as a return type.",
+      "fr": "Un type anonyme est une classe générée par le compilateur, dont les propriétés sont publiques et toujours en lecture seule : a.Id = 2 est refusé. Un tuple comme (Id: 1, Name: \"pen\") est un System.ValueTuple, un type valeur modifiable dont les éléments sont des champs publics : t.Id = 2 compile. Croire les deux modifiables, c'est oublier que les types anonymes n'ont pas de setter. Croire les deux en lecture seule, c'est confondre ValueTuple avec l'ancienne classe System.Tuple, qui est immuable. Leur portée diffère aussi : un tuple peut figurer dans une signature de méthode, alors qu'un type anonyme n'a pas de nom à écrire comme type de retour."
+    },
+    "source": { "title": "Microsoft Learn — Anonymous types", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/anonymous-types" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0042",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A variable is declared as Func<string, int, bool> check. Which method can be assigned to it?",
+      "fr": "Une variable est déclarée Func<string, int, bool> check. Quelle méthode peut-on lui affecter ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "bool Fits(string code, int max)",
+        "fr": "bool Fits(string code, int max)"
+      },
+      {
+        "key": "B",
+        "en": "string Fits(int max, bool strict)",
+        "fr": "string Fits(int max, bool strict)"
+      },
+      {
+        "key": "C",
+        "en": "void Fits(string code, int max, bool ok)",
+        "fr": "void Fits(string code, int max, bool ok)"
+      },
+      {
+        "key": "D",
+        "en": "int Fits(string code, bool strict)",
+        "fr": "int Fits(string code, bool strict)"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "In Func, the last type argument is always the return type and the ones before it are the parameters. Func<string, int, bool> therefore stands for a method taking a string and an int and returning a bool. Reading the first type as the return type is the classic mix-up. A method that returns void, with three parameters, matches Action<string, int, bool>, not a Func. Swapping the order of the types gives another signature altogether. A method that takes one argument and returns bool also fits Predicate<T>, a delegate that tests whether a value meets a criterion.",
+      "fr": "Dans Func, le dernier argument de type est toujours le type de retour, et ceux qui le précèdent sont les paramètres. Func<string, int, bool> désigne donc une méthode qui prend un string et un int et renvoie un bool. Lire le premier type comme type de retour est la confusion classique. Une méthode qui renvoie void, avec trois paramètres, correspond à Action<string, int, bool>, pas à un Func. Changer l'ordre des types donne une tout autre signature. Une méthode qui prend un argument et renvoie bool correspond aussi à Predicate<T>, un délégué qui teste si une valeur remplit un critère."
+    },
+    "source": { "title": "Microsoft Learn — Func<T1,T2,TResult> Delegate", "url": "https://learn.microsoft.com/dotnet/api/system.func-3" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0043",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "var tags = new TagSet { \"new\", \"sale\" }; compiles for a custom class TagSet. What does the compiler need from TagSet for this collection initializer?",
+      "fr": "var tags = new TagSet { \"new\", \"sale\" }; compile pour une classe maison TagSet. De quoi le compilateur a-t-il besoin dans TagSet pour cet initialiseur de collection ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A constructor that takes a params string[]",
+        "fr": "Un constructeur qui prend un params string[]"
+      },
+      {
+        "key": "B",
+        "en": "Public settable properties, one named after each item",
+        "fr": "Des propriétés publiques modifiables, une par élément"
+      },
+      {
+        "key": "C",
+        "en": "IEnumerable and an Add method, called once per item",
+        "fr": "IEnumerable et une méthode Add, appelée par élément"
+      },
+      {
+        "key": "D",
+        "en": "An AddRange method that takes the items at once",
+        "fr": "Une méthode AddRange qui prend tous les éléments"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A collection initializer works on a type that implements IEnumerable and has a suitable Add method, as an instance or extension method. The compiler calls the constructor, then emits one Add call per element, here Add(\"new\") then Add(\"sale\"). No special constructor is used: the braces come after the constructor call, which can be parameterless. Assigning named properties is what an object initializer does, with Name = value pairs, not bare values. AddRange is never called by the initializer; the elements are added one at a time.",
+      "fr": "Un initialiseur de collection s'applique à un type qui implémente IEnumerable et possède une méthode Add adaptée, d'instance ou d'extension. Le compilateur appelle le constructeur, puis émet un appel à Add par élément, ici Add(\"new\") puis Add(\"sale\"). Aucun constructeur particulier n'est utilisé : les accolades suivent l'appel au constructeur, qui peut être sans paramètre. Affecter des propriétés nommées, c'est le rôle d'un initialiseur d'objet, avec des paires Nom = valeur et non des valeurs seules. AddRange n'est jamais appelé par l'initialiseur ; les éléments sont ajoutés un par un."
+    },
+    "source": { "title": "Microsoft Learn — Object and collection initializers: collection initializers", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/object-and-collection-initializers#collection-initializers" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0044",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "int count = int.MaxValue; count = count + 1; The project keeps the default compiler options and the line is not inside checked. What is count?",
+      "fr": "int count = int.MaxValue; count = count + 1; Le projet garde les options de compilation par défaut et la ligne n'est pas dans un bloc checked. Que vaut count ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "int.MaxValue: the sum saturates at the limit",
+        "fr": "int.MaxValue : la somme sature à la limite"
+      },
+      {
+        "key": "B",
+        "en": "int.MinValue: the extra high bit is discarded",
+        "fr": "int.MinValue : le bit de poids fort en trop est perdu"
+      },
+      {
+        "key": "C",
+        "en": "An OverflowException is thrown on the addition",
+        "fr": "Une OverflowException est levée au moment de l'addition"
+      },
+      {
+        "key": "D",
+        "en": "The value is widened to a long automatically",
+        "fr": "La valeur est élargie en long automatiquement"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "For non-constant expressions, the default context comes from the CheckForOverflowUnderflow option, which is unset by default, so integer arithmetic runs unchecked. In an unchecked context the high-order bits that do not fit are dropped, and int.MaxValue + 1 wraps around to int.MinValue, a large negative number. The OverflowException only comes inside checked, or when the project turns that option on. Integer types do not saturate; that behaviour belongs to float and double, which go to infinity. And the type of the sum is int: nothing is widened to long unless you convert an operand yourself.",
+      "fr": "Pour les expressions non constantes, le contexte par défaut vient de l'option CheckForOverflowUnderflow, non définie par défaut : l'arithmétique entière s'exécute donc en unchecked. Dans ce contexte, les bits de poids fort qui ne tiennent pas sont perdus, et int.MaxValue + 1 boucle sur int.MinValue, un grand nombre négatif. L'OverflowException n'arrive que dans un bloc checked, ou quand le projet active cette option. Les types entiers ne saturent pas ; ce comportement est celui de float et double, qui passent à l'infini. Et la somme est de type int : rien n'est élargi en long, sauf si tu convertis toi-même un opérande."
+    },
+    "source": { "title": "Microsoft Learn — checked and unchecked statements: default overflow-checking context", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/checked-and-unchecked#default-overflow-checking-context" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0045",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "throw new ArgumentException(\"Invalid\", nameof(order.Customer.Email)); What string does the nameof expression give, and when?",
+      "fr": "throw new ArgumentException(\"Invalid\", nameof(order.Customer.Email)); Quelle chaîne donne l'expression nameof, et à quel moment ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"order.Customer.Email\", read by reflection at run time",
+        "fr": "\"order.Customer.Email\", lue par réflexion à l'exécution"
+      },
+      {
+        "key": "B",
+        "en": "The current value of Email, read at run time",
+        "fr": "La valeur courante d'Email, lue à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "\"order.Customer.Email\", fixed at compile time",
+        "fr": "\"order.Customer.Email\", fixée à la compilation"
+      },
+      {
+        "key": "D",
+        "en": "\"Email\", as a constant fixed at compile time",
+        "fr": "\"Email\", une constante fixée à la compilation"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "nameof produces the name of a variable, type or member as a string constant, and it is evaluated at compile time with no effect at run time. For a member access, only the last identifier is kept, so the result is \"Email\", just as the name of a type is not fully qualified. The full dotted path is never produced, at compile time or otherwise. No reflection is involved, which is why nameof costs nothing and can be used in attributes. It never reads the value either: order is not even dereferenced. Its main benefit is that renaming Email updates the string too.",
+      "fr": "nameof produit le nom d'une variable, d'un type ou d'un membre sous forme de constante chaîne, et il est évalué à la compilation, sans effet à l'exécution. Pour un accès à un membre, seul le dernier identifiant est gardé : le résultat est \"Email\", de même que le nom d'un type n'est pas pleinement qualifié. Le chemin complet avec ses points n'est jamais produit, à la compilation ou autrement. Aucune réflexion n'intervient, c'est pourquoi nameof ne coûte rien et peut servir dans des attributs. Il ne lit jamais la valeur non plus : order n'est même pas déréférencé. Son principal intérêt : renommer Email met aussi la chaîne à jour."
+    },
+    "source": { "title": "Microsoft Learn — nameof expression", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/operators/nameof" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0046",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Inside a method, a helper can be written as a local function or as a lambda stored in a Func variable. What can the local function do that the lambda variable cannot?",
+      "fr": "Dans une méthode, une fonction d'aide peut s'écrire en fonction locale ou en lambda rangée dans une variable Func. Que peut faire la fonction locale que la variable lambda ne peut pas ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Be called by lines placed above its declaration",
+        "fr": "Être appelée par des lignes placées avant sa déclaration"
+      },
+      {
+        "key": "B",
+        "en": "Read and change local variables of the method",
+        "fr": "Lire et modifier les variables locales de la méthode"
+      },
+      {
+        "key": "C",
+        "en": "Be marked async and contain await",
+        "fr": "Être marquée async et contenir await"
+      },
+      {
+        "key": "D",
+        "en": "Be passed as a delegate to a LINQ operator like Where",
+        "fr": "Être passée en argument délégué à un opérateur LINQ comme Where"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A local function's name is in scope throughout the member that contains it, so you can declare it before or after the statements that call it; it can also call itself recursively without any trick. A lambda lives in a variable, and a variable cannot be used before it is declared and assigned. Both can capture and modify the surrounding local variables. Both can be async and use await. And both can be handed to LINQ: a local function converts to a delegate when you pass its name. Local functions can also be iterators with yield return, which lambdas cannot.",
+      "fr": "Le nom d'une fonction locale est visible dans tout le membre qui la contient : tu peux la déclarer avant ou après les instructions qui l'appellent ; elle peut aussi s'appeler récursivement sans artifice. Une lambda vit dans une variable, et une variable ne s'utilise pas avant d'être déclarée et affectée. Les deux peuvent capturer et modifier les variables locales environnantes. Les deux peuvent être async et utiliser await. Et les deux se passent à LINQ : une fonction locale se convertit en délégué quand tu passes son nom. Une fonction locale peut aussi être un itérateur avec yield return, ce qu'une lambda ne peut pas."
+    },
+    "source": { "title": "Microsoft Learn — Local functions", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/local-functions" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0047",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A generic factory method contains return new T(); and T must be a reference type. Which constraint clause compiles and allows that line?",
+      "fr": "Une méthode de fabrique générique contient return new T(); et T doit être un type référence. Quelle clause de contraintes compile et autorise cette ligne ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "where T : new(), class",
+        "fr": "where T : new(), class"
+      },
+      {
+        "key": "B",
+        "en": "where T : struct, new()",
+        "fr": "where T : struct, new()"
+      },
+      {
+        "key": "C",
+        "en": "where T : class, new()",
+        "fr": "where T : class, new()"
+      },
+      {
+        "key": "D",
+        "en": "where T : class, IEntity",
+        "fr": "where T : class, IEntity"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "new() requires a public parameterless constructor, which is what makes new T() legal, and class restricts T to reference types. When new() is combined with other constraints, it must come last, so class, new() compiles while new(), class does not. struct, new() fails twice: struct already implies new(), the two cannot be combined, and struct would rule out reference types anyway. class with an interface is a valid clause, but neither part promises a constructor, so new T() is still rejected. The constraint is what lets the compiler accept the call.",
+      "fr": "new() exige un constructeur public sans paramètre, ce qui rend new T() légal, et class restreint T aux types référence. Quand new() se combine à d'autres contraintes, il doit venir en dernier : class, new() compile, alors que new(), class ne compile pas. struct, new() échoue doublement : struct implique déjà new(), les deux ne se combinent pas, et struct exclurait de toute façon les types référence. class avec une interface est une clause valide, mais aucune des deux ne promet de constructeur : new T() reste refusé. C'est la contrainte qui permet au compilateur d'accepter l'appel."
+    },
+    "source": { "title": "Microsoft Learn — Constraints on type parameters", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0048",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An order API serializes with JsonSerializer.Serialize(order). It works under the debugger, but once published with Native AOT, serialization breaks in ways that are hard to predict. What is the sound fix?",
+      "fr": "Une API de commandes sérialise avec JsonSerializer.Serialize(order). Tout fonctionne sous le débogueur, mais une fois l'API publiée en Native AOT, la sérialisation casse de façon difficile à prévoir. Quelle est la bonne correction ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Call Serialize once at startup so the reflection metadata is cached early",
+        "fr": "Appeler Serialize une fois au démarrage pour mettre tôt en cache les métadonnées de réflexion"
+      },
+      {
+        "key": "B",
+        "en": "Add a partial JsonSerializerContext with [JsonSerializable(typeof(Order))]",
+        "fr": "Ajouter un JsonSerializerContext partiel avec [JsonSerializable(typeof(Order))]"
+      },
+      {
+        "key": "C",
+        "en": "Set PublishTrimmed to false and keep the Native AOT publication as it is",
+        "fr": "Passer PublishTrimmed à false et garder la publication Native AOT telle quelle"
+      },
+      {
+        "key": "D",
+        "en": "Catch the failure and fall back to Newtonsoft.Json for all of the affected types",
+        "fr": "Intercepter l'échec et se rabattre sur Newtonsoft.Json pour les types touchés"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "System.Text.Json uses reflection by default, and Native AOT does not support every reflection API it needs: the app can break at run time even though it worked on CoreCLR, where reflection is complete. The source generator, triggered by a partial class deriving from JsonSerializerContext and marked with [JsonSerializable], writes the serialization code at compile time, so no reflection is needed. Calling Serialize early changes nothing: the missing reflection APIs stay missing. Turning trimming off does not bring back what Native AOT lacks either. Newtonsoft.Json relies on reflection too, so falling back to it moves the problem instead of fixing it.",
+      "fr": "System.Text.Json utilise la réflexion par défaut, et Native AOT ne prend pas en charge toutes les API de réflexion dont il a besoin : l'application peut casser à l'exécution alors qu'elle fonctionnait sur CoreCLR, où la réflexion est complète. Le générateur de source, déclenché par une classe partielle dérivée de JsonSerializerContext et marquée de [JsonSerializable], écrit le code de sérialisation à la compilation : plus besoin de réflexion. Appeler Serialize tôt ne change rien : les API de réflexion absentes le restent. Désactiver le trimming ne rend pas non plus ce qui manque à Native AOT. Newtonsoft.Json repose lui aussi sur la réflexion : s'y rabattre déplace le problème sans le régler."
+    },
+    "source": { "title": "Microsoft Learn — How to use source generation in System.Text.Json: disable reflection defaults", "url": "https://learn.microsoft.com/dotnet/standard/serialization/system-text-json/source-generation#disable-reflection-defaults" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0049",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In the class Premium : Account, a method is declared public sealed override decimal Fee(). What does sealed mean here?",
+      "fr": "Dans la classe Premium : Account, une méthode est déclarée public sealed override decimal Fee(). Que signifie sealed ici ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "No class can derive from Premium from now on",
+        "fr": "Plus aucune classe ne peut hériter de Premium"
+      },
+      {
+        "key": "B",
+        "en": "Fee can no longer be called from code outside Premium",
+        "fr": "Fee ne peut plus être appelée par du code hors de Premium"
+      },
+      {
+        "key": "C",
+        "en": "A class deriving from Premium can't override Fee",
+        "fr": "Une classe dérivée de Premium ne peut plus redéfinir Fee"
+      },
+      {
+        "key": "D",
+        "en": "The result of Fee is computed once, then cached",
+        "fr": "Le résultat de Fee est calculé une fois, puis mis en cache"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "On a class, sealed forbids inheritance. On a method or property that overrides a virtual member, it stops the chain of overrides: Fee can be overridden up to Premium, and any class that derives from Premium has to keep Premium's version. Premium itself can still have derived classes, because only the method is sealed, not the class. Accessibility comes from public, private and the other access modifiers, never from sealed, so Fee is still callable from anywhere. sealed says nothing about caching either: Fee runs its body on every call.",
+      "fr": "Sur une classe, sealed interdit l'héritage. Sur une méthode ou une propriété qui redéfinit un membre virtuel, il arrête la chaîne des redéfinitions : Fee peut être redéfinie jusqu'à Premium, et toute classe dérivée de Premium doit garder la version de Premium. Premium peut toujours avoir des classes dérivées, car seule la méthode est scellée, pas la classe. L'accessibilité vient de public, private et des autres modificateurs d'accès, jamais de sealed : Fee reste appelable de partout. sealed ne dit rien non plus d'un cache : Fee exécute son corps à chaque appel."
+    },
+    "source": { "title": "Microsoft Learn — sealed (C# reference)", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/sealed" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0050",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A file declares class InvoiceMapper { } directly in a namespace, with no access modifier. What is its accessibility?",
+      "fr": "Un fichier déclare class InvoiceMapper { } directement dans un namespace, sans modificateur d'accès. Quelle est son accessibilité ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "internal: usable only inside the same assembly",
+        "fr": "internal : utilisable seulement dans le même assembly"
+      },
+      {
+        "key": "B",
+        "en": "public: usable from any assembly that references it",
+        "fr": "public : utilisable depuis tout assembly qui le référence"
+      },
+      {
+        "key": "C",
+        "en": "private: usable only inside its own source file",
+        "fr": "private : utilisable seulement dans son propre fichier"
+      },
+      {
+        "key": "D",
+        "en": "protected: usable only by derived classes",
+        "fr": "protected : utilisable seulement par les classes dérivées"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A class or struct declared directly in a namespace can only be public or internal, or file, which limits it to its source file. When no modifier is written, the default is internal: any code in the same assembly can use the type, other assemblies cannot. public has to be written explicitly. private and protected make no sense for a top-level type, since there is no enclosing type to be private to, and the compiler rejects them. The private default applies to members and nested types, which is a frequent source of confusion.",
+      "fr": "Une classe ou une struct déclarée directement dans un namespace ne peut être que public ou internal, ou file, qui la limite à son fichier source. Sans modificateur écrit, la valeur par défaut est internal : tout le code du même assembly peut utiliser le type, les autres assemblies non. public doit être écrit explicitement. private et protected n'ont pas de sens pour un type de premier niveau, faute de type englobant auquel se rapporter, et le compilateur les refuse. Le défaut private s'applique aux membres et aux types imbriqués, d'où une confusion fréquente."
+    },
+    "source": { "title": "Microsoft Learn — Access modifiers (C# programming guide)", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/access-modifiers" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0051",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "You write class Drone : Vehicle, Camera, IFlyable, where Vehicle and Camera are both classes. What does the compiler say?",
+      "fr": "Tu écris class Drone : Vehicle, Camera, IFlyable, où Vehicle et Camera sont deux classes. Que dit le compilateur ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It compiles: Drone inherits the members of both classes",
+        "fr": "Ça compile : Drone hérite des membres des deux classes"
+      },
+      {
+        "key": "B",
+        "en": "It compiles if Vehicle and Camera have no member in common",
+        "fr": "Ça compile si Vehicle et Camera n'ont aucun membre commun"
+      },
+      {
+        "key": "C",
+        "en": "It compiles only if IFlyable is listed before the classes",
+        "fr": "Ça compile seulement si IFlyable est cité avant les deux classes"
+      },
+      {
+        "key": "D",
+        "en": "Error: one base class only, though interfaces can be many",
+        "fr": "Erreur : une seule classe de base, mais plusieurs interfaces"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "C# supports single inheritance of classes: a derived class has only one direct base class. To give a type several contracts, it implements interfaces, as many as it needs. So Drone can derive from Vehicle and implement IFlyable, but adding Camera as a second base class is an error, whatever the members of the two classes: no rule allows multiple inheritance when names do not clash. Moving IFlyable to the front does not help either, since the base class, when there is one, must come first in the list. To reuse Camera, Drone can hold a Camera field instead (composition).",
+      "fr": "C# ne permet l'héritage que d'une seule classe : une classe dérivée n'a qu'une classe de base directe. Pour porter plusieurs contrats, un type implémente des interfaces, autant qu'il en faut. Drone peut donc dériver de Vehicle et implémenter IFlyable, mais ajouter Camera comme seconde classe de base est une erreur, quels que soient les membres des deux classes : aucune règle n'autorise l'héritage multiple quand les noms ne se croisent pas. Placer IFlyable en tête n'aide pas non plus, car la classe de base, s'il y en a une, doit venir en premier. Pour réutiliser Camera, Drone peut plutôt contenir un champ Camera (composition)."
+    },
+    "source": { "title": "Microsoft Learn — Object-oriented programming: inheritance", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0052",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A service sets CultureInfo.CurrentUICulture to fr-FR, then calls total.ToString(\"C\"). The labels come out in French, but the amount still reads $1,234.50. Why?",
+      "fr": "Un service règle CultureInfo.CurrentUICulture sur fr-FR, puis appelle total.ToString(\"C\"). Les libellés sortent en français, mais le montant s'affiche toujours $1,234.50. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "ToString(\"C\") always uses the invariant culture for currency values",
+        "fr": "ToString(\"C\") utilise toujours la culture invariante pour les devises"
+      },
+      {
+        "key": "B",
+        "en": "Number formatting follows CurrentCulture, which is still en-US",
+        "fr": "Le formatage des nombres suit CurrentCulture, encore en en-US"
+      },
+      {
+        "key": "C",
+        "en": "The UI culture only takes effect after the process restarts",
+        "fr": "La culture d'interface ne s'applique qu'au redémarrage du processus"
+      },
+      {
+        "key": "D",
+        "en": "fr-FR has no currency data, so .NET falls back to en-US rules",
+        "fr": "fr-FR n'a pas de données monétaires, .NET se rabat sur en-US"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Every thread has two cultures. The current culture sets the conventions for dates, times, numbers and currency, along with sorting and casing; the current UI culture only decides which localized resources are loaded. Setting the UI culture translated the labels, but formatting still reads CurrentCulture, here en-US: set CultureInfo.CurrentCulture as well, or pass a culture to ToString. Without a format provider, ToString uses the current culture, not the invariant one. A culture change on the current thread applies at once, with no restart. fr-FR is a specific culture with full currency data: euro sign, comma as decimal separator.",
+      "fr": "Chaque thread a deux cultures. La culture courante fixe les conventions des dates, des heures, des nombres et des devises, ainsi que le tri et la casse ; la culture d'interface décide seulement quelles ressources localisées sont chargées. Régler la culture d'interface a traduit les libellés, mais le formatage lit toujours CurrentCulture, ici en-US : règle aussi CultureInfo.CurrentCulture, ou passe une culture à ToString. Sans fournisseur de format, ToString utilise la culture courante, pas la culture invariante. Un changement de culture sur le thread courant s'applique aussitôt, sans redémarrage. fr-FR est une culture spécifique aux données monétaires complètes : symbole euro, virgule décimale."
+    },
+    "source": { "title": "Microsoft Learn — CultureInfo class: the current culture and current UI culture", "url": "https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/system-globalization-cultureinfo#the-current-culture-and-current-ui-culture" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0053",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An import job must remember which customer IDs it has already processed, to skip duplicates. No value goes with an ID. Which collection fits best?",
+      "fr": "Un traitement d'import doit retenir les identifiants clients déjà traités, pour ignorer les doublons. Aucune valeur n'accompagne un identifiant. Quelle collection convient le mieux ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "HashSet<int>: unique elements, and Add returns false on a duplicate",
+        "fr": "HashSet<int> : éléments uniques, et Add renvoie false sur un doublon"
+      },
+      {
+        "key": "B",
+        "en": "Dictionary<int, int>: a key needs a value, so the ID goes in both",
+        "fr": "Dictionary<int, int> : une clé exige une valeur, l'identifiant va dans les deux"
+      },
+      {
+        "key": "C",
+        "en": "List<int>: Contains is as fast as a hash lookup at any size",
+        "fr": "List<int> : Contains est aussi rapide qu'une recherche par hachage"
+      },
+      {
+        "key": "D",
+        "en": "HashSet<int>, but checked with Contains, since Add keeps duplicates",
+        "fr": "HashSet<int>, mais vérifié par Contains, car Add garde les doublons"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A HashSet<T> is a set: it holds no duplicate elements, and its Add method returns true when the element is new and false when it is already present, so the check and the insert happen in one call. A Dictionary<TKey,TValue> maps keys to values; it would work here, but it stores a pointless value for every ID. List<T>.Contains scans the elements one by one, so its cost grows with the size of the list, unlike a hash lookup. Add on a HashSet never stores a second copy: a duplicate is simply left out and reported by the false result.",
+      "fr": "Un HashSet<T> est un ensemble : il ne contient aucun doublon, et sa méthode Add renvoie true quand l'élément est nouveau et false quand il est déjà présent, ce qui fait la vérification et l'ajout en un seul appel. Un Dictionary<TKey,TValue> associe des clés à des valeurs ; il fonctionnerait ici, mais stockerait une valeur inutile pour chaque identifiant. List<T>.Contains parcourt les éléments un par un : son coût grandit avec la liste, contrairement à une recherche par hachage. Add sur un HashSet ne stocke jamais de seconde copie : un doublon est simplement écarté et signalé par le résultat false."
+    },
+    "source": { "title": "Microsoft Learn — HashSet<T>.Add(T) method", "url": "https://learn.microsoft.com/dotnet/api/system.collections.generic.hashset-1.add" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0054",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Compare record Point(int X, int Y); with record Point { public int X { get; init; } public int Y { get; init; } }. What does only the positional form get from the compiler?",
+      "fr": "Compare record Point(int X, int Y); et record Point { public int X { get; init; } public int Y { get; init; } }. Qu'est-ce que seule la forme positionnelle reçoit du compilateur ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Value equality, so two points with the same X and Y are equal",
+        "fr": "L'égalité par valeur : deux points de mêmes X et Y sont égaux"
+      },
+      {
+        "key": "B",
+        "en": "Init-only properties, which can't change after construction",
+        "fr": "Des propriétés init, figées après la construction"
+      },
+      {
+        "key": "C",
+        "en": "A constructor taking X and Y, and a Deconstruct method",
+        "fr": "Un constructeur prenant X et Y, et une méthode Deconstruct"
+      },
+      {
+        "key": "D",
+        "en": "Support for the with expression to copy with changes",
+        "fr": "La prise en charge de l'expression with pour copier en modifiant"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "For each positional parameter, a record class gets a public init-only property. The compiler also generates a primary constructor whose parameters match the positional ones, and a Deconstruct method with one out parameter per positional parameter, which enables var (x, y) = point. The declared form has neither: it is built with an object initializer, and Deconstruct ignores properties written with standard syntax. Both forms are records, so both get value equality and support with expressions. Init-only properties exist in both here, since the second form declares its init accessors itself.",
+      "fr": "Pour chaque paramètre positionnel, un record class reçoit une propriété publique init. Le compilateur génère aussi un constructeur principal dont les paramètres reprennent les paramètres positionnels, et une méthode Deconstruct avec un paramètre out par paramètre positionnel, ce qui permet var (x, y) = point. La forme déclarée n'a ni l'un ni l'autre : elle se construit par un initialiseur d'objet, et Deconstruct ignore les propriétés écrites avec la syntaxe habituelle. Les deux formes sont des records : toutes deux ont l'égalité par valeur et acceptent with. Les propriétés init existent dans les deux, puisque la seconde forme déclare elle-même ses accesseurs init."
+    },
+    "source": { "title": "Microsoft Learn — Records (C# reference): positional syntax for property and field definition", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record#positional-syntax-for-property-and-field-definition" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0055",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "This line does not compile: var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null };. What is the cause, and what fixes it?",
+      "fr": "Cette ligne ne compile pas : var rate = tier switch { Tier.Gold => 0.2m, Tier.Silver => 0.1m, _ => null };. Quelle en est la cause, et quelle correction convient ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A switch arm can't return null: throw an exception in the discard arm",
+        "fr": "Une branche de switch ne peut pas renvoyer null : lève une exception à la place"
+      },
+      {
+        "key": "B",
+        "en": "The type comes from the first arm, decimal: cast null to decimal",
+        "fr": "Le type vient de la première branche, decimal : caste null en decimal"
+      },
+      {
+        "key": "C",
+        "en": "The discard arm must come first: move _ => null to the top",
+        "fr": "La branche de rejet doit venir en premier : place _ => null en tête"
+      },
+      {
+        "key": "D",
+        "en": "No best common type exists: declare decimal? rate instead of var",
+        "fr": "Aucun meilleur type commun : déclare decimal? rate au lieu de var"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The type of a switch expression is the best common type of its arm expressions, when one exists. Between decimal and null there is none, so the expression has no type, and var has nothing to infer from. An expression without a type can still convert to a target type T when every arm converts to T: with decimal? rate, the values 0.2m, 0.1m and null all fit. Returning null from an arm is legal; the trouble is only the missing type. The type is not taken from the first arm, and null cannot be cast to decimal, a non-nullable value type. A discard placed first would match everything and make the other arms unreachable.",
+      "fr": "Le type d'une expression switch est le meilleur type commun des expressions de ses branches, quand il existe. Entre decimal et null, il n'y en a pas : l'expression n'a pas de type, et var n'a rien dont déduire. Une expression sans type peut tout de même se convertir vers un type cible T quand chaque branche se convertit en T : avec decimal? rate, les valeurs 0.2m, 0.1m et null conviennent toutes. Renvoyer null depuis une branche est permis ; seul le type manque. Le type ne vient pas de la première branche, et null ne se caste pas en decimal, type valeur non nullable. Un rejet placé en tête capterait tout et rendrait les autres branches inaccessibles."
+    },
+    "source": { "title": "Microsoft Learn — C# language specification, Expressions: switch expression", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/expressions#1212-switch-expression" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0056",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A class has public string Name { get; set; }. You want the setter to trim the value, without declaring a field yourself. In C# 14, which setter does it?",
+      "fr": "Une classe a public string Name { get; set; }. Tu veux que le setter retire les espaces autour de la valeur, sans déclarer de champ toi-même. En C# 14, quel setter le fait ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "set => field = value.Trim();",
+        "fr": "set => field = value.Trim();"
+      },
+      {
+        "key": "B",
+        "en": "set => Name = value.Trim();",
+        "fr": "set => Name = value.Trim();"
+      },
+      {
+        "key": "C",
+        "en": "set => _name = value.Trim();",
+        "fr": "set => _name = value.Trim();"
+      },
+      {
+        "key": "D",
+        "en": "set => value = value.Trim();",
+        "fr": "set => value = value.Trim();"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "For an automatic property, the compiler creates a private, anonymous backing field that only the accessors can reach. Since C# 14, the contextual keyword field names that synthesized field inside an accessor, so set => field = value.Trim(); keeps the automatic get and adds logic to the set. Assigning Name inside its own setter calls the setter again, endlessly, until the stack overflows. The backing field has no name you can write: _name does not exist unless you declare it yourself. Assigning value only changes the parameter, a local copy, and the property keeps its previous value.",
+      "fr": "Pour une propriété automatique, le compilateur crée un champ de stockage privé et anonyme que seuls les accesseurs atteignent. Depuis C# 14, le mot-clé contextuel field désigne ce champ synthétisé dans un accesseur : set => field = value.Trim(); garde le get automatique et ajoute la logique au set. Affecter Name dans son propre setter rappelle le setter, sans fin, jusqu'au débordement de pile. Le champ de stockage n'a pas de nom que tu puisses écrire : _name n'existe que si tu le déclares toi-même. Affecter value ne change que le paramètre, une copie locale, et la propriété garde sa valeur précédente."
+    },
+    "source": { "title": "Microsoft Learn — field: field backed property declarations", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/field" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0057",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "class Account { public decimal Balance; } lets any code write account.Balance = -500. Which change applies encapsulation?",
+      "fr": "class Account { public decimal Balance; } laisse n'importe quel code écrire account.Balance = -500. Quel changement applique l'encapsulation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Make Account abstract and move Balance down into a derived class",
+        "fr": "Rendre Account abstraite et déplacer Balance dans une classe dérivée"
+      },
+      {
+        "key": "B",
+        "en": "Make the field private; expose Deposit and Withdraw with checks",
+        "fr": "Rendre le champ privé ; exposer Deposit et Withdraw avec contrôles"
+      },
+      {
+        "key": "C",
+        "en": "Make Balance static so every account shares a single value",
+        "fr": "Rendre Balance statique pour que tous les comptes partagent une valeur"
+      },
+      {
+        "key": "D",
+        "en": "Add an IAccount interface that declares a Balance field",
+        "fr": "Ajouter une interface IAccount qui déclare un champ Balance"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Encapsulation hides an object's internal state and lets other code reach it only through a public set of members. With a private field and Deposit and Withdraw methods that reject invalid amounts, Account decides which changes are allowed, so its balance can no longer be set to a forbidden value from outside. Making the class abstract and moving the field into a derived class leaves it just as public. A static field is shared by every instance: all accounts would have the same balance, which breaks the model without protecting anything. An interface cannot declare instance fields, and a public settable property in it would leave the door open.",
+      "fr": "L'encapsulation cache l'état interne d'un objet et ne laisse le reste du code y accéder que par un ensemble public de membres. Avec un champ privé et des méthodes Deposit et Withdraw qui refusent les montants invalides, Account décide quels changements sont permis : son solde ne peut plus recevoir de valeur interdite depuis l'extérieur. Rendre la classe abstraite et déplacer le champ dans une classe dérivée le laisse tout aussi public. Un champ statique est partagé par toutes les instances : tous les comptes auraient le même solde, ce qui casse le modèle sans rien protéger. Une interface ne peut pas déclarer de champ d'instance, et une propriété publique modifiable y laisserait la porte ouverte."
+    },
+    "source": { "title": "Microsoft Learn — Object-oriented programming (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/oop" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0058",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A loop closes several connections and must try them all. It keeps the first exception caught, and rethrows it after the loop, outside any catch block. Which way keeps the original stack trace?",
+      "fr": "Une boucle ferme plusieurs connexions et doit toutes les essayer. Elle garde la première exception interceptée et la relance après la boucle, hors de tout bloc catch. Quelle façon conserve la pile d'appels d'origine ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "throw first; using the exception variable saved earlier",
+        "fr": "throw first; avec la variable d'exception gardée plus tôt"
+      },
+      {
+        "key": "B",
+        "en": "throw; on its own, placed after the loop, outside the catch",
+        "fr": "throw; seul, placé après la boucle, hors du catch"
+      },
+      {
+        "key": "C",
+        "en": "ExceptionDispatchInfo.Capture(ex), then Throw() later",
+        "fr": "ExceptionDispatchInfo.Capture(ex), puis Throw() plus tard"
+      },
+      {
+        "key": "D",
+        "en": "throw new Exception(first.Message) once the loop is over",
+        "fr": "throw new Exception(first.Message) une fois la boucle finie"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Inside a catch block, throw; rethrows the current exception and keeps its stack trace. Outside a handler that form is not available: the compiler rejects a bare throw; anywhere but in a catch. For this case, the documented tool is ExceptionDispatchInfo: Capture(ex) in the handler, then Throw() where you want to rethrow, and the original trace is kept. throw first; restarts the stack trace at the current method, so the calls between the original throw and this point are lost. A new Exception built from the message drops both the exception type and the trace, unless the original is passed as its inner exception.",
+      "fr": "Dans un bloc catch, throw; relance l'exception courante et garde sa pile d'appels. Hors d'un gestionnaire, cette forme n'existe pas : le compilateur refuse un throw; seul ailleurs que dans un catch. Pour ce cas, l'outil documenté est ExceptionDispatchInfo : Capture(ex) dans le gestionnaire, puis Throw() là où tu veux relancer, et la pile d'origine est conservée. throw first; redémarre la pile d'appels à la méthode courante : les appels entre le lancement d'origine et ce point sont perdus. Une nouvelle Exception construite à partir du message perd le type de l'exception et sa pile, sauf si l'originale est passée comme exception interne."
+    },
+    "source": { "title": "Microsoft Learn — Best practices for exceptions: capture and rethrow exceptions properly", "url": "https://learn.microsoft.com/dotnet/standard/exceptions/best-practices-for-exceptions#capture-and-rethrow-exceptions-properly" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0059",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A plugin loader calls assembly.GetTypes(), keeps the types that implement IPlugin, and creates them with Activator.CreateInstance. What is this technique?",
+      "fr": "Un chargeur de plugins appelle assembly.GetTypes(), garde les types qui implémentent IPlugin et les crée avec Activator.CreateInstance. Quelle est cette technique ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Code generation: the types are compiled again at load time",
+        "fr": "La génération de code : les types sont recompilés au chargement"
+      },
+      {
+        "key": "B",
+        "en": "Dependency injection: the container resolves each IPlugin",
+        "fr": "L'injection de dépendances : le conteneur résout chaque IPlugin"
+      },
+      {
+        "key": "C",
+        "en": "Serialization: the types are rebuilt from their stored state",
+        "fr": "La sérialisation : les types sont reconstruits depuis leur état enregistré"
+      },
+      {
+        "key": "D",
+        "en": "Reflection: inspecting types at run time to create instances",
+        "fr": "La réflexion : examiner les types à l'exécution pour créer des instances"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Reflection provides objects, such as Type and MethodInfo, that describe assemblies, modules, types and their members. With them, code can examine types at run time and create instances dynamically, which is what GetTypes and Activator.CreateInstance do here. It has a cost: looking up members and calling them dynamically is slower than direct calls, and the compiler checks nothing in advance. Nothing is compiled again: the types already exist in the loaded assembly. A DI container may use reflection internally, but this loader does not use one. Serialization turns stored data back into objects, and no stored state is read here.",
+      "fr": "La réflexion fournit des objets, comme Type et MethodInfo, qui décrivent les assemblies, les modules, les types et leurs membres. Grâce à eux, le code peut examiner les types à l'exécution et créer des instances dynamiquement : c'est ce que font ici GetTypes et Activator.CreateInstance. Elle a un coût : chercher des membres et les appeler dynamiquement est plus lent qu'un appel direct, et le compilateur ne vérifie rien à l'avance. Rien n'est recompilé : les types existent déjà dans l'assembly chargé. Un conteneur d'injection peut utiliser la réflexion en interne, mais ce chargeur n'en utilise pas. La sérialisation reconstruit des objets depuis des données stockées, et aucun état stocké n'est lu ici."
+    },
+    "source": { "title": "Microsoft Learn — Reflection in .NET", "url": "https://learn.microsoft.com/dotnet/fundamentals/reflection/reflection" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0060",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "IEnumerable<T> is declared with out T. Which of these assignments compiles?",
+      "fr": "IEnumerable<T> est déclarée avec out T. Laquelle de ces affectations compile ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "IEnumerable<object> a = new List<string>();",
+        "fr": "IEnumerable<object> a = new List<string>();"
+      },
+      {
+        "key": "B",
+        "en": "IEnumerable<object> b = new List<int>();",
+        "fr": "IEnumerable<object> b = new List<int>();"
+      },
+      {
+        "key": "C",
+        "en": "List<object> c = new List<string>();",
+        "fr": "List<object> c = new List<string>();"
+      },
+      {
+        "key": "D",
+        "en": "IEnumerable<string> d = new List<object>();",
+        "fr": "IEnumerable<string> d = new List<object>();"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "out T makes IEnumerable<T> covariant: a sequence of a more derived type can be used where a sequence of a less derived type is expected, so a List<string> converts to IEnumerable<object>. Variance in generic interfaces works for reference types only: int is a value type, so IEnumerable<int> does not convert to IEnumerable<object>, a common surprise. Classes stay invariant even when they implement a variant interface, so List<string> never becomes List<object>; otherwise you could add an int to a list of strings. Covariance only goes towards the base type: a sequence of objects may hold anything, so it cannot pass for a sequence of strings.",
+      "fr": "out T rend IEnumerable<T> covariante : une séquence d'un type plus dérivé peut servir là où l'on attend une séquence d'un type moins dérivé, donc une List<string> se convertit en IEnumerable<object>. La variance des interfaces génériques ne vaut que pour les types référence : int est un type valeur, donc IEnumerable<int> ne se convertit pas en IEnumerable<object>, une surprise fréquente. Les classes restent invariantes même quand elles implémentent une interface variante : List<string> ne devient jamais List<object>, sinon tu pourrais ajouter un int à une liste de chaînes. La covariance ne va que vers le type de base : une séquence d'objets peut tout contenir, elle ne peut donc pas passer pour une séquence de chaînes."
+    },
+    "source": { "title": "Microsoft Learn — Variance in generic interfaces (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/concepts/covariance-contravariance/variance-in-generic-interfaces" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0061",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "You define class AuditedAttribute : Attribute and put [Audited] on an OrderService class. With nothing else in the code, what does the attribute do?",
+      "fr": "Tu définis class AuditedAttribute : Attribute et tu places [Audited] sur une classe OrderService. Sans rien d'autre dans le code, que fait l'attribut ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It logs every call to OrderService's methods automatically",
+        "fr": "Il journalise automatiquement chaque appel aux méthodes d'OrderService"
+      },
+      {
+        "key": "B",
+        "en": "It adds metadata that code can later read by reflection",
+        "fr": "Il ajoute des métadonnées que du code pourra lire par réflexion"
+      },
+      {
+        "key": "C",
+        "en": "It makes OrderService implement an interface named IAudited",
+        "fr": "Il fait implémenter à OrderService une interface nommée IAudited"
+      },
+      {
+        "key": "D",
+        "en": "It is ignored at compile time and removed from the assembly",
+        "fr": "Il est ignoré à la compilation et retiré de l'assembly"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Attributes associate declarative information, metadata, with code elements such as types, methods and properties. The compiler writes that metadata into the assembly, and it has no effect until some code queries it at run time through reflection, for example with GetCustomAttribute. A custom attribute adds no behavior on its own: logging every call would need a middleware, a decorator or a framework that looks for the attribute. Applying an attribute never adds an interface to a class. Nor is the attribute dropped: it stays in the assembly's metadata, ready to be read.",
+      "fr": "Les attributs associent des informations déclaratives, des métadonnées, à des éléments du code comme les types, les méthodes et les propriétés. Le compilateur écrit ces métadonnées dans l'assembly, et elles n'ont aucun effet tant qu'aucun code ne les interroge à l'exécution par réflexion, par exemple avec GetCustomAttribute. Un attribut personnalisé n'ajoute aucun comportement à lui seul : journaliser chaque appel demanderait un middleware, un décorateur ou un framework qui cherche l'attribut. Appliquer un attribut n'ajoute jamais d'interface à une classe. L'attribut n'est pas retiré non plus : il reste dans les métadonnées de l'assembly, prêt à être lu."
+    },
+    "source": { "title": "Microsoft Learn — Attributes and reflection (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/advanced-topics/reflection-and-attributes/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0062",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "MathHelpers is declared as public static class MathHelpers. Which line does the compiler accept?",
+      "fr": "MathHelpers est déclarée public static class MathHelpers. Quelle ligne le compilateur accepte-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "var helpers = new MathHelpers();",
+        "fr": "var helpers = new MathHelpers();"
+      },
+      {
+        "key": "B",
+        "en": "public class SafeMath : MathHelpers { }",
+        "fr": "public class SafeMath : MathHelpers { }"
+      },
+      {
+        "key": "C",
+        "en": "var max = MathHelpers.Clamp(v, 0, 10);",
+        "fr": "var max = MathHelpers.Clamp(v, 0, 10);"
+      },
+      {
+        "key": "D",
+        "en": "MathHelpers helpers = null;",
+        "fr": "MathHelpers helpers = null;"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A static class cannot be instantiated and contains only static members, which you call through the class name: MathHelpers.Clamp(v, 0, 10) is the intended use. new MathHelpers() is rejected, since there is no instance to create. Static classes are sealed, so no class can derive from them, and SafeMath does not compile. You cannot declare a variable of a static class type either: with no possible instance, such a variable would be meaningless, and the compiler refuses it. A static class suits helpers that hold no per-instance state.",
+      "fr": "Une classe statique ne peut pas être instanciée et ne contient que des membres statiques, appelés par le nom de la classe : MathHelpers.Clamp(v, 0, 10) est l'usage prévu. new MathHelpers() est refusé, puisqu'il n'y a pas d'instance à créer. Les classes statiques sont scellées : aucune classe ne peut en dériver, et SafeMath ne compile pas. Tu ne peux pas non plus déclarer de variable d'un type de classe statique : sans instance possible, une telle variable n'aurait pas de sens, et le compilateur la refuse. Une classe statique convient aux utilitaires sans état propre à une instance."
+    },
+    "source": { "title": "Microsoft Learn — Static classes and static class members (C# programming guide)", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/static-classes-and-static-class-members" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0063",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Sum(long n, long acc) returns n == 0 ? acc : Sum(n - 1, acc + n), a call in tail position. In a Release build, Main wraps Sum(10_000_000, 0) in a try/catch (Exception). If the stack runs out, what happens?",
+      "fr": "Sum(long n, long acc) renvoie n == 0 ? acc : Sum(n - 1, acc + n), un appel en position terminale. En Release, Main entoure Sum(10_000_000, 0) d'un try/catch (Exception). Si la pile s'épuise, que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The catch receives a StackOverflowException and Main goes on",
+        "fr": "Le catch reçoit une StackOverflowException et Main continue"
+      },
+      {
+        "key": "B",
+        "en": "Nothing: the C# compiler turns tail calls into loops in Release",
+        "fr": "Rien : le compilateur C# change les appels terminaux en boucles en Release"
+      },
+      {
+        "key": "C",
+        "en": "The runtime grows the thread's stack and the call completes",
+        "fr": "Le runtime agrandit la pile du thread et l'appel se termine"
+      },
+      {
+        "key": "D",
+        "en": "The process ends: no catch block can stop the overflow",
+        "fr": "Le processus s'arrête : aucun catch ne peut stopper le débordement"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A StackOverflowException cannot be caught with try/catch, and the process is terminated by default: the catch in Main never runs. The tail position does not save you. C# has no way to demand a tail call, so the code cannot count on the frame being reused. A thread's stack has a fixed size, set when the thread is created, and the runtime does not enlarge it on demand. The documented answer is to prevent the overflow: bound the depth with a counter, or rewrite the recursion as a loop, which is trivial here.",
+      "fr": "Une StackOverflowException ne peut pas être interceptée par try/catch, et le processus est arrêté par défaut : le catch de Main ne s'exécute jamais. La position terminale ne sauve rien. C# ne permet pas d'exiger un appel terminal : le code ne peut pas compter sur la réutilisation du cadre de pile. La pile d'un thread a une taille fixe, définie à sa création, et le runtime ne l'agrandit pas à la demande. La réponse documentée est de prévenir le débordement : borner la profondeur par un compteur, ou réécrire la récursion en boucle, ce qui est trivial ici."
+    },
+    "source": { "title": "Microsoft Learn — StackOverflowException class", "url": "https://learn.microsoft.com/dotnet/api/system.stackoverflowexception" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0064",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In object-oriented programming, which list gives the four basic principles?",
+      "fr": "En programmation orientée objet, quelle liste donne les quatre principes de base ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Abstraction, encapsulation, inheritance, polymorphism",
+        "fr": "Abstraction, encapsulation, héritage, polymorphisme"
+      },
+      {
+        "key": "B",
+        "en": "Encapsulation, inheritance, polymorphism, composition",
+        "fr": "Encapsulation, héritage, polymorphisme, composition"
+      },
+      {
+        "key": "C",
+        "en": "Abstraction, inheritance, immutability, polymorphism",
+        "fr": "Abstraction, héritage, immuabilité, polymorphisme"
+      },
+      {
+        "key": "D",
+        "en": "Encapsulation, delegation, inheritance, overloading",
+        "fr": "Encapsulation, délégation, héritage, surcharge"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The four principles are abstraction, which models only the relevant attributes and interactions of entities as classes; encapsulation, which hides internal state behind a public set of members; inheritance, which builds new abstractions from existing ones; and polymorphism, which lets inherited members be implemented differently across types. Composition is a useful technique, often preferred to inheritance, but it is not one of the four. Immutability is a design choice many types follow, not a founding principle of the paradigm. Delegation and overloading are mechanisms: overloading is resolved at compile time and is distinct from polymorphism through overriding.",
+      "fr": "Les quatre principes sont l'abstraction, qui modélise sous forme de classes les seuls attributs et interactions utiles des entités ; l'encapsulation, qui cache l'état interne derrière un ensemble public de membres ; l'héritage, qui construit de nouvelles abstractions à partir d'abstractions existantes ; et le polymorphisme, qui permet d'implémenter différemment, selon le type, des membres hérités. La composition est une technique utile, souvent préférée à l'héritage, mais elle ne fait pas partie des quatre. L'immuabilité est un choix de conception que suivent bien des types, pas un principe fondateur du paradigme. Délégation et surcharge sont des mécanismes : la surcharge se résout à la compilation, à distinguer du polymorphisme par redéfinition."
+    },
+    "source": { "title": "Microsoft Learn — Object-oriented programming (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/oop" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0065",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The code runs var a = new Cart(); var b = new Cart(); a.Add(item);. What is the situation?",
+      "fr": "Le code exécute var a = new Cart(); var b = new Cart(); a.Add(item);. Quelle est la situation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One object, Cart, with two names: b also contains item",
+        "fr": "Un seul objet, Cart, avec deux noms : b contient aussi item"
+      },
+      {
+        "key": "B",
+        "en": "One class, two objects with their own fields: b stays empty",
+        "fr": "Une classe, deux objets à champs propres : b reste vide"
+      },
+      {
+        "key": "C",
+        "en": "Two classes are generated, one for a and one for b",
+        "fr": "Deux classes sont générées, l'une pour a et l'autre pour b"
+      },
+      {
+        "key": "D",
+        "en": "One class and one object: the second new returns the first one",
+        "fr": "Une classe et un objet : le second new renvoie le premier"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A class is the definition, the model; an object is an instance built from it in memory. Each new Cart() creates a distinct instance with its own instance fields, so adding an item through a changes only the object a refers to, and b stays empty. Two variables would point to the same object only if one were assigned from the other, as in var b = a;. The class Cart exists once, in the compiled code: creating instances never generates new classes. new always creates a fresh instance of a class; it never hands back an existing one.",
+      "fr": "Une classe est la définition, le modèle ; un objet est une instance construite en mémoire à partir de ce modèle. Chaque new Cart() crée une instance distincte avec ses propres champs d'instance : ajouter un article par a ne change que l'objet référencé par a, et b reste vide. Deux variables ne désignent le même objet que si l'une est affectée à partir de l'autre, comme dans var b = a;. La classe Cart existe une seule fois, dans le code compilé : créer des instances ne génère jamais de nouvelles classes. new crée toujours une nouvelle instance d'une classe ; il ne renvoie jamais une instance existante."
+    },
+    "source": { "title": "Microsoft Learn — Objects: create instances of types", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/objects" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0066",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Which sentence correctly separates abstraction from encapsulation?",
+      "fr": "Quelle phrase distingue correctement l'abstraction de l'encapsulation ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Abstraction hides fields behind properties; encapsulation models the domain",
+        "fr": "L'abstraction cache les champs ; l'encapsulation modélise le domaine"
+      },
+      {
+        "key": "B",
+        "en": "Both mean the same thing: making every field of a class private",
+        "fr": "Les deux désignent la même chose : rendre privés tous les champs"
+      },
+      {
+        "key": "C",
+        "en": "Abstraction keeps only what matters; encapsulation protects internal state",
+        "fr": "L'abstraction garde l'essentiel ; l'encapsulation protège l'état interne"
+      },
+      {
+        "key": "D",
+        "en": "Abstraction needs an abstract class; encapsulation needs an interface",
+        "fr": "L'abstraction exige une classe abstraite ; l'encapsulation une interface"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Abstraction is about the model: a class keeps the attributes and interactions of an entity that matter to the system and leaves the rest out, so callers see what an object does rather than how. Encapsulation is about protection: the object hides its internal state and functionality and allows access only through a public set of members. The two work together but answer different questions. Hiding fields behind properties is encapsulation, not abstraction, so the swapped definitions are wrong. Making every field private is one way to encapsulate, and says nothing about the model. Neither principle requires the abstract keyword or an interface: a plain class can do both.",
+      "fr": "L'abstraction concerne le modèle : une classe garde les attributs et les interactions d'une entité qui comptent pour le système et laisse le reste de côté, si bien que l'appelant voit ce que fait un objet plutôt que comment. L'encapsulation concerne la protection : l'objet cache son état et son fonctionnement internes et n'en permet l'accès que par un ensemble public de membres. Les deux vont ensemble mais répondent à des questions différentes. Cacher des champs derrière des propriétés relève de l'encapsulation, pas de l'abstraction : les définitions inversées sont fausses. Rendre tous les champs privés est une façon d'encapsuler, et ne dit rien du modèle. Aucun des deux n'exige le mot-clé abstract ni une interface : une simple classe fait les deux."
+    },
+    "source": { "title": "Microsoft Learn — Object-oriented programming (C#)", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/oop" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0067",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In the Order class, the static factory method Create() contains the line this.Total = 0;. What happens?",
+      "fr": "Dans la classe Order, la méthode de fabrique statique Create() contient la ligne this.Total = 0;. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Compile error: a static method has no current instance",
+        "fr": "Erreur de compilation : une méthode statique n'a pas d'instance"
+      },
+      {
+        "key": "B",
+        "en": "this points to the most recently created Order instance",
+        "fr": "this désigne la dernière instance d'Order créée"
+      },
+      {
+        "key": "C",
+        "en": "this is null there, so a NullReferenceException is thrown",
+        "fr": "this y vaut null, d'où une NullReferenceException"
+      },
+      {
+        "key": "D",
+        "en": "this refers to the Order type, so Total becomes a shared value",
+        "fr": "this désigne le type Order, et Total devient une valeur partagée"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "this names the object on which an instance member was called. A static method belongs to the class itself and runs without any object, so there is no current instance: using this inside it is a compile-time error. this has other uses, all tied to an instance or a declaration: qualifying a field hidden by a parameter, chaining to another constructor with : this(...), declaring an indexer, and marking the first parameter of an extension method. The runtime keeps no notion of a last created instance. The error is caught at compile time, so no null reference is ever reached. this never designates the type; shared state needs a static member.",
+      "fr": "Le mot-clé this désigne l'instance courante de la classe, l'objet sur lequel un membre d'instance a été appelé. Une méthode statique appartient à la classe elle-même et s'exécute sans objet : il n'y a pas d'instance courante, et y utiliser this est une erreur de compilation. this a d'autres usages, tous liés à une instance ou à une déclaration : qualifier un champ masqué par un paramètre, enchaîner sur un autre constructeur avec : this(...), déclarer un indexeur, marquer le premier paramètre d'une méthode d'extension. Le runtime ne garde aucune notion de dernière instance créée. L'erreur tombe à la compilation, donc aucune référence nulle n'est jamais atteinte. this ne désigne jamais le type : un état partagé demande un membre static."
+    },
+    "source": { "title": "Microsoft Learn — The this keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/this" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0068",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "The class MathHelpers declares a single constructor, private MathHelpers() { }, and no other. What is the effect?",
+      "fr": "La classe MathHelpers déclare un seul constructeur, private MathHelpers() { }, et aucun autre. Quel est l'effet ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The class becomes static, and the compiler forbids instance members",
+        "fr": "La classe devient static, et le compilateur interdit les membres d'instance"
+      },
+      {
+        "key": "B",
+        "en": "The constructor runs once, when the type is first loaded",
+        "fr": "Le constructeur s'exécute une fois, au premier chargement du type"
+      },
+      {
+        "key": "C",
+        "en": "Other classes, except nested ones, can no longer create an instance",
+        "fr": "Les autres classes, sauf les imbriquées, ne peuvent plus en créer d'instance"
+      },
+      {
+        "key": "D",
+        "en": "Any code can still use new MathHelpers(), but no class can derive from it",
+        "fr": "Tout code peut encore faire new MathHelpers(), mais aucune classe ne peut en dériver"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A private constructor is an instance constructor that only the class itself, and the types nested in it, can call. When a class has private constructors and no public one, outside code cannot create instances. It is used for classes that hold only static members, or for a singleton or factory that controls creation. The class is not turned into a static class: it may still have instance members, built from inside. Running once at type load describes a static constructor, a different kind with no access modifier and no parameters. A private constructor blocks new from outside, so outside creation does not still work.",
+      "fr": "Un constructeur privé est un constructeur d'instance que seule la classe elle-même, et les types imbriqués dans elle, peuvent appeler. Quand une classe n'a que des constructeurs privés et aucun public, le code extérieur ne peut pas créer d'instance. On s'en sert pour une classe qui ne contient que des membres statiques, ou pour un singleton ou une fabrique qui contrôle la création. La classe ne devient pas une classe static : elle peut garder des membres d'instance, créés de l'intérieur. S'exécuter une fois au chargement du type décrit un constructeur statique, une autre sorte, sans modificateur d'accès ni paramètre. Un constructeur privé bloque new depuis l'extérieur : la création externe ne marche plus."
+    },
+    "source": { "title": "Microsoft Learn — Private Constructors", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/classes-and-structs/private-constructors" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0069",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Employee overrides the virtual method Describe() of Person, and its override returns base.Describe() + \", employee\". What does base.Describe() call?",
+      "fr": "Employee redéfinit la méthode virtuelle Describe() de Person, et sa redéfinition renvoie base.Describe() + \", employee\". Qu'appelle base.Describe() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The override in Employee itself, which loops until the stack overflows",
+        "fr": "La redéfinition d'Employee elle-même, qui boucle jusqu'au dépassement de pile"
+      },
+      {
+        "key": "B",
+        "en": "The implementation written in Person, the direct base class",
+        "fr": "L'implémentation écrite dans Person, la classe de base directe"
+      },
+      {
+        "key": "C",
+        "en": "The most derived override, chosen from the object's runtime type",
+        "fr": "La redéfinition la plus dérivée, choisie selon le type à l'exécution"
+      },
+      {
+        "key": "D",
+        "en": "Nothing: base cannot be used to reach a member marked virtual",
+        "fr": "Rien : base ne permet pas d'atteindre un membre marqué virtual"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The base keyword gives a derived class access to members of its base class. Its typical use is exactly this one: calling the base class version of a method that the derived class overrides, to extend the behaviour instead of rewriting it. The other use is choosing which base constructor runs, with : base(...). A call through base is not dispatched virtually, so it does not come back to Employee's override and no infinite recursion occurs. Virtual dispatch to the most derived override is what a plain call does, not a call through base. Reaching overridden members is precisely what base is for. Note that base is only allowed in instance code, never in a static method.",
+      "fr": "Le mot-clé base donne à une classe dérivée l'accès aux membres de sa classe de base. Son usage typique est celui-ci : appeler la version de la classe de base d'une méthode que la classe dérivée redéfinit, pour étendre le comportement au lieu de le réécrire. L'autre usage est de choisir le constructeur de base qui s'exécute, avec : base(...). Un appel par base n'est pas réparti dynamiquement : il ne revient pas à la redéfinition d'Employee, et aucune récursion infinie ne se produit. La répartition vers la redéfinition la plus dérivée, c'est ce que fait un appel simple, pas un appel par base. Atteindre un membre redéfini est justement le rôle de base. base n'est permis que dans du code d'instance, jamais dans une méthode statique."
+    },
+    "source": { "title": "Microsoft Learn — The base keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/base" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0070",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Animal has one constructor, Animal(string name). Dog : Animal declares only Dog(string name, int age) : base(name). Somewhere, the code calls new Dog(\"Rex\"). What happens?",
+      "fr": "Animal a un seul constructeur, Animal(string name). Dog : Animal déclare seulement Dog(string name, int age) : base(name). Ailleurs, le code appelle new Dog(\"Rex\"). Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It compiles: Dog inherits Animal(string name) from its base class",
+        "fr": "Ça compile : Dog hérite d'Animal(string name) de sa classe de base"
+      },
+      {
+        "key": "B",
+        "en": "It compiles, and age takes its default value of 0",
+        "fr": "Ça compile, et age prend sa valeur par défaut, 0"
+      },
+      {
+        "key": "C",
+        "en": "It compiles, but builds an Animal instead of a Dog",
+        "fr": "Ça compile, mais construit un Animal au lieu d'un Dog"
+      },
+      {
+        "key": "D",
+        "en": "It does not compile: Dog has no constructor taking one string",
+        "fr": "Ça ne compile pas : Dog n'a aucun constructeur à une seule chaîne"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A derived class gains the members of its base class, except its constructors and finalizers: constructors are not inherited. Dog can only be built through the constructors it declares itself, and it declares one that takes a name and an age, so new Dog(\"Rex\") has no matching constructor and the compiler rejects it. To allow it, Dog must declare Dog(string name) : base(name) itself, chaining explicitly to the base constructor. The age parameter has no default value unless one is written in the signature, so the argument cannot be left out. The new expression always creates the type it names, never its base class.",
+      "fr": "Une classe dérivée reçoit les membres de sa classe de base, sauf ses constructeurs et ses finaliseurs : les constructeurs ne s'héritent pas. Dog ne se construit que par les constructeurs qu'elle déclare elle-même, et elle en déclare un qui prend un nom et un âge : new Dog(\"Rex\") ne trouve aucun constructeur qui convienne, et le compilateur refuse. Pour l'accepter, Dog doit déclarer elle-même Dog(string name) : base(name), en chaînant explicitement sur le constructeur de base. Le paramètre age n'a pas de valeur par défaut tant qu'aucune n'est écrite dans la signature : l'argument ne peut pas être omis. L'expression new crée toujours le type qu'elle nomme, jamais sa classe de base."
+    },
+    "source": { "title": "Microsoft Learn — Inheritance - derive types to create more specialized behavior", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/object-oriented/inheritance" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0071",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "IShape declares Describe() with a default body. IRound : IShape and ISquare : IShape each give their own body with void IShape.Describe() { ... }. The class Tile : IRound, ISquare declares no Describe. What happens?",
+      "fr": "IShape déclare Describe() avec un corps par défaut. IRound : IShape et ISquare : IShape donnent chacune leur corps avec void IShape.Describe() { ... }. La classe Tile : IRound, ISquare ne déclare pas Describe. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Compile error: Tile has no most specific implementation of Describe",
+        "fr": "Erreur de compilation : Tile n'a pas d'implémentation la plus spécifique de Describe"
+      },
+      {
+        "key": "B",
+        "en": "It compiles, and IRound's body wins because it comes first in the base list",
+        "fr": "Ça compile, et le corps d'IRound l'emporte car IRound vient en premier dans la liste"
+      },
+      {
+        "key": "C",
+        "en": "It compiles, and the call throws an ambiguity exception at runtime",
+        "fr": "Ça compile, et l'appel lève une exception d'ambiguïté à l'exécution"
+      },
+      {
+        "key": "D",
+        "en": "It compiles, and the original body in IShape is used",
+        "fr": "Ça compile, et le corps d'origine dans IShape est utilisé"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "C# allows only one base class, so the diamond problem cannot come from classes; it comes back with default interface methods. Every class must have a unique most specific implementation for each interface member it implements. Here IRound and ISquare both override IShape.Describe, and neither is more specific than the other, so the compiler reports an error at Tile's declaration. The fix is for Tile to implement Describe itself, possibly delegating to one of the interfaces. The order of the base list carries no priority. The ambiguity is detected when compiling, not left to the runtime. The body in IShape is less specific than both overrides, so it is not picked.",
+      "fr": "C# n'autorise qu'une classe de base : le problème du diamant ne peut pas venir des classes, il revient avec les méthodes d'interface par défaut. Chaque classe doit avoir une implémentation la plus spécifique, unique, pour chaque membre d'interface qu'elle implémente. Ici, IRound et ISquare redéfinissent toutes deux IShape.Describe, et aucune n'est plus spécifique que l'autre : le compilateur signale une erreur sur la déclaration de Tile. La solution : Tile implémente Describe elle-même, quitte à déléguer à l'une des interfaces. L'ordre de la liste de base ne donne aucune priorité. L'ambiguïté est détectée à la compilation, pas laissée au runtime. Le corps d'IShape est moins spécifique que les deux redéfinitions : il n'est pas retenu."
+    },
+    "source": { "title": "Microsoft Learn — C# specification, Interfaces: Most specific implementation", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/interfaces#19410-most-specific-implementation" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0072",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Report has a non-virtual method Print() that calls Header(), a virtual method. SalesReport : Report overrides Header() and does not touch Print(). What does new SalesReport().Print() run for the header?",
+      "fr": "Report a une méthode non virtuelle Print() qui appelle Header(), une méthode virtuelle. SalesReport : Report redéfinit Header() sans toucher à Print(). Quel en-tête exécute new SalesReport().Print() ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Report.Header(), because Print() is declared in Report",
+        "fr": "Report.Header(), car Print() est déclarée dans Report"
+      },
+      {
+        "key": "B",
+        "en": "Report.Header(), because Print() itself is not virtual",
+        "fr": "Report.Header(), car Print() elle-même n'est pas virtuelle"
+      },
+      {
+        "key": "C",
+        "en": "SalesReport.Header(), chosen from the object's runtime type",
+        "fr": "SalesReport.Header(), choisie selon le type réel de l'objet"
+      },
+      {
+        "key": "D",
+        "en": "Both, first Report.Header() and then the SalesReport override",
+        "fr": "Les deux, d'abord Report.Header() puis SalesReport.Header()"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "When a virtual method is invoked, the runtime looks at the actual type of the object and calls the override in the most derived class. Inside Print(), the call to Header() is made on the current object, which is a SalesReport, so SalesReport.Header() runs. The class where the calling code is written does not matter, and neither does whether the caller is virtual: only the called method must be virtual for dispatch to happen. An override replaces the base version; it does not add a second call. Running the base version too requires an explicit base.Header() in the override.",
+      "fr": "Quand une méthode virtuelle est appelée, le runtime regarde le type réel de l'objet et appelle la redéfinition de la classe la plus dérivée. Dans Print(), l'appel à Header() porte sur l'objet courant, qui est un SalesReport : c'est SalesReport.Header() qui s'exécute. La classe où le code appelant est écrit ne compte pas, pas plus que le fait que l'appelant soit virtuel : seule la méthode appelée doit être virtuelle pour que la répartition ait lieu. Une redéfinition remplace la version de base, elle n'ajoute pas un second appel. Exécuter aussi la version de base demande un base.Header() explicite dans la redéfinition."
+    },
+    "source": { "title": "Microsoft Learn — C# language specification, Classes: virtual methods", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/classes#1564-virtual-methods" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0073",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "You want a generic method T ParseAll<T>(string text) that calls a static Parse method defined by each type T. In C# 11 or later, how do you write it?",
+      "fr": "Tu veux une méthode générique T ParseAll<T>(string text) qui appelle une méthode statique Parse définie par chaque type T. En C# 11 ou plus, comment l'écrire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Declare Parse as static virtual in a base class, then override it in each type",
+        "fr": "Déclarer Parse static virtual dans une classe de base et la redéfinir dans chaque type"
+      },
+      {
+        "key": "B",
+        "en": "Declare static abstract Parse in an interface, constrain T to it, call T.Parse",
+        "fr": "Déclarer static abstract Parse dans une interface, y contraindre T, appeler T.Parse"
+      },
+      {
+        "key": "C",
+        "en": "Constrain T to new() and call Parse on a fresh instance of T",
+        "fr": "Contraindre T à new() et appeler Parse sur une instance neuve de T"
+      },
+      {
+        "key": "D",
+        "en": "Call T.Parse directly: static methods resolve on the type argument",
+        "fr": "Appeler T.Parse directement : les méthodes statiques se résolvent sur l'argument de type"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Static methods of a class cannot be overridden: override does not apply to them, and a class cannot mark a static method virtual. C# 11 adds static abstract and static virtual members to interfaces. A type that implements the interface must provide the member, and a generic method whose type parameter is constrained to that interface can call it as T.Parse(text). This is what generic math is built on. The new() constraint only allows creating an instance; a static method is not called through an instance. Without a constraint, T exposes only the members of object, so T.Parse does not compile.",
+      "fr": "Les méthodes statiques d'une classe ne se redéfinissent pas : override ne s'y applique pas, et une classe ne peut pas marquer une méthode statique virtual. C# 11 ajoute les membres static abstract et static virtual aux interfaces. Un type qui implémente l'interface doit fournir le membre, et une méthode générique dont le paramètre de type est contraint à cette interface peut l'appeler par T.Parse(text). C'est la base des mathématiques génériques. La contrainte new() permet seulement de créer une instance, et une méthode statique ne s'appelle pas par une instance. Sans contrainte, T n'expose que les membres d'object : T.Parse ne compile pas."
+    },
+    "source": { "title": "Microsoft Learn — Explore static virtual members in interfaces", "url": "https://learn.microsoft.com/dotnet/csharp/advanced-topics/interface-implementation/static-virtual-interface-members" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0074",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Shape declares public virtual double Area => 0;. In Circle : Shape, which declaration lets a Shape variable holding a Circle return the circle's area?",
+      "fr": "Shape déclare public virtual double Area => 0;. Dans Circle : Shape, quelle déclaration permet à une variable Shape qui contient un Circle de renvoyer l'aire du cercle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "public new double Area => Math.PI * R * R;",
+        "fr": "public new double Area => Math.PI * R * R;"
+      },
+      {
+        "key": "B",
+        "en": "public virtual double Area => Math.PI * R * R;",
+        "fr": "public virtual double Area => Math.PI * R * R;"
+      },
+      {
+        "key": "C",
+        "en": "None: only methods can be virtual, not properties",
+        "fr": "Aucune : seules les méthodes peuvent être virtuelles"
+      },
+      {
+        "key": "D",
+        "en": "public override double Area => Math.PI * R * R;",
+        "fr": "public override double Area => Math.PI * R * R;"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Properties can be virtual, just like methods, since their accessors are methods. A derived class replaces an inherited virtual property by declaring a property of the same name and type with the override modifier; a call through a Shape variable then reaches Circle's version, because the runtime type decides. Using new hides the base property instead: code that sees a Circle gets the new one, but code that holds a Shape still gets 0. Declaring the property virtual again in Circle also hides it, with a compiler warning, and starts a new chain of overrides. The claim that only methods can be virtual is false.",
+      "fr": "Les propriétés peuvent être virtuelles, comme les méthodes, puisque leurs accesseurs sont des méthodes. Une classe dérivée remplace une propriété virtuelle héritée en déclarant une propriété de même nom et de même type avec le modificateur override ; un appel par une variable Shape atteint alors la version de Circle, car c'est le type réel qui décide. Avec new, la propriété de base est masquée : le code qui voit un Circle obtient la nouvelle, mais celui qui tient un Shape obtient toujours 0. Redéclarer la propriété virtual dans Circle la masque aussi, avec un avertissement du compilateur, et ouvre une nouvelle chaîne de redéfinitions. L'idée que seules les méthodes peuvent être virtuelles est fausse."
+    },
+    "source": { "title": "Microsoft Learn — C# language specification, Classes: virtual, sealed, override and abstract accessors", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/language-specification/classes#1577-virtual-sealed-override-and-abstract-accessors" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0075",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In a code review, you find public decimal Balance => _db.SumTransactions(_accountId);. Each read of Balance runs a database query. What do the .NET design guidelines advise?",
+      "fr": "En revue de code, tu trouves public decimal Balance => _db.SumTransactions(_accountId);. Chaque lecture de Balance lance une requête en base. Que conseillent les règles de conception .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Turn it into a method, such as LoadBalance(), since callers expect a cheap read",
+        "fr": "En faire une méthode, comme LoadBalance(), car l'appelant attend une lecture peu coûteuse"
+      },
+      {
+        "key": "B",
+        "en": "Keep the property: a getter compiles to a method, so callers already expect the cost",
+        "fr": "Garder la propriété : un accesseur devient une méthode, l'appelant en attend donc le coût"
+      },
+      {
+        "key": "C",
+        "en": "Keep the property and mark it virtual, so a derived class can add a cache",
+        "fr": "Garder la propriété et la marquer virtual, pour qu'une dérivée ajoute un cache"
+      },
+      {
+        "key": "D",
+        "en": "Turn it into a public field, so the compiler can inline the query",
+        "fr": "En faire un champ public, pour que le compilateur intègre la requête en ligne"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Properties look like fields, so callers use them like fields: read in loops, in conditions, in a debugger watch. The guidelines therefore say a property getter should be cheap and free of observable side effects, and that a method fits better when the operation is orders of magnitude slower than a field access, has a visible side effect, or returns a different result on each call. A database query is all of that, so a method makes the cost visible. Compiling to a method changes nothing to what callers expect. Making it virtual leaves the expensive default in place. A field cannot run code at all.",
+      "fr": "Une propriété ressemble à un champ, et l'appelant s'en sert comme d'un champ : lue dans une boucle, dans une condition, dans la fenêtre Espion du débogueur. Les règles disent donc qu'un accesseur get doit rester peu coûteux et sans effet de bord observable, et qu'une méthode convient mieux quand l'opération est bien plus lente qu'un accès à un champ, a un effet visible ou renvoie un résultat différent à chaque appel. Une requête en base cumule tout cela : une méthode rend le coût visible. Que l'accesseur devienne une méthode à la compilation ne change rien à ce qu'attend l'appelant. La marquer virtual laisse en place le comportement coûteux. Un champ ne peut exécuter aucun code."
+    },
+    "source": { "title": "Microsoft Learn — Choosing Between Properties and Methods", "url": "https://learn.microsoft.com/previous-versions/dotnet/netframework-4.0/ms229054(v=vs.100)" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0076",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "ILogger declares void Log(string m) and void Warn(string m) => Log(\"WARN \" + m);. FileLogger : ILogger implements only Log. What does var f = new FileLogger(); f.Warn(\"disk\"); do?",
+      "fr": "ILogger déclare void Log(string m) et void Warn(string m) => Log(\"WARN \" + m);. FileLogger : ILogger n'implémente que Log. Que fait var f = new FileLogger(); f.Warn(\"disk\"); ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It runs the default body, which then calls FileLogger.Log",
+        "fr": "Il exécute le corps par défaut, qui appelle ensuite FileLogger.Log"
+      },
+      {
+        "key": "B",
+        "en": "It compiles, then throws NotImplementedException at runtime",
+        "fr": "Il compile, puis lève NotImplementedException à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "Compile error: Warn is reachable only through an ILogger",
+        "fr": "Erreur de compilation : Warn n'est accessible que par un ILogger"
+      },
+      {
+        "key": "D",
+        "en": "Compile error: FileLogger must implement Warn as well",
+        "fr": "Erreur de compilation : FileLogger doit aussi implémenter Warn"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Since C# 8, an interface member can have a default implementation, and a class that does not provide its own still satisfies the interface, so FileLogger compiles. But a default member is not inherited by the class: it can only be reached through a reference of the interface type. With var, f is a FileLogger, which has no Warn member, so the call does not compile. Writing ILogger f = new FileLogger(); makes the same call work, and the default body then runs and calls FileLogger.Log. No exception stub is generated, and the class is not required to implement Warn, because the body in the interface serves as its implementation.",
+      "fr": "Depuis C# 8, un membre d'interface peut avoir une implémentation par défaut, et une classe qui ne fournit pas la sienne satisfait quand même l'interface : FileLogger compile. Mais un membre par défaut n'est pas hérité par la classe : il ne s'atteint que par une référence du type de l'interface. Avec var, f est un FileLogger, qui n'a aucun membre Warn : l'appel ne compile pas. Écrire ILogger f = new FileLogger(); fait marcher le même appel, et le corps par défaut s'exécute alors et appelle FileLogger.Log. Aucun bouchon levant une exception n'est généré, et la classe n'a pas à implémenter Warn, puisque le corps dans l'interface tient lieu d'implémentation."
+    },
+    "source": { "title": "Microsoft Learn — The interface keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/interface" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0077",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "IShape declares double Area() and double Perimeter(). The abstract class ShapeBase : IShape implements Area() and wants each subclass to provide Perimeter(). What must it do?",
+      "fr": "IShape déclare double Area() et double Perimeter(). La classe abstraite ShapeBase : IShape implémente Area() et veut que chaque sous-classe fournisse Perimeter(). Que doit-elle faire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Leave it out: the compiler adds a stub that throws an exception",
+        "fr": "L'omettre : le compilateur ajoute un bouchon qui lève une exception"
+      },
+      {
+        "key": "B",
+        "en": "Declare public abstract double Perimeter(); in ShapeBase",
+        "fr": "Déclarer public abstract double Perimeter(); dans ShapeBase"
+      },
+      {
+        "key": "C",
+        "en": "Nothing: an abstract class is exempt from interface members",
+        "fr": "Rien : une classe abstraite est dispensée des membres d'interface"
+      },
+      {
+        "key": "D",
+        "en": "Mark ShapeBase as partial so subclasses can complete it",
+        "fr": "Marquer ShapeBase partial pour que les sous-classes la complètent"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "An abstract class that implements an interface must still provide an implementation for every interface member. For the members it cannot implement yet, it maps them onto abstract methods: public abstract double Perimeter(); satisfies the interface, and every concrete subclass is then forced to override it. Leaving the member out is a compile error, abstract class or not, and the compiler never generates a throwing stub. Being abstract does not exempt a class from the interface contract. The partial modifier only splits one class across several files of the same assembly; it has nothing to do with subclasses.",
+      "fr": "Une classe abstraite qui implémente une interface doit tout de même fournir une implémentation pour chaque membre de l'interface. Pour ceux qu'elle ne peut pas encore implémenter, elle les associe à des méthodes abstraites : public abstract double Perimeter(); satisfait l'interface, et chaque sous-classe concrète doit alors la redéfinir. Omettre le membre est une erreur de compilation, classe abstraite ou non, et le compilateur ne génère jamais de bouchon qui lève une exception. Être abstraite ne dispense pas une classe du contrat de l'interface. Le modificateur partial ne fait que répartir une classe sur plusieurs fichiers du même assembly ; il n'a rien à voir avec les sous-classes."
+    },
+    "source": { "title": "Microsoft Learn — The abstract keyword", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/abstract" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0078",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Connection implements IDisposable explicitly, with void IDisposable.Dispose() { ... }, and exposes a public Close() method. Given var c = new Connection();, which call compiles and runs that Dispose?",
+      "fr": "Connection implémente IDisposable explicitement, avec void IDisposable.Dispose() { ... }, et expose une méthode publique Close(). Avec var c = new Connection();, quel appel compile et exécute ce Dispose ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "c.Dispose();, since interface members are always public",
+        "fr": "c.Dispose();, puisque les membres d'interface sont toujours publics"
+      },
+      {
+        "key": "B",
+        "en": "c.Dispose();, which compiles but throws at runtime",
+        "fr": "c.Dispose();, qui compile mais lève une exception à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "c.Dispose();, once the member is marked public",
+        "fr": "c.Dispose();, une fois le membre marqué public"
+      },
+      {
+        "key": "D",
+        "en": "((IDisposable)c).Dispose();, through the interface",
+        "fr": "((IDisposable)c).Dispose();, par l'interface"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "An explicit interface implementation is not a member of the class's own surface: it can only be called through a reference of the interface type. Casting c to IDisposable, or letting a using statement do that conversion, reaches the method. This is a way to keep Dispose out of the class's public API, for example behind a more meaningful Close(), or to give two interfaces different bodies for the same signature. On a Connection variable, c.Dispose() is not found, so the compiler rejects it rather than failing at runtime. Being public on the interface does not make it visible on the class. An explicit implementation takes no access modifier; adding public causes error CS0106.",
+      "fr": "Une implémentation explicite d'interface ne fait pas partie de la surface propre de la classe : elle ne s'appelle que par une référence du type de l'interface. Convertir c en IDisposable, ou laisser une instruction using faire cette conversion, atteint la méthode. C'est un moyen de sortir Dispose de l'API publique de la classe, derrière un Close() plus parlant par exemple, ou de donner deux corps différents à une même signature venue de deux interfaces. Sur une variable Connection, c.Dispose() est introuvable : le compilateur refuse, rien n'attend l'exécution. Être public sur l'interface ne le rend pas visible sur la classe. Une implémentation explicite ne prend aucun modificateur d'accès ; ajouter public provoque l'erreur CS0106."
+    },
+    "source": { "title": "Microsoft Learn — Explicit Interface Implementation", "url": "https://learn.microsoft.com/dotnet/csharp/programming-guide/interfaces/explicit-interface-implementation" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0079",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Two different SKU keys, unequal by Equals, happen to return the same GetHashCode() value. Both are added to a Dictionary<Sku, int>. What happens?",
+      "fr": "Deux clés SKU différentes, non égales selon Equals, renvoient par hasard la même valeur de GetHashCode(). Les deux sont ajoutées à un Dictionary<Sku, int>. Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The second Add throws ArgumentException, as for a duplicate key",
+        "fr": "Le second Add lève ArgumentException, comme pour une clé en double"
+      },
+      {
+        "key": "B",
+        "en": "The second entry silently replaces the first one",
+        "fr": "La seconde entrée remplace la première sans rien dire"
+      },
+      {
+        "key": "C",
+        "en": "Both are stored, and Equals tells them apart on lookup",
+        "fr": "Les deux sont stockées, et Equals les distingue à la recherche"
+      },
+      {
+        "key": "D",
+        "en": "Both are stored, but a lookup returns whichever came first",
+        "fr": "Les deux sont stockées, mais une recherche renvoie la première venue"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A hash-based collection uses the hash code to place a key and to find where to look for it, then confirms the match with Equals. Equal objects must return equal hash codes, but the reverse does not hold: unequal objects may share a hash code, which is a collision. The dictionary keeps both entries in the same bucket and compares them with Equals, so each key still finds its own value; only speed suffers when collisions are frequent. A duplicate-key exception needs Equals to return true, which is not the case here. Nothing is replaced, and a lookup never returns the wrong entry just because hash codes match.",
+      "fr": "Une collection à hachage se sert du code de hachage pour ranger une clé et savoir où la chercher, puis confirme la correspondance avec Equals. Deux objets égaux doivent renvoyer le même code, mais l'inverse est faux : deux objets différents peuvent partager un code, c'est une collision. Le dictionnaire garde les deux entrées dans le même compartiment et les compare avec Equals : chaque clé retrouve sa propre valeur, seule la vitesse souffre si les collisions sont fréquentes. Une exception de clé en double suppose qu'Equals renvoie true, ce qui n'est pas le cas ici. Rien n'est remplacé, et une recherche ne renvoie jamais la mauvaise entrée sous prétexte que les codes coïncident."
+    },
+    "source": { "title": "Microsoft Learn — System.Object.GetHashCode method", "url": "https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/system-object-gethashcode" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0080",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "A class Point(int X, int Y) is used in a HashSet<Point>, and in production some points already added are reported as missing. Which statements about such cases are true?",
+      "fr": "Une classe Point(int X, int Y) sert dans un HashSet<Point>, et en production des points déjà ajoutés sont signalés absents. Quelles affirmations sur ces cas sont vraies ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A GetHashCode that always returns 0 makes equal points impossible to find",
+        "fr": "Un GetHashCode qui renvoie toujours 0 rend les points égaux introuvables"
+      },
+      {
+        "key": "B",
+        "en": "If only Equals is overridden, an equal new Point may not be found",
+        "fr": "Si seul Equals est redéfini, un nouveau Point égal peut rester introuvable"
+      },
+      {
+        "key": "C",
+        "en": "The set only calls Equals, so GetHashCode never affects correctness",
+        "fr": "Le set n'appelle qu'Equals, donc GetHashCode n'influe jamais sur la justesse"
+      },
+      {
+        "key": "D",
+        "en": "When X changes after Add, the set moves the point to its new bucket",
+        "fr": "Quand X change après Add, le set déplace le point vers son nouveau compartiment"
+      },
+      {
+        "key": "E",
+        "en": "Changing X after Add can make Contains fail even for the same instance",
+        "fr": "Changer X après Add peut faire échouer Contains même pour la même instance"
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "en": "Equal objects must return equal hash codes. If Equals is overridden but GetHashCode is not, two equal points keep reference-based hash codes, so a new Point(1, 2) is searched in the wrong bucket and is not found. A key whose hash code changes while it is in a hash-based collection is lost too: the set looks in the bucket of the new hash code, while the point was stored under the old one, even for the very same instance. The set is never notified of a field change and does not move anything. A constant hash code is correct, only slow, since every key ends up in one bucket. The hash code is what places and finds a key, so it does affect correctness.",
+      "fr": "Deux objets égaux doivent renvoyer le même code de hachage. Si Equals est redéfini mais pas GetHashCode, deux points égaux gardent des codes fondés sur la référence : un new Point(1, 2) est cherché dans le mauvais compartiment et reste introuvable. Une clé dont le code change pendant qu'elle est dans une collection à hachage est perdue elle aussi : le set cherche dans le compartiment du nouveau code, alors que le point a été rangé sous l'ancien, même pour la même instance. Le set n'est jamais prévenu d'un changement de champ et ne déplace rien. Un code constant est correct, seulement lent, puisque toutes les clés tombent dans un compartiment. Le code de hachage range et retrouve la clé : il influe donc sur la justesse."
+    },
+    "source": { "title": "Microsoft Learn — System.Object.GetHashCode method", "url": "https://learn.microsoft.com/dotnet/fundamentals/runtime-libraries/system-object-gethashcode" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0081",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "With record Order(string Id, List<string> Tags), the code runs var copy = original with { Id = \"B-2\" }; then copy.Tags.Add(\"urgent\");. What does original.Tags contain afterwards?",
+      "fr": "Avec record Order(string Id, List<string> Tags), le code exécute var copy = original with { Id = \"B-2\" }; puis copy.Tags.Add(\"urgent\");. Que contient ensuite original.Tags ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "\"urgent\" too: both records share the same List instance",
+        "fr": "\"urgent\" aussi : les deux records partagent la même instance de List"
+      },
+      {
+        "key": "B",
+        "en": "Its old items only: with copies the list into a new one",
+        "fr": "Ses anciens éléments seulement : with recopie la liste dans une nouvelle"
+      },
+      {
+        "key": "C",
+        "en": "Nothing: properties left out of the with block are reset",
+        "fr": "Rien : les propriétés absentes du bloc with sont remises à zéro"
+      },
+      {
+        "key": "D",
+        "en": "Its old items only: records forbid changing a list they hold",
+        "fr": "Ses anciens éléments seulement : un record interdit de modifier sa liste"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "A with expression makes a shallow copy: it copies the values of the fields, then applies the listed changes. For a reference-type field, the value is the reference, so copy.Tags and original.Tags point to the same List, and the added tag shows in both. MemberwiseClone works the same way: it copies references, not the objects behind them. A deep copy has to be written by hand, for example with { Tags = new List<string>(original.Tags) }. Properties not named in the with block keep the values of the original. A record's positional properties are init-only, but that is shallow immutability: the list itself stays mutable.",
+      "fr": "Une expression with fait une copie superficielle : elle copie les valeurs des champs, puis applique les changements listés. Pour un champ de type référence, la valeur est la référence : copy.Tags et original.Tags pointent vers la même List, et l'étiquette ajoutée se voit des deux côtés. MemberwiseClone fonctionne de la même façon : il copie les références, pas les objets derrière. Une copie profonde s'écrit à la main, par exemple with { Tags = new List<string>(original.Tags) }. Les propriétés absentes du bloc with gardent les valeurs de l'original. Les propriétés positionnelles d'un record sont init-only, mais cette immuabilité est superficielle : la liste elle-même reste modifiable."
+    },
+    "source": { "title": "Microsoft Learn — Records: nondestructive mutation", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/record#nondestructive-mutation" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0082",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "Your NuGet package exposes the public interface IExporter, implemented by classes in your customers' code. You need to add an export-to-stream feature without breaking those classes. Which changes are safe?",
+      "fr": "Ton paquet NuGet expose l'interface publique IExporter, implémentée par des classes dans le code de tes clients. Tu dois ajouter un export vers un flux sans casser ces classes. Quels changements sont sûrs ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add the new method to IExporter with a default body",
+        "fr": "Ajouter la nouvelle méthode à IExporter avec un corps par défaut"
+      },
+      {
+        "key": "B",
+        "en": "Add the new method to IExporter without a body",
+        "fr": "Ajouter la nouvelle méthode à IExporter sans corps"
+      },
+      {
+        "key": "C",
+        "en": "Make IExporter inherit a new interface holding the method",
+        "fr": "Faire hériter IExporter d'une nouvelle interface qui porte la méthode"
+      },
+      {
+        "key": "D",
+        "en": "Ship a new IStreamExporter : IExporter that adds the method",
+        "fr": "Livrer une nouvelle IStreamExporter : IExporter qui ajoute la méthode"
+      },
+      {
+        "key": "E",
+        "en": "Add an optional Stream parameter to the existing Export method",
+        "fr": "Ajouter un paramètre Stream optionnel à la méthode Export existante"
+      }
+    ],
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": {
+      "en": "Since C# 8, a member added to an interface with an implementation does not force existing implementers to change: they compile and run as before, and can override it later. A new interface that extends the old one is also safe: nothing changes for classes that only implement IExporter, and those that want the feature opt in. Adding a member without a body is an abstract addition that every implementer must now provide, so their code stops compiling. Adding a base interface to an existing interface is listed as a disallowed change for the same reason. Adding a parameter, even an optional one, changes the method's signature, so existing implementations no longer match it.",
+      "fr": "Depuis C# 8, un membre ajouté à une interface avec une implémentation n'oblige pas les implémentations existantes à changer : elles compilent et tournent comme avant, et pourront le redéfinir plus tard. Une nouvelle interface qui étend l'ancienne est sûre elle aussi : rien ne change pour les classes qui n'implémentent qu'IExporter, et celles qui veulent la fonction l'adoptent. Ajouter un membre sans corps est un ajout abstrait que chaque implémentation doit désormais fournir : leur code ne compile plus. Ajouter une interface de base à une interface existante figure parmi les changements interdits, pour la même raison. Ajouter un paramètre, même optionnel, change la signature : les implémentations existantes ne correspondent plus."
+    },
+    "source": { "title": "Microsoft Learn — .NET API changes that affect compatibility: members", "url": "https://learn.microsoft.com/dotnet/core/compatibility/library-change-rules#members" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0083",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "You build a C# project with dotnet build. What does the resulting .dll contain, and when does it become machine code?",
+      "fr": "Tu compiles un projet C# avec dotnet build. Que contient le .dll obtenu, et quand devient-il du code machine ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Native code for the build machine's CPU, ready to run as is",
+        "fr": "Du code natif pour le processeur de la machine de build, prêt à tourner"
+      },
+      {
+        "key": "B",
+        "en": "CIL and metadata, which a JIT compiler turns into native code at run time",
+        "fr": "Du CIL et des métadonnées, qu'un compilateur JIT traduit en natif à l'exécution"
+      },
+      {
+        "key": "C",
+        "en": "The C# source, compressed, which the runtime then interprets line by line",
+        "fr": "Le source C#, compressé, que le runtime interprète ensuite ligne par ligne"
+      },
+      {
+        "key": "D",
+        "en": "One native binary per OS, and the runtime picks the right one",
+        "fr": "Un binaire natif par système, et le runtime choisit le bon"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The C# compiler translates source code into common intermediate language (CIL), a CPU-independent instruction set, and writes metadata describing the types next to it. At execution time, a just-in-time (JIT) compiler translates the CIL of each method into native code for the actual machine, typically on its first call. That is why the same .dll runs on x64 and Arm64. The default build does not produce native code; ahead-of-time options such as Native AOT exist, but they are a separate publish choice. The runtime does not interpret C# source, which is not shipped at all. There is no bundle of per-OS binaries inside a normal assembly.",
+      "fr": "Le compilateur C# traduit le code source en langage intermédiaire commun (CIL), un jeu d'instructions indépendant du processeur, et écrit à côté des métadonnées qui décrivent les types. À l'exécution, un compilateur juste-à-temps (JIT) traduit le CIL de chaque méthode en code natif pour la machine réelle, en général à son premier appel. C'est pourquoi le même .dll tourne sur x64 et sur Arm64. La compilation par défaut ne produit pas de code natif ; des options anticipées comme Native AOT existent, mais c'est un choix de publication à part. Le runtime n'interprète pas de source C#, qui n'est d'ailleurs pas livré. Un assembly ordinaire ne contient aucun lot de binaires par système."
+    },
+    "source": { "title": "Microsoft Learn — Managed Execution Process", "url": "https://learn.microsoft.com/dotnet/standard/managed-execution-process" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0084",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team must run its web service in Linux containers. The service targets .NET Framework 4.8 today. Why does it need to move to .NET 8 or later?",
+      "fr": "Une équipe doit faire tourner son service web dans des conteneurs Linux. Le service cible aujourd'hui .NET Framework 4.8. Pourquoi doit-il passer à .NET 8 ou plus ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": ".NET Framework runs on Linux, but only in 32-bit processes",
+        "fr": ".NET Framework tourne sous Linux, mais seulement en processus 32 bits"
+      },
+      {
+        "key": "B",
+        "en": ".NET Framework needs a paid licence to run inside a container",
+        "fr": ".NET Framework exige une licence payante pour tourner en conteneur"
+      },
+      {
+        "key": "C",
+        "en": "Containers accept only self-contained apps, which 4.8 cannot build",
+        "fr": "Un conteneur n'accepte que des applications autonomes, que la 4.8 ne sait pas produire"
+      },
+      {
+        "key": "D",
+        "en": ".NET Framework runs only on Windows, while .NET is cross-platform",
+        "fr": ".NET Framework ne tourne que sous Windows, alors que .NET est multiplateforme"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": ".NET Framework, the original implementation, versions 1.0 to 4.8, runs only on Windows. Modern .NET, the line that started as .NET Core and continues with .NET 5 and later, is free, open source and cross-platform: the same app runs on Windows, Linux and macOS, which is what Linux containers need. .NET Framework does not run on Linux at all, in 32-bit or 64-bit. Its licence is not the obstacle; it can even run in Windows containers. Containers accept framework-dependent apps as long as the image includes the runtime, which the official .NET images do.",
+      "fr": ".NET Framework, l'implémentation d'origine, versions 1.0 à 4.8, ne tourne que sous Windows. Le .NET moderne, la lignée née avec .NET Core et poursuivie par .NET 5 et suivants, est gratuit, open source et multiplateforme : la même application tourne sous Windows, Linux et macOS, ce qu'exigent des conteneurs Linux. .NET Framework ne tourne pas du tout sous Linux, ni en 32 ni en 64 bits. Sa licence n'est pas l'obstacle ; il tourne même dans des conteneurs Windows. Un conteneur accepte une application dépendante du framework tant que l'image contient le runtime, ce que font les images .NET officielles."
+    },
+    "source": { "title": "Microsoft Learn — .NET glossary: .NET Framework", "url": "https://learn.microsoft.com/dotnet/standard/glossary#net-framework" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0085",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "One project has <OutputType>Exe</OutputType>, another <OutputType>Library</OutputType>. What is the essential difference between the two assemblies they produce?",
+      "fr": "Un projet a <OutputType>Exe</OutputType>, un autre <OutputType>Library</OutputType>. Quelle est la différence essentielle entre les deux assemblies produits ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The library is compiled to native code, the executable stays in IL",
+        "fr": "La bibliothèque est compilée en natif, l'exécutable reste en IL"
+      },
+      {
+        "key": "B",
+        "en": "The executable always embeds the runtime, while the library uses the installed one",
+        "fr": "L'exécutable embarque toujours le runtime, la bibliothèque utilise celui installé"
+      },
+      {
+        "key": "C",
+        "en": "The executable has one entry point; the library has none and is used by other code",
+        "fr": "L'exécutable a un point d'entrée ; la bibliothèque n'en a pas et sert à d'autre code"
+      },
+      {
+        "key": "D",
+        "en": "The library must be signed with a strong name before it can be loaded",
+        "fr": "La bibliothèque doit être signée d'un nom fort avant de pouvoir être chargée"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Both are assemblies containing IL and metadata. An executable needs exactly one entry point, a Main method or top-level statements, where the program starts. A library (a DLL) has no entry point: it does nothing on its own and its types are used by an application, or by another library, that references it. Neither kind is compiled to native code by default; both are JIT-compiled at run time. By default an executable is framework-dependent and relies on the installed runtime; embedding it is the self-contained publish option. Strong-name signing is optional and not required to load a library in modern .NET.",
+      "fr": "Les deux sont des assemblies qui contiennent de l'IL et des métadonnées. Un exécutable exige exactement un point d'entrée, une méthode Main ou des instructions de niveau supérieur, là où le programme démarre. Une bibliothèque (une DLL) n'a pas de point d'entrée : seule, elle ne fait rien, et ses types servent à une application, ou à une autre bibliothèque, qui la référence. Aucune des deux n'est compilée en natif par défaut : toutes deux passent par le JIT à l'exécution. Par défaut, un exécutable dépend du framework et s'appuie sur le runtime installé ; l'embarquer relève de la publication autonome. La signature par nom fort est facultative et n'est pas requise pour charger une bibliothèque en .NET moderne."
+    },
+    "source": { "title": "Microsoft Learn — C# compiler options: OutputType", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/compiler-options/output#outputtype" },
+    "status": "draft"
   }
 ]

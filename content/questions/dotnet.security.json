@@ -612,5 +612,257 @@
     },
     "source": { "title": "OWASP Cheat Sheet Series — Server-Side Request Forgery Prevention", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0017",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A controller carries [Authorize]. Its Status action must be open to anonymous callers, while the other actions stay protected. What do you do?",
+      "fr": "Un contrôleur porte [Authorize]. Son action Status doit être ouverte aux appels anonymes, et les autres actions rester protégées. Que fais-tu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Add [Authorize] with no policy on Status, which resets the rules",
+        "fr": "Ajouter [Authorize] sans politique sur Status, ce qui remet les règles à zéro"
+      },
+      {
+        "key": "B",
+        "en": "Add [AllowAnonymous] on the Status action only",
+        "fr": "Ajouter [AllowAnonymous] sur la seule action Status"
+      },
+      {
+        "key": "C",
+        "en": "Move Status to a new controller: an action can't relax its controller",
+        "fr": "Déplacer Status dans un autre contrôleur : une action n'assouplit pas son contrôleur"
+      },
+      {
+        "key": "D",
+        "en": "Exclude the Status route in AddAuthentication, so no scheme runs",
+        "fr": "Exclure la route Status dans AddAuthentication, pour qu'aucun schéma ne s'applique"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "[AllowAnonymous] marks an action as not requiring authorization, and it wins over the [Authorize] of its controller: Status becomes public while the other actions still demand an authenticated user. Adding [Authorize] on the action resets nothing: it would only repeat the requirement. Moving the action to another controller would work, but is not needed, since one action can be opened on its own. Authentication options do not exclude routes; and even if no scheme authenticated the caller, the controller's [Authorize] would still answer with a challenge.",
+      "fr": "[AllowAnonymous] indique qu'une action n'exige pas d'autorisation, et il l'emporte sur le [Authorize] de son contrôleur : Status devient public, tandis que les autres actions exigent toujours un utilisateur authentifié. Ajouter [Authorize] sur l'action ne remet rien à zéro : il ne ferait que répéter l'exigence. Déplacer l'action dans un autre contrôleur marcherait, mais ce n'est pas nécessaire, puisqu'une action peut être ouverte seule. Les options d'authentification n'excluent pas de routes ; et même si aucun schéma n'authentifiait l'appelant, le [Authorize] du contrôleur répondrait toujours par un challenge."
+    },
+    "source": { "title": "Microsoft Learn — Simple authorization in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/security/authorization/simple" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0018",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In an action of an authenticated API, you need the current user's identifier, issued as a claim in their token. Where do you read it?",
+      "fr": "Dans une action d'une API authentifiée, tu as besoin de l'identifiant de l'utilisateur courant, émis comme claim dans son jeton. Où le lis-tu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In the Authorization header, by decoding the token in each action",
+        "fr": "Dans l'en-tête Authorization, en décodant le jeton dans chaque action"
+      },
+      {
+        "key": "B",
+        "en": "In a static field that the authentication middleware fills for each call",
+        "fr": "Dans un champ statique rempli par le middleware d'authentification"
+      },
+      {
+        "key": "C",
+        "en": "In User, a ClaimsPrincipal: User.FindFirst(ClaimTypes.NameIdentifier)",
+        "fr": "Dans User, un ClaimsPrincipal : User.FindFirst(ClaimTypes.NameIdentifier)"
+      },
+      {
+        "key": "D",
+        "en": "In the session, where ASP.NET Core stores the signed-in user's data",
+        "fr": "Dans la session, où ASP.NET Core range les données de l'utilisateur connecté"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "The authentication middleware validates the token and turns it into a ClaimsPrincipal, set as HttpContext.User for the request; in a controller, the User property returns that same principal. Its claims carry what the token said, so User.FindFirst(ClaimTypes.NameIdentifier)?.Value gives the identifier, the exact claim type depending on the claim mapping in use. Decoding the Authorization header by hand repeats work already done and risks trusting a token nobody validated. A static field is shared by all concurrent requests, so one user would see another's identity. Sessions are opt-in, separate from authentication, and do not hold the user: the principal is rebuilt from the token or cookie on each request.",
+      "fr": "Le middleware d'authentification valide le jeton et en fait un ClaimsPrincipal, placé dans HttpContext.User pour la requête ; dans un contrôleur, la propriété User renvoie ce même principal. Ses claims portent ce que disait le jeton : User.FindFirst(ClaimTypes.NameIdentifier)?.Value donne l'identifiant, le type de claim exact dépendant du mappage des claims en place. Décoder l'en-tête Authorization à la main refait un travail déjà fait et risque de faire confiance à un jeton que personne n'a validé. Un champ statique est partagé par toutes les requêtes concurrentes : un utilisateur verrait l'identité d'un autre. La session est facultative, distincte de l'authentification, et ne contient pas l'utilisateur : le principal est reconstruit à partir du jeton ou du cookie à chaque requête."
+    },
+    "source": { "title": "Microsoft Learn — ControllerBase.User Property", "url": "https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.controllerbase.user" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0019",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A PUT /api/users/{id} action binds the request body straight to the User entity, which has an IsAdmin property, then saves it. What is the risk, and the usual fix?",
+      "fr": "Une action PUT /api/users/{id} lie le corps de la requête directement à l'entité User, qui a une propriété IsAdmin, puis l'enregistre. Quel est le risque, et la parade habituelle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A caller can send isAdmin set to true; bind a DTO of editable fields",
+        "fr": "Un appelant peut envoyer isAdmin à true ; lier un DTO des seuls champs modifiables"
+      },
+      {
+        "key": "B",
+        "en": "Binding an entity throws at run time; read the body by hand instead",
+        "fr": "Lier une entité lève une exception à l'exécution ; lire le corps à la main"
+      },
+      {
+        "key": "C",
+        "en": "The body may be too large; set a request size limit on the action",
+        "fr": "Le corps peut être trop gros ; fixer une limite de taille sur l'action"
+      },
+      {
+        "key": "D",
+        "en": "The JSON can inject SQL here; escape every string before saving the user",
+        "fr": "Le JSON peut injecter du SQL ici ; échapper chaque chaîne avant d'enregistrer l'utilisateur"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Model binding fills every public property it finds in the body. When the action binds the entity itself, a caller can add isAdmin with the value true to the JSON and grant themselves rights the client never offered: this is over-posting, also called mass assignment. The usual fix is an input DTO that exposes only the fields the caller may change, copied onto the entity by the action. Binding an entity works without any error, which is why the flaw goes unnoticed. A size limit protects against large payloads, not against extra fields. EF Core sends values as parameters, so the strings are no SQL injection vector, and escaping them would not stop the extra property.",
+      "fr": "La liaison de modèle remplit chaque propriété publique qu'elle trouve dans le corps. Quand l'action lie l'entité elle-même, un appelant peut ajouter isAdmin à true dans le JSON et s'accorder des droits que le client ne proposait pas : c'est la surexposition à la liaison (over-posting), aussi appelée affectation de masse. La parade habituelle est un DTO d'entrée qui n'expose que les champs que l'appelant peut modifier, recopiés sur l'entité par l'action. Lier une entité marche sans la moindre erreur, c'est pourquoi la faille passe inaperçue. Une limite de taille protège des charges trop grosses, pas des champs en trop. EF Core envoie les valeurs en paramètres : les chaînes ne sont pas un vecteur d'injection SQL, et les échapper n'empêcherait pas la propriété en trop."
+    },
+    "source": { "title": "Microsoft Learn — Tutorial: Create a controller-based web API with ASP.NET Core: prevent over-posting", "url": "https://learn.microsoft.com/aspnet/core/tutorials/first-web-api#prevent-over-posting" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0020",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An API endpoint protected by JWT bearer tokens requires the Admin role. A signed-in user without that role calls it; then a caller with no token calls it. What does each get by default?",
+      "fr": "Un endpoint d'API protégé par des jetons JWT bearer exige le rôle Admin. Un utilisateur connecté sans ce rôle l'appelle ; puis un appelant sans aucun jeton l'appelle. Qu'obtient chacun par défaut ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "401 for both: neither is allowed to call the endpoint",
+        "fr": "401 pour les deux : aucun n'a le droit d'appeler l'endpoint"
+      },
+      {
+        "key": "B",
+        "en": "403 for both: the role check fails in both cases",
+        "fr": "403 pour les deux : la vérification du rôle échoue dans les deux cas"
+      },
+      {
+        "key": "C",
+        "en": "403 for the signed-in user, 404 for the caller with no token",
+        "fr": "403 pour l'utilisateur connecté, 404 pour l'appelant sans jeton"
+      },
+      {
+        "key": "D",
+        "en": "403 for the signed-in user, 401 for the caller with no token",
+        "fr": "403 pour l'utilisateur connecté, 401 pour l'appelant sans jeton"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Authorization tells the two cases apart. A caller with no valid credentials is not authenticated: authorization invokes a challenge, and the JWT bearer scheme answers 401 with a WWW-Authenticate: Bearer header, which means authenticate first. A user who is authenticated but lacks the required role triggers a forbid, and the scheme answers 403: the server knows who they are and refuses. Answering 401 to both would suggest to the signed-in user that signing in again could help, which it cannot. Answering 403 to both treats an unknown caller as a known one. A 404 is something an app may choose to hide a resource, but ASP.NET Core does not return it by default.",
+      "fr": "L'autorisation distingue les deux cas. Un appelant sans identifiants valides n'est pas authentifié : l'autorisation déclenche un challenge, et le schéma JWT bearer répond 401 avec un en-tête WWW-Authenticate: Bearer, qui veut dire « authentifie-toi d'abord ». Un utilisateur authentifié à qui il manque le rôle exigé déclenche un forbid, et le schéma répond 403 : le serveur sait qui il est et refuse. Répondre 401 aux deux laisserait croire à l'utilisateur connecté que se reconnecter pourrait aider, ce qui est faux. Répondre 403 aux deux traite un appelant inconnu comme un appelant connu. Un 404 peut être un choix de l'application pour cacher une ressource, mais ASP.NET Core ne le renvoie pas par défaut."
+    },
+    "source": { "title": "Microsoft Learn — Overview of ASP.NET Core authentication: challenge and forbid", "url": "https://learn.microsoft.com/aspnet/core/security/authentication/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0021",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A team wonders whether to deploy a dedicated OpenID Connect server rather than rely on ASP.NET Core Identity alone. Which situation justifies it?",
+      "fr": "Une équipe se demande s'il faut déployer un serveur OpenID Connect dédié plutôt que s'appuyer sur ASP.NET Core Identity seul. Quelle situation le justifie ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "One web app whose users need multi-factor authentication",
+        "fr": "Une seule application web dont les utilisateurs veulent la MFA"
+      },
+      {
+        "key": "B",
+        "en": "One web app with its own Blazor WebAssembly front end",
+        "fr": "Une seule application web avec son propre front Blazor WebAssembly"
+      },
+      {
+        "key": "C",
+        "en": "Several apps share one sign-in, and partner apps call the API",
+        "fr": "Plusieurs applis partagent la connexion, des partenaires appellent l'API"
+      },
+      {
+        "key": "D",
+        "en": "One web app that must lock an account after repeated failed sign-ins",
+        "fr": "Une seule application web qui doit verrouiller un compte après des échecs"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Cookies, the default in ASP.NET Core, are designed for one site or domain; an OIDC server issues signed tokens that other apps can validate, at the cost of a service to install, configure and maintain. Two common reasons justify it: web APIs consumed by other apps, such as partner or third-party apps, and a sign-in shared across several apps, known as single sign-on. That is the situation here. ASP.NET Core Identity alone already provides multi-factor authentication and account lockout. A Blazor WebAssembly, SPA or mobile front end of the same app counts as part of that app: Identity can authenticate it with cookies, the preferred choice, or with its own tokens, without a separate server.",
+      "fr": "Les cookies, choix par défaut d'ASP.NET Core, sont conçus pour un seul site ou domaine ; un serveur OIDC émet des jetons signés que d'autres applications peuvent valider, au prix d'un service à installer, configurer et maintenir. Deux raisons courantes le justifient : des API web consommées par d'autres applications, partenaires ou tierces, et une connexion partagée entre plusieurs applications, l'authentification unique (SSO). C'est la situation décrite ici. ASP.NET Core Identity seul fournit déjà l'authentification multifacteur et le verrouillage de compte. Un front Blazor WebAssembly, une SPA ou une application mobile de la même application en font partie : Identity peut les authentifier par cookies, la solution préférée, ou par ses propres jetons, sans serveur séparé."
+    },
+    "source": { "title": "Microsoft Learn — Choose an identity management solution: determine if an OIDC server is needed", "url": "https://learn.microsoft.com/aspnet/core/security/how-to-choose-identity-solution#determine-if-an-oidc-server-is-needed" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.security-0022",
+    "version": 1,
+    "theme": "dotnet.security",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An XSS flaw lets an attacker run script in your site's pages. Which attribute of the session cookie stops that script from reading it through document.cookie?",
+      "fr": "Une faille XSS permet à un attaquant d'exécuter du script dans les pages de ton site. Quel attribut du cookie de session empêche ce script de le lire par document.cookie ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Secure, which restricts the cookie to HTTPS connections",
+        "fr": "Secure, qui réserve le cookie aux connexions HTTPS"
+      },
+      {
+        "key": "B",
+        "en": "HttpOnly, which hides the cookie from scripts in the page",
+        "fr": "HttpOnly, qui cache le cookie aux scripts de la page"
+      },
+      {
+        "key": "C",
+        "en": "SameSite=Strict, which keeps the cookie off cross-site requests",
+        "fr": "SameSite=Strict, qui écarte le cookie des requêtes intersites"
+      },
+      {
+        "key": "D",
+        "en": "Domain, set to the exact host name of the site",
+        "fr": "Domain, fixé au nom d'hôte exact du site"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "HttpOnly tells the browser not to let scripts reach the cookie through document.cookie, so injected script cannot read the session identifier and send it elsewhere. It does not fix the XSS flaw, which can still act within the user's session from the page, but it prevents the theft of the session cookie itself. Secure only makes the cookie travel over encrypted HTTPS connections, which protects it on the network, not from script in the page. SameSite controls whether the cookie goes with cross-site requests, a defence against CSRF; script running on the site itself is same-site. Domain decides which hosts receive the cookie and has no effect on script access.",
+      "fr": "HttpOnly demande au navigateur d'interdire aux scripts l'accès au cookie par document.cookie : un script injecté ne peut donc pas lire l'identifiant de session pour l'envoyer ailleurs. Il ne corrige pas la faille XSS, qui peut toujours agir dans la session de l'utilisateur depuis la page, mais il empêche le vol du cookie de session lui-même. Secure fait seulement voyager le cookie sur des connexions HTTPS chiffrées, ce qui le protège sur le réseau, pas d'un script dans la page. SameSite décide si le cookie accompagne les requêtes intersites, une défense contre le CSRF ; un script qui tourne sur le site même est de même site. Domain choisit les hôtes qui reçoivent le cookie et n'a aucun effet sur l'accès des scripts."
+    },
+    "source": { "title": "OWASP — Session Management Cheat Sheet: HttpOnly attribute", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#httponly-attribute" },
+    "status": "draft"
   }
 ]

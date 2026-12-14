@@ -800,5 +800,138 @@
       "fr": "Après le marquage, le GC libère les objets inatteignables et regroupe les survivants en mettant à jour les références. Garder les épinglages courts, ou utiliser le Pinned Object Heap (GC.AllocateArray(..., pinned: true), .NET 5+) pour les buffers épinglés durablement."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.performance-0021",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "In each request, a service turns a list of 50 currency rates into a FrozenDictionary with ToFrozenDictionary(), then performs three lookups. What do you make of it?",
+      "fr": "À chaque requête, un service transforme une liste de 50 taux de change en FrozenDictionary avec ToFrozenDictionary(), puis fait trois recherches. Qu'en penses-tu ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Good choice: a frozen dictionary is cheaper to build and faster to read",
+        "fr": "Bon choix : un dictionnaire figé se construit moins cher et se lit plus vite"
+      },
+      {
+        "key": "B",
+        "en": "It fails at run time: a FrozenDictionary can only be built at startup",
+        "fr": "Ça échoue à l'exécution : un FrozenDictionary ne se crée qu'au démarrage"
+      },
+      {
+        "key": "C",
+        "en": "Wasteful: it is costly to build, so build it once and reuse it",
+        "fr": "Du gaspillage : il coûte cher à construire, il faut le faire une fois"
+      },
+      {
+        "key": "D",
+        "en": "Risky: a FrozenDictionary is not safe for concurrent reads",
+        "fr": "Risqué : un FrozenDictionary n'est pas sûr en lectures concurrentes"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "A FrozenDictionary is immutable and optimised for reading: it has a relatively high cost to create, because it prepares its internal layout for fast lookups, and in exchange each lookup is very fast. That trade pays off when the dictionary is created once, typically at startup, and read many times for the life of the application. Rebuilding it on every request for three lookups pays the construction cost each time and hardly uses the gain; a field initialised once, or a plain Dictionary, would do better. Nothing restricts when it can be built, only what it costs. Being immutable, it is safe for any number of concurrent readers.",
+      "fr": "Un FrozenDictionary est immuable et optimisé pour la lecture : sa création coûte relativement cher, car il prépare sa structure interne pour des recherches rapides, et en échange chaque recherche est très rapide. Ce compromis paie quand le dictionnaire est créé une fois, typiquement au démarrage, puis lu de nombreuses fois pendant toute la vie de l'application. Le reconstruire à chaque requête pour trois recherches paie le coût de construction à chaque fois et profite à peine du gain ; un champ initialisé une seule fois, ou un simple Dictionary, ferait mieux. Rien ne limite le moment où on peut le construire, seulement ce que cela coûte. Comme il est immuable, il supporte sans risque autant de lecteurs concurrents qu'on veut."
+    },
+    "source": { "title": "Microsoft Learn — FrozenDictionary<TKey,TValue> Class", "url": "https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.performance-0022",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A TCP server parses lines with a PipeReader. When the buffer holds only half a line, the loop calls reader.AdvanceTo(buffer.Start) and reads again. In production, one slow client drives a core to 100%. Why?",
+      "fr": "Un serveur TCP analyse des lignes avec un PipeReader. Quand le tampon ne contient qu'une demi-ligne, la boucle appelle reader.AdvanceTo(buffer.Start) et relit. En production, un seul client lent fait monter un cœur à 100 %. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "AdvanceTo copies the half line into a new buffer on each call",
+        "fr": "AdvanceTo recopie la demi-ligne dans un nouveau tampon à chaque appel"
+      },
+      {
+        "key": "B",
+        "en": "Nothing is marked as examined, so ReadAsync returns at once with the same bytes",
+        "fr": "Rien n'est marqué comme examiné : ReadAsync revient aussitôt avec les mêmes octets"
+      },
+      {
+        "key": "C",
+        "en": "A Pipe has no backpressure, so it buffers the client's data without limit",
+        "fr": "Un Pipe n'a pas de contre-pression : il garde sans limite les données du client"
+      },
+      {
+        "key": "D",
+        "en": "ReadAsync blocks a thread-pool thread while it waits for the next bytes",
+        "fr": "ReadAsync bloque un thread du pool en attendant les octets suivants"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "AdvanceTo takes two positions: consumed, the data the parser is done with, and examined, the data it has looked at. Called with a single position, both are buffer.Start, so the reader considers that nothing was examined, and the next ReadAsync returns immediately with the same half line instead of waiting for new bytes. The loop spins on that data and keeps a core busy. The fix is AdvanceTo(buffer.Start, buffer.End): nothing consumed, everything examined, so ReadAsync waits until more data is written. AdvanceTo copies nothing; pipelines hand out pooled segments precisely to avoid copies. A Pipe does apply backpressure, through PauseWriterThreshold. ReadAsync is truly asynchronous and holds no thread while it waits.",
+      "fr": "AdvanceTo prend deux positions : consumed, les données que l'analyseur a terminées, et examined, celles qu'il a regardées. Appelé avec une seule position, les deux valent buffer.Start : le lecteur considère que rien n'a été examiné, et le ReadAsync suivant revient tout de suite avec la même demi-ligne au lieu d'attendre de nouveaux octets. La boucle tourne à vide sur ces données et occupe un cœur. La correction est AdvanceTo(buffer.Start, buffer.End) : rien de consommé, tout examiné, et ReadAsync attend que de nouvelles données arrivent. AdvanceTo ne copie rien ; les pipelines distribuent des segments mis en pool justement pour éviter les copies. Un Pipe applique bien une contre-pression, par PauseWriterThreshold. ReadAsync est vraiment asynchrone et ne retient aucun thread pendant l'attente."
+    },
+    "source": { "title": "Microsoft Learn — System.IO.Pipelines in .NET: PipeReader common problems", "url": "https://learn.microsoft.com/dotnet/standard/io/pipelines#pipereader-common-problems" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.performance-0023",
+    "version": 1,
+    "theme": "dotnet.performance",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "A production API on Linux slows down and its memory keeps growing. You may neither restart it nor attach Visual Studio. Which statements about the .NET diagnostic tools are true?",
+      "fr": "Une API de production sous Linux ralentit et sa mémoire ne cesse de croître. Tu ne peux ni la redémarrer ni y attacher Visual Studio. Quelles affirmations sur les outils de diagnostic .NET sont vraies ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "dotnet-counters shows live GC heap size and CPU usage of the running process",
+        "fr": "dotnet-counters affiche en direct la taille du tas GC et le CPU du processus"
+      },
+      {
+        "key": "B",
+        "en": "dotnet-counters only works once the app references a NuGet package and is redeployed",
+        "fr": "dotnet-counters ne marche qu'après l'ajout d'un paquet NuGet à l'application et un redéploiement"
+      },
+      {
+        "key": "C",
+        "en": "dotnet-trace records an EventPipe trace, such as CPU samples showing hot methods",
+        "fr": "dotnet-trace enregistre une trace EventPipe, comme des échantillons CPU des méthodes chaudes"
+      },
+      {
+        "key": "D",
+        "en": "dotnet-dump analyze shows native stack frames, so it replaces lldb for native crashes",
+        "fr": "dotnet-dump analyze montre les piles natives : il remplace lldb pour un crash natif"
+      },
+      {
+        "key": "E",
+        "en": "dotnet-dump captures a dump that SOS commands can inspect, without a native debugger",
+        "fr": "dotnet-dump capture un dump qu'on inspecte avec les commandes SOS, sans débogueur natif"
+      }
+    ],
+    "correct": [
+      "A",
+      "C",
+      "E"
+    ],
+    "explanation": {
+      "en": "The three tools work on a running process, with no restart and no IDE. dotnet-counters is meant for first-level investigation: it reads counters the runtime already publishes, such as GC heap size, allocation rate and CPU usage, so the app needs no extra package. dotnet-trace collects an EventPipe trace of the process, whose CPU samples show where the time goes. dotnet-dump captures a dump and analyses it with SOS commands, which can list heap objects by type to find what keeps growing, without any native debugger. It is not a native debugger itself, though: it cannot display native stack frames, so lldb or WinDbg remain needed for a native crash.",
+      "fr": "Les trois outils travaillent sur un processus en cours, sans redémarrage ni IDE. dotnet-counters sert à l'investigation de premier niveau : il lit les compteurs que le runtime publie déjà, comme la taille du tas GC, le débit d'allocation et l'usage CPU ; l'application n'a besoin d'aucun paquet. dotnet-trace collecte une trace EventPipe du processus, dont les échantillons CPU montrent où passe le temps. dotnet-dump capture un dump et l'analyse avec les commandes SOS, qui peuvent lister les objets du tas par type pour trouver ce qui grossit, sans aucun débogueur natif. Ce n'est pas lui-même un débogueur natif : il n'affiche pas les piles natives, et lldb ou WinDbg restent nécessaires pour un crash natif."
+    },
+    "source": { "title": "Microsoft Learn — .NET diagnostic tools overview", "url": "https://learn.microsoft.com/dotnet/core/diagnostics/tools-overview" },
+    "status": "draft"
   }
 ]

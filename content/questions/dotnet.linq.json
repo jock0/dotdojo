@@ -410,5 +410,89 @@
     },
     "source": { "title": "Microsoft Learn — Enumerable.Cast<TResult>(IEnumerable) Method", "url": "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.cast" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.linq-0011",
+    "version": 1,
+    "theme": "dotnet.linq",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A developer asks what LINQ brings to C#. Which answer is right?",
+      "fr": "Un développeur demande ce que LINQ apporte à C#. Quelle réponse est juste ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An ORM that maps the tables of a database to C# classes",
+        "fr": "Un ORM qui associe les tables d'une base de données aux classes C#"
+      },
+      {
+        "key": "B",
+        "en": "A library that runs each of your queries in parallel across all CPU cores",
+        "fr": "Une bibliothèque qui exécute chaque requête en parallèle sur tous les cœurs"
+      },
+      {
+        "key": "C",
+        "en": "A way to build SQL strings at run time from C# code",
+        "fr": "Un moyen de construire des chaînes SQL à l'exécution depuis du code C#"
+      },
+      {
+        "key": "D",
+        "en": "Declarative queries in the language, alike for lists, XML or databases",
+        "fr": "Des requêtes déclaratives dans le langage, pour listes, XML ou bases"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "LINQ integrates query capabilities directly into C#: you write declarative queries, in query syntax or with methods such as Where and Select, and the same patterns apply to in-memory collections, XML documents and, through a provider, databases. The compiler checks the query, with IntelliSense, instead of it being a string. LINQ is not an ORM: Entity Framework Core is the ORM, and it uses LINQ as its query language. LINQ does not run queries in parallel by itself: that is PLINQ, an explicit choice through AsParallel. Nor does it concatenate SQL strings: a provider such as EF Core translates the query's expression tree into SQL.",
+      "fr": "LINQ intègre des capacités de requête directement dans C# : tu écris des requêtes déclaratives, en syntaxe de requête ou avec des méthodes comme Where et Select, et les mêmes schémas s'appliquent aux collections en mémoire, aux documents XML et, par un fournisseur, aux bases de données. Le compilateur vérifie la requête, avec IntelliSense, au lieu qu'elle soit une chaîne. LINQ n'est pas un ORM : l'ORM, c'est Entity Framework Core, qui se sert de LINQ comme langage de requête. LINQ n'exécute pas les requêtes en parallèle de lui-même : c'est PLINQ, un choix explicite par AsParallel. Il ne concatène pas non plus de chaînes SQL : un fournisseur comme EF Core traduit l'arbre d'expression de la requête en SQL."
+    },
+    "source": { "title": "Microsoft Learn — Language Integrated Query (LINQ)", "url": "https://learn.microsoft.com/dotnet/csharp/linq/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.linq-0012",
+    "version": 1,
+    "theme": "dotnet.linq",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "With EF Core, what happens when this line runs: var big = db.Orders.Where(o => o.Total > 100).ToList();",
+      "fr": "Avec EF Core, que se passe-t-il quand cette ligne s'exécute : var big = db.Orders.Where(o => o.Total > 100).ToList();"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The provider turns the query into SQL with a WHERE run by the database",
+        "fr": "Le fournisseur traduit la requête en SQL avec un WHERE exécuté par la base"
+      },
+      {
+        "key": "B",
+        "en": "EF Core loads every order, then filters them in memory with the lambda",
+        "fr": "EF Core charge toutes les commandes, puis les filtre en mémoire avec la lambda"
+      },
+      {
+        "key": "C",
+        "en": "The lambda is compiled into a stored procedure saved in the database",
+        "fr": "La lambda est compilée en procédure stockée enregistrée dans la base"
+      },
+      {
+        "key": "D",
+        "en": "Nothing runs until big is enumerated, since the query is deferred",
+        "fr": "Rien ne s'exécute avant que big soit parcouru, car la requête est différée"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "db.Orders is an IQueryable, so Where receives an expression tree rather than compiled code. EF Core processes that tree and passes it to the database provider, which translates it into the database's query language, here SQL with WHERE Total > 100; only the matching rows come back and are materialised as Order objects. Filtering in memory happens only for parts that cannot be translated, or after a switch to IEnumerable with AsEnumerable. No stored procedure is created: the SQL is sent as an ordinary command, and its translation is cached for later runs. The query is deferred only until ToList, which iterates the results and sends it to the database at once, so big is already a filled list.",
+      "fr": "db.Orders est un IQueryable : Where reçoit un arbre d'expression plutôt que du code compilé. EF Core traite cet arbre et le passe au fournisseur de base de données, qui le traduit dans le langage de requête de la base, ici du SQL avec WHERE Total > 100 ; seules les lignes qui correspondent reviennent et sont matérialisées en objets Order. Le filtrage en mémoire n'a lieu que pour les parties intraduisibles, ou après un passage à IEnumerable par AsEnumerable. Aucune procédure stockée n'est créée : le SQL part comme une commande ordinaire, et sa traduction est mise en cache pour les exécutions suivantes. La requête n'est différée que jusqu'à ToList, qui parcourt les résultats et l'envoie aussitôt à la base : big est déjà une liste remplie."
+    },
+    "source": { "title": "Microsoft Learn — How queries work (EF Core)", "url": "https://learn.microsoft.com/ef/core/querying/how-query-works" },
+    "status": "draft"
   }
 ]

@@ -1337,5 +1337,173 @@
     },
     "source": { "title": "Microsoft Learn — Data seeding: limitations of model managed data", "url": "https://learn.microsoft.com/ef/core/modeling/data-seeding#limitations-of-model-managed-data" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0034",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team moves from hand-written ADO.NET code to EF Core. As an object-relational mapper, what does EF Core do for them?",
+      "fr": "Une équipe passe d'un code ADO.NET écrit à la main à EF Core. En tant que mapper objet-relationnel, que fait EF Core pour elle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It replaces the relational database with an in-memory store of objects",
+        "fr": "Il remplace la base relationnelle par un magasin d'objets tenu en mémoire"
+      },
+      {
+        "key": "B",
+        "en": "It turns each C# class into a stored procedure run by the database",
+        "fr": "Il transforme chaque classe C# en procédure stockée exécutée par la base"
+      },
+      {
+        "key": "C",
+        "en": "It maps .NET classes to tables, so code works with objects, not SQL",
+        "fr": "Il fait correspondre classes .NET et tables : le code manipule des objets"
+      },
+      {
+        "key": "D",
+        "en": "It removes the need for a schema: tables are created on each query",
+        "fr": "Il supprime le besoin d'un schéma : les tables naissent à chaque requête"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "As an object-relational mapper, EF Core lets .NET developers work with a database through .NET objects and removes most of the data-access code they used to write. Its model maps entity classes to tables and columns; LINQ queries are translated to SQL, and SaveChanges writes changes back. The database stays relational: EF Core reaches it through a provider such as SQL Server, and the in-memory provider is a testing aid, not what an ORM is. EF Core generates SQL statements; it does not turn classes into stored procedures. The schema still exists: it comes from migrations or from the existing database, and no table is created per query.",
+      "fr": "En tant que mapper objet-relationnel, EF Core permet aux développeurs .NET de travailler avec une base à travers des objets .NET et supprime l'essentiel du code d'accès aux données qu'ils écrivaient. Son modèle fait correspondre les classes d'entités aux tables et aux colonnes ; les requêtes LINQ sont traduites en SQL, et SaveChanges réécrit les modifications. La base reste relationnelle : EF Core l'atteint par un fournisseur comme SQL Server, et le fournisseur en mémoire est une aide aux tests, pas la définition d'un ORM. EF Core génère des instructions SQL ; il ne transforme pas les classes en procédures stockées. Le schéma existe toujours : il vient des migrations ou de la base existante, et aucune table n'est créée à chaque requête."
+    },
+    "source": { "title": "Microsoft Learn — Overview of Entity Framework Core", "url": "https://learn.microsoft.com/ef/core/" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0035",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An EF6 application uses an EDMX model, and the existing database remains the source of truth. How do you get an EF Core model?",
+      "fr": "Une application EF6 utilise un modèle EDMX, et la base existante reste la source de vérité. Comment obtenir un modèle EF Core ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Reverse engineer the database into entity classes and a DbContext",
+        "fr": "Générer classes d'entités et DbContext par rétro-ingénierie de la base"
+      },
+      {
+        "key": "B",
+        "en": "Load the EDMX file into EF Core, which reads the format as it is",
+        "fr": "Charger le fichier EDMX dans EF Core, qui lit ce format tel quel"
+      },
+      {
+        "key": "C",
+        "en": "Convert the EDMX with a migration, which keeps the designer diagram",
+        "fr": "Convertir l'EDMX par une migration, qui garde le diagramme du concepteur"
+      },
+      {
+        "key": "D",
+        "en": "Write SQL scripts by hand, since EF Core only supports code-first models",
+        "fr": "Écrire les scripts SQL à la main, car EF Core ne gère que le code d'abord"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "EF Core does not support the EDMX format: its model lives in code. When the database is the source of truth, the documented path is reverse engineering, with Scaffold-DbContext or dotnet ef dbcontext scaffold, which generates entity classes and a DbContext from the schema. The database-first workflow survives; the EDMX file does not. EF Core cannot load an EDMX file at all. Migrations go the other way, from the model to the schema, and EF Core has no visual designer whose diagram could be kept. Code first is not the only option: reverse engineering exists precisely for an existing database.",
+      "fr": "EF Core ne prend pas en charge le format EDMX : son modèle vit dans le code. Quand la base fait foi, la voie documentée est la rétro-ingénierie, par Scaffold-DbContext ou dotnet ef dbcontext scaffold, qui génère les classes d'entités et un DbContext à partir du schéma. L'approche base d'abord survit ; le fichier EDMX, non. EF Core ne sait pas du tout charger un fichier EDMX. Les migrations vont dans l'autre sens, du modèle vers le schéma, et EF Core n'a pas de concepteur visuel dont on garderait le diagramme. Le code d'abord n'est pas la seule voie : la rétro-ingénierie existe justement pour une base existante."
+    },
+    "source": { "title": "Microsoft Learn — Porting from EF6 to EF Core: Porting an EDMX-Based Model", "url": "https://learn.microsoft.com/ef/efcore-and-ef6/porting/port-edmx" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0036",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "During a request, code loads an Order through a DbContext, changes its Status, adds a line, then calls SaveChangesAsync. What role does the DbContext play?",
+      "fr": "Pendant une requête, le code charge une Order par un DbContext, modifie son Status, ajoute une ligne, puis appelle SaveChangesAsync. Quel rôle joue le DbContext ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It sends an UPDATE as soon as a property of a loaded entity changes",
+        "fr": "Il envoie un UPDATE dès qu'une propriété d'une entité chargée change"
+      },
+      {
+        "key": "B",
+        "en": "It tracks loaded entities and writes their changes on SaveChanges",
+        "fr": "Il suit les entités chargées et écrit leurs modifications au SaveChanges"
+      },
+      {
+        "key": "C",
+        "en": "It keeps entities for the whole application, shared by every request",
+        "fr": "Il garde les entités pour toute l'application, partagées par chaque requête"
+      },
+      {
+        "key": "D",
+        "en": "It only runs queries; saving changes needs a separate repository",
+        "fr": "Il ne fait qu'exécuter des requêtes ; sauver exige un dépôt à part"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A DbContext instance is designed for a single unit of work. Entities returned by a query or added to the context become tracked; the code changes them as the business rule requires; SaveChanges then detects the changes and sends the matching INSERT, UPDATE and DELETE statements together. Setting a property sends nothing: the database sees no change before SaveChanges. A context is short-lived, usually one per request in ASP.NET Core, and is not shared by the whole application; it is not thread-safe either. The DbContext saves changes by itself: a repository is an optional layer on top, not a requirement.",
+      "fr": "Une instance de DbContext est conçue pour une seule unité de travail. Les entités renvoyées par une requête ou ajoutées au contexte sont suivies ; le code les modifie selon la règle métier ; SaveChanges détecte ensuite les changements et envoie ensemble les INSERT, UPDATE et DELETE correspondants. Affecter une propriété n'envoie rien : la base ne voit aucun changement avant SaveChanges. Un contexte vit peu de temps, en général un par requête dans ASP.NET Core, et n'est pas partagé par toute l'application ; il n'est d'ailleurs pas thread-safe. Le DbContext sauvegarde lui-même les modifications : un dépôt est une couche facultative par-dessus, pas une obligation."
+    },
+    "source": { "title": "Microsoft Learn — DbContext Lifetime, Configuration, and Initialization: The DbContext lifetime", "url": "https://learn.microsoft.com/ef/core/dbcontext-configuration/#the-dbcontext-lifetime" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.efcore-0037",
+    "version": 1,
+    "theme": "dotnet.efcore",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A context declares public DbSet<Product> Products { get; set; }. What does this property give your code?",
+      "fr": "Un contexte déclare public DbSet<Product> Products { get; set; }. Qu'apporte cette propriété à ton code ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An in-memory list of all products, loaded when the context starts",
+        "fr": "Une liste en mémoire de tous les produits, chargée au démarrage du contexte"
+      },
+      {
+        "key": "B",
+        "en": "A direct handle on the Products table, for raw SQL statements only",
+        "fr": "Un accès direct à la table Products, réservé aux instructions SQL brutes"
+      },
+      {
+        "key": "C",
+        "en": "A cache of the products already read, shared between all contexts",
+        "fr": "Un cache des produits déjà lus, partagé entre tous les contextes"
+      },
+      {
+        "key": "D",
+        "en": "A way to query products with LINQ and to add new ones to save",
+        "fr": "Un moyen d'interroger les produits en LINQ et d'en ajouter à sauver"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A DbSet<TEntity> is used to query and save instances of an entity type. LINQ queries on it are translated into SQL and run against the database when they are enumerated, and Add or Remove marks entities for the next SaveChanges. Declaring the property loads nothing: no query runs until one is enumerated, so it is not an in-memory list of every product. It is not limited to raw SQL: FromSql exists, but LINQ is the main use. It is not a cache shared between contexts either: each DbContext instance tracks its own entities, and a new LINQ query still goes to the database.",
+      "fr": "Un DbSet<TEntity> sert à interroger et à sauvegarder les instances d'un type d'entité. Les requêtes LINQ écrites dessus sont traduites en SQL et exécutées sur la base quand on les énumère, et Add ou Remove marquent des entités pour le prochain SaveChanges. Déclarer la propriété ne charge rien : aucune requête ne part avant d'être énumérée, ce n'est donc pas une liste en mémoire de tous les produits. Il n'est pas réservé au SQL brut : FromSql existe, mais LINQ en est l'usage principal. Ce n'est pas non plus un cache partagé entre contextes : chaque instance de DbContext suit ses propres entités, et une nouvelle requête LINQ va toujours jusqu'à la base."
+    },
+    "source": { "title": "Microsoft Learn — DbSet<TEntity> Class", "url": "https://learn.microsoft.com/dotnet/api/microsoft.entityframeworkcore.dbset-1" },
+    "status": "draft"
   }
 ]

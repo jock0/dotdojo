@@ -1310,5 +1310,89 @@
     },
     "source": { "title": "Microsoft Learn — Task.Delay Method", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.task.delay" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0034",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A pipeline links a TransformBlock that downloads files with an async lambda to an ActionBlock that saves them, both with BoundedCapacity = 100. Downloads run one at a time, although the network is idle. What is the cause?",
+      "fr": "Un pipeline relie un TransformBlock qui télécharge des fichiers avec une lambda async à un ActionBlock qui les enregistre, les deux avec BoundedCapacity = 100. Les téléchargements passent un par un, alors que le réseau est libre. Quelle en est la cause ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "MaxDegreeOfParallelism defaults to 1: a block handles one message at a time",
+        "fr": "MaxDegreeOfParallelism vaut 1 par défaut : un bloc traite un message à la fois"
+      },
+      {
+        "key": "B",
+        "en": "BoundedCapacity sets how many messages a block processes in parallel",
+        "fr": "BoundedCapacity fixe le nombre de messages qu'un bloc traite en parallèle"
+      },
+      {
+        "key": "C",
+        "en": "An async lambda runs synchronously inside a dataflow block",
+        "fr": "Une lambda async s'exécute de façon synchrone dans un bloc dataflow"
+      },
+      {
+        "key": "D",
+        "en": "LinkTo makes the first block wait until the second has saved each of the files",
+        "fr": "LinkTo fait attendre au premier bloc que le second ait enregistré chaque fichier"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Execution blocks process one message at a time by default: MaxDegreeOfParallelism is 1, which keeps things simple and race-free but serialises the downloads. Setting it, for example to 8, in the ExecutionDataflowBlockOptions of the TransformBlock lets several downloads run together, and the block still emits results in input order by default. BoundedCapacity limits how many messages a block may buffer, which gives backpressure, not concurrency. Dataflow blocks accept Task-returning delegates: a message counts as processed when its task completes, so the async lambda really runs asynchronously. LinkTo only propagates outputs; the source does not wait for the target to finish each item, only for room in its buffer.",
+      "fr": "Les blocs d'exécution traitent un message à la fois par défaut : MaxDegreeOfParallelism vaut 1, ce qui reste simple et sans concurrence, mais sérialise les téléchargements. Le régler, par exemple à 8, dans les ExecutionDataflowBlockOptions du TransformBlock permet plusieurs téléchargements simultanés, et le bloc rend toujours ses résultats dans l'ordre d'entrée par défaut. BoundedCapacity limite le nombre de messages qu'un bloc peut garder en tampon : c'est de la contre-pression, pas du parallélisme. Les blocs dataflow acceptent des délégués qui renvoient une Task : un message est traité quand sa tâche se termine, donc la lambda async s'exécute bien de façon asynchrone. LinkTo ne fait que propager les sorties ; la source n'attend pas que la cible ait fini chaque élément, seulement qu'il y ait de la place dans son tampon."
+    },
+    "source": { "title": "Microsoft Learn — Dataflow (Task Parallel Library): specifying the degree of parallelism", "url": "https://learn.microsoft.com/dotnet/standard/parallel-programming/dataflow-task-parallel-library#specifying-the-degree-of-parallelism" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.async-0035",
+    "version": 1,
+    "theme": "dotnet.async",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "Inside lock (_sync) { ... }, a method throws an exception that is caught further up the call stack. What happens to the lock?",
+      "fr": "Dans lock (_sync) { ... }, une méthode lève une exception qui est interceptée plus haut dans la pile d'appels. Que devient le verrou ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "It stays held until the garbage collector reclaims the _sync object",
+        "fr": "Il reste pris jusqu'à ce que le ramasse-miettes récupère _sync"
+      },
+      {
+        "key": "B",
+        "en": "It stays held, and the next thread to enter waits forever",
+        "fr": "Il reste pris, et le prochain thread qui veut entrer attend sans fin"
+      },
+      {
+        "key": "C",
+        "en": "It is released only if the catch block calls Monitor.Exit",
+        "fr": "Il n'est libéré que si le bloc catch appelle Monitor.Exit"
+      },
+      {
+        "key": "D",
+        "en": "It is released, as lock expands to Monitor.Enter in a try/finally",
+        "fr": "Il est libéré, car lock devient Monitor.Enter dans un try/finally"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The compiler expands lock (x) into Monitor.Enter(x, ref lockTaken) inside a try block, with a finally block that calls Monitor.Exit(x) when the lock was taken. The finally runs whether the body completes or throws, so the lock is released as the exception propagates, and the next thread can enter. The garbage collector plays no part in releasing a monitor, and a reachable _sync field is never collected anyway. Calling Monitor.Exit in a catch block further up would be wrong: by then the finally has already released the lock, and a thread that does not own it gets a SynchronizationLockException. Since C# 13, a lock on a System.Threading.Lock uses EnterScope with the same guarantee.",
+      "fr": "Le compilateur traduit lock (x) en Monitor.Enter(x, ref lockTaken) dans un bloc try, suivi d'un bloc finally qui appelle Monitor.Exit(x) si le verrou a été pris. Le finally s'exécute que le corps se termine ou lève une exception : le verrou est donc libéré pendant que l'exception remonte, et le thread suivant peut entrer. Le ramasse-miettes ne joue aucun rôle dans la libération d'un moniteur, et un champ _sync encore référencé n'est de toute façon jamais collecté. Appeler Monitor.Exit dans un catch plus haut serait une erreur : le finally a déjà libéré le verrou, et un thread qui ne le possède pas reçoit une SynchronizationLockException. Depuis C# 13, un lock sur un System.Threading.Lock passe par EnterScope, avec la même garantie."
+    },
+    "source": { "title": "Microsoft Learn — The lock statement", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/lock" },
+    "status": "draft"
   }
 ]

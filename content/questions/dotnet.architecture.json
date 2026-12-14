@@ -1232,5 +1232,509 @@
     },
     "source": { "title": "Microsoft Learn — Build resilient HTTP apps: standard resilience handler defaults", "url": "https://learn.microsoft.com/dotnet/core/resilience/http-resilience#standard-resilience-handler-defaults" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0033",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An OrderService has to send emails. A developer makes it derive from SmtpMailer to reuse its Send method. Which design should you prefer, and why?",
+      "fr": "Un OrderService doit envoyer des e-mails. Un développeur le fait hériter de SmtpMailer pour réutiliser sa méthode Send. Quel choix faut-il préférer, et pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Keep the inheritance: it is the only way in C# to reuse another class's code",
+        "fr": "Garder l'héritage : c'est le seul moyen en C# de réutiliser le code d'une autre classe"
+      },
+      {
+        "key": "B",
+        "en": "Give OrderService a mailer field: an order service is not a kind of mailer",
+        "fr": "Donner à OrderService un champ mailer : un service de commandes n'est pas une sorte de mailer"
+      },
+      {
+        "key": "C",
+        "en": "Derive from both SmtpMailer and a logging base class to reuse the two of them",
+        "fr": "Hériter à la fois de SmtpMailer et d'une classe de base de journalisation, pour réutiliser les deux"
+      },
+      {
+        "key": "D",
+        "en": "Keep the inheritance, but mark SmtpMailer sealed to limit the coupling",
+        "fr": "Garder l'héritage, mais marquer SmtpMailer sealed pour limiter le couplage"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "In C#, inheritance expresses an is-a relationship: a derived class is a specialized version of its base. An order service is not a specialized mailer, so it should hold a mailer, ideally behind an interface, and call it: that is composition. It reuses the code without making Send part of OrderService's own public API, and it lets the mailer be swapped or faked in tests. Inheritance is not the only way to reuse code: delegating to an object you hold does it too. C# allows a single base class, so deriving from both a mailer and a logging class does not compile. Marking SmtpMailer sealed forbids deriving from it at all, which breaks the inheritance instead of limiting it.",
+      "fr": "En C#, l'héritage exprime une relation « est un » : une classe dérivée est une version spécialisée de sa base. Un service de commandes n'est pas un mailer spécialisé : il doit détenir un mailer, de préférence derrière une interface, et l'appeler. C'est la composition. Elle réutilise le code sans faire de Send une partie de l'API publique d'OrderService, et permet de remplacer le mailer ou de le simuler dans les tests. L'héritage n'est pas le seul moyen de réutiliser du code : déléguer à un objet détenu le fait aussi. C# n'admet qu'une seule classe de base, donc hériter à la fois d'un mailer et d'une classe de journalisation ne compile pas. Marquer SmtpMailer sealed interdit toute dérivation : cela casse l'héritage au lieu de le limiter."
+    },
+    "source": { "title": "Microsoft Learn — Tutorial: Introduction to Inheritance: Inheritance and an is-a relationship", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/inheritance#inheritance-and-an-is-a-relationship" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0034",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In a domain model, two Customer objects have the same name and address but different ids, and two Address objects hold the same street, city and postcode. How does DDD compare each pair?",
+      "fr": "Dans un modèle de domaine, deux objets Customer ont le même nom et la même adresse mais des identifiants différents, et deux objets Address contiennent la même rue, la même ville et le même code postal. Comment le DDD compare-t-il chaque paire ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Both pairs are equal, because all their visible attributes match",
+        "fr": "Les deux paires sont égales, car tous leurs attributs visibles coïncident"
+      },
+      {
+        "key": "B",
+        "en": "Both pairs are different, because they are distinct objects in memory",
+        "fr": "Les deux paires sont différentes, car ce sont des objets distincts en mémoire"
+      },
+      {
+        "key": "C",
+        "en": "The customers differ by identity; the addresses are equal by value",
+        "fr": "Les clients diffèrent par leur identité ; les adresses sont égales par valeur"
+      },
+      {
+        "key": "D",
+        "en": "The customers are equal by value; the addresses differ, each needing an id",
+        "fr": "Les clients sont égaux par valeur ; les adresses diffèrent, chacune ayant son identifiant"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "An entity is defined mainly by its identity and its continuity over time, not by its attributes: two customers with different ids are two customers, even with identical names and addresses. A value object has no conceptual identity: it is compared on all its attributes, so two addresses with the same street, city and postcode are interchangeable. Comparing everything on attributes would merge two real customers into one. Comparing on memory references ignores the domain meaning and makes two identical addresses unequal. Giving each address its own id is the opposite of the pattern: a value object describes a characteristic of something and needs no identity of its own.",
+      "fr": "Une entité se définit d'abord par son identité et sa continuité dans le temps, pas par ses attributs : deux clients aux identifiants différents sont deux clients, même avec un nom et une adresse identiques. Un objet valeur n'a pas d'identité conceptuelle : il se compare sur tous ses attributs, donc deux adresses avec la même rue, la même ville et le même code postal sont interchangeables. Tout comparer sur les attributs fusionnerait deux vrais clients en un seul. Comparer les références en mémoire ignore le sens métier et rend inégales deux adresses identiques. Donner un identifiant à chaque adresse va à l'inverse du pattern : un objet valeur décrit une caractéristique d'une chose et n'a pas besoin d'identité propre."
+    },
+    "source": { "title": "Microsoft Learn — Designing a microservice domain model: The Value Object pattern", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model#the-value-object-pattern" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0035",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A ReportService class loads sales from the database, computes totals, lays out a PDF and emails it. What does the single responsibility principle say about it?",
+      "fr": "Une classe ReportService charge les ventes depuis la base, calcule les totaux, met en page un PDF et l'envoie par e-mail. Que dit le principe de responsabilité unique à son sujet ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A class should have only one reason to change, and this one has several",
+        "fr": "Une classe ne doit avoir qu'une raison de changer, et celle-ci en a plusieurs"
+      },
+      {
+        "key": "B",
+        "en": "A class should expose one public method, so it must be split per method",
+        "fr": "Une classe ne doit exposer qu'une méthode publique : il faut la découper par méthode"
+      },
+      {
+        "key": "C",
+        "en": "A class should serve a single caller, and this shared service breaks that rule",
+        "fr": "Une classe ne doit servir qu'un seul appelant, et ce service partagé enfreint la règle"
+      },
+      {
+        "key": "D",
+        "en": "The rule targets methods only, so the class is fine if each one is short",
+        "fr": "La règle ne vise que les méthodes : la classe convient si chacune est courte"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The single responsibility principle states that an object should have only one responsibility and only one reason to change. Here data access, calculation rules, PDF layout and mailing each change for different reasons: a schema change, a new business rule, a new layout, a new mail server. A change in one risks breaking another, so they belong in focused classes that ReportService coordinates. The principle does not count public methods: several methods serving one responsibility are fine. It says nothing about how many callers use a class. It applies to classes and, at a higher level, to layers and services, not only to methods.",
+      "fr": "Le principe de responsabilité unique dit qu'un objet ne doit avoir qu'une responsabilité et qu'une seule raison de changer. Ici, l'accès aux données, les règles de calcul, la mise en page du PDF et l'envoi changent chacun pour une raison différente : un schéma modifié, une nouvelle règle métier, une nouvelle mise en page, un nouveau serveur de messagerie. Toucher à l'un risque de casser l'autre : ils vont dans des classes ciblées que ReportService coordonne. Le principe ne compte pas les méthodes publiques : plusieurs méthodes au service d'une même responsabilité conviennent. Il ne limite pas le nombre d'appelants d'une classe. Il s'applique aux classes et, plus haut, aux couches et aux services, pas seulement aux méthodes."
+    },
+    "source": { "title": "Microsoft Learn — Architectural principles: Single responsibility", "url": "https://learn.microsoft.com/dotnet/architecture/modern-web-apps-azure/architectural-principles#single-responsibility" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0036",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team regularly adds new discount types. Today each new type means editing a switch inside the PriceCalculator class. What does the open/closed principle recommend?",
+      "fr": "Une équipe ajoute régulièrement de nouveaux types de remise. Aujourd'hui, chaque type oblige à modifier un switch dans la classe PriceCalculator. Que recommande le principe ouvert/fermé ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Seal PriceCalculator, so that nobody can change its switch any more",
+        "fr": "Marquer PriceCalculator sealed, pour que plus personne ne touche à son switch"
+      },
+      {
+        "key": "B",
+        "en": "Keep the switch: a class stays open to edits until its first release",
+        "fr": "Garder le switch : une classe reste ouverte aux modifications jusqu'à sa sortie"
+      },
+      {
+        "key": "C",
+        "en": "Copy PriceCalculator for each new discount, so old code never changes",
+        "fr": "Copier PriceCalculator pour chaque remise, afin de ne jamais toucher l'ancien code"
+      },
+      {
+        "key": "D",
+        "en": "Add each discount as a class behind an interface the calculator uses",
+        "fr": "Ajouter chaque remise comme une classe derrière une interface du calculateur"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The open/closed principle asks for code that is open for extension and closed for modification: you design an extension point so that new behaviour is added without editing existing logic. With an IDiscount interface, each new discount is a new class, and the calculator stays untouched and already tested. Sealing a class stops inheritance, not edits to its source, and it removes an extension point instead of creating one. The principle has nothing to do with release dates: editing a central switch for every new case is exactly what it aims to avoid. Copying the class duplicates the logic, so each fix must be applied to every copy.",
+      "fr": "Le principe ouvert/fermé demande un code ouvert à l'extension et fermé à la modification : on prévoit un point d'extension pour ajouter un comportement sans retoucher la logique existante. Avec une interface IDiscount, chaque nouvelle remise est une nouvelle classe, et le calculateur reste intact et déjà testé. Marquer une classe sealed empêche l'héritage, pas la modification de son code, et supprime un point d'extension au lieu d'en créer un. Le principe n'a rien à voir avec une date de sortie : modifier un switch central à chaque nouveau cas, c'est justement ce qu'il veut éviter. Copier la classe duplique la logique : chaque correction doit alors être reportée dans toutes les copies."
+    },
+    "source": { "title": "Microsoft Learn — Write extensible code: Extend code by using the SOLID principles", "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code#extend-code-by-using-the-solid-principles" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0037",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In a UML class diagram, an Order contains its OrderLines: a line cannot exist without its order and goes away with it. Which relationship is this?",
+      "fr": "Dans un diagramme de classes UML, une Order contient ses OrderLine : une ligne ne peut pas exister sans sa commande et disparaît avec elle. De quelle relation s'agit-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Composition: the existence of the part depends on the whole",
+        "fr": "La composition : l'existence de la partie dépend du tout"
+      },
+      {
+        "key": "B",
+        "en": "Aggregation: the part belongs to the whole but lives on its own",
+        "fr": "L'agrégation : la partie appartient au tout mais vit sans lui"
+      },
+      {
+        "key": "C",
+        "en": "Plain association: one class just holds a reference to the other",
+        "fr": "L'association simple : une classe référence simplement l'autre"
+      },
+      {
+        "key": "D",
+        "en": "Generalization: an OrderLine is a specialized kind of Order",
+        "fr": "La généralisation : une OrderLine est une sorte particulière d'Order"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Composition is the whole-part relationship in which the existence of the part depends on the existence of the whole; it is drawn with a solid diamond on the side of the containing class. Order lines created within an order and removed with it match it exactly. Aggregation is the weaker whole-part link: the part can be shared and can outlive the whole, like a player who stays when a team is dissolved. A plain association only states that one class refers to another, with no ownership or lifetime rule. Generalization is inheritance, an is-a link, and an order line is not a kind of order.",
+      "fr": "La composition est la relation tout-partie dans laquelle l'existence de la partie dépend de celle du tout ; on la dessine avec un losange plein du côté de la classe qui contient. Des lignes créées dans une commande et supprimées avec elle y correspondent exactement. L'agrégation est un lien tout-partie plus faible : la partie peut être partagée et survivre au tout, comme un joueur qui reste quand l'équipe est dissoute. Une association simple dit seulement qu'une classe en référence une autre, sans règle de propriété ni de durée de vie. La généralisation, c'est l'héritage, un lien « est un », et une ligne de commande n'est pas une sorte de commande."
+    },
+    "source": { "title": "Microsoft Learn — UML Notation", "url": "https://learn.microsoft.com/previous-versions/windows/desktop/aa966255(v=bts.10)" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0038",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A ShippingCalculator picks each carrier's price rule in a long switch, and every new carrier means editing it. The team wants to choose the rule at runtime and add carriers as new classes. Which pattern fits?",
+      "fr": "Un ShippingCalculator choisit la règle de prix de chaque transporteur dans un long switch, et chaque nouveau transporteur oblige à le modifier. L'équipe veut choisir la règle à l'exécution et ajouter les transporteurs comme nouvelles classes. Quel pattern convient ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Singleton, so that one shared calculator holds every carrier's rule",
+        "fr": "Singleton, pour qu'un seul calculateur partagé porte les règles de tous"
+      },
+      {
+        "key": "B",
+        "en": "Strategy: each carrier rule implements one interface the calculator calls",
+        "fr": "Strategy : chaque règle implémente une interface qu'appelle le calculateur"
+      },
+      {
+        "key": "C",
+        "en": "Decorator: each carrier wraps the previous one and adds its own price",
+        "fr": "Decorator : chaque transporteur enveloppe le précédent et ajoute son prix"
+      },
+      {
+        "key": "D",
+        "en": "Observer: each carrier subscribes to price events raised by the calculator",
+        "fr": "Observer : chaque transporteur s'abonne aux événements de prix du calculateur"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Strategy puts each variant of an algorithm behind a common interface, here an IShippingRule, and lets the caller pick the implementation at runtime, often through dependency injection or a key. The calculator no longer changes when a carrier is added. .NET itself uses the idea in Array.Sort, which accepts an IComparer and leaves the choice of comparison algorithm to the caller. A Singleton only controls how many instances exist; it does not make rules interchangeable. Decorator stacks behaviours around one object, whereas here exactly one rule must be chosen. Observer notifies many subscribers of an event; it does not select one algorithm.",
+      "fr": "Strategy place chaque variante d'un algorithme derrière une interface commune, ici une IShippingRule, et laisse l'appelant choisir l'implémentation à l'exécution, souvent par injection de dépendances ou par une clé. Le calculateur ne change plus quand un transporteur arrive. .NET applique lui-même l'idée dans Array.Sort, qui accepte un IComparer et laisse à l'appelant le choix de l'algorithme de comparaison. Un Singleton ne règle que le nombre d'instances ; il ne rend pas les règles interchangeables. Decorator empile des comportements autour d'un objet, alors qu'ici une seule règle doit être choisie. Observer prévient de nombreux abonnés d'un événement ; il ne sélectionne pas un algorithme."
+    },
+    "source": { "title": "Microsoft Learn — Discovering the Design Patterns You're Already Using in .NET: Strategy Pattern", "url": "https://learn.microsoft.com/archive/msdn-magazine/2005/july/discovering-the-design-patterns-you-re-already-using-in-net" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0039",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An Order entity exposes public setters, and a handler writes order.Total = 0 and order.Lines.Add(line) directly. Business rules sometimes end up broken. What does DDD recommend?",
+      "fr": "Une entité Order expose des setters publics, et un handler écrit directement order.Total = 0 et order.Lines.Add(line). Les règles métier finissent parfois enfreintes. Que recommande le DDD ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Validate the entity in every handler just before calling SaveChanges",
+        "fr": "Valider l'entité dans chaque handler juste avant d'appeler SaveChanges"
+      },
+      {
+        "key": "B",
+        "en": "Keep the setters public, but add data annotations to the properties",
+        "fr": "Garder les setters publics, mais ajouter des annotations aux propriétés"
+      },
+      {
+        "key": "C",
+        "en": "Make setters private and change state via methods such as AddLine",
+        "fr": "Rendre les setters privés et changer l'état par des méthodes comme AddLine"
+      },
+      {
+        "key": "D",
+        "en": "Move the rules into a shared OrderValidator run by the data layer",
+        "fr": "Déplacer les règles dans un OrderValidator partagé, lancé par la couche de données"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "DDD entities should not have public setters: setters are private or read-only from outside, and collections are exposed read-only, so every change goes through a method of the aggregate root, such as AddOrderItem, which checks the invariants before changing state. The rule lives in one place and cannot be bypassed. Validating in each handler spreads the rule and fails the day a new handler forgets it. Data annotations check field formats during model binding; they do not stop code from assigning an invalid total. A validator run by the data layer acts too late and still leaves the entity open to any assignment, which is the anemic model.",
+      "fr": "En DDD, une entité n'a pas de setters publics : ils sont privés ou en lecture seule vus de l'extérieur, et les collections sont exposées en lecture seule. Tout changement passe alors par une méthode de la racine d'agrégat, comme AddOrderItem, qui vérifie les invariants avant de modifier l'état. La règle vit à un seul endroit et ne peut pas être contournée. Valider dans chaque handler disperse la règle et échoue le jour où un nouveau handler l'oublie. Les annotations vérifient le format des champs pendant la liaison de modèle ; elles n'empêchent pas le code d'affecter un total invalide. Un validateur lancé par la couche de données agit trop tard et laisse l'entité ouverte à toute affectation : c'est le modèle anémique."
+    },
+    "source": { "title": "Microsoft Learn — Implementing a microservice domain model with .NET", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0040",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An app binds one large AppSettings class, and every service receives all of it, even when it reads a single value. Which principle do you follow by splitting it into small options classes, one per scenario?",
+      "fr": "Une application lie une grosse classe AppSettings, et chaque service la reçoit en entier, même s'il n'en lit qu'une valeur. Quel principe suis-tu en la découpant en petites classes d'options, une par scénario ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Liskov substitution: each options class can replace AppSettings",
+        "fr": "La substitution de Liskov : chaque classe d'options peut remplacer AppSettings"
+      },
+      {
+        "key": "B",
+        "en": "Open/closed: the settings become open to new values but closed to edits",
+        "fr": "Ouvert/fermé : les réglages s'ouvrent aux ajouts et se ferment aux modifications"
+      },
+      {
+        "key": "C",
+        "en": "Dependency inversion: the options classes now depend on the services",
+        "fr": "L'inversion des dépendances : les classes d'options dépendent des services"
+      },
+      {
+        "key": "D",
+        "en": "Interface segregation: each class depends only on the settings it uses",
+        "fr": "La ségrégation des interfaces : chaque classe ne dépend que des réglages utiles"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "The interface segregation principle says that a client should not depend on members it does not use. The .NET options pattern documentation names it directly: when settings are split by scenario into separate classes, each class depends only on the settings it uses, and the parts of the app stay decoupled. Liskov substitution is about subtypes replacing their base type without breaking callers, and the options classes are not subtypes of AppSettings. Open/closed is about adding behaviour without modifying existing code, not about narrowing a dependency. Dependency inversion makes high-level code depend on abstractions; it does not make settings depend on services.",
+      "fr": "Le principe de ségrégation des interfaces dit qu'un client ne doit pas dépendre de membres qu'il n'utilise pas. La documentation du pattern options de .NET le nomme directement : quand les réglages sont répartis par scénario dans des classes séparées, chaque classe ne dépend que des réglages qu'elle utilise, et les parties de l'application restent découplées. La substitution de Liskov concerne des sous-types qui remplacent leur type de base sans casser les appelants, et les classes d'options ne sont pas des sous-types d'AppSettings. Ouvert/fermé vise l'ajout de comportement sans modifier le code existant, pas la réduction d'une dépendance. L'inversion des dépendances fait dépendre le code de haut niveau d'abstractions ; elle ne fait pas dépendre les réglages des services."
+    },
+    "source": { "title": "Microsoft Learn — Options pattern in .NET", "url": "https://learn.microsoft.com/dotnet/core/extensions/options" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0041",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A colleague says: 'We register everything in the DI container, so we follow the dependency inversion principle.' The domain's OrderService receives a concrete SqlOrderRepository through its constructor. What is right?",
+      "fr": "Un collègue affirme : « On enregistre tout dans le conteneur DI, donc on respecte le principe d'inversion des dépendances. » Le OrderService du domaine reçoit un SqlOrderRepository concret par son constructeur. Qu'est-ce qui est juste ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "DI is a technique to supply dependencies; DIP also needs an abstraction here",
+        "fr": "La DI fournit les dépendances ; le DIP exige en plus une abstraction ici"
+      },
+      {
+        "key": "B",
+        "en": "DIP is satisfied, since the container, not OrderService, creates the repository",
+        "fr": "Le DIP est respecté, car c'est le conteneur, pas OrderService, qui crée le dépôt"
+      },
+      {
+        "key": "C",
+        "en": "DI and DIP are two names for the same idea, so nothing is missing",
+        "fr": "DI et DIP sont deux noms de la même idée : il ne manque donc rien"
+      },
+      {
+        "key": "D",
+        "en": "DIP only applies once a second repository implementation exists",
+        "fr": "Le DIP ne s'applique qu'à partir d'une deuxième implémentation du dépôt"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Dependency injection is a technique for achieving inversion of control: something outside the class supplies its dependencies. The dependency inversion principle is a design rule: dependencies point toward abstractions, so the domain depends on an interface it owns, and the SQL implementation depends on that interface. Injecting a concrete SqlOrderRepository uses DI but still ties the domain to the data-access class at compile time; an IOrderRepository is what inverts the dependency. Who creates the object does not change which type OrderService depends on. The two terms are related, but they are not synonyms. The principle is about the direction of dependencies, not about how many implementations exist.",
+      "fr": "L'injection de dépendances est une technique pour obtenir l'inversion de contrôle : un élément extérieur à la classe lui fournit ses dépendances. Le principe d'inversion des dépendances est une règle de conception : les dépendances pointent vers des abstractions, donc le domaine dépend d'une interface qui lui appartient, et l'implémentation SQL dépend de cette interface. Injecter un SqlOrderRepository concret, c'est faire de la DI tout en liant le domaine à la classe d'accès aux données dès la compilation ; c'est une IOrderRepository qui inverse la dépendance. Qui crée l'objet ne change pas le type dont dépend OrderService. Les deux notions sont liées, mais ce ne sont pas des synonymes. Le principe porte sur le sens des dépendances, pas sur le nombre d'implémentations."
+    },
+    "source": { "title": "Microsoft Learn — Architectural principles: Dependency inversion", "url": "https://learn.microsoft.com/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0042",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An Order aggregate has a public Status property. The rule 'a shipped order cannot be cancelled' is checked in the CancelOrder API handler. A new batch job sets order.Status = Cancelled directly, and shipped orders end up cancelled. What is the most robust fix?",
+      "fr": "Un agrégat Order a une propriété Status publique. La règle « une commande expédiée ne peut pas être annulée » est vérifiée dans le handler de l'API CancelOrder. Un nouveau traitement par lot écrit directement order.Status = Cancelled, et des commandes expédiées se retrouvent annulées. Quelle correction est la plus robuste ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Copy the check from the API handler into the batch job as well",
+        "fr": "Recopier aussi la vérification du handler de l'API dans le traitement par lot"
+      },
+      {
+        "key": "B",
+        "en": "Make Status private to Order and expose Cancel(), which rejects shipped orders",
+        "fr": "Rendre Status privé à Order et exposer Cancel(), qui refuse une commande expédiée"
+      },
+      {
+        "key": "C",
+        "en": "Add a CHECK constraint so that the Status column only holds known values",
+        "fr": "Ajouter une contrainte CHECK pour que la colonne Status n'ait que des valeurs connues"
+      },
+      {
+        "key": "D",
+        "en": "Run a nightly job that finds shipped orders marked cancelled and restores them",
+        "fr": "Lancer un job de nuit qui retrouve les commandes expédiées annulées et les rétablit"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "The main responsibility of an aggregate is to enforce its invariants across state changes. When the state can only move through methods of the aggregate, a forbidden transition such as Shipped to Cancelled throws in Cancel() whoever the caller is: the API, the batch job or a future consumer. Copying the check into each caller fixes today's job but leaves the next caller free to break the rule again. A CHECK constraint knows which values are valid, not which transitions are, and Cancelled is a valid value. A nightly repair lets invalid states live for hours, and the cancellation may already have triggered refunds or emails.",
+      "fr": "La responsabilité principale d'un agrégat est de faire respecter ses invariants à chaque changement d'état. Quand l'état ne peut évoluer que par des méthodes de l'agrégat, une transition interdite comme Shipped vers Cancelled lève une exception dans Cancel(), quel que soit l'appelant : l'API, le traitement par lot ou un futur consommateur. Recopier la vérification dans chaque appelant corrige le traitement du jour mais laisse le suivant libre d'enfreindre à nouveau la règle. Une contrainte CHECK connaît les valeurs valides, pas les transitions valides, et Cancelled est une valeur valide. Une réparation de nuit laisse vivre des états invalides pendant des heures, et l'annulation a pu déjà déclencher des remboursements ou des e-mails."
+    },
+    "source": { "title": "Microsoft Learn — Designing validations in the domain model layer", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0043",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A CreateOrderRequest DTO carries [Required] and [Range] attributes. A rule says that an order's total must not exceed the customer's credit limit. Where should this rule live?",
+      "fr": "Un DTO CreateOrderRequest porte des attributs [Required] et [Range]. Une règle dit que le total d'une commande ne doit pas dépasser le plafond de crédit du client. Où doit vivre cette règle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "In the DTO, as a custom attribute, since the DTO is checked first",
+        "fr": "Dans le DTO, sous forme d'attribut personnalisé, puisqu'il est vérifié en premier"
+      },
+      {
+        "key": "B",
+        "en": "In the controller, the only code that sees both the order and the customer",
+        "fr": "Dans le contrôleur, seul code qui voit à la fois la commande et le client"
+      },
+      {
+        "key": "C",
+        "en": "In the database, as a trigger that rejects the inserted order",
+        "fr": "Dans la base, sous forme de trigger qui rejette la commande insérée"
+      },
+      {
+        "key": "D",
+        "en": "In the domain model, which enforces business rules; the DTO checks fields",
+        "fr": "Dans le modèle de domaine, garant des règles métier ; le DTO vérifie les champs"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "A DTO carries data between the API and the application: field-level checks such as required values or ranges belong on it, and they are an API concern. Business rules belong in the domain entities, which enforce them on every state change. Microsoft's DDD guidance calls this two-step validation: field-level validation on command DTOs, domain-level validation inside the entities. An attribute on the DTO protects only that entry point and cannot see the customer's limit. A check in the controller is bypassed by any other caller, such as a message handler. A trigger moves the rule out of the code, fires only at write time and returns a database error instead of a domain one.",
+      "fr": "Un DTO transporte des données entre l'API et l'application : les contrôles de champ, valeur requise ou plage, y ont leur place et relèvent de l'API. Les règles métier appartiennent aux entités du domaine, qui les font respecter à chaque changement d'état. Les recommandations DDD de Microsoft parlent de validation en deux temps : validation des champs sur les DTO de commande, validation métier dans les entités. Un attribut sur le DTO ne protège que ce point d'entrée et ne voit pas le plafond du client. Un contrôle dans le contrôleur est contourné par tout autre appelant, un handler de messages par exemple. Un trigger sort la règle du code, ne joue qu'à l'écriture et renvoie une erreur de base au lieu d'une erreur métier."
+    },
+    "source": { "title": "Microsoft Learn — Designing validations in the domain model layer: Two-step validation", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations#two-step-validation" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0044",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "In an interview, you are asked what the five letters of SOLID stand for. Which list is correct?",
+      "fr": "En entretien, on te demande ce que désignent les cinq lettres de SOLID. Quelle liste est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Single responsibility, open/closed, Liskov substitution, interface segregation, dependency injection",
+        "fr": "Responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, injection de dépendances"
+      },
+      {
+        "key": "B",
+        "en": "Separation of concerns, open/closed, loose coupling, interface segregation, dependency inversion",
+        "fr": "Séparation des préoccupations, ouvert/fermé, couplage faible, ségrégation des interfaces, inversion des dépendances"
+      },
+      {
+        "key": "C",
+        "en": "Single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion",
+        "fr": "Responsabilité unique, ouvert/fermé, substitution de Liskov, ségrégation des interfaces, inversion des dépendances"
+      },
+      {
+        "key": "D",
+        "en": "Single responsibility, object encapsulation, Liskov substitution, inheritance, dependency inversion",
+        "fr": "Responsabilité unique, encapsulation des objets, substitution de Liskov, héritage, inversion des dépendances"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "SOLID groups five object-oriented design principles: single responsibility (one reason to change), open/closed (open for extension, closed for modification), Liskov substitution (a derived class can stand in for its base class), interface segregation (small, focused interfaces) and dependency inversion (depend on abstractions, not on concrete classes). The D is inversion, a principle; dependency injection is a technique that often serves it, not the letter itself. Separation of concerns and loose coupling are real design ideas, but they are not letters of SOLID. Encapsulation and inheritance are pillars of object-oriented programming, not SOLID principles.",
+      "fr": "SOLID regroupe cinq principes de conception objet : responsabilité unique (une seule raison de changer), ouvert/fermé (ouvert à l'extension, fermé à la modification), substitution de Liskov (une classe dérivée peut remplacer sa classe de base), ségrégation des interfaces (des interfaces petites et ciblées) et inversion des dépendances (dépendre d'abstractions, pas de classes concrètes). Le D, c'est l'inversion, un principe ; l'injection de dépendances est une technique qui le sert souvent, pas la lettre elle-même. La séparation des préoccupations et le couplage faible sont de vraies idées de conception, mais pas des lettres de SOLID. L'encapsulation et l'héritage sont des piliers de la programmation objet, pas des principes SOLID."
+    },
+    "source": { "title": "Microsoft Learn — Write extensible code: Extend code by using the SOLID principles", "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/extensibility/writing-extensible-code#extend-code-by-using-the-solid-principles" },
+    "status": "draft"
   }
 ]

@@ -698,5 +698,215 @@
     },
     "source": { "title": "Microsoft Learn — Create DML triggers to handle multiple rows of data", "url": "https://learn.microsoft.com/sql/relational-databases/triggers/create-dml-triggers-to-handle-multiple-rows-of-data" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0018",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A nightly job empties the StagingOrders table before reloading it. The table and its indexes must stay. Which statement fits, and why?",
+      "fr": "Un traitement de nuit vide la table StagingOrders avant de la recharger. La table et ses index doivent rester. Quelle instruction convient, et pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "TRUNCATE TABLE: removes every row, keeps the structure, logs less than DELETE",
+        "fr": "TRUNCATE TABLE : vide toutes les lignes, garde la structure, journalise moins que DELETE"
+      },
+      {
+        "key": "B",
+        "en": "DROP TABLE: it removes the rows and keeps the definition for the next load",
+        "fr": "DROP TABLE : il retire les lignes et garde la définition pour le prochain chargement"
+      },
+      {
+        "key": "C",
+        "en": "DELETE with no WHERE: it logs as little as TRUNCATE, since both clear every row",
+        "fr": "DELETE sans WHERE : il journalise aussi peu que TRUNCATE, puisque les deux vident tout"
+      },
+      {
+        "key": "D",
+        "en": "TRUNCATE TABLE with a WHERE clause, to clear only the rows already loaded",
+        "fr": "TRUNCATE TABLE avec une clause WHERE, pour ne vider que les lignes déjà chargées"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "TRUNCATE TABLE removes every row but leaves the table, its columns, constraints and indexes in place. Compared with DELETE without a WHERE clause, it is faster and uses fewer system and transaction log resources, because it deallocates the data pages and logs only those deallocations. DROP TABLE removes the definition along with the data, so the reload would fail on a missing table. DELETE removes rows one at a time and logs an entry for each one, so on a large table it is slower and heavier on the log. TRUNCATE TABLE accepts no WHERE clause: removing only some rows is the job of DELETE with a filter.",
+      "fr": "TRUNCATE TABLE retire toutes les lignes mais laisse en place la table, ses colonnes, ses contraintes et ses index. Par rapport à un DELETE sans clause WHERE, il est plus rapide et consomme moins de ressources système et de journal des transactions, car il désalloue les pages de données et ne journalise que ces désallocations. DROP TABLE supprime la définition avec les données : le rechargement échouerait sur une table absente. DELETE retire les lignes une à une et écrit une entrée de journal pour chacune : sur une grosse table, il est plus lent et pèse plus sur le journal. TRUNCATE TABLE n'accepte pas de clause WHERE : ne retirer qu'une partie des lignes, c'est le rôle d'un DELETE filtré."
+    },
+    "source": { "title": "Microsoft Learn — TRUNCATE TABLE (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/statements/truncate-table-transact-sql" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0019",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A developer wants a reusable piece of T-SQL that writes a row into an audit table each time it is called. Which statement about stored procedures, views and functions is correct?",
+      "fr": "Un développeur veut un bloc T-SQL réutilisable qui écrit une ligne dans une table d'audit à chaque appel. Quelle affirmation sur les procédures stockées, les vues et les fonctions est correcte ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A view fits, since it can take parameters and run INSERT statements",
+        "fr": "Une vue convient, car elle accepte des paramètres et exécute des INSERT"
+      },
+      {
+        "key": "B",
+        "en": "A stored procedure can only read data, so it cannot write the row",
+        "fr": "Une procédure stockée ne fait que lire : elle ne peut pas écrire la ligne"
+      },
+      {
+        "key": "C",
+        "en": "A table-valued function can write the row, as long as it returns a table",
+        "fr": "Une fonction table peut écrire la ligne, pourvu qu'elle renvoie une table"
+      },
+      {
+        "key": "D",
+        "en": "A user-defined function cannot modify database state; a procedure can",
+        "fr": "Une fonction utilisateur ne peut pas modifier la base ; une procédure, si"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "User-defined functions are not allowed to perform actions that modify the database state, so an INSERT into a permanent table is ruled out in any function, scalar or table-valued; returning a table changes nothing to that rule. A stored procedure can contain statements that perform operations in the database, INSERT, UPDATE and DELETE included, so it is the right object for an audit write. Saying that a procedure can only read data gets it backwards. A view is a virtual table defined by a SELECT query: it does not run INSERT statements of its own.",
+      "fr": "Les fonctions définies par l'utilisateur n'ont pas le droit d'effectuer des actions qui modifient l'état de la base : un INSERT dans une table permanente est exclu dans toute fonction, scalaire ou table ; renvoyer une table ne change rien à cette règle. Une procédure stockée peut contenir des instructions qui agissent sur la base, INSERT, UPDATE et DELETE compris : c'est le bon objet pour écrire une ligne d'audit. Dire qu'une procédure ne fait que lire, c'est inverser les rôles. Une vue est une table virtuelle définie par une requête SELECT : elle n'exécute pas d'INSERT par elle-même."
+    },
+    "source": { "title": "Microsoft Learn — CREATE FUNCTION (Transact-SQL): Limitations", "url": "https://learn.microsoft.com/sql/t-sql/statements/create-function-transact-sql#limitations" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0020",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "Query 1 returns customer emails from Orders, query 2 from Newsletter, and some emails appear in both. What changes when you combine them with UNION rather than UNION ALL?",
+      "fr": "La requête 1 renvoie les e-mails clients de Orders, la requête 2 ceux de Newsletter, et certains e-mails figurent dans les deux. Qu'est-ce qui change si tu les combines par UNION plutôt que par UNION ALL ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "UNION keeps only the emails found in both queries; UNION ALL keeps them all",
+        "fr": "UNION ne garde que les e-mails présents des deux côtés ; UNION ALL les garde tous"
+      },
+      {
+        "key": "B",
+        "en": "UNION removes duplicates; UNION ALL keeps every row, duplicates included",
+        "fr": "UNION élimine les doublons ; UNION ALL garde toutes les lignes, doublons compris"
+      },
+      {
+        "key": "C",
+        "en": "UNION ALL removes duplicates; UNION keeps them, which makes it faster",
+        "fr": "UNION ALL élimine les doublons ; UNION les garde, ce qui le rend plus rapide"
+      },
+      {
+        "key": "D",
+        "en": "UNION sorts the result by email; otherwise both return the same rows",
+        "fr": "UNION trie le résultat par e-mail ; à part cela, les deux renvoient les mêmes lignes"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "Without ALL, UNION removes duplicate rows from the combined result, so an email found by both queries appears once. UNION ALL incorporates every row from each query, duplicates included, and needs no duplicate-removal step, which is why it is the usual choice when duplicates are impossible or wanted. Keeping only the rows present on both sides is what INTERSECT does, not UNION. The roles of the two keywords are not swapped: ALL is the one that keeps duplicates. UNION promises no order: only an ORDER BY on the whole statement sorts the result, and the two forms return different rows as soon as duplicates exist.",
+      "fr": "Sans ALL, UNION élimine les lignes en double du résultat combiné : un e-mail trouvé par les deux requêtes n'apparaît qu'une fois. UNION ALL reprend toutes les lignes de chaque requête, doublons compris, et se passe de l'étape d'élimination, d'où son usage courant quand les doublons sont impossibles ou voulus. Ne garder que les lignes présentes des deux côtés, c'est le rôle d'INTERSECT, pas d'UNION. Les rôles des deux mots-clés ne sont pas inversés : c'est ALL qui conserve les doublons. UNION ne promet aucun ordre : seul un ORDER BY sur toute l'instruction trie le résultat, et les deux formes renvoient des lignes différentes dès qu'il existe des doublons."
+    },
+    "source": { "title": "Microsoft Learn — UNION (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/language-elements/set-operators-union-transact-sql" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0021",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A transfer debits account A, then credits account B, inside one transaction. The server crashes between the two updates. Which ACID property ensures that the debit is not kept on its own?",
+      "fr": "Un virement débite le compte A, puis crédite le compte B, dans une seule transaction. Le serveur tombe entre les deux mises à jour. Quelle propriété ACID garantit que le débit ne reste pas seul ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Isolation, which hides the debit from other sessions for good",
+        "fr": "L'isolation, qui cache le débit aux autres sessions pour de bon"
+      },
+      {
+        "key": "B",
+        "en": "Durability, which keeps every statement already run after a crash",
+        "fr": "La durabilité, qui garde après une panne chaque instruction déjà exécutée"
+      },
+      {
+        "key": "C",
+        "en": "Atomicity: either all the changes are applied, or none of them is",
+        "fr": "L'atomicité : soit toutes les modifications s'appliquent, soit aucune"
+      },
+      {
+        "key": "D",
+        "en": "Consistency, which checks the account balances when the server restarts",
+        "fr": "La cohérence, qui vérifie les soldes des comptes au redémarrage du serveur"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Atomicity makes a transaction one unit of work: either all its data modifications are performed, or none are. At restart, recovery rolls back the unfinished transaction, so the debit disappears along with the missing credit. Isolation is about concurrent transactions not seeing each other's intermediate changes, and only while they run. Durability applies to completed transactions: their effects stay in place after a failure, which is the opposite of keeping half of an unfinished one. Consistency requires a transaction to leave all data in a consistent state, with its rules respected; it is not a balance check run when the server restarts.",
+      "fr": "L'atomicité fait d'une transaction une seule unité de travail : soit toutes ses modifications de données sont faites, soit aucune. Au redémarrage, la récupération annule la transaction inachevée : le débit disparaît avec le crédit manquant. L'isolation concerne les transactions concurrentes, qui ne voient pas les modifications intermédiaires des autres, et seulement pendant leur exécution. La durabilité vaut pour les transactions terminées : leurs effets restent en place après une panne, ce qui est l'inverse de garder la moitié d'une transaction inachevée. La cohérence exige qu'une transaction laisse toutes les données dans un état cohérent, règles respectées ; ce n'est pas un contrôle des soldes au redémarrage."
+    },
+    "source": { "title": "Microsoft Learn — Transaction locking and row versioning guide: Transaction basics", "url": "https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide#transaction-basics" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.sql-0022",
+    "version": 1,
+    "theme": "dotnet.sql",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team hesitates between a relational database and a document database for a product catalog whose items have very different attributes. Which statement describes the trade-off correctly?",
+      "fr": "Une équipe hésite entre une base relationnelle et une base documentaire pour un catalogue de produits aux attributs très variables. Quelle affirmation décrit correctement le compromis ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A relational store checks its schema on write; a document store on read",
+        "fr": "Une base relationnelle vérifie son schéma à l'écriture ; une documentaire, à la lecture"
+      },
+      {
+        "key": "B",
+        "en": "A document store keeps data normalized, so its joins cost less than in SQL",
+        "fr": "Une base documentaire garde les données normalisées : ses jointures coûtent moins qu'en SQL"
+      },
+      {
+        "key": "C",
+        "en": "A relational store scales out across servers with no sharding or partitioning",
+        "fr": "Une base relationnelle s'étend sur plusieurs serveurs sans sharding ni partitionnement"
+      },
+      {
+        "key": "D",
+        "en": "A document store has no schema at all, so code never needs to know the shape",
+        "fr": "Une base documentaire n'a aucun schéma : le code n'a jamais à connaître la forme des données"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Relational databases organize data into normalized tables with schema-on-write: a row that does not match the columns and constraints is rejected, and in return they offer ACID transactions across rows, rich joins and strong integrity. Document stores hold semi-structured documents, often JSON, denormalized and with schema on read, which suits items whose attributes vary. Document data is denormalized, not normalized, and joins across documents are a weakness, not a strength. Scaling a relational database out generally requires sharding or partitioning. Schema on read does not mean no schema: the shape moves into the application, which must still handle every version of the documents.",
+      "fr": "Les bases relationnelles rangent les données dans des tables normalisées avec un schéma à l'écriture : une ligne qui ne respecte pas les colonnes et les contraintes est rejetée ; en échange, elles offrent des transactions ACID sur plusieurs lignes, des jointures riches et une forte intégrité. Les bases documentaires stockent des documents semi-structurés, souvent en JSON, dénormalisés et avec un schéma à la lecture, ce qui convient à des articles aux attributs variables. Les données documentaires sont dénormalisées, pas normalisées, et les jointures entre documents sont une faiblesse, pas une force. Étendre une base relationnelle sur plusieurs serveurs demande en général du sharding ou du partitionnement. Un schéma à la lecture n'est pas une absence de schéma : la forme passe dans l'application, qui doit gérer toutes les versions des documents."
+    },
+    "source": { "title": "Microsoft Learn — Understand data models", "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/data-store-overview" },
+    "status": "draft"
   }
 ]
