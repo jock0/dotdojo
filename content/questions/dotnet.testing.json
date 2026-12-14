@@ -285,5 +285,77 @@
       "fr": "Des frontières non contrôlées s'érodent. Les tests d'architecture transforment la règle (seuls *.IntegrationEvents / l'API publique peuvent être référencés) en build en échec. La visibilité internal aide aussi, mais les tests détectent les dépendances entre projets."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.testing-0008",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A service receives a typed HttpClient and calls GetFromJsonAsync. To unit test it without the network, where does the fake go?",
+      "fr": "Un service reçoit un HttpClient typé et appelle GetFromJsonAsync. Pour le tester sans réseau, où place-t-on le faux ?"
+    },
+    "options": [
+      { "key": "A", "en": "In a subclass of HttpClient that overrides GetFromJsonAsync", "fr": "Dans une sous-classe de HttpClient qui redéfinit GetFromJsonAsync" },
+      { "key": "B", "en": "In a derived HttpMessageHandler, given to the HttpClient constructor", "fr": "Dans un HttpMessageHandler dérivé, passé au constructeur de HttpClient" },
+      { "key": "C", "en": "In a mock of IHttpClientFactory that returns a client with no address", "fr": "Dans un mock de IHttpClientFactory qui renvoie un client sans adresse" },
+      { "key": "D", "en": "In a hosts file that points the host of the API to localhost", "fr": "Dans un fichier hosts qui fait pointer l'hôte de l'API vers localhost" }
+    ],
+    "correct": ["B"],
+    "explanation": {
+      "en": "HttpClient hands every request to its HttpMessageHandler, whose protected SendAsync is the method to override: a test handler returns the response you want and can check the request. GetFromJsonAsync is an extension method and the methods of HttpClient are not virtual: there is nothing to override. A client with no address, from a mocked factory, would still send its requests over the network, or fail on a relative address. A hosts file needs a real server listening: that is an integration test, slower and more fragile.",
+      "fr": "HttpClient confie chaque requête à son HttpMessageHandler, dont la méthode protégée SendAsync est celle à redéfinir : un handler de test renvoie la réponse voulue et peut vérifier la requête. GetFromJsonAsync est une méthode d'extension, et les méthodes de HttpClient ne sont pas virtuelles : il n'y a rien à redéfinir. Un client sans adresse, fourni par une fabrique simulée, enverrait toujours ses requêtes sur le réseau, ou échouerait sur une adresse relative. Le fichier hosts suppose un vrai serveur à l'écoute : c'est un test d'intégration, plus lent et plus fragile."
+    },
+    "source": { "title": "Microsoft Learn — HttpMessageHandler.SendAsync", "url": "https://learn.microsoft.com/dotnet/api/system.net.http.httpmessagehandler.sendasync" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.testing-0009",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An integration test with WebApplicationFactory calls an endpoint protected by [Authorize] and JWT. Which approach does the ASP.NET Core documentation describe?",
+      "fr": "Un test d'intégration avec WebApplicationFactory appelle un endpoint protégé par [Authorize] et JWT. Quelle approche décrit la documentation d'ASP.NET Core ?"
+    },
+    "options": [
+      { "key": "A", "en": "Remove [Authorize] when the environment is Testing, by a condition in Program.cs", "fr": "Retirer [Authorize] quand l'environnement vaut Testing, par une condition dans Program.cs" },
+      { "key": "B", "en": "Copy into the test configuration a valid token issued in production", "fr": "Copier dans la configuration du test un jeton valide émis en production" },
+      { "key": "C", "en": "Turn UseAuthorization off for the tests, keeping authentication on", "fr": "Désactiver UseAuthorization pour les tests, l'authentification restant active" },
+      { "key": "D", "en": "Register a test authentication scheme in ConfigureTestServices", "fr": "Enregistrer dans ConfigureTestServices un schéma d'authentification de test" }
+    ],
+    "correct": ["D"],
+    "explanation": {
+      "en": "The documentation registers a test AuthenticationHandler in ConfigureTestServices, as the default scheme: it returns a user with the claims the test needs, and the endpoint stays protected as in production. Removing [Authorize] or UseAuthorization changes the code under test: the test no longer proves that access is checked. A production token is a secret in the repository, and it expires.",
+      "fr": "La documentation enregistre un AuthenticationHandler de test dans ConfigureTestServices, comme schéma par défaut : il renvoie un utilisateur avec les revendications voulues, et l'endpoint reste protégé comme en production. Retirer [Authorize] ou UseAuthorization change le code testé : le test ne prouve plus que l'accès est contrôlé. Un jeton de production est un secret dans le dépôt, et il expire."
+    },
+    "source": { "title": "Microsoft Learn — Integration tests in ASP.NET Core: mock authentication", "url": "https://learn.microsoft.com/aspnet/core/test/integration-tests#mock-authentication" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.testing-0010",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "With xUnit, twenty test classes each start a SQL Server container through IClassFixture. How do you start only one for all of them, and at what cost?",
+      "fr": "Avec xUnit, vingt classes de tests démarrent chacune un conteneur SQL Server par IClassFixture. Comment n'en démarrer qu'un pour toutes, et à quel prix ?"
+    },
+    "options": [
+      { "key": "A", "en": "A collection fixture: one container, but the classes of the collection stop running in parallel", "fr": "Une collection fixture : un seul conteneur, mais les classes de la collection ne tournent plus en parallèle" },
+      { "key": "B", "en": "A static field in each class: xUnit shares it between every class of the assembly", "fr": "Un champ static dans chaque classe : xUnit le partage entre toutes les classes de l'assembly" },
+      { "key": "C", "en": "Nothing to change: IClassFixture already reuses one container for every class", "fr": "Rien à changer : IClassFixture réutilise déjà le même conteneur pour toutes les classes" },
+      { "key": "D", "en": "Make the fixture IAsyncLifetime: xUnit then creates it once for the assembly", "fr": "Rendre la fixture IAsyncLifetime : xUnit la crée alors une seule fois pour l'assembly" }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "A collection fixture ([CollectionDefinition] and ICollectionFixture<T>) creates one instance for every class marked with the same [Collection], and disposes of it after their last test. The cost: xUnit runs the tests of one collection one after the other, so the twenty classes lose their parallelism. IClassFixture creates one instance per class; a static field exists once per class, not for the assembly, and xUnit never disposes of it; IAsyncLifetime only makes the setup asynchronous.",
+      "fr": "Une collection fixture ([CollectionDefinition] et ICollectionFixture<T>) crée une seule instance pour toutes les classes marquées du même [Collection], et la libère après leur dernier test. Le prix : xUnit exécute les tests d'une même collection l'un après l'autre, donc les vingt classes perdent leur parallélisme. IClassFixture crée une instance par classe ; un champ static existe une fois par classe, pas pour l'assembly, et xUnit ne le libère jamais ; IAsyncLifetime rend seulement l'initialisation asynchrone."
+    },
+    "source": { "title": "xUnit.net — Shared context between tests: collection fixtures", "url": "https://xunit.net/docs/shared-context" },
+    "status": "draft"
   }
 ]

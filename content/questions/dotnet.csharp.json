@@ -916,5 +916,53 @@
     },
     "source": { "title": "Microsoft Learn — Structure types: readonly instance members", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/struct#readonly-instance-members" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0024",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "GC.TryStartNoGCRegion(10_000_000) returns true, then the code allocates 50 MB before calling GC.EndNoGCRegion(). What happens?",
+      "fr": "GC.TryStartNoGCRegion(10_000_000) renvoie true, puis le code alloue 50 Mo avant d'appeler GC.EndNoGCRegion(). Que se passe-t-il ?"
+    },
+    "options": [
+      { "key": "A", "en": "Every allocation beyond 10 MB fails with an OutOfMemoryException", "fr": "Toute allocation au-delà de 10 Mo échoue avec OutOfMemoryException" },
+      { "key": "B", "en": "The GC waits for EndNoGCRegion, then collects the 50 MB at once", "fr": "Le GC attend EndNoGCRegion, puis collecte les 50 Mo d'un seul coup" },
+      { "key": "C", "en": "The region grows by itself to 50 MB, still with no collection", "fr": "La région s'agrandit d'elle-même à 50 Mo, toujours sans collecte" },
+      { "key": "D", "en": "The region ends, and EndNoGCRegion throws InvalidOperationException", "fr": "La région prend fin, et EndNoGCRegion lève InvalidOperationException" }
+    ],
+    "correct": ["D"],
+    "explanation": {
+      "en": "The no-GC region only covers the amount reserved: once an allocation goes beyond it, the GC takes over again, a collection may happen and the region ends. EndNoGCRegion then throws InvalidOperationException, since an allocation exceeded the amount given to TryStartNoGCRegion. Nothing blocks the allocations beyond the reserve, the region does not grow, and the GC does not wait for the end of the region to collect. Hence the rule: reserve enough for the whole critical section.",
+      "fr": "La région sans collecte ne couvre que la quantité réservée : dès qu'une allocation la dépasse, le GC reprend la main, une collecte peut avoir lieu et la région prend fin. EndNoGCRegion lève alors InvalidOperationException, car une allocation a dépassé la quantité donnée à TryStartNoGCRegion. Rien ne bloque les allocations au-delà de la réserve, la région ne s'agrandit pas, et le GC n'attend pas la fin de la région pour collecter. D'où la règle : réserver assez pour tout le passage critique."
+    },
+    "source": { "title": "Microsoft Learn — GC.EndNoGCRegion", "url": "https://learn.microsoft.com/dotnet/api/system.gc.endnogcregion" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.csharp-0025",
+    "version": 1,
+    "theme": "dotnet.csharp",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "In a Debug build on .NET 6 or later, Debug.Assert(ok, $\"state: {Dump()}\") is called with ok set to true. Is Dump() called?",
+      "fr": "Dans un build Debug en .NET 6 ou plus, on appelle Debug.Assert(ok, $\"état : {Dump()}\") avec ok à true. Dump() est-il appelé ?"
+    },
+    "options": [
+      { "key": "A", "en": "No: the string handler of the assertion evaluates nothing when the condition is true", "fr": "Non : le gestionnaire de chaîne interpolée de l'assertion n'évalue rien si la condition est vraie" },
+      { "key": "B", "en": "Yes: C# always evaluates every argument before it enters the method that is called", "fr": "Oui : C# évalue toujours tous les arguments avant d'entrer dans la méthode appelée" },
+      { "key": "C", "en": "Yes, but the string is only allocated if the assertion then fails", "fr": "Oui, mais la chaîne n'est allouée que si l'assertion échoue ensuite" },
+      { "key": "D", "en": "Yes, unless Dump() returns a value type, which the JIT then caches", "fr": "Oui, sauf si Dump() renvoie un type valeur, que le JIT met alors en cache" }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "Since C# 10 and .NET 6, Debug.Assert has an overload that takes a Debug.AssertInterpolatedStringHandler. The compiler creates the handler with the condition; when the handler says there is nothing to format, the expressions in the holes, Dump() included, are not evaluated. With ok set to true, Dump() is never called. The rule that every argument is evaluated before the call no longer holds for this parameter; more than the allocation is saved, and the return type changes nothing. The trap: a side effect written in the message only happens when the assertion fails.",
+      "fr": "Depuis C# 10 et .NET 6, Debug.Assert a une surcharge qui prend un Debug.AssertInterpolatedStringHandler. Le compilateur crée le gestionnaire avec la condition ; quand le gestionnaire indique qu'il n'y a rien à formater, les expressions des trous, Dump() compris, ne sont pas évaluées. Avec ok à true, Dump() n'est donc jamais appelé. La règle « tous les arguments sont évalués avant l'appel » ne vaut plus pour ce paramètre ; c'est plus que l'allocation qui est évitée, et le type de retour n'y change rien. Le piège : un effet de bord écrit dans le message n'a lieu que si l'assertion échoue."
+    },
+    "source": { "title": "Microsoft Learn — Debug.AssertInterpolatedStringHandler", "url": "https://learn.microsoft.com/dotnet/api/system.diagnostics.debug.assertinterpolatedstringhandler" },
+    "status": "draft"
   }
 ]

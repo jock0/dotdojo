@@ -573,5 +573,29 @@
       "fr": "Les sorties structurées contraignent le modèle à un schéma JSON, donc la réponse le respecte toujours ; on la désérialise ensuite dans la classe C# et on valide les valeurs. Le mode JSON ne garantit qu'un JSON valide, pas ton schéma. Une regex sur du texte libre casse au premier changement de formulation, demander poliment ne garantit rien, et une température plus haute rend la sortie moins prévisible."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.ai-0015",
+    "version": 1,
+    "theme": "dotnet.ai",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "With Microsoft.Extensions.AI, an IChatClient is built with UseDistributedCache(). Two requests arrive with exactly the same messages and the same options, without a conversation id. What happens to the second?",
+      "fr": "Avec Microsoft.Extensions.AI, un IChatClient est construit avec UseDistributedCache(). Deux requêtes arrivent avec exactement les mêmes messages et les mêmes options, sans identifiant de conversation. Que se passe-t-il pour la seconde ?"
+    },
+    "options": [
+      { "key": "A", "en": "The model is called again: this cache only serves embeddings, not chat responses", "fr": "Le modèle est rappelé : ce cache ne sert qu'aux embeddings, pas aux réponses de chat" },
+      { "key": "B", "en": "The model is called again, because a non-zero temperature turns the cache off", "fr": "Le modèle est rappelé, car une température non nulle désactive le cache" },
+      { "key": "C", "en": "It gets the cached response, with no call to the model: the same answer, word for word", "fr": "Elle reçoit la réponse en cache, sans appel au modèle : la même réponse, mot pour mot" },
+      { "key": "D", "en": "It gets the cached response only if both requests come from the same user", "fr": "Elle reçoit la réponse en cache seulement si les deux viennent du même utilisateur" }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "UseDistributedCache adds a DistributedCachingChatClient: the response is stored in an IDistributedCache under a key computed from the messages and the options. An identical request therefore gets the stored response, with no call and no cost, and without the variety a high temperature would have given: that is the trade-off. The temperature is one of the options, it turns nothing off; the user only counts if it appears in the messages or the options; and this client caches chat responses, not embeddings.",
+      "fr": "UseDistributedCache ajoute un DistributedCachingChatClient : la réponse est stockée dans un IDistributedCache sous une clé calculée à partir des messages et des options. Une requête identique reçoit donc la réponse enregistrée, sans appel ni coût, et sans la variété qu'une température élevée aurait donnée : c'est le compromis. La température fait partie des options, elle ne désactive rien ; l'utilisateur ne compte que s'il figure dans les messages ou les options ; et ce client met en cache les réponses de chat, pas les embeddings."
+    },
+    "source": { "title": "Microsoft Learn — DistributedCachingChatClient", "url": "https://learn.microsoft.com/dotnet/api/microsoft.extensions.ai.distributedcachingchatclient" },
+    "status": "draft"
   }
 ]

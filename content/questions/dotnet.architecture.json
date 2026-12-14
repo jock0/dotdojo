@@ -1136,5 +1136,101 @@
     },
     "source": { "title": "Microsoft Learn — Retry pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/retry" },
     "status": "published"
+  },
+  {
+    "id": "dotnet.architecture-0029",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "Two microservices each own their database. Orders must show the customer name, which belongs to Customers. Which design respects database per service?",
+      "fr": "Deux microservices ont chacun leur base. Commandes doit afficher le nom du client, qui appartient à Clients. Quelle conception respecte la base par service ?"
+    },
+    "options": [
+      { "key": "A", "en": "Orders reads the customer table directly in the Customers database, read-only", "fr": "Commandes lit la table des clients directement dans la base de Clients, en lecture seule" },
+      { "key": "B", "en": "A distributed transaction updates both databases on every change of name", "fr": "Une transaction distribuée met à jour les deux bases à chaque changement de nom" },
+      { "key": "C", "en": "Orders keeps a copy of the name, updated by the events that Customers publishes", "fr": "Commandes garde une copie du nom, mise à jour par les événements publiés par Clients" },
+      { "key": "D", "en": "Customers writes the new name into the Orders database on every change", "fr": "Clients écrit le nouveau nom dans la base de Commandes à chaque modification" }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "Each service alone owns its data: no one else reads or writes its database. Orders therefore keeps its own copy of the name, kept up to date by the integration events of Customers; the copy is eventually consistent, and Orders stays available even when Customers is down. Reading the Customers database, even read-only, ties Orders to its schema; writing into Orders from Customers is the same coupling the other way round. A distributed transaction ties the availability of the two services together and gives up the autonomy that database per service brings.",
+      "fr": "Chaque service est seul maître de ses données : personne d'autre ne lit ni n'écrit sa base. Commandes garde donc sa propre copie du nom, tenue à jour par les événements d'intégration de Clients ; la copie est cohérente à terme, et Commandes reste disponible même si Clients est arrêté. Lire la base de Clients, même en lecture seule, lie Commandes à son schéma ; écrire dans Commandes depuis Clients est le même couplage dans l'autre sens. Une transaction distribuée lie la disponibilité des deux services et renonce à l'autonomie que donne la base par service."
+    },
+    "source": { "title": "Microsoft Learn — Data sovereignty per microservice", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/architect-microservice-container-applications/data-sovereignty-per-microservice" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0030",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An event-sourced system adds a required Currency field to the OrderPlaced event. Millions of stored events lack it. What should be done?",
+      "fr": "Un système event-sourcé ajoute un champ obligatoire Devise à l'événement CommandePassée. Des millions d'événements stockés n'en ont pas. Que faire ?"
+    },
+    "options": [
+      { "key": "A", "en": "Rewrite every old event in the store to add the currency to it", "fr": "Réécrire chaque ancien événement du journal pour y ajouter la devise" },
+      { "key": "B", "en": "Convert the old events when reading them, with an explicit default currency", "fr": "Convertir les anciens événements à la lecture, avec une devise par défaut explicite" },
+      { "key": "C", "en": "Delete the old events and start again from a snapshot of the current state", "fr": "Supprimer les anciens événements et repartir d'un instantané de l'état actuel" },
+      { "key": "D", "en": "Skip the events without a currency on replay, then rebuild the projections", "fr": "Ignorer à la relecture les événements sans devise, puis reconstruire les projections" }
+    ],
+    "correct": ["B"],
+    "explanation": {
+      "en": "The event store is the source of truth: its data is never updated. A version 2 of the event is introduced, and the code converts version 1 events when reading them (upcasting), giving them a default value that is chosen and documented, for example the only currency of the time. Rewriting the store destroys the history it guarantees; replacing it with a snapshot loses the history and the audit trail; skipping the old events makes every rebuilt projection wrong.",
+      "fr": "Le journal d'événements est la source de vérité : on n'en modifie jamais les données. Une version 2 de l'événement est introduite, et le code convertit les événements de version 1 à la lecture (upcasting), en leur donnant une valeur par défaut choisie et documentée, par exemple la seule devise de l'époque. Réécrire le journal détruit l'historique qu'il garantit ; le remplacer par un instantané perd l'histoire et la traçabilité ; ignorer les anciens événements fausse toutes les projections reconstruites."
+    },
+    "source": { "title": "Microsoft Learn — Event Sourcing pattern", "url": "https://learn.microsoft.com/azure/architecture/patterns/event-sourcing" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0031",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "An API publishes a message to RabbitMQ with a home-made client; the consumer starts its own Activity. In the tracing tool, the processing forms a trace separate from the HTTP request. Why?",
+      "fr": "Une API publie un message dans RabbitMQ avec un client maison ; le consommateur démarre sa propre Activity. Dans l'outil de traces, le traitement forme une trace séparée de la requête HTTP. Pourquoi ?"
+    },
+    "options": [
+      { "key": "A", "en": "The trace context (traceparent) was not put in the headers of the message", "fr": "Le contexte de trace (traceparent) n'a pas été mis dans les en-têtes du message" },
+      { "key": "B", "en": "Activity.Current does not flow across an await without ConfigureAwait(true)", "fr": "Activity.Current ne traverse pas un await sans ConfigureAwait(true)" },
+      { "key": "C", "en": "The consumer must use the same ActivitySource as the publisher", "fr": "Le consommateur doit utiliser le même ActivitySource que l'émetteur" },
+      { "key": "D", "en": "RabbitMQ replaces the trace id each time a message goes through an exchange", "fr": "RabbitMQ remplace l'identifiant de trace à chaque passage par un exchange" }
+    ],
+    "correct": ["A"],
+    "explanation": {
+      "en": "The trace context only goes from one process to the next if it travels with the request. .NET does it for HTTP, with the traceparent header of the W3C Trace Context standard; a home-made messaging client must inject it into the headers of the message itself, and the consumer must extract it to create its Activity with that parent. Activity.Current follows the asynchronous flow inside the process, whatever ConfigureAwait says; the name of the ActivitySource does not link traces; and RabbitMQ does not touch the headers of a message.",
+      "fr": "Le contexte de trace ne passe d'un processus à l'autre que s'il voyage avec la requête. .NET le fait pour HTTP, avec l'en-tête traceparent du standard W3C Trace Context ; un client de messagerie maison doit l'injecter lui-même dans les en-têtes du message, et le consommateur doit l'en extraire pour créer son Activity avec ce parent. Activity.Current suit le flux asynchrone dans le processus, quel que soit ConfigureAwait ; le nom de l'ActivitySource ne relie pas les traces ; et RabbitMQ ne touche pas aux en-têtes d'un message."
+    },
+    "source": { "title": "Microsoft Learn — Distributed tracing concepts", "url": "https://learn.microsoft.com/dotnet/core/diagnostics/distributed-tracing-concepts" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.architecture-0032",
+    "version": 1,
+    "theme": "dotnet.architecture",
+    "level": "expert",
+    "type": "single",
+    "statement": {
+      "en": "In the standard pipeline of Microsoft.Extensions.Http.Resilience (.NET 8 and later), the attempt timeout sits inside the retry and the total timeout outside it. Why this order?",
+      "fr": "Dans le pipeline standard de Microsoft.Extensions.Http.Resilience (.NET 8 et plus), le délai par tentative est à l'intérieur de la relance, le délai total à l'extérieur. Pourquoi cet ordre ?"
+    },
+    "options": [
+      { "key": "A", "en": "So that every retry starts the total timeout of the call again from zero", "fr": "Pour que chaque relance remette à zéro le délai total de l'appel" },
+      { "key": "B", "en": "So that the circuit breaker counts one failure per call, retries included", "fr": "Pour que le disjoncteur ne compte qu'un échec par appel, relances comprises" },
+      { "key": "C", "en": "A slow attempt is cut off then retried, and the whole call stays bounded", "fr": "Une tentative trop lente est coupée puis relancée, et l'appel entier reste borné" },
+      { "key": "D", "en": "The order has no effect: the timeout strategies run in parallel", "fr": "L'ordre est sans effet : les stratégies de délai s'appliquent en parallèle" }
+    ],
+    "correct": ["C"],
+    "explanation": {
+      "en": "The strategies nest, from the outermost to the innermost: rate limiter, total timeout, retry, circuit breaker, attempt timeout. The attempt timeout, under the retry, cuts off an attempt that drags on, and the retry starts another. The total timeout, above, bounds the duration of the call, retries included, whatever happens. A retry therefore does not reset the total timeout, and the order has a direct effect. The circuit breaker, between the retry and the attempt timeout, sees every attempt, not one failure per call.",
+      "fr": "Les stratégies s'emboîtent, de l'extérieur vers l'intérieur : limiteur de débit, délai total, relance, disjoncteur, délai par tentative. Le délai par tentative, sous la relance, coupe une tentative qui traîne, et la relance en lance une autre. Le délai total, au-dessus, borne la durée de l'appel, relances comprises, quoi qu'il arrive. Une relance ne remet donc pas le délai total à zéro, et l'ordre a un effet direct. Le disjoncteur, entre la relance et le délai par tentative, voit chaque tentative, pas un échec par appel."
+    },
+    "source": { "title": "Microsoft Learn — Build resilient HTTP apps: standard resilience handler defaults", "url": "https://learn.microsoft.com/dotnet/core/resilience/http-resilience#standard-resilience-handler-defaults" },
+    "status": "draft"
   }
 ]
