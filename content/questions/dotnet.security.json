@@ -615,7 +615,7 @@
   },
   {
     "id": "dotnet.security-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -653,11 +653,11 @@
       "fr": "[AllowAnonymous] indique qu'une action n'exige pas d'autorisation, et il l'emporte sur le [Authorize] de son contrôleur : Status devient public, tandis que les autres actions exigent toujours un utilisateur authentifié. Ajouter [Authorize] sur l'action ne remet rien à zéro : il ne ferait que répéter l'exigence. Déplacer l'action dans un autre contrôleur marcherait, mais ce n'est pas nécessaire, puisqu'une action peut être ouverte seule. Les options d'authentification n'excluent pas de routes ; et même si aucun schéma n'authentifiait l'appelant, le [Authorize] du contrôleur répondrait toujours par un challenge."
     },
     "source": { "title": "Microsoft Learn — Simple authorization in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/security/authorization/simple" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -695,11 +695,11 @@
       "fr": "Le middleware d'authentification valide le jeton et en fait un ClaimsPrincipal, placé dans HttpContext.User pour la requête ; dans un contrôleur, la propriété User renvoie ce même principal. Ses claims portent ce que disait le jeton : User.FindFirst(ClaimTypes.NameIdentifier)?.Value donne l'identifiant, le type de claim exact dépendant du mappage des claims en place. Décoder l'en-tête Authorization à la main refait un travail déjà fait et risque de faire confiance à un jeton que personne n'a validé. Un champ statique est partagé par toutes les requêtes concurrentes : un utilisateur verrait l'identité d'un autre. La session est facultative, distincte de l'authentification, et ne contient pas l'utilisateur : le principal est reconstruit à partir du jeton ou du cookie à chaque requête."
     },
     "source": { "title": "Microsoft Learn — ControllerBase.User Property", "url": "https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.mvc.controllerbase.user" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -737,11 +737,11 @@
       "fr": "La liaison de modèle remplit chaque propriété publique qu'elle trouve dans le corps. Quand l'action lie l'entité elle-même, un appelant peut ajouter isAdmin à true dans le JSON et s'accorder des droits que le client ne proposait pas : c'est la surexposition à la liaison (over-posting), aussi appelée affectation de masse. La parade habituelle est un DTO d'entrée qui n'expose que les champs que l'appelant peut modifier, recopiés sur l'entité par l'action. Lier une entité marche sans la moindre erreur, c'est pourquoi la faille passe inaperçue. Une limite de taille protège des charges trop grosses, pas des champs en trop. EF Core envoie les valeurs en paramètres : les chaînes ne sont pas un vecteur d'injection SQL, et les échapper n'empêcherait pas la propriété en trop."
     },
     "source": { "title": "Microsoft Learn — Tutorial: Create a controller-based web API with ASP.NET Core: prevent over-posting", "url": "https://learn.microsoft.com/aspnet/core/tutorials/first-web-api#prevent-over-posting" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "junior",
     "type": "single",
@@ -779,11 +779,11 @@
       "fr": "L'autorisation distingue les deux cas. Un appelant sans identifiants valides n'est pas authentifié : l'autorisation déclenche un challenge, et le schéma JWT bearer répond 401 avec un en-tête WWW-Authenticate: Bearer, qui veut dire « authentifie-toi d'abord ». Un utilisateur authentifié à qui il manque le rôle exigé déclenche un forbid, et le schéma répond 403 : le serveur sait qui il est et refuse. Répondre 401 aux deux laisserait croire à l'utilisateur connecté que se reconnecter pourrait aider, ce qui est faux. Répondre 403 aux deux traite un appelant inconnu comme un appelant connu. Un 404 peut être un choix de l'application pour cacher une ressource, mais ASP.NET Core ne le renvoie pas par défaut."
     },
     "source": { "title": "Microsoft Learn — Overview of ASP.NET Core authentication: challenge and forbid", "url": "https://learn.microsoft.com/aspnet/core/security/authentication/" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -821,11 +821,11 @@
       "fr": "Les cookies, choix par défaut d'ASP.NET Core, sont conçus pour un seul site ou domaine ; un serveur OIDC émet des jetons signés que d'autres applications peuvent valider, au prix d'un service à installer, configurer et maintenir. Deux raisons courantes le justifient : des API web consommées par d'autres applications, partenaires ou tierces, et une connexion partagée entre plusieurs applications, l'authentification unique (SSO). C'est la situation décrite ici. ASP.NET Core Identity seul fournit déjà l'authentification multifacteur et le verrouillage de compte. Un front Blazor WebAssembly, une SPA ou une application mobile de la même application en font partie : Identity peut les authentifier par cookies, la solution préférée, ou par ses propres jetons, sans serveur séparé."
     },
     "source": { "title": "Microsoft Learn — Choose an identity management solution: determine if an OIDC server is needed", "url": "https://learn.microsoft.com/aspnet/core/security/how-to-choose-identity-solution#determine-if-an-oidc-server-is-needed" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.security-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.security",
     "level": "medior",
     "type": "single",
@@ -863,6 +863,6 @@
       "fr": "HttpOnly demande au navigateur d'interdire aux scripts l'accès au cookie par document.cookie : un script injecté ne peut donc pas lire l'identifiant de session pour l'envoyer ailleurs. Il ne corrige pas la faille XSS, qui peut toujours agir dans la session de l'utilisateur depuis la page, mais il empêche le vol du cookie de session lui-même. Secure fait seulement voyager le cookie sur des connexions HTTPS chiffrées, ce qui le protège sur le réseau, pas d'un script dans la page. SameSite décide si le cookie accompagne les requêtes intersites, une défense contre le CSRF ; un script qui tourne sur le site même est de même site. Domain choisit les hôtes qui reçoivent le cookie et n'a aucun effet sur l'accès des scripts."
     },
     "source": { "title": "OWASP — Session Management Cheat Sheet: HttpOnly attribute", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#httponly-attribute" },
-    "status": "draft"
+    "status": "published"
   }
 ]

@@ -1061,7 +1061,7 @@
   },
   {
     "id": "dotnet.async-0028",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1099,11 +1099,11 @@
       "fr": "Un canal borné utilise par défaut BoundedChannelFullMode.Wait : quand il est plein, WriteAsync ne se termine pas avant qu'un lecteur libère une place. Le producteur est freiné au rythme du consommateur, c'est la contre-pression qu'apporte un canal borné, et la mémoire reste bornée. Jeter des éléments est un choix explicite, par DropOldest, DropNewest ou DropWrite, et alors rien n'attend. Un canal plein n'est pas un canal fermé : ChannelClosedException ne vient qu'après la fin de l'écrivain. La borne est respectée, jamais dépassée."
     },
     "source": { "title": "Microsoft Learn — Channels: bounding strategies", "url": "https://learn.microsoft.com/dotnet/core/extensions/channels#bounding-strategies" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0029",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1141,11 +1141,11 @@
       "fr": "Avec tout constructeur qui prend une fabrique, Lazy<T> met les exceptions en cache : si la fabrique lève une exception au premier accès à Value, chaque accès suivant relève cette même exception, même une fois la cause disparue. L'instance reste cassée pour toute la vie du processus, ce qui surprend quand le Lazy est un champ statique ou un singleton. LazyThreadSafetyMode.PublicationOnly ne met pas les exceptions en cache : un accès suivant retente ; sinon, il faut intercepter l'échec et remplacer le Lazy, ou passer par un cache avec expiration. Lazy ne renvoie jamais null après un échec, et ne retente jamais en arrière-plan."
     },
     "source": { "title": "Microsoft Learn — Lazy initialization: exceptions in lazy objects", "url": "https://learn.microsoft.com/dotnet/framework/performance/lazy-initialization#exceptions-in-lazy-objects" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0030",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1183,11 +1183,11 @@
       "fr": "Un Dictionary<TKey,TValue> accepte plusieurs lecteurs à la fois seulement tant que personne ne le modifie. Une écriture pendant que d'autres threads lisent ou écrivent peut laisser ses compartiments internes incohérents : entrées perdues, valeurs fausses ou exceptions, sans alerte au moment où cela arrive. Il ne prend aucun verrou de lui-même, ses écritures ne sont pas atomiques, et aucun contrôle ne détecte l'usage concurrent. Pour un cache partagé, il faut ConcurrentDictionary<TKey,TValue>, ou protéger chaque accès par le même verrou."
     },
     "source": { "title": "Microsoft Learn — Dictionary<TKey,TValue> Class: thread safety", "url": "https://learn.microsoft.com/dotnet/api/system.collections.generic.dictionary-2#thread-safety" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0031",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1225,11 +1225,11 @@
       "fr": "await using est à IAsyncDisposable ce que using est à IDisposable : à la fin du bloc, même après une exception, il appelle DisposeAsync et l'attend, si bien que le vidage final se termine sans bloquer de thread. Un using simple exige IDisposable ; sur un type qui n'implémente qu'IAsyncDisposable, il ne compile pas. Bloquer sur .Result dans un finally immobilise un thread et risque un interblocage là où existe un contexte de synchronisation. Le ramasse-miettes n'appelle jamais DisposeAsync : tout au plus un finaliseur, qui ne peut rien attendre."
     },
     "source": { "title": "Microsoft Learn — Implement a DisposeAsync method: using async disposable", "url": "https://learn.microsoft.com/dotnet/standard/garbage-collection/implementing-disposeasync#using-async-disposable" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0032",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1267,11 +1267,11 @@
       "fr": "Un PeriodicTimer se comporte comme un événement à réinitialisation automatique : les ticks survenus entre deux appels à WaitForNextTickAsync fusionnent en un seul. Après la longue exécution, l'attente suivante se termine aussitôt pour les ticks manqués, et la suivante attend le prochain tick du rythme d'une minute. Les exécutions ne se chevauchent jamais, puisque rien ne démarre avant que la boucle rappelle le minuteur, et un tick manqué n'est pas une erreur. Une boucle sur await Task.Delay(1 minute) se comporte autrement : elle attend une minute entière après chaque exécution, et sa période dérive de la durée de chaque exécution."
     },
     "source": { "title": "Microsoft Learn — PeriodicTimer.WaitForNextTickAsync(CancellationToken) Method", "url": "https://learn.microsoft.com/dotnet/api/system.threading.periodictimer.waitfornexttickasync" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0033",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "junior",
     "type": "single",
@@ -1309,11 +1309,11 @@
       "fr": "Thread.Sleep suspend le thread courant : pendant une seconde, ce thread ne fait rien d'autre, ce qui, dans une application web, gaspille un thread du pool qui pourrait servir d'autres requêtes. Task.Delay renvoie une tâche qui se termine après le délai ; l'attendre rend le thread jusque-là, et la méthode reprend ensuite. Dans du code async, on utilise await Task.Delay, qui accepte aussi un CancellationToken. Aucun des deux n'est précis à la milliseconde : tous deux dépendent du minuteur du système."
     },
     "source": { "title": "Microsoft Learn — Task.Delay Method", "url": "https://learn.microsoft.com/dotnet/api/system.threading.tasks.task.delay" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0034",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "senior",
     "type": "single",
@@ -1351,11 +1351,11 @@
       "fr": "Les blocs d'exécution traitent un message à la fois par défaut : MaxDegreeOfParallelism vaut 1, ce qui reste simple et sans concurrence, mais sérialise les téléchargements. Le régler, par exemple à 8, dans les ExecutionDataflowBlockOptions du TransformBlock permet plusieurs téléchargements simultanés, et le bloc rend toujours ses résultats dans l'ordre d'entrée par défaut. BoundedCapacity limite le nombre de messages qu'un bloc peut garder en tampon : c'est de la contre-pression, pas du parallélisme. Les blocs dataflow acceptent des délégués qui renvoient une Task : un message est traité quand sa tâche se termine, donc la lambda async s'exécute bien de façon asynchrone. LinkTo ne fait que propager les sorties ; la source n'attend pas que la cible ait fini chaque élément, seulement qu'il y ait de la place dans son tampon."
     },
     "source": { "title": "Microsoft Learn — Dataflow (Task Parallel Library): specifying the degree of parallelism", "url": "https://learn.microsoft.com/dotnet/standard/parallel-programming/dataflow-task-parallel-library#specifying-the-degree-of-parallelism" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.async-0035",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.async",
     "level": "medior",
     "type": "single",
@@ -1393,6 +1393,6 @@
       "fr": "Le compilateur traduit lock (x) en Monitor.Enter(x, ref lockTaken) dans un bloc try, suivi d'un bloc finally qui appelle Monitor.Exit(x) si le verrou a été pris. Le finally s'exécute que le corps se termine ou lève une exception : le verrou est donc libéré pendant que l'exception remonte, et le thread suivant peut entrer. Le ramasse-miettes ne joue aucun rôle dans la libération d'un moniteur, et un champ _sync encore référencé n'est de toute façon jamais collecté. Appeler Monitor.Exit dans un catch plus haut serait une erreur : le finally a déjà libéré le verrou, et un thread qui ne le possède pas reçoit une SynchronizationLockException. Depuis C# 13, un lock sur un System.Threading.Lock passe par EnterScope, avec la même garantie."
     },
     "source": { "title": "Microsoft Learn — The lock statement", "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/statements/lock" },
-    "status": "draft"
+    "status": "published"
   }
 ]

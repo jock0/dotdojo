@@ -1235,7 +1235,7 @@
   },
   {
     "id": "dotnet.architecture-0033",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -1273,11 +1273,11 @@
       "fr": "En C#, l'héritage exprime une relation « est un » : une classe dérivée est une version spécialisée de sa base. Un service de commandes n'est pas un mailer spécialisé : il doit détenir un mailer, de préférence derrière une interface, et l'appeler. C'est la composition. Elle réutilise le code sans faire de Send une partie de l'API publique d'OrderService, et permet de remplacer le mailer ou de le simuler dans les tests. L'héritage n'est pas le seul moyen de réutiliser du code : déléguer à un objet détenu le fait aussi. C# n'admet qu'une seule classe de base, donc hériter à la fois d'un mailer et d'une classe de journalisation ne compile pas. Marquer SmtpMailer sealed interdit toute dérivation : cela casse l'héritage au lieu de le limiter."
     },
     "source": { "title": "Microsoft Learn — Tutorial: Introduction to Inheritance: Inheritance and an is-a relationship", "url": "https://learn.microsoft.com/dotnet/csharp/fundamentals/tutorials/inheritance#inheritance-and-an-is-a-relationship" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0034",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1315,11 +1315,11 @@
       "fr": "Une entité se définit d'abord par son identité et sa continuité dans le temps, pas par ses attributs : deux clients aux identifiants différents sont deux clients, même avec un nom et une adresse identiques. Un objet valeur n'a pas d'identité conceptuelle : il se compare sur tous ses attributs, donc deux adresses avec la même rue, la même ville et le même code postal sont interchangeables. Tout comparer sur les attributs fusionnerait deux vrais clients en un seul. Comparer les références en mémoire ignore le sens métier et rend inégales deux adresses identiques. Donner un identifiant à chaque adresse va à l'inverse du pattern : un objet valeur décrit une caractéristique d'une chose et n'a pas besoin d'identité propre."
     },
     "source": { "title": "Microsoft Learn — Designing a microservice domain model: The Value Object pattern", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/microservice-domain-model#the-value-object-pattern" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0035",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1357,11 +1357,11 @@
       "fr": "Le principe de responsabilité unique dit qu'un objet ne doit avoir qu'une responsabilité et qu'une seule raison de changer. Ici, l'accès aux données, les règles de calcul, la mise en page du PDF et l'envoi changent chacun pour une raison différente : un schéma modifié, une nouvelle règle métier, une nouvelle mise en page, un nouveau serveur de messagerie. Toucher à l'un risque de casser l'autre : ils vont dans des classes ciblées que ReportService coordonne. Le principe ne compte pas les méthodes publiques : plusieurs méthodes au service d'une même responsabilité conviennent. Il ne limite pas le nombre d'appelants d'une classe. Il s'applique aux classes et, plus haut, aux couches et aux services, pas seulement aux méthodes."
     },
     "source": { "title": "Microsoft Learn — Architectural principles: Single responsibility", "url": "https://learn.microsoft.com/dotnet/architecture/modern-web-apps-azure/architectural-principles#single-responsibility" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0036",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1399,11 +1399,11 @@
       "fr": "Le principe ouvert/fermé demande un code ouvert à l'extension et fermé à la modification : on prévoit un point d'extension pour ajouter un comportement sans retoucher la logique existante. Avec une interface IDiscount, chaque nouvelle remise est une nouvelle classe, et le calculateur reste intact et déjà testé. Marquer une classe sealed empêche l'héritage, pas la modification de son code, et supprime un point d'extension au lieu d'en créer un. Le principe n'a rien à voir avec une date de sortie : modifier un switch central à chaque nouveau cas, c'est justement ce qu'il veut éviter. Copier la classe duplique la logique : chaque correction doit alors être reportée dans toutes les copies."
     },
     "source": { "title": "Microsoft Learn — MSDN Magazine, Dangers of violating SOLID principles in C#: the open closed principle", "url": "https://learn.microsoft.com/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp#the-open-closed-principle" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0037",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1441,11 +1441,11 @@
       "fr": "La composition est la relation tout-partie dans laquelle l'existence de la partie dépend de celle du tout ; on la dessine avec un losange plein du côté de la classe qui contient. Des lignes créées dans une commande et supprimées avec elle y correspondent exactement. L'agrégation est un lien tout-partie plus faible : la partie peut être partagée et survivre au tout, comme un joueur qui reste quand l'équipe est dissoute. Une association simple dit seulement qu'une classe en référence une autre, sans règle de propriété ni de durée de vie. La généralisation, c'est l'héritage, un lien « est un », et une ligne de commande n'est pas une sorte de commande."
     },
     "source": { "title": "Microsoft Learn — UML class diagrams: reference (Visual Studio 2015)", "url": "https://learn.microsoft.com/previous-versions/visualstudio/visual-studio-2015/modeling/uml-class-diagrams-reference" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0039",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -1483,11 +1483,11 @@
       "fr": "En DDD, une entité n'a pas de setters publics : ils sont privés ou en lecture seule vus de l'extérieur, et les collections sont exposées en lecture seule. Tout changement passe alors par une méthode de la racine d'agrégat, comme AddOrderItem, qui vérifie les invariants avant de modifier l'état. La règle vit à un seul endroit et ne peut pas être contournée. Valider dans chaque handler disperse la règle et échoue le jour où un nouveau handler l'oublie. Les annotations vérifient le format des champs pendant la liaison de modèle ; elles n'empêchent pas le code d'affecter un total invalide. Un validateur lancé par la couche de données agit trop tard et laisse l'entité ouverte à toute affectation : c'est le modèle anémique."
     },
     "source": { "title": "Microsoft Learn — Implementing a microservice domain model with .NET", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/net-core-microservice-domain-model" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0040",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1525,11 +1525,11 @@
       "fr": "Le principe de ségrégation des interfaces dit qu'un client ne doit pas dépendre de membres qu'il n'utilise pas. La documentation du pattern options de .NET le nomme directement : quand les réglages sont répartis par scénario dans des classes séparées, chaque classe ne dépend que des réglages qu'elle utilise, et les parties de l'application restent découplées. La substitution de Liskov concerne des sous-types qui remplacent leur type de base sans casser les appelants, et les classes d'options ne sont pas des sous-types d'AppSettings. Ouvert/fermé vise l'ajout de comportement sans modifier le code existant, pas la réduction d'une dépendance. L'inversion des dépendances fait dépendre le code de haut niveau d'abstractions ; elle ne fait pas dépendre les réglages des services."
     },
     "source": { "title": "Microsoft Learn — Options pattern in .NET", "url": "https://learn.microsoft.com/dotnet/core/extensions/options" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0041",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -1567,11 +1567,11 @@
       "fr": "L'injection de dépendances est une technique pour obtenir l'inversion de contrôle : un élément extérieur à la classe lui fournit ses dépendances. Le principe d'inversion des dépendances est une règle de conception : les dépendances pointent vers des abstractions, donc le domaine dépend d'une interface qui lui appartient, et l'implémentation SQL dépend de cette interface. Injecter un SqlOrderRepository concret, c'est faire de la DI tout en liant le domaine à la classe d'accès aux données dès la compilation ; c'est une IOrderRepository qui inverse la dépendance. Qui crée l'objet ne change pas le type dont dépend OrderService. Les deux notions sont liées, mais ce ne sont pas des synonymes. Le principe porte sur le sens des dépendances, pas sur le nombre d'implémentations."
     },
     "source": { "title": "Microsoft Learn — Architectural principles: Dependency inversion", "url": "https://learn.microsoft.com/dotnet/architecture/modern-web-apps-azure/architectural-principles#dependency-inversion" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0043",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "single",
@@ -1609,11 +1609,11 @@
       "fr": "Un DTO transporte des données entre l'API et l'application : les contrôles de champ, valeur requise ou plage, y ont leur place et relèvent de l'API. Les règles métier appartiennent aux entités du domaine, qui les font respecter à chaque changement d'état. Les recommandations DDD de Microsoft parlent de validation en deux temps : validation des champs sur les DTO de commande, validation métier dans les entités. Un attribut sur le DTO ne protège que ce point d'entrée et ne voit pas le plafond du client. Un contrôle dans le contrôleur est contourné par tout autre appelant, un handler de messages par exemple. Un trigger sort la règle du code, ne joue qu'à l'écriture et renvoie une erreur de base au lieu d'une erreur métier."
     },
     "source": { "title": "Microsoft Learn — Designing validations in the domain model layer: Two-step validation", "url": "https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-model-layer-validations#two-step-validation" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.architecture-0044",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "junior",
     "type": "single",
@@ -1651,6 +1651,6 @@
       "fr": "SOLID regroupe cinq principes de conception objet : responsabilité unique (une seule raison de changer), ouvert/fermé (ouvert à l'extension, fermé à la modification), substitution de Liskov (une classe dérivée peut remplacer sa classe de base), ségrégation des interfaces (des interfaces petites et ciblées) et inversion des dépendances (dépendre d'abstractions, pas de classes concrètes). Le D, c'est l'inversion, un principe ; l'injection de dépendances est une technique qui le sert souvent, pas la lettre elle-même. La séparation des préoccupations et le couplage faible sont de vraies idées de conception, mais pas des lettres de SOLID. L'encapsulation et l'héritage sont des piliers de la programmation objet, pas des principes SOLID."
     },
     "source": { "title": "Microsoft Learn — MSDN Magazine, Dangers of violating SOLID principles in C#", "url": "https://learn.microsoft.com/archive/msdn-magazine/2014/may/csharp-best-practices-dangers-of-violating-solid-principles-in-csharp" },
-    "status": "draft"
+    "status": "published"
   }
 ]

@@ -659,7 +659,7 @@
   },
   {
     "id": "dotnet.sql-0017",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "senior",
     "type": "single",
@@ -697,11 +697,11 @@
       "fr": "Un déclencheur DML s'exécute une fois par instruction, pas une fois par ligne : un UPDATE de 500 commandes le lance une seule fois, avec 500 lignes dans inserted et dans deleted. SELECT @Id = Id FROM inserted garde la valeur d'une seule de ces lignes : le déclencheur audite une commande et ignore les 499 autres sans le dire. Rien ne refuse l'instruction, et une instruction ensembliste lance bien les déclencheurs. Un déclencheur s'écrit pour des ensembles : INSERT INTO Audit (OrderId, …) SELECT Id, … FROM inserted, avec une jointure sur deleted s'il faut les anciennes valeurs."
     },
     "source": { "title": "Microsoft Learn — Create DML triggers to handle multiple rows of data", "url": "https://learn.microsoft.com/sql/relational-databases/triggers/create-dml-triggers-to-handle-multiple-rows-of-data" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -739,11 +739,11 @@
       "fr": "TRUNCATE TABLE retire toutes les lignes mais laisse en place la table, ses colonnes, ses contraintes et ses index. Par rapport à un DELETE sans clause WHERE, il est plus rapide et consomme moins de ressources système et de journal des transactions, car il désalloue les pages de données et ne journalise que ces désallocations. DROP TABLE supprime la définition avec les données : le rechargement échouerait sur une table absente. DELETE retire les lignes une à une et écrit une entrée de journal pour chacune : sur une grosse table, il est plus lent et pèse plus sur le journal. TRUNCATE TABLE n'accepte pas de clause WHERE : ne retirer qu'une partie des lignes, c'est le rôle d'un DELETE filtré."
     },
     "source": { "title": "Microsoft Learn — TRUNCATE TABLE (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/statements/truncate-table-transact-sql" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0019",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -781,11 +781,11 @@
       "fr": "Les fonctions définies par l'utilisateur n'ont pas le droit d'effectuer des actions qui modifient l'état de la base : un INSERT dans une table permanente est exclu dans toute fonction, scalaire ou table ; renvoyer une table ne change rien à cette règle. Une procédure stockée peut contenir des instructions qui agissent sur la base, INSERT, UPDATE et DELETE compris : c'est le bon objet pour écrire une ligne d'audit. Dire qu'une procédure ne fait que lire, c'est inverser les rôles. Une vue est une table virtuelle définie par une requête SELECT : elle n'exécute pas d'INSERT par elle-même."
     },
     "source": { "title": "Microsoft Learn — CREATE FUNCTION (Transact-SQL): Limitations", "url": "https://learn.microsoft.com/sql/t-sql/statements/create-function-transact-sql#limitations" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -823,11 +823,11 @@
       "fr": "Sans ALL, UNION élimine les lignes en double du résultat combiné : un e-mail trouvé par les deux requêtes n'apparaît qu'une fois. UNION ALL reprend toutes les lignes de chaque requête, doublons compris, et se passe de l'étape d'élimination, d'où son usage courant quand les doublons sont impossibles ou voulus. Ne garder que les lignes présentes des deux côtés, c'est le rôle d'INTERSECT, pas d'UNION. Les rôles des deux mots-clés ne sont pas inversés : c'est ALL qui conserve les doublons. UNION ne promet aucun ordre : seul un ORDER BY sur toute l'instruction trie le résultat, et les deux formes renvoient des lignes différentes dès qu'il existe des doublons."
     },
     "source": { "title": "Microsoft Learn — UNION (Transact-SQL)", "url": "https://learn.microsoft.com/sql/t-sql/language-elements/set-operators-union-transact-sql" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -865,11 +865,11 @@
       "fr": "L'atomicité fait d'une transaction une seule unité de travail : soit toutes ses modifications de données sont faites, soit aucune. Au redémarrage, la récupération annule la transaction inachevée : le débit disparaît avec le crédit manquant. L'isolation concerne les transactions concurrentes, qui ne voient pas les modifications intermédiaires des autres, et seulement pendant leur exécution. La durabilité vaut pour les transactions terminées : leurs effets restent en place après une panne, ce qui est l'inverse de garder la moitié d'une transaction inachevée. La cohérence exige qu'une transaction laisse toutes les données dans un état cohérent, règles respectées ; ce n'est pas un contrôle des soldes au redémarrage."
     },
     "source": { "title": "Microsoft Learn — Transaction locking and row versioning guide: Transaction basics", "url": "https://learn.microsoft.com/sql/relational-databases/sql-server-transaction-locking-and-row-versioning-guide#transaction-basics" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.sql-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.sql",
     "level": "junior",
     "type": "single",
@@ -907,6 +907,6 @@
       "fr": "Les bases relationnelles rangent les données dans des tables normalisées avec un schéma à l'écriture : une ligne qui ne respecte pas les colonnes et les contraintes est rejetée ; en échange, elles offrent des transactions ACID sur plusieurs lignes, des jointures riches et une forte intégrité. Les bases documentaires stockent des documents semi-structurés, souvent en JSON, dénormalisés et avec un schéma à la lecture, ce qui convient à des articles aux attributs variables. Les données documentaires sont dénormalisées, pas normalisées, et les jointures entre documents sont une faiblesse, pas une force. Étendre une base relationnelle sur plusieurs serveurs demande en général du sharding ou du partitionnement. Un schéma à la lecture n'est pas une absence de schéma : la forme passe dans l'application, qui doit gérer toutes les versions des documents."
     },
     "source": { "title": "Microsoft Learn — Understand data models", "url": "https://learn.microsoft.com/azure/architecture/guide/technology-choices/data-store-overview" },
-    "status": "draft"
+    "status": "published"
   }
 ]

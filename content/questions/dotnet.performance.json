@@ -803,7 +803,7 @@
   },
   {
     "id": "dotnet.performance-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "medior",
     "type": "single",
@@ -841,11 +841,11 @@
       "fr": "Un FrozenDictionary est immuable et optimisé pour la lecture : sa création coûte relativement cher, car il prépare sa structure interne pour des recherches rapides, et en échange chaque recherche est très rapide. Ce compromis paie quand le dictionnaire est créé une fois, typiquement au démarrage, puis lu de nombreuses fois pendant toute la vie de l'application. Le reconstruire à chaque requête pour trois recherches paie le coût de construction à chaque fois et profite à peine du gain ; un champ initialisé une seule fois, ou un simple Dictionary, ferait mieux. Rien ne limite le moment où on peut le construire, seulement ce que cela coûte. Comme il est immuable, il supporte sans risque autant de lecteurs concurrents qu'on veut."
     },
     "source": { "title": "Microsoft Learn — FrozenDictionary<TKey,TValue> Class", "url": "https://learn.microsoft.com/dotnet/api/system.collections.frozen.frozendictionary-2" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.performance-0022",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "senior",
     "type": "single",
@@ -883,11 +883,11 @@
       "fr": "AdvanceTo prend deux positions : consumed, les données que l'analyseur a terminées, et examined, celles qu'il a regardées. Appelé avec une seule position, les deux valent buffer.Start : le lecteur considère que rien n'a été examiné, et le ReadAsync suivant revient tout de suite avec la même demi-ligne au lieu d'attendre de nouveaux octets. La boucle tourne à vide sur ces données et occupe un cœur. La correction est AdvanceTo(buffer.Start, buffer.End) : rien de consommé, tout examiné, et ReadAsync attend que de nouvelles données arrivent. AdvanceTo ne copie rien ; les pipelines distribuent des segments mis en pool justement pour éviter les copies. Un Pipe applique bien une contre-pression, par PauseWriterThreshold. ReadAsync est vraiment asynchrone et ne retient aucun thread pendant l'attente."
     },
     "source": { "title": "Microsoft Learn — System.IO.Pipelines in .NET: PipeReader common problems", "url": "https://learn.microsoft.com/dotnet/standard/io/pipelines#pipereader-common-problems" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.performance-0023",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "senior",
     "type": "multiple",
@@ -932,6 +932,6 @@
       "fr": "Les trois outils travaillent sur un processus en cours, sans redémarrage ni IDE. dotnet-counters sert à l'investigation de premier niveau : il lit les compteurs que le runtime publie déjà, comme la taille du tas GC, le débit d'allocation et l'usage CPU ; l'application n'a besoin d'aucun paquet. dotnet-trace collecte une trace EventPipe du processus, dont les échantillons CPU montrent où passe le temps. dotnet-dump capture un dump et l'analyse avec les commandes SOS, qui peuvent lister les objets du tas par type pour trouver ce qui grossit, sans aucun débogueur natif. Ce n'est pas lui-même un débogueur natif : il n'affiche pas les piles natives, et lldb ou WinDbg restent nécessaires pour un crash natif."
     },
     "source": { "title": "Microsoft Learn — .NET diagnostic tools overview", "url": "https://learn.microsoft.com/dotnet/core/diagnostics/tools-overview" },
-    "status": "draft"
+    "status": "published"
   }
 ]

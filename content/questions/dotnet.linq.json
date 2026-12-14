@@ -413,7 +413,7 @@
   },
   {
     "id": "dotnet.linq-0011",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -451,11 +451,11 @@
       "fr": "LINQ intègre des capacités de requête directement dans C# : tu écris des requêtes déclaratives, en syntaxe de requête ou avec des méthodes comme Where et Select, et les mêmes schémas s'appliquent aux collections en mémoire, aux documents XML et, par un fournisseur, aux bases de données. Le compilateur vérifie la requête, avec IntelliSense, au lieu qu'elle soit une chaîne. LINQ n'est pas un ORM : l'ORM, c'est Entity Framework Core, qui se sert de LINQ comme langage de requête. LINQ n'exécute pas les requêtes en parallèle de lui-même : c'est PLINQ, un choix explicite par AsParallel. Il ne concatène pas non plus de chaînes SQL : un fournisseur comme EF Core traduit l'arbre d'expression de la requête en SQL."
     },
     "source": { "title": "Microsoft Learn — Language Integrated Query (LINQ)", "url": "https://learn.microsoft.com/dotnet/csharp/linq/" },
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "dotnet.linq-0012",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.linq",
     "level": "junior",
     "type": "single",
@@ -493,6 +493,6 @@
       "fr": "db.Orders est un IQueryable : Where reçoit un arbre d'expression plutôt que du code compilé. EF Core traite cet arbre et le passe au fournisseur de base de données, qui le traduit dans le langage de requête de la base, ici du SQL avec WHERE Total > 100 ; seules les lignes qui correspondent reviennent et sont matérialisées en objets Order. Le filtrage en mémoire n'a lieu que pour les parties intraduisibles, ou après un passage à IEnumerable par AsEnumerable. Aucune procédure stockée n'est créée : le SQL part comme une commande ordinaire, et sa traduction est mise en cache pour les exécutions suivantes. La requête n'est différée que jusqu'à ToList, qui parcourt les résultats et l'envoie aussitôt à la base : big est déjà une liste remplie."
     },
     "source": { "title": "Microsoft Learn — How queries work (EF Core)", "url": "https://learn.microsoft.com/ef/core/querying/how-query-works" },
-    "status": "draft"
+    "status": "published"
   }
 ]
