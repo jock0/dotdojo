@@ -5,10 +5,10 @@
 <article class="question-card">
     <p class="small muted question-id">@Question.Id · @AnswersLabel</p>
 
-    <p class="statement">@Question.Statement.In(Language)</p>
+    <p class="statement">@Typography.Display(Question.Statement, Language)</p>
 
     <fieldset class="options" disabled="@IsLocked">
-        <legend class="visually-hidden">@Question.Statement.In(Language)</legend>
+        <legend class="visually-hidden">@Typography.Display(Question.Statement, Language)</legend>
         @* The server sends the options shuffled; the letter shown is the position, the key stays the answer. *@
         @foreach ((OptionView option, int position) in Question.Options.Select((o, i) => (o, i)))
         {
@@ -22,7 +22,7 @@
                        @onchange="() => OnToggle.InvokeAsync(option.Key)" />
                 <span class="option-key" aria-hidden="true">@((char)('A' + position))</span>
                 <span class="option-text">
-                    @option.Text.In(Language)
+                    @Typography.Display(option.Text, Language)
                     @if (CorrectKeys is not null && CorrectKeys.Contains(option.Key))
                     {
                         <span class="option-mark">✔ @UiText.RightAnswer.In(Language)</span>

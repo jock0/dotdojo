@@ -46,7 +46,7 @@ public sealed class ExamPageTests : BunitContext
         page.Find(".number.current").ClassList.Should().Contain("answered");
 
         page.Find("button.following").Click();
-        page.Find(".statement").TextContent.Should().Be("Lesquelles sont vraies ?");
+        page.Find(".statement").TextContent.Should().Be("Lesquelles sont vraies\u00A0?");
         page.Find("button.mark").Click();
         page.FindAll(".number")[1].ClassList.Should().Contain("marked");
     }
@@ -64,7 +64,7 @@ public sealed class ExamPageTests : BunitContext
 
         page.WaitForAssertion(() => page.Find(".score").TextContent.Should().Contain("1 / 2"));
         page.FindAll(".correction-item").Should().HaveCount(2);
-        page.Find(".correction-item.is-wrong summary").TextContent.Should().Contain("—").And.Contain("Lesquelles sont vraies ?");
+        page.Find(".correction-item.is-wrong summary").TextContent.Should().Contain("—").And.Contain("Lesquelles sont vraies\u00A0?");
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public sealed class ExamPageTests : BunitContext
 
         page.WaitForAssertion(() => page.Find(".outcome").TextContent.Should().Be("Examen échoué, repassage dans 24 h"));
         page.FindAll(".by-family li").Select(li => li.TextContent.Trim())
-            .Should().Equal("C# et langage : 0 / 1", "Données : 1 / 1");
+            .Should().Equal("C# et langage\u00A0: 0 / 1", "Données\u00A0: 1 / 1");
     }
 
     [Fact]

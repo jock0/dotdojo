@@ -12,6 +12,9 @@ namespace DotDojo.Web.Tests.Pages;
 /// <summary>A whole kata through the page: question, check, stamp and correction, next, result, review.</summary>
 public sealed class KataPageTests : BunitContext
 {
+    // French typography: a no-break space before ? and the colon.
+    private const string N = "\u00A0";
+
     private readonly FakeDojoApi api = new();
 
     public KataPageTests()
@@ -50,9 +53,80 @@ public sealed class KataPageTests : BunitContext
 
         page.Find("button.next").Click();
         page.WaitForAssertion(() => page.Find(".score").TextContent.Should().Contain("1 / 2"));
-        page.Find(".kata-mastery").TextContent.Should().Be("Maîtrise : 40 %", "medior right (2 points) of medior + senior (5)");
+        page.Find(".kata-mastery").TextContent.Should().Be($"Maîtrise{N}: 40{N}%", "medior right (2 points) of medior + senior (5)");
         page.FindAll(".answer").Should().HaveCount(2);
-        page.Find(".answer.is-wrong").TextContent.Should().Contain("Lesquelles sont vraies ?");
+        page.Find(".answer.is-wrong").TextContent.Should().Contain($"Lesquelles sont vraies{N}?");
+    }
+
+    [Fact]
+    public void Result_Should_UseEnglishTypography_AndShareTheEnglishHome_UnderEn()
+    {
+        Navigation.NavigateTo($"en/katas/{FakeDojoApi.KataId}");
+        IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));
+        page.WaitForAssertion(() => page.Find(".statement"));
+
+        page.Find("input[value=B]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+        page.WaitForAssertion(() => page.Find("input[value=A]"));
+        page.Find("input[value=A]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+
+        page.WaitForAssertion(() => page.Find(".kata-mastery").TextContent.Should().Be("Mastery: 40%"));
+        page.Find("a[href^='https://www.linkedin.com']").GetAttribute("href")
+            .Should().EndWith($"?url={Uri.EscapeDataString(Navigation.BaseUri + "en")}");
+    }
+
+    [Fact]
+    public void Result_Should_ShareTheFrenchHome_InFrench()
+    {
+        IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));
+        page.WaitForAssertion(() => page.Find(".statement"));
+
+        page.Find("input[value=B]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+        page.WaitForAssertion(() => page.Find("input[value=A]"));
+        page.Find("input[value=A]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+
+        page.WaitForAssertion(() => page.Find("a[href^='https://www.linkedin.com']").GetAttribute("href")
+            .Should().EndWith($"?url={Uri.EscapeDataString(Navigation.BaseUri)}"));
+    }
+
+    [Fact]
+    public void MissingKata_Should_SaySo_AndLeadBackToTheKatas()
+    {
+        IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.MissingKataId));
+
+        page.WaitForAssertion(() => page.Find(".error").TextContent.Should().Be("Ce kata n'existe pas."));
+        page.Find("a.btn").GetAttribute("href").Should().Be("katas");
+        page.Find("a.btn").TextContent.Should().Be("Retour aux katas");
+    }
+
+    [Fact]
+    public void StartKata_OnAThemeThatDoesNotExist_Should_SaySo_AndLeadBackToTheKatas()
+    {
+        Navigation.NavigateTo("en/katas/new/inconnu");
+
+        IRenderedComponent<StartKata> page = Render<StartKata>(p => p.Add(c => c.ThemeCode, "inconnu"));
+
+        page.WaitForAssertion(() => page.Find(".error").TextContent.Should().Be("This theme does not exist."));
+        page.Find("h1").TextContent.Should().Be("Unknown theme");
+        page.Find("a.btn").GetAttribute("href").Should().Be("en/katas");
+        page.Markup.Should().NotContain("at this level");
+    }
+
+    [Fact]
+    public void Statements_Should_KeepTheirFrenchPunctuationOnTheLine()
+    {
+        IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));
+
+        // The data has an ordinary space before "?": shown in French, it becomes a no-break space.
+        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be($"Que fait AsNoTracking(){N}?"));
+        page.Find("legend").TextContent.Should().Be($"Que fait AsNoTracking(){N}?");
     }
 
     [Fact]
@@ -98,15 +172,15 @@ public sealed class KataPageTests : BunitContext
     public void Skip_Should_AskTheOtherQuestionFirst_AndDisappearOnTheLastOne()
     {
         IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));
-        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be("Que fait AsNoTracking() ?"));
+        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be($"Que fait AsNoTracking(){N}?"));
 
         page.Find("button.sec").Click();
 
-        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be("Lesquelles sont vraies ?"));
+        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be($"Lesquelles sont vraies{N}?"));
         page.Find("input[value=A]").Change(true);
         page.Find("button.validate").Click();
         page.Find("button.next").Click();
-        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be("Que fait AsNoTracking() ?"));
+        page.WaitForAssertion(() => page.Find(".statement").TextContent.Should().Be($"Que fait AsNoTracking(){N}?"));
         page.FindAll("button.sec").Should().BeEmpty("skipping the last question would ask it again");
     }
 

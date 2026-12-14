@@ -68,11 +68,23 @@ public sealed class FakeDojoApi : IDojoApi
     {
         StartedForLearner = learnerId;
         StartedAtLevel = level;
-        return Task.FromResult(ApiResult<Guid>.Success(KataId));
+
+        // As the application answers it: a theme without questions, or one that does not exist, has none to draw.
+        return Task.FromResult(themeCode == "dotnet.efcore"
+            ? ApiResult<Guid>.Success(KataId)
+            : ApiResult<Guid>.Failure("Katas.NoQuestions"));
     }
+
+    /// <summary>An id no kata has.</summary>
+    public static readonly Guid MissingKataId = Guid.Parse("44444444-4444-4444-4444-444444444444");
 
     public Task<ApiResult<KataView>> GetKataAsync(Guid kataId, CancellationToken cancellationToken = default)
     {
+        if (kataId == MissingKataId)
+        {
+            return Task.FromResult(ApiResult<KataView>.Failure("Katas.NotFound"));
+        }
+
         QuestionView? next = order.FirstOrDefault(q => answers.All(a => a.QuestionId != q.Id));
 
         return Task.FromResult(ApiResult<KataView>.Success(new KataView(

@@ -11,12 +11,20 @@
 
   const words = {
     fr: { title: "Question du jour", check: "Valider", right: "Bonne réponse", yours: "Ta réponse",
-          correct: "✔ Correct", review: "✘ À revoir", more: "Fais un kata complet sur DotDojo →", failed: "Question indisponible.",
+          correct: "✔ Correct", review: "✘ À revoir", more: "Un kata complet sur ce thème →", failed: "Question indisponible.",
           count: n => `${n} réponses` },
     en: { title: "Question of the day", check: "Check", right: "Right answer", yours: "Your answer",
-          correct: "✔ Correct", review: "✘ To review", more: "Do a full kata on DotDojo →", failed: "Question unavailable.",
+          correct: "✔ Correct", review: "✘ To review", more: "A full kata on this theme →", failed: "Question unavailable.",
           count: n => `${n} answers` }
   };
+
+  // The texts of the questions come with ordinary spaces: in French, the one before ? ! ; : % (ending a word) or
+  // inside « » becomes a no-break space, so that the mark never starts a line. Same rule as Typography.cs.
+  const noBreak = String.fromCharCode(0xa0);
+  const typeset = (text, language) => language !== "fr" ? text : text
+    .replace(/[ \xA0]([?!;:%])(?=\s|$|[)»"'.,])/g, `${noBreak}$1`)
+    .replace(/« /g, `«${noBreak}`)
+    .replace(/ »/g, `${noBreak}»`);
 
   const dots = { Junior: "●○○○", Medior: "●●○○", Senior: "●●●○", Expert: "●●●●" };
 
@@ -60,7 +68,7 @@
       header.append(el("strong", null, t.title), el("span", "level", `${question.level} ${dots[question.level] || ""}`));
 
       const body = card.appendChild(el("div", "body"));
-      body.append(el("p", "statement", question.statement));
+      body.append(el("p", "statement", typeset(question.statement, language)));
       // How many answers a question with several expects ("2 réponses"), never which.
       if (question.hasSeveralAnswers) body.append(el("p", "count", t.count(question.correctKeys.length)));
 
@@ -70,7 +78,7 @@
         const button = el("button", "option");
         button.type = "button";
         button.setAttribute("aria-pressed", "false");
-        const text = el("span", null, option.text);
+        const text = el("span", null, typeset(option.text, language));
         button.append(el("span", "key", String.fromCharCode(65 + position)), text);
         button.addEventListener("click", () => {
           if (!question.hasSeveralAnswers) {
@@ -108,7 +116,7 @@
         }
         check.remove();
         const isRight = chosen.size === right.size && [...chosen].every(key => right.has(key));
-        body.append(el("p", "verdict", isRight ? t.correct : t.review), el("p", "explanation", question.explanation));
+        body.append(el("p", "verdict", isRight ? t.correct : t.review), el("p", "explanation", typeset(question.explanation, language)));
         const more = body.appendChild(el("a", null, t.more));
         more.href = `${origin}/${language === "en" ? "en/" : ""}katas/new/${encodeURIComponent(question.themeCode)}`;
       };

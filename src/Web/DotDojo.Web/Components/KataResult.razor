@@ -7,7 +7,7 @@
             <p class="message">@UiText.ResultMessage(Kata.CorrectCount, Kata.QuestionCount).In(Language)</p>
             @if (Kata.Counted)
             {
-                <p class="kata-mastery" title="@UiText.MasteryHelp.In(Language)">@UiText.Mastery.In(Language) : <strong>@Mastery %</strong></p>
+                <p class="kata-mastery" title="@UiText.MasteryHelp.In(Language)">@Typography.Colon(UiText.Mastery).In(Language) <strong>@Typography.Percent(Mastery).In(Language)</strong></p>
             }
             else
             {
@@ -30,8 +30,8 @@
             {
                 <li class="answer @(answer.IsCorrect ? "is-right" : "is-wrong")">
                     <span class="answer-mark" aria-hidden="true">@(answer.IsCorrect ? "✔" : "✘")</span>
-                    <span class="visually-hidden">@(answer.IsCorrect ? UiText.Correct.In(Language) : UiText.ToReview.In(Language)) :</span>
-                    <span class="answer-text">@answer.Statement.In(Language)</span>
+                    <span class="visually-hidden">@Typography.Colon(answer.IsCorrect ? UiText.Correct : UiText.ToReview).In(Language)</span>
+                    <span class="answer-text">@Typography.Display(answer.Statement, Language)</span>
                 </li>
             }
         </ol>
@@ -84,9 +84,10 @@
         }
     }
 
-    // LinkedIn shares the home page of the site: a kata of someone else means nothing to the reader.
+    // LinkedIn shares the home page of the site, in the language of the page: a kata of someone else means nothing to
+    // the reader.
     private string ShareUrl =>
-        $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(Navigation.BaseUri)}";
+        $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(Navigation.ToAbsoluteUri(SiteLanguage.Href(Language, string.Empty)).AbsoluteUri)}";
 
     protected override void OnParametersSet() => theme = ThemeCatalog.Get(Kata.ThemeCode);
 

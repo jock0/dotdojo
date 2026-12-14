@@ -17,6 +17,9 @@ namespace DotDojo.Web.Tests.Pages;
 /// </summary>
 public sealed class AboutPageTests : BunitContext
 {
+    // French typography: a no-break space before % and the colon.
+    private const string N = "\u00A0";
+
     private NavigationManager Navigation => Services.GetRequiredService<NavigationManager>();
 
     [Fact]
@@ -25,7 +28,7 @@ public sealed class AboutPageTests : BunitContext
         IRenderedComponent<AboutPage> page = Render<AboutPage>();
 
         page.FindAll("[data-line-card] .line-value").Select(e => e.TextContent)
-            .Should().Equal(GradeExams.All.Select(e => $"{e.PassPercent} %"));
+            .Should().Equal(GradeExams.All.Select(e => $"{e.PassPercent}{N}%"));
         page.FindAll("[data-line-card]").Select(e => e.GetAttribute("data-line-card"))
             .Should().Equal(GradeExams.All.Select(e => e.Grade.ToString()));
     }
@@ -40,12 +43,12 @@ public sealed class AboutPageTests : BunitContext
         foreach ((GradeExam exam, AngleSharp.Dom.IElement row) in GradeExams.All.Zip(rows))
         {
             row.QuerySelector("[data-questions]")!.TextContent.Should().Be(exam.QuestionCount.ToString(CultureInfo.InvariantCulture));
-            row.TextContent.Should().Contain($"{exam.PassPercent} % de bonnes réponses");
+            row.TextContent.Should().Contain($"{exam.PassPercent}{N}% de bonnes réponses");
             // The difficulty bar lists the levels from the easiest to the hardest, with their shares.
             row.QuerySelectorAll("[data-level]").Select(g => $"{g.GetAttribute("data-level")} {g.TextContent.Trim()}")
                 .Should().Equal(exam.Levels
                     .OrderBy(l => QuestionLevels.Points(l.Level))
-                    .Select(l => $"{l.Level} {l.Percent} %"));
+                    .Select(l => $"{l.Level} {l.Percent}{N}%"));
         }
     }
 
@@ -57,10 +60,10 @@ public sealed class AboutPageTests : BunitContext
         IRenderedComponent<AboutPage> page = Render<AboutPage>();
 
         page.Find("[data-exam=Black] .extra").TextContent
-            .Should().Be($"⏱ {black.SecondsPerQuestion} s par question · au moins {black.FamilyMinimumPercent} % dans chaque famille");
+            .Should().Be($"⏱ {black.SecondsPerQuestion} s par question · au moins {black.FamilyMinimumPercent}{N}% dans chaque famille");
         page.Find("[data-strict]").TextContent.Should()
-            .Contain($"Une famille de {GradeExam.FamilyRuleMinimumQuestions} questions ou plus sous {black.FamilyMinimumPercent} %")
-            .And.Contain($"même avec {black.PassPercent} % au total");
+            .Contain($"Une famille de {GradeExam.FamilyRuleMinimumQuestions} questions ou plus sous {black.FamilyMinimumPercent}{N}%")
+            .And.Contain($"même avec {black.PassPercent}{N}% au total");
     }
 
     [Fact]
@@ -70,6 +73,19 @@ public sealed class AboutPageTests : BunitContext
 
         page.FindAll("[data-weight]").Select(e => int.Parse(e.GetAttribute("data-weight")!, CultureInfo.InvariantCulture))
             .Should().Equal(ThemeFamilies.All.Select(ThemeFamilies.Weight));
+    }
+
+    [Fact]
+    public void Weights_Should_ReadTheSame_InTheTextAndInTheTable()
+    {
+        IRenderedComponent<AboutPage> page = Render<AboutPage>();
+
+        // "Données × 25 %" in the sentence, "× 25 %" in the example table: one writing, never "×25".
+        IEnumerable<string> inText = page.FindAll("[data-weight]").Select(e => e.TextContent[e.TextContent.IndexOf('×', StringComparison.Ordinal)..]);
+        IEnumerable<string> inTable = page.FindAll("[data-example-row] [data-label^=Coefficient]").Select(e => e.TextContent);
+
+        inText.Should().OnlyContain(w => w.StartsWith("×\U000000A0", StringComparison.Ordinal) && w.EndsWith($"{N}%", StringComparison.Ordinal));
+        inTable.Should().NotBeEmpty().And.OnlyContain(w => inText.Contains(w));
     }
 
     [Fact]
@@ -98,10 +114,10 @@ public sealed class AboutPageTests : BunitContext
 
         IRenderedComponent<AboutPage> page = Render<AboutPage>();
 
-        page.Find("[data-readiness]").TextContent.Should().Be($"{expected} %");
-        page.Find("[data-missing]").TextContent.Should().Be($"Il manque {first.PassPercent - expected} %.");
+        page.Find("[data-readiness]").TextContent.Should().Be($"{expected}{N}%");
+        page.Find("[data-missing]").TextContent.Should().Be($"Il manque {first.PassPercent - expected}{N}%.");
         page.Find("[data-line]").GetAttribute("data-line").Should().Be(first.PassPercent.ToString(CultureInfo.InvariantCulture));
-        page.Find("[data-example-row=Practices]").TextContent.Should().Contain($"{GradeReadiness.MinimumAnswers - 1} réponses seulement = 0 %");
+        page.Find("[data-example-row=Practices]").TextContent.Should().Contain($"{GradeReadiness.MinimumAnswers - 1} réponses seulement = 0{N}%");
         // Today's constants give the figures of the validated model.
         expected.Should().Be(64);
         (first.PassPercent - expected).Should().Be(6);
@@ -114,9 +130,9 @@ public sealed class AboutPageTests : BunitContext
 
         page.FindAll("[data-unlock-step]").Select(li => string.Join(' ', li.TextContent.Split((char[])[' ', '\n'], StringSplitOptions.RemoveEmptyEntries)))
             .Should().Equal(
-                $"Blanche et jaune : Junior et Medior.",
-                $"Dès la {UiText.BeltColor(GradeExams.UnlockedAt(QuestionLevels.Senior).ToString()).Fr} : Senior en plus.",
-                $"Dès la {UiText.BeltColor(GradeExams.UnlockedAt(QuestionLevels.Expert).ToString()).Fr} : Expert en plus.");
+                $"Blanche et jaune{N}: Junior et Medior.",
+                $"Dès la {UiText.BeltColor(GradeExams.UnlockedAt(QuestionLevels.Senior).ToString()).Fr}{N}: Senior en plus.",
+                $"Dès la {UiText.BeltColor(GradeExams.UnlockedAt(QuestionLevels.Expert).ToString()).Fr}{N}: Expert en plus.");
     }
 
     [Fact]
@@ -130,6 +146,10 @@ public sealed class AboutPageTests : BunitContext
         page.Find("[data-window]").TextContent.Should().Be($"{GradeReadiness.Window} latest answers");
         page.Find("[data-exam=Black] [data-label]").GetAttribute("data-label").Should().Be("Questions: ");
         page.Markup.Should().NotContain("Ceinture").And.NotContain("réponses");
+        // English typography: no space before the per cent sign.
+        page.FindAll("[data-line-card] .line-value").Select(e => e.TextContent)
+            .Should().Equal(GradeExams.All.Select(e => $"{e.PassPercent}%"));
+        page.Markup.Should().NotContain(" %").And.NotContain($"{N}%");
     }
 
     [Fact]

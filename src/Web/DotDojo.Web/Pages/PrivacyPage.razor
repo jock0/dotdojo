@@ -12,7 +12,13 @@
 
 <section class="wrap section text">
     <p>@UiText.PrivacyNoAccount.In(language)</p>
-    <p>@UiText.PrivacyCookie.In(language)</p>
+    @* The cookies as set in the code: Preference.Remember (theme, mode) and the antiforgery of ASP.NET Core. *@
+    <p>@UiText.PrivacyCookies.In(language)</p>
+    <ul class="cookies">
+        <li>@UiText.PrivacyThemeCookie.In(language)</li>
+        <li>@UiText.PrivacyModeCookie.In(language)</li>
+        <li>@UiText.PrivacyAntiforgeryCookie.In(language)</li>
+    </ul>
     <p>@UiText.PrivacyLearnerId.In(language)</p>
     <p>@UiText.PrivacyErase.In(language)</p>
 </section>

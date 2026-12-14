@@ -4,6 +4,7 @@
    Links to this page skip enhanced navigation (data-enhance-nav="false"): a script added by enhanced navigation
    would not run. *@
 @inject NavigationManager Navigation
+@inject IOptions<SiteLinks> Links
 
 <PageTitle>DotDojo — @UiText.QuestionOfTheDay.In(language)</PageTitle>
 
@@ -21,6 +22,7 @@
     <div class="embed">
         <h2>@UiText.EmbedTitle.In(language)</h2>
         <p>@UiText.EmbedText.In(language)</p>
+        <p>@UiText.EmbedOriginsLead.In(language)<a href="@Links.Value.CompanyUrl">M.A CONSULT</a>@UiText.EmbedOriginsTail.In(language)</p>
         <pre><code>@Snippet</code></pre>
     </div>
 </section>

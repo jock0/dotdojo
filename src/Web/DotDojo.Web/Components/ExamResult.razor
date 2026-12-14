@@ -12,7 +12,7 @@
             <ul class="by-family">
                 @foreach ((ThemeFamily family, int right, int total) in ByFamily())
                 {
-                    <li class="@ThemeCatalog.CssClass(family)">@UiText.FamilyName(family).In(Language) : @right / @total</li>
+                    <li class="@ThemeCatalog.CssClass(family)">@Typography.Colon(UiText.FamilyName(family)).In(Language) @right / @total</li>
                 }
             </ul>
             <div class="next">
@@ -32,8 +32,8 @@
                 <details>
                     <summary>
                         <span class="mark" aria-hidden="true">@Mark(item)</span>
-                        <span class="visually-hidden">@Verdict(item).In(Language) :</span>
-                        <span>@item.Question.Statement.In(Language)</span>
+                        <span class="visually-hidden">@Typography.Colon(Verdict(item)).In(Language)</span>
+                        <span>@Typography.Display(item.Question.Statement, Language)</span>
                     </summary>
                     <QuestionCard Question="item.Question"
                                   Language="@Language"

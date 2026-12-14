@@ -59,7 +59,7 @@
             <p>@RulesText.GaugeLead.In(language)<b>@RulesText.GaugeRange.In(language)</b>@RulesText.GaugeTail.In(language)</p>
             <p class="stage">
                 <span class="tag" aria-hidden="true">1</span>
-                <b>@RulesText.MarkTitle.In(language)</b>@RulesText.MarkLead.In(language)<span class="num" data-window>@RulesText.LatestAnswers(DojoRules.Window).In(language)</span>@RulesText.MarkTail.In(language)@RulesText.MarkExample(DojoRules.ExampleRows[0].Correct, DojoRules.Window).In(language)<span class="num">@DojoRules.ExampleRows[0].Percent %</span>.
+                <b>@RulesText.MarkTitle.In(language)</b>@RulesText.MarkLead.In(language)<span class="num" data-window>@RulesText.LatestAnswers(DojoRules.Window).In(language)</span>@RulesText.MarkTail.In(language)@RulesText.MarkExample(DojoRules.ExampleRows[0].Correct, DojoRules.Window).In(language)<span class="num">@Typography.Percent(DojoRules.ExampleRows[0].Percent).In(language)</span>.
             </p>
             <p class="stage">
                 <span class="tag" aria-hidden="true">2</span>
@@ -67,7 +67,7 @@
                 @for (int i = 0; i < DojoRules.Weights.Count; i++)
                 {
                     (ThemeFamily family, int weight) = DojoRules.Weights[i];
-                    <span class="fam @FamilyClass(family)" data-weight="@weight">@UiText.FamilyName(family).In(language) ×@weight</span>@(i < DojoRules.Weights.Count - 1 ? ", " : ".")
+                    <span class="fam @FamilyClass(family)" data-weight="@weight">@UiText.FamilyName(family).In(language) @Weight(weight)</span>@(i < DojoRules.Weights.Count - 1 ? ", " : ".")
                 }
             </p>
 
@@ -84,13 +84,13 @@
                     <div class="row" role="row" data-example-row="@row.Family">
                         <span role="cell" class="fam @FamilyClass(row.Family)">● @UiText.FamilyName(row.Family).In(language)</span>
                         <span role="cell" data-label="@Label(RulesText.ColumnMark)">@RulesText.RowMark(row).In(language)</span>
-                        <span role="cell" data-label="@Label(RulesText.ColumnWeight)">× @row.Weight %</span>
+                        <span role="cell" data-label="@Label(RulesText.ColumnWeight)">@Weight(row.Weight)</span>
                         <span role="cell" data-label="@Label(RulesText.ColumnPoints)"><b data-points>@RulesText.Points(row.Points).In(language)</b></span>
                     </div>
                 }
                 <div class="row total" role="row">
                     <span role="cell">@RulesText.YourReadiness.In(language)</span>
-                    <span role="cell"><span class="num big" data-readiness>@DojoRules.ExampleReadiness %</span></span>
+                    <span role="cell"><span class="num big" data-readiness>@Typography.Percent(DojoRules.ExampleReadiness).In(language)</span></span>
                 </div>
             </div>
 
@@ -106,7 +106,7 @@
                 <rect class="gauge-frame" x="1" y="24" width="99.8%" height="26" rx="8" />
                 <rect class="gauge-mark" x="@Pct(DojoRules.ExampleExam.PassPercent)" y="18" width="3" height="38" data-line="@DojoRules.ExampleExam.PassPercent" />
             </svg>
-            <div class="gauge-scale muted"><span>0 %</span><span>100 %</span></div>
+            <div class="gauge-scale muted"><span>@Typography.Percent(0).In(language)</span><span>@Typography.Percent(100).In(language)</span></div>
 
             <p class="tip">
                 <b data-missing>@RulesText.Missing(DojoRules.ExampleMissing).In(language)</b>@RulesText.WhyLead.In(language)<span class="fam @FamilyClass(DojoRules.ExampleThinFamily.Family)">@UiText.FamilyName(DojoRules.ExampleThinFamily.Family).In(language)</span>@RulesText.WhyTail.In(language)<span class="num">@RulesText.AtLeastAnswers(DojoRules.MinimumAnswers).In(language)</span>@RulesText.FixText(DojoRules.ExampleFixedFamily, UiText.FamilyName(DojoRules.ExampleThinFamily.Family).In(language), DojoRules.ExampleFixedReadiness, DojoRules.ExampleFixedReadiness >= DojoRules.ExampleExam.PassPercent).In(language)
@@ -123,7 +123,7 @@
             {
                 <li class="card line" data-line-card="@exam.Grade">
                     <BeltName Grade="@exam.Grade" Language="@language" Capital="true" />
-                    <span class="line-value">@exam.PassPercent %</span>
+                    <span class="line-value">@Typography.Percent(exam.PassPercent).In(language)</span>
                 </li>
             }
         </ul>
@@ -158,7 +158,7 @@
                                 {
                                     <g data-level="@share.Level">
                                         <rect class="@LevelClass(share.Level)" x="@Pct(share.Start)" y="0" width="@Pct(share.Percent)" height="20" />
-                                        <text class="@($"on-{LevelClass(share.Level)}")" x="@Pct(share.Start + share.Percent / 2m)" y="14" text-anchor="middle">@share.Percent %</text>
+                                        <text class="@($"on-{LevelClass(share.Level)}")" x="@Pct(share.Start + share.Percent / 2m)" y="14" text-anchor="middle">@Typography.Percent(share.Percent).In(language)</text>
                                     </g>
                                 }
                                 <rect class="mix-frame" x="0.5" y="0.5" width="99.6%" height="19" rx="4" />
@@ -221,5 +221,8 @@
     protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
 
     // The label of a cell when the table folds into cards on a phone, with the colon of the language.
-    private string Label(Text column) => column.In(language) + (language == Languages.French ? " : " : ": ");
+    private string Label(Text column) => Typography.Colon(column).In(language) + " ";
+
+    // The weight of a family, written the same in the text and in the table: "× 25 %", kept on one line.
+    private string Weight(int weight) => $"×\U000000A0{Typography.Percent(weight).In(language)}";
 }

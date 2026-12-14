@@ -3,7 +3,10 @@ using DotDojo.Web.Catalog;
 
 namespace DotDojo.Web.Localization;
 
-/// <summary>Les textes de l'interface, en français et en anglais.</summary>
+/// <summary>
+/// Les textes de l'interface, en français et en anglais. En français, une espace insécable
+/// (<c>\u00A0</c>, voir <see cref="Typography"/>) précède <c>? ! ; :</c> et <c>%</c>.
+/// </summary>
 internal static class UiText
 {
     // Shared: header, footer, buttons.
@@ -23,7 +26,7 @@ internal static class UiText
 
     public static readonly Text OtherLanguage = new("Lire en français", "Read in English");
 
-    public static readonly Text AProject = new("a project by", "un projet");
+    public static readonly Text AProject = new("a project by", "un projet de");
 
     public static readonly Text Licenses = new(
         "code under the MIT licence · questions under CC BY-SA 4.0",
@@ -71,7 +74,7 @@ internal static class UiText
 
     public static readonly Text StepGradeText = new(
         "When your readiness reaches the pass mark, the grade exam opens: every family, at the levels of the belt.",
-        "Quand ta préparation atteint le seuil, l'examen de grade s'ouvre : toutes les familles, aux niveaux de la ceinture.");
+        "Quand ta préparation atteint le seuil, l'examen de grade s'ouvre\u00A0: toutes les familles, aux niveaux de la ceinture.");
 
     /// <summary>Le lien de « Comment ça marche » vers la section des règles de la page À propos.</summary>
     public static readonly Text SeeTheRules = new("The rules", "Les règles");
@@ -80,11 +83,11 @@ internal static class UiText
 
     public static readonly Text StepBlackText = new(
         "White, yellow, green, blue, brown, black: one belt for you, earned exam after exam.",
-        "Blanche, jaune, verte, bleue, marron, noire : une ceinture pour toi, gagnée examen après examen.");
+        "Blanche, jaune, verte, bleue, marron, noire\u00A0: une ceinture pour toi, gagnée examen après examen.");
 
     public static readonly Text EmptyBank = new(
         "The question bank is empty: import it with import-questions (see the README).",
-        "La banque de questions est vide : importe-la avec import-questions (voir le README).");
+        "La banque de questions est vide\u00A0: importe-la avec import-questions (voir le README).");
 
     // Question of the day.
     public static readonly Text QuestionOfTheDay = new("Question of the day", "Question du jour");
@@ -96,10 +99,21 @@ internal static class UiText
     public static readonly Text EmbedTitle = new("Put it on your site", "Pose-la sur ton site");
 
     public static readonly Text EmbedText = new(
-        "Two lines in your page, a few kilobytes, no cookie. Your site must be on the list of allowed origins: ask for it.",
-        "Deux lignes dans ta page, quelques kilo-octets, aucun cookie. Ton site doit figurer parmi les origines autorisées : demande-le.");
+        "Two lines in your page, a few kilobytes, no cookie.",
+        "Deux lignes dans ta page, quelques kilo-octets, aucun cookie.");
 
-    // Modes (ADR 0011): Dojo mode counts, free mode opens every level and counts nothing.
+    /// <summary>La phrase des origines autorisées, avant le lien vers M.A CONSULT.</summary>
+    public static readonly Text EmbedOriginsLead = new(
+        "Your site must first be on the list of allowed origins: ask ",
+        "Ton site doit d'abord figurer parmi les origines autorisées\u00A0: demande son ajout à ");
+
+    /// <summary>La fin de la même phrase, après le lien.</summary>
+    public static readonly Text EmbedOriginsTail = new(
+        ", who runs DotDojo, to add it.",
+        ", qui édite DotDojo.");
+
+    // Modes (ADR 0011): Dojo mode counts, free mode opens every level and counts nothing. A label starts with a capital
+    // ("Mode libre"), a sentence does not ("repasse en mode Dojo"); Dojo is a name and keeps its capital.
     public static readonly Text DojoMode = new("Dojo mode", "Mode Dojo");
 
     public static readonly Text FreeMode = new("Free mode", "Mode libre");
@@ -107,22 +121,22 @@ internal static class UiText
     /// <summary>Le nom accessible de l'interrupteur, qui dit ce que fait le clic.</summary>
     public static readonly Text SwitchToFree = new(
         "Switch to free mode: every level open, nothing counted",
-        "Passer en mode libre : tous les niveaux ouverts, rien de compté");
+        "Passer en mode libre\u00A0: tous les niveaux ouverts, rien de compté");
 
-    public static readonly Text SwitchToDojo = new("Switch back to Dojo mode", "Repasser en Mode Dojo");
+    public static readonly Text SwitchToDojo = new("Switch back to Dojo mode", "Repasser en mode Dojo");
 
     public static readonly Text FreeBanner = new(
         "Every level is open, but nothing is counted: no mastery, no progress, no exam.",
-        "Tous les niveaux sont ouverts, mais rien n'est compté : ni maîtrise, ni progression, ni examen.");
+        "Tous les niveaux sont ouverts, mais rien n'est compté\u00A0: ni maîtrise, ni progression, ni examen.");
 
     public static readonly Text FreeCardText = new(
         "Everything is open, from Junior to Expert. Your answers are not recorded: no mastery, no progress, no exam. To earn your belts, switch back to Dojo mode.",
-        "Tout est ouvert, de Junior à Expert. Tes réponses ne sont pas enregistrées : pas de maîtrise, pas de progression, pas d'examen. Pour gagner tes ceintures, repasse en Mode Dojo.");
+        "Tout est ouvert, de Junior à Expert. Tes réponses ne sont pas enregistrées\u00A0: pas de maîtrise, pas de progression, pas d'examen. Pour gagner tes ceintures, repasse en mode Dojo.");
 
     public static readonly Text FreeKataNotCounted = new("Free mode, this kata is not counted", "Mode libre, ce kata n'est pas compté");
 
     // Katas.
-    public static readonly Text KatasEyebrow = new("I learn · free training", "J'apprends · entraînement libre");
+    public static readonly Text KatasEyebrow = new("Dojo mode · every kata counts", "Mode Dojo · chaque kata compte");
 
     public static readonly Text KatasEyebrowFree = new("Free mode · nothing is counted", "Mode libre · rien n'est compté");
 
@@ -149,17 +163,20 @@ internal static class UiText
 
     public static readonly Text KatasIntro = new(
         "A kata = up to 10 questions on one theme. Choose your level, then your theme. Katas raise your mastery; your belt is earned at the exam.",
-        "Un kata = jusqu'à 10 questions sur un thème. Choisis ton niveau, puis ton thème. Les katas font monter ta maîtrise ; ta ceinture se gagne à l'examen.");
+        "Un kata = jusqu'à 10 questions sur un thème. Choisis ton niveau, puis ton thème. Les katas font monter ta maîtrise\u00A0; ta ceinture se gagne à l'examen.");
 
     public static readonly Text NextGradeLabel = new("Next grade", "Prochain grade");
 
     public static readonly Text NotEnoughAnswers = new("not enough answers yet", "pas encore assez de réponses");
 
     /// <summary>« Préparation : {0} % », complété dans le navigateur (wwwroot/progress.js).</summary>
-    public static readonly Text ReadinessTemplate = new("Readiness: {0} %", "Préparation : {0} %");
+    public static readonly Text ReadinessTemplate = new("Readiness: {0}%", "Préparation\u00A0: {0}\u00A0%");
 
     /// <summary>« seuil {0} % », complété dans le navigateur (wwwroot/progress.js).</summary>
-    public static readonly Text ThresholdTemplate = new("pass mark {0} %", "seuil {0} %");
+    public static readonly Text ThresholdTemplate = new("pass mark {0}%", "seuil {0}\u00A0%");
+
+    /// <summary>« {0} % », la maîtrise d'une carte de thème complétée dans le navigateur (wwwroot/progress.js).</summary>
+    public static readonly Text PercentTemplate = new("{0}%", "{0}\u00A0%");
 
     public static readonly Text Begin = new("Start", "Débuter");
 
@@ -211,7 +228,7 @@ internal static class UiText
 
     public static readonly Text ToReview = new("To review", "À revoir");
 
-    public static readonly Text Why = new("why?", "pourquoi ?");
+    public static readonly Text Why = new("why?", "pourquoi\u00A0?");
 
     public static readonly Text StampValid = new("RIGHT", "VALIDÉ");
 
@@ -224,7 +241,7 @@ internal static class UiText
     // Result.
     public static readonly Text YourAnswers = new("Your answers", "Tes réponses");
 
-    public static readonly Text WhatNow = new("What now?", "Et maintenant ?");
+    public static readonly Text WhatNow = new("What now?", "Et maintenant\u00A0?");
 
     public static readonly Text AnotherKata = new("Another kata", "Autre kata");
 
@@ -243,10 +260,10 @@ internal static class UiText
 
     /// <summary>Le bouton de l'accueil, au seuil : « Passe ton examen : ceinture jaune ».</summary>
     public static Text TakeYourExam(string grade) =>
-        new($"Take your exam: {BeltColor(grade).En} belt", $"Passe ton examen : ceinture {BeltColor(grade).Fr}");
+        new($"Take your exam: {BeltColor(grade).En} belt", $"Passe ton examen\u00A0: ceinture {BeltColor(grade).Fr}");
 
     /// <summary>« Passe ton examen : ceinture {0} », complété dans le navigateur (wwwroot/progress.js).</summary>
-    public static readonly Text TakeYourExamTemplate = new("Take your exam: {0} belt", "Passe ton examen : ceinture {0}");
+    public static readonly Text TakeYourExamTemplate = new("Take your exam: {0} belt", "Passe ton examen\u00A0: ceinture {0}");
 
     /// <summary>La fin d'un examen réussi : « Ceinture jaune obtenue ».</summary>
     public static Text BeltEarned(string grade) =>
@@ -342,7 +359,7 @@ internal static class UiText
 
     /// <summary>« Préparation 25 % sur 70 % requis ».</summary>
     public static Text ReadinessOutOf(int readiness, int passPercent) =>
-        new($"Readiness {readiness} % of the {passPercent} % required", $"Préparation {readiness} % sur {passPercent} % requis");
+        new($"Readiness {readiness}% of the {passPercent}% required", $"Préparation {readiness}\u00A0% sur {passPercent}\u00A0% requis");
 
     /// <summary>Une famille sous 5 réponses aux niveaux de l'examen : « 2 réponses sur 5 minimum ».</summary>
     public static Text AnswersOutOfMinimum(int answers) => new(
@@ -351,7 +368,7 @@ internal static class UiText
 
     public static readonly Text AllGradesPassed = new(
         "Black belt: every grade passed.",
-        "Ceinture noire : tous les grades sont passés.");
+        "Ceinture noire\u00A0: tous les grades sont passés.");
 
     /// <summary>La couleur d'une ceinture, seule (« jaune »), pour l'insérer dans une phrase.</summary>
     public static Text BeltColor(string belt) => belt switch
@@ -376,7 +393,7 @@ internal static class UiText
 
     /// <summary>Le titre et le bouton d'un examen de grade : « Passage de grade : ceinture jaune ».</summary>
     public static Text GradeExamTitle(string grade) =>
-        new($"Grade exam: {BeltColor(grade).En} belt", $"Passage de grade : ceinture {BeltColor(grade).Fr}");
+        new($"Grade exam: {BeltColor(grade).En} belt", $"Passage de grade\u00A0: ceinture {BeltColor(grade).Fr}");
 
     /// <summary>Le délai avant de repasser un examen raté, en heures entières (arrondi au-dessus).</summary>
     public static Text RetakeIn(int hours) =>
@@ -384,7 +401,7 @@ internal static class UiText
 
     /// <summary>Le message de fin d'un examen de grade.</summary>
     public static Text GradeOutcome(string grade, bool passed) => passed
-        ? new($"Well done: you earn the {BeltColor(grade).En} belt!", $"Bravo : tu obtiens la ceinture {BeltColor(grade).Fr} !")
+        ? new($"Well done: you earn the {BeltColor(grade).En} belt!", $"Bravo\u00A0: tu obtiens la ceinture {BeltColor(grade).Fr}\u00A0!")
         : new(
             "Not this time. Train on the themes to work on first, then take it again in 24 h.",
             "Pas cette fois. Entraîne-toi sur les thèmes à travailler en priorité, puis repasse-le dans 24 h.");
@@ -402,7 +419,7 @@ internal static class UiText
 
     public static readonly Text QuestionsToReview = new("Questions to review", "Questions à revoir");
 
-    public static readonly Text NothingToReview = new("Nothing to review: well done.", "Rien à revoir : bravo.");
+    public static readonly Text NothingToReview = new("Nothing to review: well done.", "Rien à revoir\u00A0: bravo.");
 
     public static readonly Text NoProgressYet = new(
         "No kata yet. Your progress is kept in this browser, without an account.",
@@ -410,16 +427,29 @@ internal static class UiText
 
     public static readonly Text KatasCompleted = new("Katas completed", "Katas terminés");
 
-    // Privacy.
+    // Privacy: the cookies as the code sets them (Browser/Preference.cs for the theme and the mode, ASP.NET Core for
+    // the antiforgery token, with its default options: a session cookie).
     public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");
 
     public static readonly Text PrivacyNoAccount = new(
         "DotDojo asks for no account, no e-mail address and no name. There is no advertising and no tracker.",
         "DotDojo ne demande ni compte, ni adresse mail, ni nom. Il n'y a ni publicité, ni traceur.");
 
-    public static readonly Text PrivacyCookie = new(
-        "One cookie only, set when you choose a colour theme in the header: dotdojo.theme keeps that choice for a year, and nothing else.",
-        "Un seul cookie, posé quand tu choisis un thème de couleurs dans l'en-tête : dotdojo.theme retient ce choix pendant un an, rien d'autre.");
+    public static readonly Text PrivacyCookies = new(
+        "Three cookies at most, none for advertising or for measuring your visits:",
+        "Trois cookies au plus, aucun pour la publicité ni pour mesurer tes visites\u00A0:");
+
+    public static readonly Text PrivacyThemeCookie = new(
+        "dotdojo.theme, set only when you choose a colour theme in the header: it keeps that choice for a year, and nothing else.",
+        "dotdojo.theme, posé seulement quand tu choisis un thème de couleurs dans l'en-tête\u00A0: il retient ce choix pendant un an, rien d'autre.");
+
+    public static readonly Text PrivacyModeCookie = new(
+        "dotdojo.mode, set only when you switch between Dojo mode and free mode: it keeps that choice for a year, and nothing else.",
+        "dotdojo.mode, posé seulement quand tu passes du mode Dojo au mode libre ou l'inverse\u00A0: il retient ce choix pendant un an, rien d'autre.");
+
+    public static readonly Text PrivacyAntiforgeryCookie = new(
+        ".AspNetCore.Antiforgery.…, set by ASP.NET Core, which runs the site, from the first page you open: a random token that protects the site against requests forged by another site. It says nothing about you and is deleted when you close your browser.",
+        ".AspNetCore.Antiforgery.…, posé par ASP.NET Core, sur lequel tourne le site, dès la première page ouverte\u00A0: un jeton tiré au hasard qui protège le site contre les requêtes forgées par un autre site. Il ne dit rien de toi et s'efface quand tu fermes ton navigateur.");
 
     public static readonly Text PrivacyLearnerId = new(
         "To keep your progress, your browser draws a random identifier on your first kata and keeps it in its local storage. Your answers are recorded on the server under this identifier only, which says nothing about you.",
@@ -427,7 +457,15 @@ internal static class UiText
 
     public static readonly Text PrivacyErase = new(
         "Clearing the data of this site in your browser cuts the link: your next kata starts a new progression.",
-        "Effacer les données de ce site dans ton navigateur coupe le lien : ton prochain kata démarre une nouvelle progression.");
+        "Effacer les données de ce site dans ton navigateur coupe le lien\u00A0: ton prochain kata démarre une nouvelle progression.");
+
+    /// <summary>
+    /// Le code d'erreur de l'écran, pas de l'application, quand l'adresse d'un kata nomme un thème qui n'existe pas.
+    /// </summary>
+    public const string UnknownThemeError = "Web.UnknownTheme";
+
+    /// <summary>Le titre de la page qui démarre un kata, quand son thème n'existe pas.</summary>
+    public static readonly Text UnknownTheme = new("Unknown theme", "Thème inconnu");
 
     // Errors, by the codes the application returns.
     public static Text Error(string? code) => code switch
@@ -436,13 +474,14 @@ internal static class UiText
             "This theme has no question at this level yet.",
             "Ce thème n'a pas encore de question à ce niveau."),
         "Katas.NotFound" => new("This kata does not exist.", "Ce kata n'existe pas."),
+        UnknownThemeError => new("This theme does not exist.", "Ce thème n'existe pas."),
         "Katas.AlreadyCompleted" => new("This kata is already completed.", "Ce kata est déjà terminé."),
         "Katas.AlreadyAnswered" => new("This question already has an answer.", "Cette question a déjà sa réponse."),
         "Katas.ConcurrentAnswer" => new(
             "Another answer crossed yours: reload the page.",
-            "Une autre réponse a croisé la tienne : recharge la page."),
+            "Une autre réponse a croisé la tienne\u00A0: recharge la page."),
         "Katas.NothingToReview" => new("Nothing left to review in this kata.", "Plus rien à revoir dans ce kata."),
-        "Katas.Expired" => new("Time is up: the exam is closed.", "Le temps est écoulé : l'examen est clos."),
+        "Katas.Expired" => new("Time is up: the exam is closed.", "Le temps est écoulé\u00A0: l'examen est clos."),
         "Grades.RetakeTooSoon" => new(
             "A failed grade exam can be taken again after 24 hours.",
             "Un examen de grade raté se repasse après 24 heures."),
@@ -451,7 +490,7 @@ internal static class UiText
         "Grades.NotOpen" => new("This grade exam opens soon.", "Cet examen de grade ouvre bientôt."),
         "Grades.FreeMode" => new(
             "No grade exam in free mode: switch back to Dojo mode.",
-            "Pas d'examen de grade en mode libre : repasse en Mode Dojo."),
+            "Pas d'examen de grade en mode libre\u00A0: repasse en mode Dojo."),
         "Katas.LevelLocked" => new(
             "This level is not open at your belt yet.",
             "Ce niveau n'est pas encore ouvert à ta ceinture."),
@@ -502,7 +541,7 @@ internal static class UiText
         string notionsFr = missed == 1 ? "Une notion" : $"{missed} notions";
         return correct * 100 / total >= 70
             ? new($"Well done. {notions} to review before your next interview.", $"Bien joué. {notionsFr} à revoir avant ton prochain entretien.")
-            : new($"Keep going. {notions} to review: the explanations are there for that.", $"Continue. {notionsFr} à revoir : les explications sont là pour ça.");
+            : new($"Keep going. {notions} to review: the explanations are there for that.", $"Continue. {notionsFr} à revoir\u00A0: les explications sont là pour ça.");
     }
 
     /// <summary>Le libellé du bouton qui relance les questions ratées.</summary>

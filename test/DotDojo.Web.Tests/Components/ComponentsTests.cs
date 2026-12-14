@@ -5,6 +5,7 @@ using DotDojo.Web.Components;
 using DotDojo.Web.Localization;
 using DotDojo.Web.Tests.Abstractions;
 using FluentAssertions;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace DotDojo.Web.Tests.Components;
 
@@ -42,8 +43,54 @@ public sealed class ComponentsTests : BunitContext
 
         IRenderedComponent<Correction> correction = Render<Correction>(p => p.Add(c => c.Answer, wrong));
 
-        correction.Find(".verdict").TextContent.Should().Contain("✗").And.Contain("À revoir");
+        correction.Find(".verdict").TextContent.Should().Contain("✘").And.Contain("À revoir");
         correction.Find(".explanation").TextContent.Should().Be("Parce que.");
+    }
+
+    [Fact]
+    public void Correction_Should_GiveTheExplanationItsFrenchTypography()
+    {
+        var wrong = new AnswerView(false, ["B"], new Text("Why? Because.", "Pourquoi ? Parce que « non »."), false, 0, 2);
+
+        IRenderedComponent<Correction> correction = Render<Correction>(p => p.Add(c => c.Answer, wrong));
+
+        correction.Find(".explanation").TextContent.Should().Be("Pourquoi\u00A0? Parce que «\u00A0non\u00A0».");
+        correction.Find(".verdict").TextContent.Should().Contain("pourquoi\u00A0?");
+    }
+
+    [Fact]
+    public void ThemeChooser_Should_ShowTheThemeNames_NotTheirCodes()
+    {
+        Services.AddSingleton<IDojoApi>(new FakeDojoApi());
+
+        IRenderedComponent<ThemeChooser> chooser = Render<ThemeChooser>(p => p
+            .Add(c => c.Header, "<h1>Katas</h1>")
+            .Add(c => c.PagePath, "katas")
+            .Add(c => c.StartPath, "katas/new"));
+
+        AngleSharp.Dom.IElement card = chooser.Find("a[data-theme-code]");
+        card.GetAttribute("data-theme-code").Should().Be("dotnet.efcore", "the script finds the card by its code");
+        card.TextContent.Should().Contain("EF Core").And.NotContain("dotnet.efcore");
+        chooser.FindAll(".slug").Should().BeEmpty();
+    }
+
+    [Theory]
+    [InlineData(Languages.French, "Niveau\u00A0:", "Famille\u00A0:", "0\u00A0%", "{0}\u00A0%")]
+    [InlineData(Languages.English, "Level:", "Family:", "0%", "{0}%")]
+    public void ThemeChooser_Should_FollowTheTypographyOfTheLanguage(
+        string language, string level, string family, string mastery, string template)
+    {
+        Services.AddSingleton<IDojoApi>(new FakeDojoApi());
+
+        IRenderedComponent<ThemeChooser> chooser = Render<ThemeChooser>(p => p
+            .Add(c => c.Header, "<h1>Katas</h1>")
+            .Add(c => c.Language, language)
+            .Add(c => c.PagePath, "katas")
+            .Add(c => c.StartPath, "katas/new"));
+
+        chooser.FindAll(".filters .label").Select(l => l.TextContent).Should().Equal(level, family);
+        chooser.Find("[data-mastery]").TextContent.Should().Be(mastery);
+        chooser.Find("[data-mastery]").GetAttribute("data-template").Should().Be(template, "wwwroot/progress.js fills it in");
     }
 
     [Fact]

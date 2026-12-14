@@ -6,11 +6,11 @@
 @inject BrowserStore Store
 @inject NavigationManager Navigation
 
-<PageTitle>DotDojo — @ThemeCatalog.Get(ThemeCode).Label.In(language)</PageTitle>
+<PageTitle>DotDojo — @(UnknownTheme ? UiText.UnknownTheme.In(language) : ThemeCatalog.Get(ThemeCode).Label.In(language))</PageTitle>
 
 <section class="bandeau @ThemeCatalog.CssClass(ThemeCatalog.Get(ThemeCode).Family)">
     <div class="wrap starting">
-        <h1>@UiText.Kata.In(language) @ThemeCatalog.Get(ThemeCode).Label.In(language)</h1>
+        <h1>@(UnknownTheme ? UiText.UnknownTheme.In(language) : $"{UiText.Kata.In(language)} {ThemeCatalog.Get(ThemeCode).Label.In(language)}")</h1>
         @if (error is null)
         {
             <p role="status">@UiText.Preparing.In(language)</p>
@@ -52,6 +52,9 @@
         }
     }
 
+    // An address forged by hand (katas/new/inconnu) names no theme: no kata to prepare, the page says so.
+    private bool UnknownTheme => error == UiText.UnknownThemeError;
+
     protected override void OnParametersSet() => language = SiteLanguage.Of(Navigation);
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -74,7 +77,14 @@
             return;
         }
 
-        error = started.Error;
+        // "No question at this level" also answers a theme that does not exist: the list of themes tells them apart.
+        error = started.Error == "Katas.NoQuestions" && !await ThemeExistsAsync() ? UiText.UnknownThemeError : started.Error;
         StateHasChanged();
+    }
+
+    private async Task<bool> ThemeExistsAsync()
+    {
+        IReadOnlyList<ThemeInfo> themes = await Api.GetThemesAsync();
+        return themes.Any(t => string.Equals(t.Code, ThemeCode, StringComparison.Ordinal));
     }
 }

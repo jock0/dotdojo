@@ -16,6 +16,7 @@
         else
         {
             <p class="error" role="alert">@UiText.Error(error).In(language)</p>
+            <a class="btn sec" href="@SiteLanguage.Href(language, "katas")">@UiText.BackToKatas.In(language)</a>
         }
     </section>
 }

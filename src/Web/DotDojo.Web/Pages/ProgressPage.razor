@@ -15,10 +15,10 @@
             <h1 class="stair">@UiText.Progress.In(language)</h1>
             @if (progress is not null)
             {
-                <p>@UiText.YourBelt.In(language) : <strong class="belt-name">@UiText.BeltName(progress.Belt).In(language)</strong></p>
+                <p>@Typography.Colon(UiText.YourBelt).In(language) <strong class="belt-name">@UiText.BeltName(progress.Belt).In(language)</strong></p>
                 @if (progress.Themes.Count > 0)
                 {
-                    <p>@UiText.KatasCompleted.In(language) : <strong>@progress.KatasCompleted</strong></p>
+                    <p>@Typography.Colon(UiText.KatasCompleted).In(language) <strong>@progress.KatasCompleted</strong></p>
                 }
             }
         </div>
@@ -67,11 +67,11 @@
                     </ul>
                     @if (next.FamiliesNeedingAnswers is { Count: > 0 } families)
                     {
-                        <p class="small needs-answers">@UiText.AnswerAFewKatas.In(language) : @FamilyNames(families)</p>
+                        <p class="small needs-answers">@Typography.Colon(UiText.AnswerAFewKatas).In(language) @FamilyNames(families)</p>
                     }
                     @if (next.PriorityThemes.Count > 0)
                     {
-                        <p class="small">@UiText.WorkOnFirst.In(language) :</p>
+                        <p class="small">@Typography.Colon(UiText.WorkOnFirst).In(language)</p>
                         <ul class="priority">
                             @foreach (string code in next.PriorityThemes)
                             {
@@ -134,7 +134,7 @@
                             <a class="btn small" href="@SiteLanguage.Href(language, $"katas/new/{theme.ThemeCode}")">@UiText.Kata.In(language)</a>
                         </div>
                         <div class="readiness" title="@UiText.MasteryHelp.In(language)">
-                            <span class="readiness-label mastery">@UiText.Mastery.In(language) : @UiText.MasteredQuestions(theme.MasteredQuestions, theme.Questions).In(language)</span>
+                            <span class="readiness-label mastery">@Typography.Colon(UiText.Mastery).In(language) @UiText.MasteredQuestions(theme.MasteredQuestions, theme.Questions).In(language)</span>
                             <progress class="progress" max="@Math.Max(1, theme.Questions)" value="@theme.MasteredQuestions" aria-hidden="true"></progress>
                         </div>
                     </li>
@@ -154,7 +154,7 @@
                         ThemeEntry entry = ThemeCatalog.Get(item.ThemeCode);
                         <li class="review">
                             <span class="pill @ThemeCatalog.CssClass(entry.Family)">@entry.Label.In(language)</span>
-                            <span>@(item.Statement?.In(language) ?? item.QuestionId)</span>
+                            <span>@(item.Statement is null ? item.QuestionId : Typography.Display(item.Statement, language))</span>
                         </li>
                     }
                 </ul>
@@ -218,7 +218,7 @@
         string.Join(", ", families.Select(f => UiText.FamilyName(Enum.Parse<ThemeFamily>(f)).In(language)));
 
     private static Text FamilyFigure(FamilyReadinessView family) =>
-        family.Answers < UiText.ReadinessMinimumAnswers ? UiText.AnswersOutOfMinimum(family.Answers) : new($"{family.Percent} %", $"{family.Percent} %");
+        family.Answers < UiText.ReadinessMinimumAnswers ? UiText.AnswersOutOfMinimum(family.Answers) : Typography.Percent(family.Percent);
 
     private static int HoursUntil(DateTime utc) => (int)Math.Ceiling(Math.Max(0, (utc - DateTime.UtcNow).TotalHours));
 

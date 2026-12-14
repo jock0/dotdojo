@@ -25,7 +25,9 @@
         const mastery = new Map(themes.map(t => [t.themeCode, t.masteredPercent]));
         for (const card of document.querySelectorAll("a[data-theme-code]")) {
             const percent = mastery.get(card.dataset.themeCode) || 0;
-            card.querySelector("[data-mastery]").textContent = `${percent} %`;
+            // The template carries the typography of the language: "56 %" with a no-break space in French, "56%" in English.
+            const shown = card.querySelector("[data-mastery]");
+            shown.textContent = shown.dataset.template.replace("{0}", percent);
             card.querySelector("[data-mastery-bar]").value = percent;
             if (percent > 0) {
                 card.querySelector("[data-action]").textContent = card.dataset.continue;
