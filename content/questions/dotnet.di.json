@@ -530,5 +530,47 @@
     },
     "source": { "title": "Microsoft Learn — Service registration: register multiple implementations", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection/service-registration" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.di-0015",
+    "version": 1,
+    "theme": "dotnet.di",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "The constructor of an OrderService takes eleven dependencies, and a reviewer objects. A colleague proposes to inject IServiceProvider alone and resolve each service where it is used. What does the .NET guidance say?",
+      "fr": "Le constructeur d'un OrderService prend onze dépendances, et un relecteur s'en inquiète. Un collègue propose d'injecter IServiceProvider seul et de résoudre chaque service là où il sert. Que disent les recommandations .NET ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "So many dependencies hint at too many responsibilities: split the class, no locator",
+        "fr": "Tant de dépendances signalent trop de responsabilités : découper la classe, sans localisateur"
+      },
+      {
+        "key": "B",
+        "en": "The proposal is the fix: one parameter makes the class simpler to test",
+        "fr": "La proposition règle tout : un seul paramètre rend la classe plus simple à tester"
+      },
+      {
+        "key": "C",
+        "en": "Make the class a singleton, so that the eleven are resolved only once",
+        "fr": "Passer la classe en singleton, pour ne résoudre les onze qu'une seule fois"
+      },
+      {
+        "key": "D",
+        "en": "Nothing to change: the container resolves the eleven at no real cost",
+        "fr": "Rien à changer : le conteneur résout les onze sans coût réel"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "The .NET guidelines read many injected dependencies as a sign that the class has too many responsibilities and breaks the single responsibility principle: the fix is to move some of them into new classes. Injecting IServiceProvider is the service locator pattern, which the same guidelines say to avoid: the dependencies are still there, only hidden from the constructor, and a test now has to set up a container instead of passing fakes. A singleton changes the lifetime, not the design, and can capture scoped services. The cost of resolving is not the issue: the long constructor is a symptom of the design.",
+      "fr": "Les recommandations .NET voient dans de nombreuses dépendances injectées le signe d'une classe aux responsabilités trop nombreuses, qui enfreint le principe de responsabilité unique : il faut en déplacer une partie dans de nouvelles classes. Injecter IServiceProvider, c'est le patron du localisateur de services, que ces mêmes recommandations disent d'éviter : les dépendances sont toujours là, seulement cachées du constructeur, et un test doit désormais monter un conteneur au lieu de passer des faux. Un singleton change la durée de vie, pas la conception, et peut capturer des services scoped. Le coût de résolution n'est pas la question : le long constructeur est un symptôme de la conception."
+    },
+    "source": { "title": "Microsoft Learn — Dependency injection guidelines: recommendations", "url": "https://learn.microsoft.com/dotnet/core/extensions/dependency-injection-guidelines#recommendations" },
+    "status": "draft"
   }
 ]

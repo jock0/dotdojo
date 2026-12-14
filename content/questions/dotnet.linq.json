@@ -326,5 +326,89 @@
       "fr": "Passer un Func à Where sur un IQueryable sélectionne Enumerable.Where : toutes les lignes sont chargées puis filtrées en mémoire."
     },
     "status": "published"
+  },
+  {
+    "id": "dotnet.linq-0009",
+    "version": 1,
+    "theme": "dotnet.linq",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "What does Enumerable.Range(5, 3) produce?",
+      "fr": "Que produit Enumerable.Range(5, 3) ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "5, 4, 3",
+        "fr": "5, 4, 3"
+      },
+      {
+        "key": "B",
+        "en": "3, 4, 5, 6, 7",
+        "fr": "3, 4, 5, 6, 7"
+      },
+      {
+        "key": "C",
+        "en": "5, 6, 7",
+        "fr": "5, 6, 7"
+      },
+      {
+        "key": "D",
+        "en": "5, 5, 5",
+        "fr": "5, 5, 5"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "Range(start, count) generates count consecutive integers, starting at start: Range(5, 3) gives 5, 6, 7. The second argument is a count, not an upper bound, and the sequence only goes up. Three 5s would come from Enumerable.Repeat(5, 3), which repeats one value; 3 to 7 would be Range(3, 5). Like most of LINQ, Range uses deferred execution: the numbers are produced as the sequence is enumerated.",
+      "fr": "Range(start, count) produit count entiers consécutifs à partir de start : Range(5, 3) donne 5, 6, 7. Le second argument est un nombre d'éléments, pas une borne haute, et la suite ne fait que monter. Trois 5 viendraient d'Enumerable.Repeat(5, 3), qui répète une valeur ; 3 à 7 serait Range(3, 5). Comme l'essentiel de LINQ, Range utilise l'exécution différée : les nombres sont produits au fil de l'énumération."
+    },
+    "source": { "title": "Microsoft Learn — Enumerable.Range(Int32, Int32) Method", "url": "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.range" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.linq-0010",
+    "version": 1,
+    "theme": "dotnet.linq",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "An old ArrayList holds boxed int values. The code calls list.Cast<long>().Sum(). What happens?",
+      "fr": "Une vieille ArrayList contient des int mis en boîte (boxing). Le code appelle list.Cast<long>().Sum(). Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "An InvalidCastException: Cast only unboxes to the exact type, int",
+        "fr": "Une InvalidCastException : Cast ne déballe que vers le type exact, int"
+      },
+      {
+        "key": "B",
+        "en": "The sum is right: Cast widens each int to long, as an assignment would",
+        "fr": "La somme est juste : Cast élargit chaque int en long, comme une affectation"
+      },
+      {
+        "key": "C",
+        "en": "It does not compile: Cast<T> needs a generic IEnumerable<T> source",
+        "fr": "Ça ne compile pas : Cast<T> exige une source IEnumerable<T> générique"
+      },
+      {
+        "key": "D",
+        "en": "Each value goes through Convert.ToInt64: slower, but correct",
+        "fr": "Chaque valeur passe par Convert.ToInt64 : plus lent, mais juste"
+      }
+    ],
+    "correct": [
+      "A"
+    ],
+    "explanation": {
+      "en": "Cast<TResult> only performs reference conversions and unboxing conversions. A boxed int can only be unboxed to int: unboxing it to long fails, even though C# converts an int to a long implicitly. The first element therefore throws InvalidCastException, when Sum enumerates the sequence, not when Cast is called, since Cast uses deferred execution. The fix is to unbox to the real type, then convert: list.Cast<int>().Select(i => (long)i). Cast is made for non-generic sources such as ArrayList, and it calls no conversion method.",
+      "fr": "Cast<TResult> n'applique que des conversions de référence et des déballages (unboxing). Un int mis en boîte ne se déballe qu'en int : le déballer en long échoue, même si C# convertit implicitement un int en long. Le premier élément lève donc une InvalidCastException, quand Sum énumère la suite, et non à l'appel de Cast, qui utilise l'exécution différée. La correction : déballer vers le vrai type, puis convertir, list.Cast<int>().Select(i => (long)i). Cast est fait pour les sources non génériques comme ArrayList, et n'appelle aucune méthode de conversion."
+    },
+    "source": { "title": "Microsoft Learn — Enumerable.Cast<TResult>(IEnumerable) Method", "url": "https://learn.microsoft.com/dotnet/api/system.linq.enumerable.cast" },
+    "status": "draft"
   }
 ]

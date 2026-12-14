@@ -399,5 +399,47 @@
     },
     "source": { "title": "Microsoft Learn — Best practices for unit testing in .NET: avoid infrastructure dependencies", "url": "https://learn.microsoft.com/dotnet/core/testing/unit-testing-best-practices" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.testing-0012",
+    "version": 1,
+    "theme": "dotnet.testing",
+    "level": "senior",
+    "type": "single",
+    "statement": {
+      "en": "A service waits with await Task.Delay(TimeSpan.FromMinutes(5)) before a retry. Its test injects a FakeTimeProvider and calls Advance(TimeSpan.FromMinutes(5)). What happens?",
+      "fr": "Un service attend avec await Task.Delay(TimeSpan.FromMinutes(5)) avant de réessayer. Son test injecte un FakeTimeProvider et appelle Advance(TimeSpan.FromMinutes(5)). Que se passe-t-il ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The delay ends at once: FakeTimeProvider replaces the clock of the process",
+        "fr": "L'attente finit aussitôt : FakeTimeProvider remplace l'horloge du processus"
+      },
+      {
+        "key": "B",
+        "en": "The test does not compile: Task.Delay cannot be used with a TimeProvider",
+        "fr": "Le test ne compile pas : Task.Delay ne s'utilise pas avec un TimeProvider"
+      },
+      {
+        "key": "C",
+        "en": "The test waits five real minutes: this delay ignores the injected provider",
+        "fr": "Le test attend cinq vraies minutes : cette attente ignore le fournisseur injecté"
+      },
+      {
+        "key": "D",
+        "en": "Advance throws, because no timer was created through the provider",
+        "fr": "Advance lève une exception, car aucun minuteur n'a été créé par le fournisseur"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "FakeTimeProvider only controls the code that goes through it. Task.Delay(TimeSpan) uses the system timer, so Advance has no effect on it and the test waits for real. The service must pass the provider it receives, with the Task.Delay(TimeSpan, TimeProvider) overload: then Advance moves the fake clock and completes the delay at once, and the test is fast and deterministic. That overload exists, so nothing fails to compile, and Advance does not need any timer to exist: it moves the time and fires the timers that are due.",
+      "fr": "FakeTimeProvider ne contrôle que le code qui passe par lui. Task.Delay(TimeSpan) utilise le minuteur du système : Advance n'a aucun effet sur lui, et le test attend pour de vrai. Le service doit passer le fournisseur qu'il reçoit, avec la surcharge Task.Delay(TimeSpan, TimeProvider) : Advance avance alors l'horloge factice et termine l'attente aussitôt, et le test devient rapide et déterministe. Cette surcharge existe, donc tout compile, et Advance n'a besoin d'aucun minuteur : il avance le temps et déclenche les minuteurs arrivés à échéance."
+    },
+    "source": { "title": "Microsoft Learn — What is the TimeProvider class", "url": "https://learn.microsoft.com/dotnet/standard/datetime/timeprovider-overview" },
+    "status": "draft"
   }
 ]

@@ -260,5 +260,47 @@
     },
     "source": { "title": "Microsoft Learn — ASP.NET Core Blazor event handling: EventCallback", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/event-handling#eventcallback" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.blazor-0008",
+    "version": 1,
+    "theme": "dotnet.blazor",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "A Blazor component renders a list of rows, each with a text input. When an item is inserted at the top, the text typed in one row shows up in another row. What fixes it?",
+      "fr": "Un composant Blazor affiche une liste de lignes, chacune avec un champ de saisie. Quand un élément est inséré en tête, le texte tapé dans une ligne apparaît dans une autre. Qu'est-ce qui corrige cela ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Call StateHasChanged after each insertion to render the list again",
+        "fr": "Appeler StateHasChanged après chaque insertion pour rendre de nouveau la liste"
+      },
+      {
+        "key": "B",
+        "en": "Render each row in a child component of its own",
+        "fr": "Rendre chaque ligne dans son propre composant enfant"
+      },
+      {
+        "key": "C",
+        "en": "Replace the foreach loop with a for loop over the indexes",
+        "fr": "Remplacer la boucle foreach par une boucle for sur les index"
+      },
+      {
+        "key": "D",
+        "en": "Add @key, set to the item's id, on the element of each row",
+        "fr": "Ajouter @key, avec l'identifiant de l'élément, sur chaque ligne"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "When a list changes, Blazor matches the new render with the old one by position unless told otherwise: after an insertion at the top, the first existing element is reused for the new item, and the text typed into its input, which lives in the DOM, stays where it was. @key, set to a stable value such as the item's id, makes Blazor match elements and components by key: each row keeps its element, its component instance and its state, and the new row gets a new one. StateHasChanged only renders again, with the same matching by position. A child component per row is matched by position too, unless it has a @key. A for loop changes nothing, and adds a pitfall: a lambda that captures the loop variable.",
+      "fr": "Quand une liste change, Blazor associe le nouveau rendu à l'ancien par position, sauf indication contraire : après une insertion en tête, le premier élément existant est réutilisé pour le nouvel élément, et le texte tapé dans son champ, qui vit dans le DOM, reste où il était. @key, avec une valeur stable comme l'identifiant de l'élément, fait associer éléments et composants par clé : chaque ligne garde son élément, son instance de composant et son état, et la nouvelle ligne en reçoit un neuf. StateHasChanged ne fait que rendre de nouveau, avec la même association par position. Un composant enfant par ligne est associé par position lui aussi, sauf s'il porte un @key. Une boucle for ne change rien, et ajoute un piège : une lambda qui capture la variable de boucle."
+    },
+    "source": { "title": "Microsoft Learn — Retain element, component, and model relationships in ASP.NET Core Blazor", "url": "https://learn.microsoft.com/aspnet/core/blazor/components/element-component-model-relationships#use-of-the-key-directive-attribute" },
+    "status": "draft"
   }
 ]

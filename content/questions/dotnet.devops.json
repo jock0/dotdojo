@@ -82,5 +82,89 @@
     },
     "source": { "title": "Microsoft Learn — .NET Generic Host in ASP.NET Core: ShutdownTimeout", "url": "https://learn.microsoft.com/aspnet/core/fundamentals/host/generic-host#shutdown-timeout" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.devops-0003",
+    "version": 1,
+    "theme": "dotnet.devops",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "A team publishes its API with dotnet publish in framework-dependent mode. What must the server that runs it have?",
+      "fr": "Une équipe publie son API avec dotnet publish en mode dépendant du framework. Que doit avoir le serveur qui l'exécute ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Nothing more: the .NET runtime is copied into the publish folder",
+        "fr": "Rien de plus : le runtime .NET est copié dans le dossier publié"
+      },
+      {
+        "key": "B",
+        "en": "A .NET runtime of the version the app targets, installed beforehand",
+        "fr": "Un runtime .NET de la version visée par l'application, installé avant"
+      },
+      {
+        "key": "C",
+        "en": "The .NET SDK, because the app is compiled again when it starts",
+        "fr": "Le SDK .NET, car l'application est recompilée à son démarrage"
+      },
+      {
+        "key": "D",
+        "en": "Visual Studio, which provides the libraries the app depends on",
+        "fr": "Visual Studio, qui fournit les bibliothèques dont dépend l'application"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A framework-dependent publish holds the app's compiled code and its dependencies, but not the .NET runtime: the machine that runs it must already have a runtime the app can use, for example the .NET 9 runtime for an app that targets .NET 9. The output is smaller, and the app rolls forward to the latest security patch of the runtime installed on the machine. A self-contained publish copies the runtime into the folder instead: nothing to install, but a larger output tied to one platform. Neither needs the SDK or Visual Studio to run: the code is already compiled to IL, which the runtime's JIT compiler turns into machine code.",
+      "fr": "Une publication dépendante du framework contient le code compilé de l'application et ses dépendances, mais pas le runtime .NET : la machine qui l'exécute doit déjà avoir un runtime utilisable, par exemple le runtime .NET 9 pour une application qui cible .NET 9. La sortie est plus petite, et l'application passe d'elle-même au dernier correctif de sécurité du runtime installé sur la machine. Une publication autonome copie au contraire le runtime dans le dossier : rien à installer, mais une sortie plus lourde, liée à une plateforme. Aucune des deux n'a besoin du SDK ni de Visual Studio pour tourner : le code est déjà compilé en IL, que le compilateur JIT du runtime traduit en code machine."
+    },
+    "source": { "title": "Microsoft Learn — .NET application publishing overview: publish as framework-dependent", "url": "https://learn.microsoft.com/dotnet/core/deploying/#publish-as-framework-dependent" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.devops-0004",
+    "version": 1,
+    "theme": "dotnet.devops",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An API maps one health endpoint, which checks its database, and Kubernetes uses it as the liveness probe. During a short database outage, every pod restarts. What should change?",
+      "fr": "Une API expose un seul endpoint de santé, qui vérifie sa base, et Kubernetes s'en sert comme sonde de vivacité. Pendant une courte panne de la base, tous les pods redémarrent. Que faut-il changer ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Remove the database check: a health check never calls a dependency",
+        "fr": "Retirer la vérification de la base : une sonde n'appelle jamais une dépendance"
+      },
+      {
+        "key": "B",
+        "en": "Raise the probe's timeout so that the database has time to come back",
+        "fr": "Allonger le délai de la sonde pour laisser à la base le temps de revenir"
+      },
+      {
+        "key": "C",
+        "en": "Restart the database from the probe when it fails, then answer",
+        "fr": "Redémarrer la base depuis la sonde quand elle échoue, puis répondre"
+      },
+      {
+        "key": "D",
+        "en": "Tag the database check and run it for the readiness probe only",
+        "fr": "Étiqueter la vérification de la base et la réserver à la sonde de disponibilité"
+      }
+    ],
+    "correct": [
+      "D"
+    ],
+    "explanation": {
+      "en": "Liveness tells whether the app has crashed and must be restarted; readiness tells whether it can take requests. A database outage does not break the app, and restarting it fixes nothing: the pods should only stop receiving traffic until the database is back. ASP.NET Core separates the two with tags and the Predicate option of MapHealthChecks: the database check gets a \"ready\" tag, the readiness endpoint runs the checks with that tag, and the liveness endpoint runs none of them. A longer timeout only delays the restarts. Checking a dependency is useful, at the right probe. A probe that restarts the database turns a check into an action with wide side effects.",
+      "fr": "La vivacité dit si l'application a planté et doit redémarrer ; la disponibilité dit si elle peut recevoir des requêtes. Une panne de la base ne casse pas l'application, et la redémarrer ne répare rien : les pods doivent seulement cesser de recevoir du trafic jusqu'au retour de la base. ASP.NET Core sépare les deux par des étiquettes et l'option Predicate de MapHealthChecks : la vérification de la base reçoit l'étiquette « ready », l'endpoint de disponibilité exécute les vérifications qui la portent, et celui de vivacité n'en exécute aucune. Un délai plus long ne fait que retarder les redémarrages. Vérifier une dépendance est utile, dans la bonne sonde. Une sonde qui redémarre la base transforme une vérification en action aux effets étendus."
+    },
+    "source": { "title": "Microsoft Learn — Health checks in ASP.NET Core: separate readiness and liveness probes", "url": "https://learn.microsoft.com/aspnet/core/host-and-deploy/health-checks#separate-readiness-and-liveness-probes" },
+    "status": "draft"
   }
 ]

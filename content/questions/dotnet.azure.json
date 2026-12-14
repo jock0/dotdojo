@@ -328,5 +328,47 @@
     },
     "source": { "title": "Microsoft Learn — About Azure Key Vault", "url": "https://learn.microsoft.com/azure/key-vault/general/overview" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.azure-0009",
+    "version": 1,
+    "theme": "dotnet.azure",
+    "level": "medior",
+    "type": "single",
+    "statement": {
+      "en": "An HTTP-triggered function on the Consumption plan answers in 200 ms during the day, but the first request after a quiet night takes several seconds. Why?",
+      "fr": "Une fonction à déclencheur HTTP, sur le plan Consommation, répond en 200 ms dans la journée, mais la première requête après une nuit calme prend plusieurs secondes. Pourquoi ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "The HTTP trigger polls for requests, so it only sees them after a delay",
+        "fr": "Le déclencheur HTTP interroge les requêtes et ne les voit qu'avec du retard"
+      },
+      {
+        "key": "B",
+        "en": "Azure throttles the first call of the day to protect its shared hosts",
+        "fr": "Azure bride le premier appel du jour pour protéger ses hôtes partagés"
+      },
+      {
+        "key": "C",
+        "en": "Idle, the app went down to zero instances; the request waits for one to start",
+        "fr": "Inactive, l'application est passée à zéro instance ; la requête attend qu'une démarre"
+      },
+      {
+        "key": "D",
+        "en": "The function's code is compiled again each morning, from its sources",
+        "fr": "Le code de la fonction est recompilé chaque matin, depuis ses sources"
+      }
+    ],
+    "correct": [
+      "C"
+    ],
+    "explanation": {
+      "en": "In the plans that scale on demand, an app that stays idle for a few minutes can be scaled down to zero instances. The next request then waits for an instance to be allocated and for the app to start and load its dependencies: that latency is a cold start. To avoid it, keep instances warm: always-ready instances in the Flex Consumption plan, or the Premium plan. An HTTP trigger receives the request, it does not poll; nothing throttles the first call of the day, and the code is deployed already compiled.",
+      "fr": "Dans les plans qui s'adaptent à la demande, une application inactive pendant quelques minutes peut descendre à zéro instance. La requête suivante attend alors qu'une instance soit allouée, que l'application démarre et charge ses dépendances : cette latence est un démarrage à froid. Pour l'éviter, il faut garder des instances chaudes : instances toujours prêtes du plan Flex Consumption, ou plan Premium. Un déclencheur HTTP reçoit la requête, il n'interroge rien ; rien ne bride le premier appel du jour, et le code est déployé déjà compilé."
+    },
+    "source": { "title": "Microsoft Learn — Event-driven scaling in Azure Functions: cold start", "url": "https://learn.microsoft.com/azure/azure-functions/event-driven-scaling#cold-start" },
+    "status": "draft"
   }
 ]

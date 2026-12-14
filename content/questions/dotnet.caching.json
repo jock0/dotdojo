@@ -411,5 +411,95 @@
     },
     "source": { "title": "Microsoft Learn — Overview of caching in ASP.NET Core: output caching", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/overview#output-caching" },
     "status": "draft"
+  },
+  {
+    "id": "dotnet.caching-0011",
+    "version": 1,
+    "theme": "dotnet.caching",
+    "level": "junior",
+    "type": "single",
+    "statement": {
+      "en": "An IMemoryCache entry is set with only SlidingExpiration = 5 minutes. When does it expire?",
+      "fr": "Une entrée d'IMemoryCache n'a que SlidingExpiration = 5 minutes. Quand expire-t-elle ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "Exactly 5 minutes after it was added, whatever happens",
+        "fr": "Exactement 5 minutes après son ajout, quoi qu'il arrive"
+      },
+      {
+        "key": "B",
+        "en": "After 5 minutes without being read; each read pushes it back",
+        "fr": "Après 5 minutes sans lecture ; chaque lecture la repousse"
+      },
+      {
+        "key": "C",
+        "en": "Every 5 minutes, when the cache refreshes all its entries",
+        "fr": "Toutes les 5 minutes, quand le cache rafraîchit ses entrées"
+      },
+      {
+        "key": "D",
+        "en": "Only when the application restarts or memory runs low",
+        "fr": "Seulement au redémarrage de l'application ou si la mémoire manque"
+      }
+    ],
+    "correct": [
+      "B"
+    ],
+    "explanation": {
+      "en": "A sliding expiration counts from the last access: an entry that is not read for 5 minutes is removed, and every read starts the 5 minutes again. An entry read more often than that never expires, which is why the documentation advises combining it with an absolute expiration, such as AbsoluteExpirationRelativeToNow, to bound its age. A fixed lifetime from the moment of adding is the absolute expiration. IMemoryCache never refreshes values by itself: it removes them, and the next miss loads them again. Restarts and memory pressure also empty the cache, but they are not the expiration.",
+      "fr": "Une expiration glissante compte depuis le dernier accès : une entrée qui n'est pas lue pendant 5 minutes est retirée, et chaque lecture relance les 5 minutes. Une entrée lue plus souvent n'expire jamais : c'est pourquoi la documentation conseille de la combiner à une expiration absolue, comme AbsoluteExpirationRelativeToNow, pour borner son âge. Une durée fixe depuis l'ajout, c'est l'expiration absolue. IMemoryCache ne rafraîchit jamais une valeur de lui-même : il la retire, et le prochain échec la recharge. Un redémarrage ou un manque de mémoire vident aussi le cache, mais ce n'est pas l'expiration."
+    },
+    "source": { "title": "Microsoft Learn — Cache in-memory in ASP.NET Core", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/memory" },
+    "status": "draft"
+  },
+  {
+    "id": "dotnet.caching-0012",
+    "version": 1,
+    "theme": "dotnet.caching",
+    "level": "senior",
+    "type": "multiple",
+    "statement": {
+      "en": "An endpoint calls CacheOutput() with the default output caching policy. Which of its responses are stored?",
+      "fr": "Un endpoint appelle CacheOutput() avec la politique par défaut du cache de sortie. Lesquelles de ses réponses sont gardées ?"
+    },
+    "options": [
+      {
+        "key": "A",
+        "en": "A 200 response to a POST that creates an order",
+        "fr": "Une réponse 200 à un POST qui crée une commande"
+      },
+      {
+        "key": "B",
+        "en": "A 200 response to GET /products?page=2",
+        "fr": "Une réponse 200 à GET /products?page=2"
+      },
+      {
+        "key": "C",
+        "en": "A 200 response to a GET sent with a valid bearer token",
+        "fr": "Une réponse 200 à un GET envoyé avec un jeton bearer valide"
+      },
+      {
+        "key": "D",
+        "en": "A 200 response to a GET that also sets a cookie",
+        "fr": "Une réponse 200 à un GET qui pose aussi un cookie"
+      },
+      {
+        "key": "E",
+        "en": "A 200 response to a HEAD request on /products",
+        "fr": "Une réponse 200 à une requête HEAD sur /products"
+      }
+    ],
+    "correct": [
+      "B",
+      "E"
+    ],
+    "explanation": {
+      "en": "By default, output caching stores only 200 responses to GET or HEAD requests, so the HEAD on /products is stored. The query string is part of the cache key, so /products?page=2 is stored too, in its own entry. The default policy leaves out the rest: a POST is never cached, a response that sets a cookie is not either, and neither is the response to an authenticated request, which may hold one user's data; a 404 would not be stored either. A custom policy can change these rules, for example to cache per user with a key that varies by user, but the default stays on the safe side.",
+      "fr": "Par défaut, le cache de sortie ne garde que les réponses 200 aux requêtes GET ou HEAD : le HEAD sur /products est donc gardé. La chaîne de requête fait partie de la clé de cache : /products?page=2 est gardé aussi, dans sa propre entrée. La politique par défaut écarte le reste : un POST n'est jamais mis en cache, une réponse qui pose un cookie non plus, ni la réponse à une requête authentifiée, qui peut contenir les données d'un utilisateur ; une 404 ne serait pas gardée non plus. Une politique personnalisée peut changer ces règles, par exemple pour mettre en cache par utilisateur avec une clé qui varie selon lui, mais le défaut reste prudent."
+    },
+    "source": { "title": "Microsoft Learn — Output caching middleware in ASP.NET Core: the default output caching policy", "url": "https://learn.microsoft.com/aspnet/core/performance/caching/output#work-with-the-default-output-caching-policy" },
+    "status": "draft"
   }
 ]
