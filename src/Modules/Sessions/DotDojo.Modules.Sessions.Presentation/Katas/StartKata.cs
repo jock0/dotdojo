@@ -15,13 +15,14 @@ internal sealed class StartKata : IEndpoint
 
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        app.MapPost("katas", async (Request request, ISender sender) =>
+        app.MapPost("katas", async (Request request, HttpContext context, ISender sender) =>
         {
+            // In free mode the kata is played without the learner id: nothing is counted, every level is open.
             Result<Guid> result = await sender.Send(
                 new StartKataCommand(
                     request.ThemeCode,
                     request.QuestionCount ?? DefaultQuestionCount,
-                    request.LearnerId,
+                    FreeMode.IsOn(context) ? null : request.LearnerId,
                     request.Level));
 
             // The Location header comes from the route of GetKata, wherever the API is mounted (/api).

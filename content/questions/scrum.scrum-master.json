@@ -42,13 +42,13 @@
   },
   {
     "id": "scrum.scrum-master-0002",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two are ways the Scrum Master serves the Product Owner?",
-      "fr": "Quelles sont deux façons dont le Scrum Master rend service au Product Owner ?"
+      "en": "In which ways does the Scrum Master serve the Product Owner?",
+      "fr": "De quelles façons le Scrum Master rend-il service au Product Owner ?"
     },
     "options": [
       {
@@ -202,13 +202,13 @@
   },
   {
     "id": "scrum.scrum-master-0006",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two are ways the Scrum Master serves the organization?",
-      "fr": "Quelles sont deux façons dont le Scrum Master rend service à l'organisation ?"
+      "en": "In which ways does the Scrum Master serve the organization?",
+      "fr": "De quelles façons le Scrum Master rend-il service à l'organisation ?"
     },
     "options": [
       {
@@ -567,13 +567,13 @@
   },
   {
     "id": "scrum.scrum-master-0015",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two stances require the person helping to remain neutral about the subject matter?",
-      "fr": "Quelles sont les deux postures qui exigent que la personne aidante reste neutre sur le fond ?"
+      "en": "Which stances require the person helping to remain neutral about the subject matter?",
+      "fr": "Quelles postures exigent que la personne aidante reste neutre sur le fond ?"
     },
     "options": [
       {
@@ -609,13 +609,13 @@
   },
   {
     "id": "scrum.scrum-master-0016",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are characteristics of a powerful coaching question?",
-      "fr": "Quelles sont trois caractéristiques d'une question puissante en coaching ?"
+      "en": "Which are characteristics of a powerful coaching question?",
+      "fr": "Quelles sont les caractéristiques d'une question puissante en coaching ?"
     },
     "options": [
       {
@@ -657,13 +657,13 @@
   },
   {
     "id": "scrum.scrum-master-0017",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "According to Scrum.org, which three are facilitation principles?",
-      "fr": "Selon Scrum.org, quels sont trois principes de facilitation ?"
+      "en": "According to Scrum.org, which are facilitation principles?",
+      "fr": "Selon Scrum.org, lesquels sont des principes de facilitation ?"
     },
     "options": [
       {
@@ -818,13 +818,13 @@
   },
   {
     "id": "scrum.scrum-master-0021",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are traits of an agile leadership style?",
-      "fr": "Quels sont trois traits d'un style de leadership agile ?"
+      "en": "Which are traits of an agile leadership style?",
+      "fr": "Quels sont les traits d'un style de leadership agile ?"
     },
     "options": [
       {
@@ -907,13 +907,13 @@
   },
   {
     "id": "scrum.scrum-master-0023",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "For self-management to thrive, which three conditions does Scrum.org name?",
-      "fr": "Pour que l'autogestion prospère, quelles sont les trois conditions citées par Scrum.org ?"
+      "en": "For self-management to thrive, which conditions does Scrum.org name?",
+      "fr": "Pour que l'autogestion prospère, quelles conditions Scrum.org cite-t-il ?"
     },
     "options": [
       {
@@ -1037,13 +1037,13 @@
   },
   {
     "id": "scrum.scrum-master-0026",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are myths about the Scrum Master, according to Scrum.org?",
-      "fr": "Quels sont trois mythes sur le Scrum Master, selon Scrum.org ?"
+      "en": "Which are myths about the Scrum Master, according to Scrum.org?",
+      "fr": "Lesquels sont des mythes sur le Scrum Master, selon Scrum.org ?"
     },
     "options": [
       {
@@ -1290,13 +1290,13 @@
   },
   {
     "id": "scrum.scrum-master-0032",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two are antipatterns of Scrum events, according to Scrum.org?",
-      "fr": "Quels sont deux anti-patterns des événements Scrum, selon Scrum.org ?"
+      "en": "Which are antipatterns of Scrum events, according to Scrum.org?",
+      "fr": "Lesquels sont des anti-patterns des événements Scrum, selon Scrum.org ?"
     },
     "options": [
       {
@@ -1414,13 +1414,13 @@
   },
   {
     "id": "scrum.scrum-master-0035",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two statements about Product Backlog refinement are correct?",
-      "fr": "Quelles sont deux affirmations correctes sur l'affinement du Product Backlog ?"
+      "en": "Which statements about Product Backlog refinement are correct?",
+      "fr": "Quelles affirmations sur l'affinement du Product Backlog sont correctes ?"
     },
     "options": [
       {
@@ -1456,13 +1456,13 @@
   },
   {
     "id": "scrum.scrum-master-0036",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.scrum-master",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are mentoring principles named by Scrum.org?",
-      "fr": "Quels sont trois principes du mentorat cités par Scrum.org ?"
+      "en": "Which are mentoring principles named by Scrum.org?",
+      "fr": "Lesquels sont des principes du mentorat cités par Scrum.org ?"
     },
     "options": [
       {

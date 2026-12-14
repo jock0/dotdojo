@@ -1,7 +1,9 @@
 @* One question with its options. Before the answer it shows no correction; after it, the right options and a
-   wrong choice are named in words, never with colour alone (docs/reference/interface.md). *@
+   wrong choice are named in words, never with colour alone (docs/reference/interface.md). A question with several
+   answers says how many it expects ("2 réponses"), never which. *@
+@using System.Globalization
 <article class="question-card">
-    <p class="small muted question-id">@Question.Id · @(Question.HasSeveralAnswers ? UiText.ChooseSeveral.In(Language) : UiText.ChooseOne.In(Language))</p>
+    <p class="small muted question-id">@Question.Id · @AnswersLabel</p>
 
     <p class="statement">@Question.Statement.In(Language)</p>
 
@@ -53,6 +55,10 @@
     public EventCallback<string> OnToggle { get; set; }
 
     private bool IsLocked => CorrectKeys is not null;
+
+    private string AnswersLabel => Question.HasSeveralAnswers
+        ? UiText.ChooseSeveralTemplate.In(Language).Replace("{0}", Question.AnswerCount.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)
+        : UiText.ChooseOne.In(Language);
 
     private string OptionClass(string key, bool selected)
     {

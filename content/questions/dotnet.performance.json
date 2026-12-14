@@ -678,13 +678,13 @@
   },
   {
     "id": "dotnet.performance-0018",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.performance",
     "level": "expert",
     "type": "multiple",
     "statement": {
-      "en": "The GC finds live objects by tracing from the GC roots. Which of these are roots? (choose three)",
-      "fr": "Le GC trouve les objets vivants en partant des racines (GC roots). Lesquelles sont des racines ? (trois réponses)"
+      "en": "The GC finds live objects by tracing from the GC roots. Which of these are roots?",
+      "fr": "Le GC trouve les objets vivants en partant des racines (GC roots). Lesquelles sont des racines ?"
     },
     "options": [
       {

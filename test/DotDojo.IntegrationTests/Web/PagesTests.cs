@@ -28,7 +28,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/");
 
-        html.Should().Contain("<html lang=\"fr\" data-theme=\"dojo\">");
+        html.Should().Contain("<html lang=\"fr\" data-theme=\"dojo\" data-mode=\"dojo\">");
         html.Should().Contain("Une question, une explication, zéro trou en entretien.");
         html.Should().Contain("href=\"katas?famille=data\"").And.Contain("Données");
     }
@@ -38,7 +38,7 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         string html = await PageAsync("/en");
 
-        html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\">");
+        html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\" data-mode=\"dojo\">");
         html.Should().Contain("One question, one explanation, no gap at the interview.");
         html.Should().Contain("href=\"en/katas?famille=data\"");
         html.Should().Contain("href=\"./\"", "the language switch leads back to the French home page");
@@ -52,7 +52,85 @@ public sealed class PagesTests : BaseIntegrationTest
         string html = await PageAsync("/katas");
 
         html.Should().Contain("EF Core").And.Contain("href=\"katas/new/dotnet.efcore\"");
-        html.Should().Contain($"{EfCoreFile.Count} questions");
+        html.Should().Contain($"{CountIn(EfCoreFile, "junior", "medior")} questions", "a white belt plays junior and medior");
+    }
+
+    [Fact]
+    public async Task Katas_Should_LockTheLevelsAboveTheBelt_InDojoMode()
+    {
+        await LoadBankAsync();
+
+        string html = await PageAsync("/katas");
+
+        // The server renders the white belt: Senior and Expert visible, locked, not links; the script opens the others.
+        html.Should().Contain("Tous (Junior + Medior)");
+        html.Should().Contain("aria-disabled=\"true\" title=\"Se débloque à la ceinture verte\"");
+        html.Should().Contain("aria-disabled=\"true\" title=\"Se débloque à la ceinture bleue\"");
+        html.Should().NotContain(" href=\"katas?niveau=Senior\"", "only data-href keeps the address, for the script");
+        html.Should().Contain("Senior se débloque à la ceinture verte").And.Contain("Expert se débloque à la ceinture bleue");
+        html.Should().Contain("Junior · Medior");
+        System.Text.RegularExpressions.Regex.Matches(html, "class=\"mode-switch").Should().HaveCount(1, "one switch only, in the header");
+    }
+
+    [Fact]
+    public async Task ModeChoice_Should_KeepTheModeInACookie_AndComeBackToThePage()
+    {
+        HttpClient client = factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+
+        HttpResponseMessage chosen = await client.GetAsync("/mode/libre?retour=%2Fkatas%3Fniveau%3DExpert");
+
+        chosen.StatusCode.Should().Be(HttpStatusCode.Redirect);
+        chosen.Headers.Location!.OriginalString.Should().Be("/katas?niveau=Expert");
+        chosen.Headers.GetValues("Set-Cookie").Single()
+            .Should().StartWith("dotdojo.mode=libre;").And.Contain("httponly").And.Contain("samesite=lax");
+        (await client.GetAsync("/mode/unknown?retour=%2F")).Headers.GetValues("Set-Cookie").Single()
+            .Should().StartWith("dotdojo.mode=dojo;");
+    }
+
+    [Fact]
+    public async Task FreeMode_Should_OpenEveryLevel_AndHideEverythingAboutGrades()
+    {
+        await LoadBankAsync();
+
+        string katas = await PageAsync("/katas", free: true);
+
+        katas.Should().Contain("data-mode=\"libre\"");
+        katas.Should().Contain($"{EfCoreFile.Count} questions", "every level is open");
+        katas.Should().Contain("aria-label=\"Jouer le kata EF Core\"").And.Contain("Jouer");
+        katas.Should().NotContain("data-mastery", "nothing is counted: no mastery on the cards");
+        katas.Should().NotContain("data-grade-card").And.NotContain("data-sensei");
+        katas.Should().NotContain("aria-disabled=\"true\"").And.NotContain("se débloque");
+        katas.Should().NotContain("href=\"progression\"", "the Progress page leaves the menu");
+        katas.Should().Contain("Mode libre").And.Contain("Repasser en Mode Dojo");
+
+        string home = await PageAsync("/", free: true);
+        home.Should().NotContain("data-grade-start").And.NotContain("data-sensei");
+    }
+
+    [Theory]
+    [InlineData("/progression", "/katas")]
+    [InlineData("/en/progression", "/en/katas")]
+    [InlineData("/examen/00000000-0000-0000-0000-000000000001", "/katas")]
+    public async Task FreeMode_Should_LeadTheGradePagesToTheKatas(string path, string location)
+    {
+        HttpClient client = factory.CreateClient(new() { AllowAutoRedirect = false, HandleCookies = false });
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        request.Headers.Add("Cookie", "dotdojo.mode=libre");
+
+        HttpResponseMessage response = await client.SendAsync(request);
+
+        response.StatusCode.Should().BeOneOf(HttpStatusCode.Redirect, HttpStatusCode.Found);
+        new Uri(new Uri("http://localhost/"), response.Headers.Location!).AbsolutePath.Should().Be(location);
+    }
+
+    [Fact]
+    public async Task Rules_Should_BeOnTheAboutPage_AndLinkedFromTheHomePage()
+    {
+        (await PageAsync("/")).Should().Contain("href=\"a-propos#regles\"");
+
+        string about = await PageAsync("/a-propos");
+        about.Should().Contain("id=\"regles\"").And.Contain("Les règles");
+        about.Should().Contain("Déblocage des niveaux").And.Contain("Repassage").And.Contain("Mode libre");
     }
 
     [Fact]
@@ -210,9 +288,18 @@ public sealed class PagesTests : BaseIntegrationTest
         response.StatusCode.Should().Be(HttpStatusCode.OK);
     }
 
-    private async Task<string> PageAsync(string path)
+    private static int CountIn(JsonArray file, params string[] levels) =>
+        file.Count(q => levels.Contains(q!["level"]!.GetValue<string>()));
+
+    private async Task<string> PageAsync(string path, bool free = false)
     {
-        HttpResponseMessage response = await Client.GetAsync(path);
+        using var request = new HttpRequestMessage(HttpMethod.Get, path);
+        if (free)
+        {
+            request.Headers.Add("Cookie", "dotdojo.mode=libre");
+        }
+
+        HttpResponseMessage response = await Client.SendAsync(request);
         response.StatusCode.Should().Be(HttpStatusCode.OK, path);
 
         // Blazor writes accented letters as entities ("&#xE9;"): compare what the reader sees.

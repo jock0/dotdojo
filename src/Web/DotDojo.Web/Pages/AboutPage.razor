@@ -41,6 +41,20 @@
     </div>
 </section>
 
+@* The rules of the dojo (ADR 0011), linked from "How it works" on the home page. *@
+<section class="wrap section rules" id="regles">
+    <h2>@UiText.SeeTheRules.In(language)</h2>
+    <dl class="rules-list">
+        @foreach ((Text title, Text body) in UiText.Rules)
+        {
+            <div class="card">
+                <dt>@title.In(language)</dt>
+                <dd>@body.In(language)</dd>
+            </div>
+        }
+    </dl>
+</section>
+
 @code {
     private string language = Languages.French;
 

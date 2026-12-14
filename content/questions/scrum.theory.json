@@ -42,13 +42,13 @@
   },
   {
     "id": "scrum.theory-0002",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are the empirical pillars of Scrum?",
-      "fr": "Quels sont les trois piliers empiriques de Scrum ?"
+      "en": "What are the empirical pillars of Scrum?",
+      "fr": "Quels sont les piliers empiriques de Scrum ?"
     },
     "options": [
       {
@@ -403,13 +403,13 @@
   },
   {
     "id": "scrum.theory-0011",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which three of the following are Scrum Values?",
-      "fr": "Parmi les propositions suivantes, lesquelles sont trois valeurs Scrum ?"
+      "en": "Which of the following are Scrum Values?",
+      "fr": "Parmi les propositions suivantes, lesquelles sont des valeurs Scrum ?"
     },
     "options": [
       {
@@ -610,13 +610,13 @@
   },
   {
     "id": "scrum.theory-0016",
-    "version": 1,
+    "version": 2,
     "theme": "scrum.theory",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which two words does the 2020 Scrum Guide use to describe how Scrum Teams are structured?",
-      "fr": "Quels sont les deux termes employés par le Guide Scrum 2020 pour décrire la structure des Scrum Teams ?"
+      "en": "Which words does the 2020 Scrum Guide use to describe how Scrum Teams are structured?",
+      "fr": "Quels termes le Guide Scrum 2020 emploie-t-il pour décrire la structure des Scrum Teams ?"
     },
     "options": [
       {

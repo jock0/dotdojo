@@ -38,6 +38,13 @@
     padding: 14px 16px 16px;
 }
 
+/* "2 réponses" under the statement of a question with several answers. */
+.dd-count {
+    margin: -6px 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
 .dd-statement {
     font-weight: 800;
     margin: 0 0 12px;

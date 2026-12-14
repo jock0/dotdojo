@@ -56,6 +56,26 @@ public sealed class KataPageTests : BunitContext
     }
 
     [Fact]
+    public void FreeKata_Should_SayItIsNotCounted_AndShowNothingOfTheGrades()
+    {
+        api.KataCounted = false;
+        IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));
+        page.WaitForAssertion(() => page.Find(".statement"));
+
+        page.Find("input[value=B]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+        page.WaitForAssertion(() => page.Find("input[value=A]"));
+        page.Find("input[value=A]").Change(true);
+        page.Find("button.validate").Click();
+        page.Find("button.next").Click();
+
+        page.WaitForAssertion(() => page.Find(".kata-mastery").TextContent.Should().Be("Mode libre, ce kata n'est pas compté"));
+        page.FindAll("[data-sensei]").Should().BeEmpty("the belt mascot touches the grades");
+        page.FindAll("a[href='progression']").Should().BeEmpty();
+    }
+
+    [Fact]
     public void SeveralAnswers_Should_AddAndRemoveKeys()
     {
         IRenderedComponent<KataPage> page = Render<KataPage>(p => p.Add(c => c.KataId, FakeDojoApi.KataId));

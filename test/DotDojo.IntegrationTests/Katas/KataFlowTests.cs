@@ -5,6 +5,7 @@ using DotDojo.Common.Domain;
 using DotDojo.IntegrationTests.Abstractions;
 using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
 using DotDojo.Modules.Questions.Application.Questions.RepublishQuestions;
+using DotDojo.Modules.Sessions.Domain.Katas;
 using DotDojo.Modules.Sessions.Domain.Questions;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
@@ -51,7 +52,7 @@ public sealed class KataFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
             // A kata never reveals the answer before it is given: only these fields leave the API.
             // (The texts themselves may contain the word "correct", so the check is on field names.)
             next.AsObject().Select(p => p.Key).Should().BeEquivalentTo(
-                "id", "level", "hasSeveralAnswers", "statement", "options");
+                "id", "level", "hasSeveralAnswers", "answerCount", "statement", "options");
             next["options"]!.AsArray().Should().AllSatisfy(option =>
                 option!.AsObject().Select(p => p.Key).Should().BeEquivalentTo("key", "text"));
 
@@ -84,6 +85,48 @@ public sealed class KataFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
         (await CountAsync("sessions.outbox_completed")).Should().Be(1);
         (await WaitForCountAsync("sessions.outbox_pending", 0)).Should().Be(0);
         (await CountAsync("sessions.outbox_failed")).Should().Be(0);
+    }
+
+    [Fact]
+    public async Task Kata_Should_SayHowManyAnswersAreExpected_WithoutTheLetters()
+    {
+        await ImportAsync();
+        await ShouldReachAsync("sessions.questions", QuestionsInBank);
+
+        // The smallest theme and level of the bank that hold a question with several answers: a kata of 50 draws
+        // all of them, so the multiple one comes up.
+        (string theme, string level) = Directory.GetFiles(ContentFolder, "*.json")
+            .Select(file => Path.GetFileNameWithoutExtension(file))
+            .SelectMany(code => PublishedQuestions(code).Select(q => (
+                Theme: code,
+                Level: q!["level"]!.GetValue<string>(),
+                Type: q["type"]!.GetValue<string>())))
+            .GroupBy(q => (q.Theme, q.Level))
+            .Where(g => g.Any(q => q.Type == "multiple"))
+            .OrderBy(g => g.Count())
+            .Select(g => g.Key)
+            .First();
+        HttpResponseMessage started = await Client.PostAsJsonAsync(
+            "api/katas",
+            new { themeCode = theme, questionCount = QuizSession.MaxQuestions, level = char.ToUpperInvariant(level[0]) + level[1..] });
+        started.StatusCode.Should().Be(HttpStatusCode.Created);
+
+        int severalSeen = 0;
+        while ((await Client.GetFromJsonAsync<JsonNode>(started.Headers.Location))!["nextQuestion"] is { } next)
+        {
+            string questionId = next["id"]!.GetValue<string>();
+            string[] keys = [.. await CorrectKeysAsync(questionId)];
+
+            next["answerCount"]!.GetValue<int>().Should().Be(keys.Length);
+            next["hasSeveralAnswers"]!.GetValue<bool>().Should().Be(keys.Length > 1);
+            next.ToJsonString().Should().NotContain("correctKeys", "the count says how many answers, never which");
+            severalSeen += keys.Length > 1 ? 1 : 0;
+
+            (await Client.PostAsJsonAsync($"{started.Headers.Location}/answers", new { questionId, selectedKeys = keys }))
+                .StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        severalSeen.Should().BePositive($"{theme} {level} holds a question with several answers");
     }
 
     [Fact]

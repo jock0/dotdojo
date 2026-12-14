@@ -17,10 +17,10 @@ internal sealed class SessionQuestionRepository(SessionsDbContext context) : ISe
 
     public async Task<IReadOnlyList<string>> GetActiveIdsAsync(
         string themeCode,
-        string? level = null,
+        IReadOnlyCollection<string> levels,
         CancellationToken cancellationToken = default) =>
         await context.Questions
-            .Where(q => q.ThemeCode == themeCode && q.IsActive && (level == null || q.Level == level))
+            .Where(q => q.ThemeCode == themeCode && q.IsActive && levels.Contains(q.Level))
             .Select(q => q.Id)
             .ToListAsync(cancellationToken);
 

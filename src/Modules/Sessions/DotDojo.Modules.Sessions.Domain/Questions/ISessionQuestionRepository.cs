@@ -13,10 +13,10 @@ public interface ISessionQuestionRepository
         IReadOnlyCollection<string> ids,
         CancellationToken cancellationToken = default);
 
-    /// <summary>Les questions dans lesquelles un nouveau kata peut tirer, d'un seul niveau s'il est donné.</summary>
+    /// <summary>Les questions dans lesquelles un nouveau kata peut tirer, aux niveaux donnés (<c>Junior</c>…).</summary>
     Task<IReadOnlyList<string>> GetActiveIdsAsync(
         string themeCode,
-        string? level = null,
+        IReadOnlyCollection<string> levels,
         CancellationToken cancellationToken = default);
 
     /// <summary>Les questions actives d'un niveau, tous thèmes confondus, avec leur thème : le vivier d'un examen de grade.</summary>

@@ -26,6 +26,24 @@ public static class GradeExams
     public static Grade? Next(Grade current) => current == Grade.Black ? null : current + 1;
 
     /// <summary>
+    /// Les niveaux qu'un kata compté propose à une ceinture (Mode Dojo) : ceux de l'examen visé et les niveaux
+    /// inférieurs ; tous après la noire. Blanche et jaune : junior et medior ; verte : senior en plus ; bleue et
+    /// au-delà : expert en plus.
+    /// </summary>
+    public static IReadOnlyList<string> KataLevels(Grade current)
+    {
+        int top = Next(current) is { } next
+            ? For(next)!.Levels.Max(share => QuestionLevels.Points(share.Level))
+            : QuestionLevels.Points(QuestionLevels.Expert);
+
+        return [.. QuestionLevels.All.Where(level => QuestionLevels.Points(level) <= top)];
+    }
+
+    /// <summary>La ceinture à partir de laquelle un niveau s'ouvre aux katas comptés : blanche pour junior et medior.</summary>
+    public static Grade UnlockedAt(string level) =>
+        Enum.GetValues<Grade>().First(grade => KataLevels(grade).Contains(level));
+
+    /// <summary>
     /// Ouvert : pour chaque famille et chaque niveau tirés, la banque publiée a au moins deux fois le nombre de questions
     /// tirées. <paramref name="published"/> compte les questions publiées par famille et niveau.
     /// </summary>

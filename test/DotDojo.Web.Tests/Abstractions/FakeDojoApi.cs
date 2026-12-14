@@ -13,6 +13,7 @@ public sealed class FakeDojoApi : IDojoApi
         "dotnet.efcore-0001",
         "Medior",
         HasSeveralAnswers: false,
+        AnswerCount: 1,
         new Text("What does AsNoTracking() do?", "Que fait AsNoTracking() ?"),
         [new("A", new("Caches results", "Met en cache")), new("B", new("Skips the tracker", "Saute le suivi"))]);
 
@@ -20,7 +21,8 @@ public sealed class FakeDojoApi : IDojoApi
         "dotnet.efcore-0002",
         "Senior",
         HasSeveralAnswers: true,
-        new Text("Which two are true?", "Lesquelles sont vraies ?"),
+        AnswerCount: 2,
+        new Text("Which are true?", "Lesquelles sont vraies ?"),
         [new("A", new("One", "Un")), new("B", new("Two", "Deux")), new("C", new("Three", "Trois"))]);
 
     private static readonly Dictionary<string, string[]> CorrectKeys = new()
@@ -53,10 +55,14 @@ public sealed class FakeDojoApi : IDojoApi
         Task.FromResult<IReadOnlyList<ThemeInfo>>(
             [new ThemeInfo("dotnet.efcore", 2, new Dictionary<string, int> { ["Medior"] = 1, ["Senior"] = 1 })]);
 
+    // As the domain decides it (GradeExams.UnlockedAt): Junior and Medior from the start.
+    public IReadOnlyDictionary<string, string> GetLevelUnlocks() =>
+        new Dictionary<string, string> { ["Junior"] = "White", ["Medior"] = "White", ["Senior"] = "Green", ["Expert"] = "Blue" };
+
     public Task<ApiResult<Guid>> StartKataAsync(
         string themeCode,
         int questionCount,
-        Guid learnerId,
+        Guid? learnerId,
         string? level = null,
         CancellationToken cancellationToken = default)
     {
@@ -78,8 +84,12 @@ public sealed class FakeDojoApi : IDojoApi
             answers.Count(a => a.IsCorrect),
             next is null,
             next,
-            [.. answers])));
+            [.. answers],
+            KataCounted)));
     }
+
+    /// <summary>False for a kata played in free mode.</summary>
+    public bool KataCounted { get; set; } = true;
 
     public Task<ApiResult<AnswerView>> AnswerAsync(
         Guid kataId,

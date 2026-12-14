@@ -24,6 +24,20 @@ KEYS = "ABCDEF"
 RIGHT_RATIO = 1.25
 SPREAD_RATIO = 2.0
 BASELINE = REPO / "tools" / "option-length-baseline.txt"
+# A question with several answers: never junior, 5 options, 2 or 3 right ones. The questions written before the rule
+# are listed in multiple-shape-baseline.txt: they are only reported, and a listed question that now passes must leave
+# the list, so that it only shrinks.
+MULTIPLE_OPTIONS = 5
+MULTIPLE_CORRECT = {2, 3}
+MULTIPLE_BASELINE = REPO / "tools" / "multiple-shape-baseline.txt"
+# The screen says how many answers a question expects ("2 réponses"): the statement never does.
+COUNT_RE = re.compile(
+    r"\((?:choose|select|pick)\s+(?:one|two|three|four|\d)\)|\b(?:choose|select|pick)\s+(?:two|three|four|\d)\b"
+    r"|\bwhich\s+(?:two|three|four|\d)\b|\b(?:two|three|four|\d)\s+(?:answers|options|statements|of the following)\b"
+    r"|\((?:deux|trois|quatre|\d)\s+réponses\)|\b(?:choisis|choisir|sélectionne)\s+(?:deux|trois|quatre|\d)\b"
+    r"|\b(?:quelles|lesquelles|lesquels|quels)\s+(?:deux|trois|quatre|\d)\b"
+    r"|\b(?:deux|trois|quatre|\d)\s+(?:réponses|options|affirmations|propositions|des suivant)",
+    re.I)
 # The order of the options can change: an explanation names the options it refutes, never their position.
 POSITION_RE = re.compile(
     r"\b(first|second|third|fourth|fifth|last) option|\b(première|deuxième|troisième|quatrième|cinquième|dernière) option",
@@ -94,9 +108,29 @@ def check(q, file_theme, themes):
         if len(correct) == len(options):
             errors.append("every option is correct")
 
+    statement = q.get("statement")
+    if q.get("type") == "multiple" and isinstance(statement, dict):
+        for lang in ("en", "fr"):
+            if COUNT_RE.search(statement.get(lang) or ""):
+                errors.append(f"statement.{lang} says how many answers to pick; the screen shows it, remove it")
+
     source = q.get("source")
     if source is not None and (not isinstance(source, dict) or not source.get("title")):
         errors.append("source must be {title, url}")
+    return errors
+
+
+def multiple_errors(q):
+    """The shape of a question with several answers: never junior, 5 options, 2 or 3 right ones."""
+    if q.get("type") != "multiple":
+        return []
+    errors = []
+    if q.get("level") == "junior":
+        errors.append("multiple: never at junior level")
+    if len(q.get("options") or []) != MULTIPLE_OPTIONS:
+        errors.append(f"multiple: {MULTIPLE_OPTIONS} options expected, got {len(q.get('options') or [])}")
+    if len(q.get("correct") or []) not in MULTIPLE_CORRECT:
+        errors.append(f"multiple: 2 or 3 right answers expected, got {len(q.get('correct') or [])}")
     return errors
 
 
@@ -120,10 +154,10 @@ def length_errors(q):
     return errors
 
 
-def load_baseline():
-    if not BASELINE.exists():
+def load_baseline(path=BASELINE):
+    if not path.exists():
         return set()
-    lines = BASELINE.read_text(encoding="utf-8").splitlines()
+    lines = path.read_text(encoding="utf-8").splitlines()
     return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
 
 
@@ -134,8 +168,10 @@ def main():
     folder = args.folder
     themes = load_themes(REPO / "docs" / "question-format.md")
     baseline = load_baseline()
+    multiple_baseline = load_baseline(MULTIPLE_BASELINE)
     seen = {}
     failures = 0
+    reported = 0
     total = 0
     for path in sorted(folder.glob("*.json")):
         try:
@@ -158,13 +194,22 @@ def main():
                     errors += lengths
                 elif not lengths:
                     errors.append("options now of comparable length: remove it from tools/option-length-baseline.txt")
+                shape = multiple_errors(q)
+                if label not in multiple_baseline:
+                    errors += shape
+                elif not shape:
+                    errors.append("multiple now of the expected shape: remove it from tools/multiple-shape-baseline.txt")
+                else:
+                    reported += 1
+                    for note in shape:
+                        print(f"{path.name}: {label}: note, written before the rule: {note}")
             if label in seen:
                 errors.append(f"duplicate id, also in {seen[label]}")
             seen[label] = path.name
             for e in errors:
                 print(f"{path.name}: {label}: {e}")
             failures += bool(errors)
-    print(f"{total} questions, {failures} invalid")
+    print(f"{total} questions, {failures} invalid, {reported} multiple written before the rule")
     return 1 if failures or total == 0 else 0
 
 

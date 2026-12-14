@@ -1,5 +1,6 @@
 @* The question of the day as a custom element (<dotdojo-question-du-jour lang="fr">), corrected on the host page.
    Same rendering and same endpoint as variant B; the verdict is said in words, never with colour alone. *@
+@using System.Globalization
 @inject HttpClient Http
 @inject IJSRuntime JS
 
@@ -17,6 +18,10 @@
         </header>
         <div class="dd-body">
             <p class="dd-statement">@question.Statement</p>
+            @if (question.HasSeveralAnswers)
+            {
+                <p class="dd-count">@string.Format(CultureInfo.InvariantCulture, Words.Count, question.CorrectKeys.Count)</p>
+            }
             @foreach ((Option option, int position) in question.Options.Select((o, i) => (o, i)))
             {
                 <button type="button" class="dd-option @OptionClass(option.Key)" aria-pressed="@chosen.Contains(option.Key).ToString().ToLowerInvariant()"
@@ -131,14 +136,15 @@
     private sealed record Option(string Key, string Text);
 
     private sealed record Texts(
-        string Title, string Check, string Right, string Yours, string Correct, string Review, string More, string Failed)
+        string Title, string Check, string Right, string Yours, string Correct, string Review, string More, string Failed,
+        string Count)
     {
         public static readonly Texts French = new(
             "Question du jour", "Valider", "Bonne réponse", "Ta réponse", "✔ Correct", "✘ À revoir",
-            "Fais un kata complet sur DotDojo →", "Question indisponible.");
+            "Fais un kata complet sur DotDojo →", "Question indisponible.", "{0} réponses");
 
         public static readonly Texts English = new(
             "Question of the day", "Check", "Right answer", "Your answer", "✔ Correct", "✘ To review",
-            "Do a full kata on DotDojo →", "Question unavailable.");
+            "Do a full kata on DotDojo →", "Question unavailable.", "{0} answers");
     }
 }

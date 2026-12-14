@@ -26,6 +26,28 @@ public class GradeExamTests
         counts.Values.Sum().Should().Be(exam.QuestionCount);
     }
 
+    [Theory]
+    [InlineData(Grade.White, "Junior,Medior")]
+    [InlineData(Grade.Yellow, "Junior,Medior")]
+    [InlineData(Grade.Green, "Junior,Medior,Senior")]
+    [InlineData(Grade.Blue, "Junior,Medior,Senior,Expert")]
+    [InlineData(Grade.Brown, "Junior,Medior,Senior,Expert")]
+    [InlineData(Grade.Black, "Junior,Medior,Senior,Expert")]
+    public void KataLevels_Should_OpenTheLevelsOfTheNextExam_AndBelow(Grade belt, string levels)
+    {
+        GradeExams.KataLevels(belt).Should().Equal(levels.Split(','));
+    }
+
+    [Theory]
+    [InlineData("Junior", Grade.White)]
+    [InlineData("Medior", Grade.White)]
+    [InlineData("Senior", Grade.Green)]
+    [InlineData("Expert", Grade.Blue)]
+    public void UnlockedAt_Should_GiveTheFirstBeltThatOpensTheLevel(string level, Grade belt)
+    {
+        GradeExams.UnlockedAt(level).Should().Be(belt);
+    }
+
     [Fact]
     public void Slots_Should_ShareEachFamilyBetweenTheLevels()
     {

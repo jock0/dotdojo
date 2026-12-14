@@ -1,5 +1,7 @@
 @* The theme cards of the Katas page, with their level and family filters as plain links: static rendering, no
-   script needed for them. *@
+   script needed for them. In Dojo mode the levels above the belt are locked (ADR 0011): the server does not know the
+   visitor, so it renders the white belt, and wwwroot/progress.js opens what the learner's belt opens. In free mode
+   every level is open and nothing is counted: no mastery on the cards. *@
 @inject IDojoApi Api
 
 <section class="bandeau">
@@ -7,12 +9,27 @@
         @Header
         <div class="filters">
             <span class="small label">@UiText.Level.In(Language) :</span>
-            <a class="pill @(level is null ? "on" : null)" href="@Filter(null, Family)">@UiText.AllLevels.In(Language)</a>
+            <a class="pill @(level is null ? "on" : null)" href="@Filter(null, Family)"
+               data-all-levels data-all="@UiText.AllLevels.In(Language)" data-template="@UiText.AllOpenLevelsTemplate.In(Language)">@UiText.AllOpenLevels(open).In(Language)</a>
             @foreach (string each in UiText.Levels)
             {
-                <a class="pill level @(level == each ? "on" : null)" href="@Filter(each, Family)" aria-current="@(level == each ? "true" : null)">
+                bool locked = !open.Contains(each);
+                <a class="pill level @(locked ? "lock" : null) @(level == each ? "on" : null)"
+                   href="@(locked ? null : Filter(each, Family))" aria-current="@(level == each ? "true" : null)"
+                   aria-disabled="@(locked ? "true" : null)" title="@(locked ? UiText.UnlocksAt(unlocks[each]).In(Language) : null)"
+                   data-level-pill data-level="@each" data-unlock="@unlocks[each]" data-href="@Filter(each, Family)">
+                    <svg class="padlock" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" /><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor" /></svg>
                     @each <i aria-hidden="true">@LevelBadge.Dots(each)</i> <span class="level-count">@AvailableAt(each)</span>
                 </a>
+            }
+            @if (!Free)
+            {
+                <ul class="lock-notes small muted">
+                    @foreach (string each in UiText.Levels.Where(l => unlocks[l] != White))
+                    {
+                        <li data-lock-note data-unlock="@unlocks[each]" hidden="@open.Contains(each)">@UiText.LevelUnlocksAt(each, unlocks[each]).In(Language)</li>
+                    }
+                </ul>
             }
         </div>
         <div class="filters">
@@ -39,13 +56,22 @@
     }
     else
     {
-        <ul class="themes mastery-grid">
-            @foreach ((ThemeEntry entry, int count) in shown)
+        @if (level is not null && !Free)
+        {
+            <p class="muted" data-locked-message data-unlock="@unlocks[level]" hidden="@open.Contains(level)">@UiText.LevelUnlocksAt(level, unlocks[level]).In(Language)</p>
+        }
+        <ul class="themes mastery-grid" data-level-grid data-level="@level"
+            data-one="@UiText.QuestionCount(1).In(Language)" data-many="@UiText.QuestionCountTemplate.In(Language)">
+            @foreach (ThemeInfo theme in shown)
             {
-                @* The whole card is the link. Mastery 0 and "Start" until wwwroot/progress.js reads the learner's. *@
-                <li>
-                    <a class="card theme mastery-card" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
-                       aria-label="@UiText.BeginKata(entry.Label).In(Language)"
+                ThemeEntry entry = ThemeCatalog.Get(theme.Code);
+                string[] levels = level is null ? OpenLevelsOf(theme) : [level];
+                int count = levels.Sum(theme.CountAt);
+                @* The whole card is the link. In Dojo mode, mastery 0 and "Start" until wwwroot/progress.js reads the learner's;
+                   a card of a locked level stays hidden until the script opens it. *@
+                <li hidden="@(count == 0 || !levels.All(open.Contains))" data-counts="@Counts(theme)">
+                    <a class="card theme mastery-card go-@ThemeCatalog.Slug(entry.Family)" href="@SiteLanguage.Href(Language, StartHref(entry.Code))"
+                       aria-label="@(Free ? UiText.PlayKata(entry.Label).In(Language) : UiText.BeginKata(entry.Label).In(Language))"
                        data-theme-code="@entry.Code"
                        data-continue="@UiText.Continue.In(Language)"
                        data-continue-label="@UiText.ContinueKata(entry.Label).In(Language)">
@@ -54,14 +80,18 @@
                             <span class="slug">@entry.Code</span>
                         </div>
                         <div class="theme-body">
-                            <p class="mastery-line">
-                                <span class="muted">@UiText.Mastery.In(Language)</span>
-                                <strong data-mastery>0 %</strong>
-                            </p>
-                            <progress class="progress thin" max="100" value="0" aria-hidden="true" data-mastery-bar></progress>
+                            @if (!Free)
+                            {
+                                <p class="mastery-line">
+                                    <span class="muted">@UiText.Mastery.In(Language)</span>
+                                    <strong data-mastery>0 %</strong>
+                                </p>
+                                <progress class="progress thin" max="100" value="0" aria-hidden="true" data-mastery-bar></progress>
+                            }
+                            <p class="muted" data-levels>@string.Join(" · ", levels)</p>
                             <p class="theme-foot">
-                                <span class="muted">@UiText.QuestionCountAt(count, level).In(Language)</span>
-                                <span class="go"><span data-action>@UiText.Begin.In(Language)</span> <span aria-hidden="true">→</span></span>
+                                <span class="muted" data-count>@UiText.QuestionCountAt(count, level).In(Language)</span>
+                                <span class="go"><span data-action>@(Free ? UiText.Play.In(Language) : UiText.Begin.In(Language))</span> <span aria-hidden="true">→</span></span>
                             </p>
                         </div>
                     </a>
@@ -72,10 +102,14 @@
 </section>
 
 @code {
+    private const string White = "White";
+
     private IReadOnlyList<ThemeInfo> themes = [];
+    private IReadOnlyDictionary<string, string> unlocks = new Dictionary<string, string>();
+    private string[] open = [];
     private string? level;
     private ThemeFamily? family;
-    private (ThemeEntry Entry, int Count)[] shown = [];
+    private ThemeInfo[] shown = [];
 
     /// <summary>The title and introduction shown above the filters.</summary>
     [Parameter, EditorRequired]
@@ -100,18 +134,32 @@
     [Parameter]
     public string? Family { get; set; }
 
+    /// <summary>True in free mode: every level open, no mastery.</summary>
+    [Parameter]
+    public bool Free { get; set; }
+
     protected override async Task OnParametersSetAsync()
     {
         level = UiText.Levels.Contains(Level) ? Level : null;
         family = ThemeCatalog.FromSlug(Family);
+        unlocks = Api.GetLevelUnlocks();
+
+        // The server renders the white belt in Dojo mode; the script opens the levels of the learner's belt.
+        open = Free ? [.. UiText.Levels] : [.. UiText.Levels.Where(l => unlocks[l] == White)];
 
         themes = await Api.GetThemesAsync();
         shown = [.. themes
-            .Select(t => (Entry: ThemeCatalog.Get(t.Code), Count: t.CountAt(level)))
-            .Where(t => t.Count > 0 && (family is null || t.Entry.Family == family))
-            .OrderBy(t => ThemeCatalog.Families.ToList().IndexOf(t.Entry.Family))
-            .ThenBy(t => t.Entry.Code, StringComparer.Ordinal)];
+            .Where(t => t.CountAt(level) > 0 && (family is null || ThemeCatalog.Get(t.Code).Family == family))
+            .OrderBy(t => ThemeCatalog.Families.ToList().IndexOf(ThemeCatalog.Get(t.Code).Family))
+            .ThenBy(t => t.Code, StringComparer.Ordinal)];
     }
+
+    // The levels of a card when no level is chosen: every open level where the theme has questions.
+    private string[] OpenLevelsOf(ThemeInfo theme) => [.. open.Where(l => theme.CountAt(l) > 0)];
+
+    // Every level of the theme, for the script to count again once it knows the belt.
+    private static string Counts(ThemeInfo theme) =>
+        System.Text.Json.JsonSerializer.Serialize(UiText.Levels.ToDictionary(l => l, theme.CountAt));
 
     // The questions really available at a level, in the family shown (all families when none is chosen).
     private int AvailableAt(string chosenLevel) => themes

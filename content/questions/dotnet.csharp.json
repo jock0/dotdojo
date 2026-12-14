@@ -278,13 +278,13 @@
   },
   {
     "id": "dotnet.csharp-0008",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which two statements about IDisposable are correct?",
-      "fr": "Quelles sont deux affirmations correctes sur IDisposable ?"
+      "en": "Which statements about IDisposable are correct?",
+      "fr": "Quelles affirmations sur IDisposable sont correctes ?"
     },
     "options": [
       {
@@ -812,13 +812,13 @@
   },
   {
     "id": "dotnet.csharp-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.csharp",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "Strongly typed IDs (e.g. readonly record struct OrderId(Guid Value)): which statements are correct? (choose two)",
-      "fr": "IDs fortement typés (ex. readonly record struct OrderId(Guid Value)) : quelles affirmations sont correctes ? (deux réponses)"
+      "en": "Strongly typed IDs (e.g. readonly record struct OrderId(Guid Value)): which statements are correct?",
+      "fr": "IDs fortement typés (ex. readonly record struct OrderId(Guid Value)) : quelles affirmations sont correctes ?"
     },
     "options": [
       {

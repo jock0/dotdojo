@@ -1,13 +1,13 @@
 [
   {
     "id": "scrum.artifacts-0001",
-    "version": 2,
+    "version": 3,
     "theme": "scrum.artifacts",
     "level": "junior",
     "type": "multiple",
     "statement": {
-      "en": "Which three are the Scrum artifacts?",
-      "fr": "Quels sont les trois artefacts de Scrum ?"
+      "en": "What are the Scrum artifacts?",
+      "fr": "Quels sont les artefacts de Scrum ?"
     },
     "options": [
       {

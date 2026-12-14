@@ -780,13 +780,13 @@
   },
   {
     "id": "dotnet.architecture-0020",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Which traits define a modular monolith? (choose three)",
-      "fr": "Quelles caractéristiques définissent un monolithe modulaire ? (trois réponses)"
+      "en": "Which traits define a modular monolith?",
+      "fr": "Quelles caractéristiques définissent un monolithe modulaire ?"
     },
     "options": [
       {
@@ -823,13 +823,13 @@
   },
   {
     "id": "dotnet.architecture-0021",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "Why do many teams remove MediatR and AutoMapper from .NET codebases in 2025-2026? (choose two)",
-      "fr": "Pourquoi beaucoup d'équipes retirent-elles MediatR et AutoMapper de leurs projets .NET en 2025-2026 ? (deux réponses)"
+      "en": "Why do many teams remove MediatR and AutoMapper from .NET codebases in 2025-2026?",
+      "fr": "Pourquoi beaucoup d'équipes retirent-elles MediatR et AutoMapper de leurs projets .NET en 2025-2026 ?"
     },
     "options": [
       {
@@ -906,13 +906,13 @@
   },
   {
     "id": "dotnet.architecture-0023",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "An API runs on 3 instances and a nightly job must run on only one of them. Which statements are correct? (choose two)",
-      "fr": "Une API tourne sur 3 instances et un job nocturne ne doit s'exécuter que sur l'une d'elles. Quelles affirmations sont correctes ? (deux réponses)"
+      "en": "An API runs on 3 instances and a nightly job must run on only one of them. Which statements are correct?",
+      "fr": "Une API tourne sur 3 instances et un job nocturne ne doit s'exécuter que sur l'une d'elles. Quelles affirmations sont correctes ?"
     },
     "options": [
       {
@@ -948,13 +948,13 @@
   },
   {
     "id": "dotnet.architecture-0024",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "A modular monolith uses one PostgreSQL database with one schema per module (events.*, ticketing.*, users.*). Which statements are correct? (choose two)",
-      "fr": "Un monolithe modulaire utilise une seule base PostgreSQL avec un schéma par module (events.*, ticketing.*, users.*). Quelles affirmations sont correctes ? (deux réponses)"
+      "en": "A modular monolith uses one PostgreSQL database with one schema per module (events.*, ticketing.*, users.*). Which statements are correct?",
+      "fr": "Un monolithe modulaire utilise une seule base PostgreSQL avec un schéma par module (events.*, ticketing.*, users.*). Quelles affirmations sont correctes ?"
     },
     "options": [
       {
@@ -1031,13 +1031,13 @@
   },
   {
     "id": "dotnet.architecture-0026",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.architecture",
     "level": "medior",
     "type": "multiple",
     "statement": {
-      "en": "In a .NET modular monolith, which pairings of a tool and its role are correct? (choose three)",
-      "fr": "Dans un monolithe modulaire .NET, quelles associations entre un outil et son rôle sont correctes ? (trois réponses)"
+      "en": "In a .NET modular monolith, which pairings of a tool and its role are correct?",
+      "fr": "Dans un monolithe modulaire .NET, quelles associations entre un outil et son rôle sont correctes ?"
     },
     "options": [
       {

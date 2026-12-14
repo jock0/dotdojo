@@ -1,6 +1,7 @@
 @page "/"
 @page "/en"
 @* Static server rendering: a public page that search engines can read. *@
+@using Microsoft.AspNetCore.Http
 @inject NavigationManager Navigation
 
 <PageTitle>DotDojo — @UiText.Tagline.In(language)</PageTitle>
@@ -14,15 +15,22 @@
             <div class="actions">
                 <a class="btn" href="@SiteLanguage.Href(language, "katas")">@UiText.StartAKata.In(language)</a>
                 <a class="btn sec" href="@SiteLanguage.Href(language, "question-du-jour")" data-enhance-nav="false">@UiText.QuestionOfTheDay.In(language)</a>
-                @* Hidden until wwwroot/progress.js reads that the visitor has reached the pass mark of the next belt. *@
-                <button type="button" class="btn grade-start" hidden
-                        data-grade-start
-                        data-template="@UiText.TakeYourExamTemplate.In(language)"
-                        data-belt-colours="@BeltColours"
-                        data-exam-path="@SiteLanguage.Href(language, "examen/")"></button>
+                @* Hidden until wwwroot/progress.js reads that the visitor has reached the pass mark of the next belt; not
+                   there at all in free mode, where nothing touches the grades. *@
+                @if (!free)
+                {
+                    <button type="button" class="btn grade-start" hidden
+                            data-grade-start
+                            data-template="@UiText.TakeYourExamTemplate.In(language)"
+                            data-belt-colours="@BeltColours"
+                            data-exam-path="@SiteLanguage.Href(language, "examen/")"></button>
+                }
             </div>
         </div>
-        <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="340" height="340" data-sensei />
+        @if (!free)
+        {
+            <img class="mascot" src="_content/DotDojo.Web/dotdojo-ceinture-blanche.svg" alt="" width="340" height="340" data-sensei />
+        }
     </div>
 </section>
 
@@ -55,14 +63,24 @@
             <p>@UiText.StepBlackText.In(language)</p>
         </div>
     </div>
+    <p class="rules-link"><a href="@SiteLanguage.Href(language, "a-propos#regles")">@UiText.SeeTheRules.In(language) <span aria-hidden="true">→</span></a></p>
 </section>
 
 @code {
     private string language = Languages.French;
+    private bool free;
+
+    // Static rendering: the request carries the mode cookie.
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
 
     // "jaune" per grade, for the script to fill in the button of the next belt.
     private string BeltColours => System.Text.Json.JsonSerializer.Serialize(
         new[] { "Yellow", "Green", "Blue", "Brown", "Black" }.ToDictionary(g => g, g => UiText.BeltColor(g).In(language)));
 
-    protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+    protected override void OnInitialized()
+    {
+        language = SiteLanguage.Of(Navigation);
+        free = SiteMode.IsFree(HttpContext);
+    }
 }

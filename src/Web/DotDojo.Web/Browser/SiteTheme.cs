@@ -43,23 +43,9 @@ public static class SiteTheme
     {
         ArgumentNullException.ThrowIfNull(endpoints);
 
-        return endpoints.MapGet("theme/{name}", (string name, string? retour, HttpContext context) =>
-        {
-            context.Response.Cookies.Append(CookieName, Of(name), new CookieOptions
-            {
-                MaxAge = TimeSpan.FromDays(365),
-                Path = "/",
-                HttpOnly = true,
-                // Always: behind the reverse proxy the request may arrive in plain HTTP; browsers accept it on localhost.
-                Secure = true,
-                SameSite = SameSiteMode.Lax,
-                IsEssential = true
-            });
-            return Results.LocalRedirect(IsLocal(retour) ? retour! : "/");
-        }).ExcludeFromDescription();
+        return endpoints.MapGet(
+            "theme/{name}",
+            (string name, string? retour, HttpContext context) => Preference.Remember(context, CookieName, Of(name), retour))
+            .ExcludeFromDescription();
     }
-
-    // "/katas" yes; "//evil.example" or "https://…" no: the redirect stays on the site.
-    private static bool IsLocal(string? path) =>
-        !string.IsNullOrEmpty(path) && path[0] == '/' && (path.Length == 1 || path[1] is not '/' and not '\\');
 }

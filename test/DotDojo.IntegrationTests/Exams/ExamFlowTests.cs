@@ -41,6 +41,13 @@ public sealed class ExamFlowTests(IntegrationTestWebAppFactory factory) : BaseIn
         questions.Should().AllSatisfy(q => q!["correction"].Should().BeNull("an exam is corrected at the end"));
         questions.Should().AllSatisfy(q => q!["themeCode"]!.GetValue<string>().Should().NotBeNullOrEmpty("the result is detailed by family"));
         running["correctCount"].Should().BeNull();
+        foreach (JsonNode? question in questions)
+        {
+            // How many answers each question expects, never which ones.
+            string id = question!["id"]!.GetValue<string>();
+            question["answerCount"]!.GetValue<int>().Should().Be((await CorrectKeysAsync(id)).Length);
+            question.ToJsonString().Should().NotContain("correctKeys");
+        }
 
         string first = questions[0]!["id"]!.GetValue<string>();
         string second = questions[1]!["id"]!.GetValue<string>();

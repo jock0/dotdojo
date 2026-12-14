@@ -67,7 +67,21 @@ public sealed class ComponentsTests : BunitContext
 
         single.FindAll("input[type=radio]").Should().HaveCount(2);
         several.FindAll("input[type=checkbox]").Should().HaveCount(3);
-        several.Markup.Should().Contain("Plusieurs réponses");
+    }
+
+    [Fact]
+    public void QuestionCard_Should_SayHowManyAnswersAreExpected_NeverWhich()
+    {
+        IRenderedComponent<QuestionCard> single = Render<QuestionCard>(p => p.Add(c => c.Question, FakeDojoApi.OneAnswer));
+        IRenderedComponent<QuestionCard> several = Render<QuestionCard>(p => p.Add(c => c.Question, FakeDojoApi.SeveralAnswers));
+        IRenderedComponent<QuestionCard> english = Render<QuestionCard>(p => p
+            .Add(c => c.Question, FakeDojoApi.SeveralAnswers)
+            .Add(c => c.Language, Languages.English));
+
+        single.Find(".question-id").TextContent.Should().EndWith("Une réponse");
+        several.Find(".question-id").TextContent.Should().EndWith("2 réponses");
+        english.Find(".question-id").TextContent.Should().EndWith("2 answers");
+        several.FindAll(".is-right, .option-mark").Should().BeEmpty("the count says how many, not which");
     }
 
     [Fact]

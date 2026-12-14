@@ -1047,13 +1047,13 @@
   },
   {
     "id": "dotnet.efcore-0027",
-    "version": 2,
+    "version": 3,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "For the read side of a CQRS application, a team hesitates between SQL queries with Dapper and LINQ queries through an IApplicationDbContext interface that exposes DbSet<> to the Application layer. Which statements are correct? (choose two)",
-      "fr": "Pour le côté lecture d'une application CQRS, une équipe hésite entre des requêtes SQL avec Dapper et des requêtes LINQ via une interface IApplicationDbContext qui expose des DbSet<> à la couche Application. Quelles affirmations sont correctes ? (deux réponses)"
+      "en": "For the read side of a CQRS application, a team hesitates between SQL queries with Dapper and LINQ queries through an IApplicationDbContext interface that exposes DbSet<> to the Application layer. Which statements are correct?",
+      "fr": "Pour le côté lecture d'une application CQRS, une équipe hésite entre des requêtes SQL avec Dapper et des requêtes LINQ via une interface IApplicationDbContext qui expose des DbSet<> à la couche Application. Quelles affirmations sont correctes ?"
     },
     "options": [
       {
@@ -1089,13 +1089,13 @@
   },
   {
     "id": "dotnet.efcore-0028",
-    "version": 1,
+    "version": 2,
     "theme": "dotnet.efcore",
     "level": "senior",
     "type": "multiple",
     "statement": {
-      "en": "SaveChanges throws DbUpdateConcurrencyException on a product update. Which reactions are valid? (choose two)",
-      "fr": "SaveChanges lève DbUpdateConcurrencyException lors d'une mise à jour de produit. Quelles réactions sont valables ? (deux réponses)"
+      "en": "SaveChanges throws DbUpdateConcurrencyException on a product update. Which reactions are valid?",
+      "fr": "SaveChanges lève DbUpdateConcurrencyException lors d'une mise à jour de produit. Quelles réactions sont valables ?"
     },
     "options": [
       {

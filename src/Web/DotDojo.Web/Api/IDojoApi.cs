@@ -9,11 +9,20 @@ public interface IDojoApi
     /// <summary>Les thèmes jouables, avec leur nombre de questions par niveau.</summary>
     Task<IReadOnlyList<ThemeInfo>> GetThemesAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Démarre un kata pour cet apprenant ; renvoie son identifiant ou le code d'erreur.</summary>
+    /// <summary>
+    /// La ceinture à partir de laquelle chaque niveau s'ouvre aux katas comptés (Mode Dojo) : <c>Senior</c> →
+    /// <c>Green</c>…
+    /// </summary>
+    IReadOnlyDictionary<string, string> GetLevelUnlocks();
+
+    /// <summary>
+    /// Démarre un kata pour cet apprenant, ou sans apprenant en mode libre (rien n'est compté) ; renvoie son identifiant
+    /// ou le code d'erreur.
+    /// </summary>
     Task<ApiResult<Guid>> StartKataAsync(
         string themeCode,
         int questionCount,
-        Guid learnerId,
+        Guid? learnerId,
         string? level = null,
         CancellationToken cancellationToken = default);
 

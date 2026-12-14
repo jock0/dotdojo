@@ -30,12 +30,14 @@ public sealed record ExamResponse(
 
 /// <summary>
 /// Une question d'examen, avec la réponse choisie ; la correction est nulle tant que l'examen court. Son thème donne
-/// sa famille, pour le détail du résultat.
+/// sa famille, pour le détail du résultat. <paramref name="AnswerCount"/> dit combien de réponses sont attendues, sans
+/// dire lesquelles.
 /// </summary>
 public sealed record ExamQuestionResponse(
     string Id,
     string Level,
     bool HasSeveralAnswers,
+    int AnswerCount,
     TextResponse Statement,
     IReadOnlyList<OptionResponse> Options,
     IReadOnlyList<string> SelectedKeys,

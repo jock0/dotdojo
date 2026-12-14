@@ -45,6 +45,32 @@
     opacity: 0.85;
 }
 
+/* A level above the belt (Dojo mode): visible, dashed, with a padlock, and not a link. */
+.padlock {
+    display: none;
+}
+
+.level.lock {
+    opacity: 0.45;
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+.level.lock .padlock {
+    display: inline;
+}
+
+.lock-notes {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+}
+
+.lock-notes li:not([hidden]) ~ li:not([hidden])::before {
+    content: " · ";
+    white-space: pre;
+}
+
 .themes {
     list-style: none;
 }
@@ -156,9 +182,31 @@
     font-size: 13px;
 }
 
-.mastery-card:hover .go,
-.mastery-card:focus-visible .go {
-    color: var(--accent);
+/* On hover, the link takes the colour of the card's family, in its text shade: 4.5:1 at least on the paper of every
+   theme (wwwroot/app.css). */
+.go-language:hover .go,
+.go-language:focus-visible .go {
+    color: var(--fam-langage-texte);
+}
+
+.go-data:hover .go,
+.go-data:focus-visible .go {
+    color: var(--fam-donnees-texte);
+}
+
+.go-architecture:hover .go,
+.go-architecture:focus-visible .go {
+    color: var(--fam-architecture-texte);
+}
+
+.go-practices:hover .go,
+.go-practices:focus-visible .go {
+    color: var(--fam-pratiques-texte);
+}
+
+.go-scrum:hover .go,
+.go-scrum:focus-visible .go {
+    color: var(--fam-scrum-texte);
 }
 
 @media (max-width: 700px) {

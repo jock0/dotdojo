@@ -1,4 +1,5 @@
 using DotDojo.Common.Domain;
+using DotDojo.Common.Domain.Grades;
 
 namespace DotDojo.Modules.Sessions.Domain.Katas;
 
@@ -17,6 +18,11 @@ public static class KataErrors
     public static Error NoQuestions(string themeCode) => Error.NotFound(
         "Katas.NoQuestions",
         $"The theme '{themeCode}' has no question available yet");
+
+    /// <summary>En Mode Dojo, le niveau demandé n'est pas encore ouvert à la ceinture de l'apprenant (ADR 0011).</summary>
+    public static Error LevelLocked(string level, Grade unlockedAt) => Error.Conflict(
+        "Katas.LevelLocked",
+        $"The {level} level opens at the {unlockedAt} belt");
 
     /// <summary>Le tirage est vide, trop long ou contient un doublon.</summary>
     public static readonly Error InvalidQuestionSet = Error.Problem(
