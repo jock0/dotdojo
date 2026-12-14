@@ -101,7 +101,7 @@ public sealed class PagesTests : BaseIntegrationTest
         katas.Should().NotContain("data-grade-card").And.NotContain("data-sensei");
         katas.Should().NotContain("aria-disabled=\"true\"").And.NotContain("se débloque");
         katas.Should().NotContain("href=\"progression\"", "the Progress page leaves the menu");
-        katas.Should().Contain("Mode libre").And.Contain("Repasser en Mode Dojo");
+        katas.Should().Contain("Mode libre").And.Contain("Repasser en mode Dojo");
 
         string home = await PageAsync("/", free: true);
         home.Should().NotContain("data-grade-start").And.NotContain("data-sensei");
@@ -128,9 +128,10 @@ public sealed class PagesTests : BaseIntegrationTest
     {
         (await PageAsync("/")).Should().Contain("href=\"a-propos\"");
 
-        string about = await PageAsync("/a-propos");
+        // French typography: a no-break space before the question mark.
+        string about = WebUtility.HtmlDecode(await PageAsync("/a-propos"));
         about.Should().Contain("id=\"regles\"").And.Contain("Les règles du dojo");
-        about.Should().Contain("Niveaux à débloquer").And.Contain("Examen raté ?").And.Contain("Mode libre");
+        about.Should().Contain("Niveaux à débloquer").And.Contain("Examen raté ?").And.Contain("Mode libre");
         about.Should().NotContain("Voir le code", "the footer already links the code, the documentation and the site");
     }
 
@@ -218,7 +219,7 @@ public sealed class PagesTests : BaseIntegrationTest
     [InlineData("/a-propos", "Les règles du dojo")]
     [InlineData("/en/a-propos", "The rules of the dojo")]
     [InlineData("/confidentialite", "ni publicité, ni traceur")]
-    [InlineData("/confidentialite", "Un seul cookie, posé quand tu choisis un thème de couleurs")]
+    [InlineData("/confidentialite", "Trois cookies au plus, aucun pour la publicité")]
     [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]
     [InlineData("/en/question-du-jour", "<dotdojo-question-du-jour lang=\"en\">")]
     [InlineData("/", "data-grade-start")]
