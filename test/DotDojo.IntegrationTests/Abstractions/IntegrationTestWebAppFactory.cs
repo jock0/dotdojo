@@ -48,6 +48,9 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
                 Environment.SetEnvironmentVariable($"{module}__{box}__BatchSize", "500");
             }
         }
+
+        // Every test calls from the same address: the answers of the question of the day must not reach its limit.
+        Environment.SetEnvironmentVariable("Widget__AnswersPerMinute", "1000");
     }
 
     public async Task InitializeAsync()

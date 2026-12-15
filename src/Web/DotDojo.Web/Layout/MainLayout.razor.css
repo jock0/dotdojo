@@ -3,8 +3,8 @@
     background: var(--blanc);
 }
 
-/* Wider than the pages: logo, menu, languages, mode switch, colour themes and the start button hold on one line from
-   1280 px. */
+/* Wider than the pages: logo, menu, languages, mode switch and start button on a first line, the colour themes on a
+   second one. */
 .top .wrap {
     max-width: 1240px;
     display: flex;
@@ -137,17 +137,15 @@
     gap: 12px;
 }
 
-/* Under 1280 px the header holds on two lines: logo, menu, languages and mode switch, then the colour themes and the
-   start button on the right, instead of the start button alone on the left. */
-@media (max-width: 1279px) {
-    .colour-themes {
-        order: 4;
-        margin-left: auto;
-    }
+/* With the Question of the day in the menu, the header holds on two lines: logo, menu, languages, mode switch and the
+   start button, then the colour themes on the right; never the start button alone on the left. */
+.start {
+    order: 4;
+}
 
-    .start {
-        order: 5;
-    }
+.colour-themes {
+    order: 5;
+    margin-left: auto;
 }
 
 /* On a phone the menu goes on its own line under the logo, and the start button gives way to it. */
@@ -172,7 +170,8 @@
         order: 3;
         width: 100%;
         margin-left: 0;
-        gap: 20px;
+        flex-wrap: wrap;
+        gap: 6px 20px;
     }
 
     .colour-themes {

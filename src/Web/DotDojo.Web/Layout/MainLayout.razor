@@ -15,6 +15,8 @@
             {
                 <NavLink href="@SiteLanguage.Href(language, "progression")">@UiText.Progress.In(language)</NavLink>
             }
+            @* A full load: the page runs the widget script, which enhanced navigation would not start. *@
+            <NavLink href="@SiteLanguage.Href(language, "question-du-jour")" data-enhance-nav="false">@UiText.QuestionOfTheDay.In(language)</NavLink>
             <NavLink href="@SiteLanguage.Href(language, "a-propos")">@UiText.About.In(language)</NavLink>
         </nav>
         <a class="lang" href="@SiteLanguage.Switch(Navigation)" hreflang="@Other" title="@UiText.OtherLanguage.In(language)">

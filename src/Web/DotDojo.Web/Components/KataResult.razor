@@ -3,7 +3,7 @@
     <div class="wrap section result-head">
         <div>
             <p class="pill">@UiText.Kata.In(Language) @theme.Label.In(Language)@(Kata.Level is null ? null : $" · {Kata.Level}")</p>
-            <h1 class="stair score">@Kata.CorrectCount / @Kata.QuestionCount</h1>
+            <h1 class="headline score">@Kata.CorrectCount / @Kata.QuestionCount</h1>
             <p class="message">@UiText.ResultMessage(Kata.CorrectCount, Kata.QuestionCount).In(Language)</p>
             @if (Kata.Counted)
             {

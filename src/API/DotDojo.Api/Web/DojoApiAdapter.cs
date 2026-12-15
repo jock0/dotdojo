@@ -1,6 +1,7 @@
 using DotDojo.Common.Domain;
 using DotDojo.Common.Domain.Grades;
 using DotDojo.Modules.Progression.Application.Progress.GetProgress;
+using DotDojo.Modules.Questions.Application.Answers.GetQuestionOfTheDayStats;
 using DotDojo.Modules.Sessions.Application.Grades.StartGradeExam;
 using DotDojo.Modules.Sessions.Application.Exams.FinishExam;
 using DotDojo.Modules.Sessions.Application.Exams.GetExam;
@@ -201,6 +202,33 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
 
     public async Task<ApiResult<bool>> FinishExamAsync(Guid examId, CancellationToken cancellationToken = default) =>
         ToApiResult(await sender.Send(new FinishExamCommand(examId), cancellationToken));
+
+    public async Task<QuestionOfTheDayStatsView> GetQuestionOfTheDayStatsAsync(
+        int days,
+        CancellationToken cancellationToken = default)
+    {
+        Result<QuestionOfTheDayStatsResponse> result = await sender.Send(new GetQuestionOfTheDayStatsQuery(days), cancellationToken);
+        if (result.IsFailure)
+        {
+            return QuestionOfTheDayStatsView.Empty(DateOnly.FromDateTime(DateTime.UtcNow));
+        }
+
+        QuestionOfTheDayStatsResponse stats = result.Value;
+        return new QuestionOfTheDayStatsView(
+            stats.Today.Day,
+            stats.Today.QuestionId,
+            stats.Today.ThemeCode,
+            stats.Today.Answers,
+            stats.Today.Correct,
+            stats.Answers,
+            stats.Correct,
+            [.. stats.Days.Select(d => new DayCountView(d.Day, d.Answers, d.Correct))],
+            [.. stats.Sources.Select(s => new SourceCountView(s.Source, s.Channel, s.Answers, s.Correct))],
+            stats.Sites,
+            stats.MostMissed is { } missed
+                ? new MostMissedView(missed.QuestionId, new WebText(missed.Statement.En, missed.Statement.Fr), missed.Answers, missed.Correct)
+                : null);
+    }
 
     // The statements live in Sessions, the answers in Progression: the host joins them for the screen.
     private async Task<Dictionary<string, WebText>> StatementsAsync(

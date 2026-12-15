@@ -3,6 +3,9 @@ using DotDojo.Common.Infrastructure.Messaging;
 using DotDojo.Common.Infrastructure.Outbox;
 using DotDojo.Common.Presentation.Endpoints;
 using DotDojo.Modules.Questions.Application.Abstractions.Data;
+using DotDojo.Modules.Questions.Domain.Answers;
+using DotDojo.Modules.Questions.Infrastructure.Answers;
+using DotDojo.Modules.Questions.Presentation.Widget;
 using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
 using DotDojo.Modules.Questions.Domain.Questions;
 using DotDojo.Modules.Questions.Domain.Themes;
@@ -29,6 +32,9 @@ public static class QuestionsModule
 
         services.AddEndpoints(Presentation.AssemblyReference.Assembly);
 
+        // The sites allowed to show the widget: the same list as the CORS of the host, read to name the source of an answer.
+        services.Configure<WidgetOptions>(configuration.GetSection(WidgetOptions.Section));
+
         return services;
     }
 
@@ -48,6 +54,7 @@ public static class QuestionsModule
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<QuestionsDbContext>());
 
         services.AddScoped<IQuestionRepository, QuestionRepository>();
+        services.AddScoped<IDailyAnswerCountRepository, DailyAnswerCountRepository>();
         services.AddScoped<IThemeRepository, ThemeRepository>();
         services.AddSingleton<IQuestionContentSource, JsonQuestionContentSource>();
     }

@@ -1,42 +1,218 @@
 @page "/question-du-jour"
 @page "/en/question-du-jour"
-@* Static server rendering: the page shows the same widget other sites embed (ADR 0008), served from here.
-   Links to this page skip enhanced navigation (data-enhance-nav="false"): a script added by enhanced navigation
-   would not run. *@
+@* Static server rendering: the page shows the same widget other sites embed (ADR 0008), served from here, then the
+   anonymous counter (ADR 0012). Links to this page skip enhanced navigation (data-enhance-nav="false"): a script added
+   by enhanced navigation would not run. No style attribute anywhere (CSP): the bars of the chart take a class. *@
 @inject NavigationManager Navigation
 @inject IOptions<SiteLinks> Links
+@inject IDojoApi Api
 
-<PageTitle>DotDojo — @UiText.QuestionOfTheDay.In(language)</PageTitle>
+<PageTitle>DotDojo — @UiText.QuestionOfTheDayTitle.In(language)</PageTitle>
 
 <section class="bandeau">
     <div class="wrap intro">
-        <h1 class="stair">@UiText.QuestionOfTheDay.In(language)</h1>
+        <h1 class="headline">@UiText.QuestionOfTheDayTitle.In(language)</h1>
         <p>@UiText.QuestionOfTheDayIntro.In(language)</p>
     </div>
 </section>
 
-<section class="wrap section layout">
-    <div class="widget">
-        <dotdojo-question-du-jour lang="@language"></dotdojo-question-du-jour>
+<section class="wrap section">
+    <div class="today-grid">
+        <div class="widget">
+            <dotdojo-question-du-jour lang="@language" source="@Source"></dotdojo-question-du-jour>
+        </div>
+
+        <div class="side">
+            @* Filled in again by wwwroot/question-du-jour.js once the visitor has answered: the texts come from the data
+               attributes, in the language of the page. *@
+            <div class="card today" data-today
+                 data-answers-one="@UiText.AnswerCountOneTemplate.In(language)"
+                 data-answers-many="@UiText.AnswerCountManyTemplate.In(language)"
+                 data-percent="@UiText.PercentTemplate.In(language)"
+                 data-other-source="@UiText.SourceName(UiText.OtherSource).In(language)">
+                <p class="label">@UiText.Today.In(language)</p>
+                <p class="big" data-today-answers>@UiText.AnswerCount(stats.TodayAnswers).In(language)</p>
+                <p class="rate">@Typography.Colon(UiText.RightAnswers).In(language) <b data-today-rate>@Rate(stats.TodayCorrect, stats.TodayAnswers)</b></p>
+                <progress class="progress ok" max="100" value="@(Percent(stats.TodayCorrect, stats.TodayAnswers) ?? 0)" data-today-bar aria-label="@UiText.RightAnswers.In(language)"></progress>
+                <p class="note" data-detail-note>@UiText.DetailAfterAnswer.In(language)</p>
+                <div class="detail" data-detail hidden>
+                    <h3>@UiText.ByAnswer.In(language)</h3>
+                    <ol class="by-answer" data-by-answer></ol>
+                    <h3>@UiText.BySite.In(language)</h3>
+                    <ul class="by-site" data-by-site></ul>
+                </div>
+            </div>
+            <div class="card more">
+                <p><b>@UiText.GoFurtherTitle.In(language)</b> @UiText.GoFurtherText.In(language)</p>
+                <a class="btn cta" href="@KataHref">@UiText.TakeAKata.In(language)</a>
+            </div>
+        </div>
     </div>
+
+    <h2 class="block-title">@UiText.WhoAnswers.In(language)</h2>
+    <p class="block-lead">@UiText.WhoAnswersText.In(language)</p>
+    <div class="tiles">
+        <div class="card tile">
+            <p class="label">@UiText.AnswersLastDays.In(language)</p>
+            <p class="value" data-tile="answers">@stats.Answers</p>
+        </div>
+        <div class="card tile">
+            <p class="label">@UiText.RightAnswers.In(language)</p>
+            <p class="value" data-tile="right">@Rate(stats.Correct, stats.Answers)</p>
+        </div>
+        <div class="card tile">
+            <p class="label">@UiText.SitesShowingIt.In(language)</p>
+            <p class="value" data-tile="sites">@stats.Sites</p>
+        </div>
+        <div class="card tile missed">
+            <p class="label">@UiText.MostMissed.In(language)</p>
+            <p class="missed-text" data-tile="missed">
+                @if (stats.MostMissed is { } missed)
+                {
+                    @($"{ShortTitle(missed.Statement)} · {Rate(missed.Correct, missed.Answers)}")
+                }
+                else
+                {
+                    @UiText.NoValue
+                }
+            </p>
+        </div>
+    </div>
+
+    <div class="charts">
+        <div class="card chart">
+            <h3>@UiText.AnswersPerDay.In(language)</h3>
+            <ol class="bars" data-days>
+                @foreach (DayCountView day in stats.Days)
+                {
+                    <li class="day" aria-label="@UiText.DayBar(day.Day.DayOfWeek, day.Answers).In(language)">
+                        <span class="count" aria-hidden="true">@day.Answers</span>
+                        <span class="track" aria-hidden="true"><span class="bar h-@BarStep(day.Answers)"></span></span>
+                        <span class="weekday" aria-hidden="true">@UiText.WeekDay(day.Day.DayOfWeek).In(language)</span>
+                    </li>
+                }
+            </ol>
+        </div>
+        <div class="card sources">
+            <h3>@UiText.BySource.In(language)</h3>
+            <table class="by-source">
+                <thead>
+                    <tr>
+                        <th scope="col">@UiText.Site.In(language)</th>
+                        <th scope="col">@UiText.Integration.In(language)</th>
+                        <th scope="col">@UiText.Answers.In(language)</th>
+                        <th scope="col">@UiText.Right.In(language)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (stats.Sources.Count == 0)
+                    {
+                        <tr><td colspan="4" class="empty">@UiText.NoAnswerYet.In(language)</td></tr>
+                    }
+                    @foreach (SourceCountView source in stats.Sources)
+                    {
+                        <tr data-source="@source.Source" data-channel="@source.Channel">
+                            <td><b>@UiText.SourceName(source.Source).In(language)</b></td>
+                            <td><span class="pill channel">@UiText.Channel(source.Channel).In(language)</span></td>
+                            <td>@source.Answers</td>
+                            <td>@Rate(source.Correct, source.Answers)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <h2 class="block-title">@UiText.EmbedTitle.In(language)</h2>
+    <p class="block-lead">@UiText.EmbedOriginsLead.In(language)<a href="@Links.Value.CompanyUrl">M.A CONSULT</a>@UiText.EmbedOriginsTail.In(language)</p>
     <div class="embed">
-        <h2>@UiText.EmbedTitle.In(language)</h2>
-        <p>@UiText.EmbedText.In(language)</p>
-        <p>@UiText.EmbedOriginsLead.In(language)<a href="@Links.Value.CompanyUrl">M.A CONSULT</a>@UiText.EmbedOriginsTail.In(language)</p>
-        <pre><code>@Snippet</code></pre>
+        <div class="card way">
+            <div class="way-head"><h3>@UiText.WidgetTitle.In(language)</h3><span class="pill">@UiText.WidgetPill.In(language)</span></div>
+            <p>@UiText.WidgetText.In(language)</p>
+            <pre><code data-snippet="widget">@WidgetSnippet</code></pre>
+        </div>
+        <div class="card way">
+            <div class="way-head"><h3>@UiText.JsonApiTitle.In(language)</h3><span class="pill">@UiText.JsonApiPill.In(language)</span></div>
+            <p>@UiText.JsonApiText.In(language)</p>
+            <pre><code data-snippet="api">@ApiSnippet</code></pre>
+        </div>
     </div>
 </section>
 
 <script src="_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+<script src="_content/DotDojo.Web/question-du-jour.js" defer></script>
 
 @code {
-    private string language = Languages.French;
+    // The days of the dashboard: the past week, today included.
+    private const int Days = 7;
 
-    private string Snippet =>
+    // A source name in ?src= is a host or a short word: anything longer is cut, the server decides what it counts as.
+    private const int MaxSourceLength = 100;
+
+    // The most missed question is named by the start of its statement.
+    private const int ShortTitleLength = 60;
+
+    private string language = Languages.French;
+    private QuestionOfTheDayStatsView stats = QuestionOfTheDayStatsView.Empty(DateOnly.MinValue);
+
+    /// <summary>
+    /// La source que nomme le lien vers la page (<c>?src=maconsult.ltd</c>), transmise au widget, qui l'envoie avec la
+    /// réponse ; le serveur ne la garde que si elle fait partie des sources acceptées.
+    /// </summary>
+    [SupplyParameterFromQuery(Name = "src")]
+    public string? Src { get; set; }
+
+    private string? Source => string.IsNullOrWhiteSpace(Src) ? null : Src.Trim()[..Math.Min(Src.Trim().Length, MaxSourceLength)];
+
+    private string KataHref => stats.ThemeCode is { } theme
+        ? SiteLanguage.Href(language, $"katas/new/{Uri.EscapeDataString(theme)}")
+        : SiteLanguage.Href(language, "katas");
+
+    private string WidgetSnippet =>
         $"""
          <script src="{Navigation.BaseUri}_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
          <dotdojo-question-du-jour lang="{language}"></dotdojo-question-du-jour>
          """;
 
-    protected override void OnInitialized() => language = SiteLanguage.Of(Navigation);
+    private string ApiSnippet =>
+        $"""
+         GET {Navigation.BaseUri}api/widget/question-of-the-day?lang={language}
+         → {"{"} "day", "id", "level", "statement", "options", "correctKeys", "explanation" {"}"}
+         """;
+
+    protected override async Task OnInitializedAsync()
+    {
+        language = SiteLanguage.Of(Navigation);
+        stats = await Api.GetQuestionOfTheDayStatsAsync(Days);
+    }
+
+    private static int? Percent(int correct, int answers) =>
+        answers == 0 ? null : (int)Math.Round(100.0 * correct / answers, MidpointRounding.AwayFromZero);
+
+    private string Rate(int correct, int answers) =>
+        Percent(correct, answers) is { } percent ? Typography.Percent(percent).In(language) : UiText.NoValue;
+
+    // The height of a bar, in steps of 5 % of the busiest day: a class, never a style attribute (CSP).
+    private int BarStep(int answers)
+    {
+        int busiest = stats.Days.Count == 0 ? 0 : stats.Days.Max(d => d.Answers);
+        if (answers == 0 || busiest == 0)
+        {
+            return 0;
+        }
+
+        return Math.Max(5, (int)Math.Round(answers * 20.0 / busiest, MidpointRounding.AwayFromZero) * 5);
+    }
+
+    private string ShortTitle(Text statement)
+    {
+        string text = Typography.Display(statement, language);
+        if (text.Length <= ShortTitleLength)
+        {
+            return text;
+        }
+
+        int cut = text.LastIndexOf(' ', ShortTitleLength);
+        return $"{text[..(cut > 0 ? cut : ShortTitleLength)].TrimEnd(',', ';', ':', Typography.NoBreakSpace[0])}…";
+    }
 }

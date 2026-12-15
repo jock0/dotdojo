@@ -4,6 +4,10 @@
  *   <script src="https://<dotdojo>/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
  *   <dotdojo-question-du-jour lang="fr"></dotdojo-question-du-jour>
  * Texts from the API are only ever set through textContent: nothing from the network becomes HTML.
+ * Once the visitor has answered, the answer is counted, anonymously and once per loaded question
+ * (POST /api/widget/answer, no cookie), and a "dotdojo-answer" event carries the totals of the day to the host page.
+ * The host page may set a few custom properties on the element: --dotdojo-ink, --dotdojo-paper, --dotdojo-head,
+ * --dotdojo-accent, --dotdojo-font and --dotdojo-radius.
  */
 (() => {
   const script = document.currentScript;
@@ -119,6 +123,41 @@
         body.append(el("p", "verdict", isRight ? t.correct : t.review), el("p", "explanation", typeset(question.explanation, language)));
         const more = body.appendChild(el("a", null, t.more));
         more.href = `${origin}/${language === "en" ? "en/" : ""}katas/new/${encodeURIComponent(question.themeCode)}`;
+        count();
+      };
+
+      // The anonymous counter: the day, the question and the keys chosen, nothing about the visitor. The server names
+      // the source from the Origin of the call; the "source" attribute only matters on DotDojo's own page (?src=).
+      let counted = false;
+      const count = async () => {
+        if (counted) return;
+        counted = true;
+        let tally = null;
+        try {
+          const response = await fetch(`${origin}/api/widget/answer`, {
+            method: "POST",
+            credentials: "omit",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              questionId: question.id,
+              date: question.day,
+              option: [...chosen].sort().join(","),
+              source: this.getAttribute("source") || undefined
+            })
+          });
+          if (response.ok) tally = await response.json();
+        } catch {
+          // Not counted: the correction is already on screen and nothing else depends on it.
+        }
+        this.dispatchEvent(new CustomEvent("dotdojo-answer", {
+          bubbles: true,
+          composed: true,
+          detail: {
+            tally,
+            correctKeys: question.correctKeys,
+            options: buttons.map(({ option }, position) => ({ key: option.key, letter: String.fromCharCode(65 + position) }))
+          }
+        }));
       };
     }
   }

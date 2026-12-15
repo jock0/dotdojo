@@ -63,4 +63,10 @@ public interface IDojoApi
 
     /// <summary>Termine l'examen ; le terminer une seconde fois ne fait rien.</summary>
     Task<ApiResult<bool>> FinishExamAsync(Guid examId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Le compteur anonyme de la question du jour sur les <paramref name="days"/> derniers jours, aujourd'hui compris ;
+    /// sans le détail des réponses du jour, que la page ne montre qu'après la réponse du visiteur.
+    /// </summary>
+    Task<QuestionOfTheDayStatsView> GetQuestionOfTheDayStatsAsync(int days, CancellationToken cancellationToken = default);
 }

@@ -151,6 +151,36 @@ public sealed record FamilyReadinessView(string Family, int Weight, int Answers,
 /// <summary>Une question à revoir sur la page Progression, avec son énoncé quand il est connu.</summary>
 public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime LastAnsweredOnUtc, Text? Statement);
 
+/// <summary>
+/// Le compteur anonyme de la question du jour sur les derniers jours : la question d'aujourd'hui et ses réponses, puis
+/// les réponses par jour et par source, et la question la plus ratée.
+/// </summary>
+public sealed record QuestionOfTheDayStatsView(
+    DateOnly Today,
+    string? QuestionId,
+    string? ThemeCode,
+    int TodayAnswers,
+    int TodayCorrect,
+    int Answers,
+    int Correct,
+    IReadOnlyList<DayCountView> Days,
+    IReadOnlyList<SourceCountView> Sources,
+    int Sites,
+    MostMissedView? MostMissed)
+{
+    /// <summary>Un compteur sans réponse, quand les totaux ne sont pas lisibles.</summary>
+    public static QuestionOfTheDayStatsView Empty(DateOnly today) => new(today, null, null, 0, 0, 0, 0, [], [], 0, null);
+}
+
+/// <summary>Les réponses d'un jour, pour le graphique « Réponses par jour ».</summary>
+public sealed record DayCountView(DateOnly Day, int Answers, int Correct);
+
+/// <summary>Les réponses d'une source (un site, ou <c>autre</c>) par un canal : <c>Page</c>, <c>Widget</c>, <c>Link</c>.</summary>
+public sealed record SourceCountView(string Source, string Channel, int Answers, int Correct);
+
+/// <summary>La question la moins réussie de la période, avec son énoncé.</summary>
+public sealed record MostMissedView(string QuestionId, Text Statement, int Answers, int Correct);
+
 /// <summary>Les deux langues de l'interface ; l'anglais se lit dans l'adresse (<c>/en/…</c>).</summary>
 public static class Languages
 {

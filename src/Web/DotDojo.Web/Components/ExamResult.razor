@@ -7,7 +7,7 @@
             <img class="grade-sensei" src="_content/DotDojo.Web/@UiText.BeltImage(Exam.Passed == true ? grade : null)" alt="" width="160" height="160" />
             <p class="pill">@UiText.GradeExamTitle(grade).In(Language)</p>
             <h1 class="outcome">@(Exam.Passed == true ? UiText.BeltEarned(grade).In(Language) : UiText.ExamFailed.In(Language))</h1>
-            <p class="stair score">@Exam.CorrectCount / @Exam.QuestionCount</p>
+            <p class="headline score">@Exam.CorrectCount / @Exam.QuestionCount</p>
             <h2 class="small by-family-title">@UiText.ByFamily.In(Language)</h2>
             <ul class="by-family">
                 @foreach ((ThemeFamily family, int right, int total) in ByFamily())

@@ -250,9 +250,11 @@ pre {
     font-variant-ligatures: none;
 }
 
+/* Titles in the colour of the text, without any shadow (docs/reference/interface.md). */
 h1, h2, h3 {
     font-family: var(--titre);
-    font-weight: 900;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     line-height: 1.1;
 }
 
@@ -282,10 +284,9 @@ h3 {
     border-bottom: 3px solid var(--encre);
 }
 
-/* Stair titles: yellow then blue offset shadows. */
-.stair {
+/* The large title of a page head. */
+.headline {
     font-size: 56px;
-    text-shadow: 3px 3px 0 var(--jaune), 6px 6px 0 var(--bleu);
 }
 
 /* Buttons: one primary button per screen. */
@@ -466,7 +467,7 @@ a.pill:hover {
 }
 
 @media (max-width: 700px) {
-    .stair { font-size: 40px; }
+    .headline { font-size: 40px; }
     .g2, .g3, .g5 { grid-template-columns: minmax(0, 1fr); }
     .wrap { padding-left: 16px; padding-right: 16px; }
 }

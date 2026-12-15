@@ -9,6 +9,11 @@ Trois éléments portent un sens visuel. Chacun a une forme qui lui est propre.
 | **Ceinture** | Oui, sa couleur | Le sensei qui la porte, jamais un fond ([ADR 0011](../adr/0011-ceinture-globale-par-examen-de-grade.md)) |
 | **Correction** | Jamais seule | Une icône et un mot : « Correct », « À revoir » |
 
+## Titres
+
+Les titres sont en Inter 800, dans la couleur du texte, sans ombre portée. Le grand titre d'une page prend la classe
+`headline` (`wwwroot/app.css`).
+
 ## Familles de thèmes
 
 Les teintes des familles évitent les couleurs des ceintures (blanc, jaune, vert, bleu, marron, noir) : une carte

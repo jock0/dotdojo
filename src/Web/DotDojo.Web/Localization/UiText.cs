@@ -9,6 +9,8 @@ namespace DotDojo.Web.Localization;
 /// </summary>
 internal static class UiText
 {
+    private const string NoBreak = Typography.NoBreakSpace;
+
     // Shared: header, footer, buttons.
     public static readonly Text Tagline = new(
         "One question, one explanation, no gap at the interview.",
@@ -96,21 +98,129 @@ internal static class UiText
         "The same question for everyone today, corrected on the spot. Tomorrow, another one.",
         "La même question pour tout le monde aujourd'hui, corrigée sur place. Demain, une autre.");
 
-    public static readonly Text EmbedTitle = new("Put it on your site", "Pose-la sur ton site");
+    /// <summary>Le titre de la page Question du jour ; le menu garde « Question du jour ».</summary>
+    public static readonly Text QuestionOfTheDayTitle = new(".NET question of the day", "Question du jour");
 
-    public static readonly Text EmbedText = new(
-        "Two lines in your page, a few kilobytes, no cookie.",
-        "Deux lignes dans ta page, quelques kilo-octets, aucun cookie.");
+    public static readonly Text Today = new("Today", "Aujourd'hui");
 
-    /// <summary>La phrase des origines autorisées, avant le lien vers M.A CONSULT.</summary>
+    /// <summary>« 1 réponse », « 12 réponses ».</summary>
+    public static Text AnswerCount(int count) => count == 1
+        ? new("1 answer", "1 réponse")
+        : new($"{count} answers", $"{count} réponses");
+
+    /// <summary>
+    /// Le même nombre, complété dans le navigateur (wwwroot/question-du-jour.js) : un modèle pour une réponse, un pour
+    /// plusieurs.
+    /// </summary>
+    public static readonly Text AnswerCountOneTemplate = new("{0} answer", "{0} réponse");
+
+    /// <summary>Voir <see cref="AnswerCountOneTemplate"/>.</summary>
+    public static readonly Text AnswerCountManyTemplate = new("{0} answers", "{0} réponses");
+
+    public static readonly Text RightAnswers = new("Right answers", "Bonnes réponses");
+
+    /// <summary>Ce qui s'affiche à la place d'un taux tant que personne n'a répondu.</summary>
+    public const string NoValue = "—";
+
+    public static readonly Text DetailAfterAnswer = new(
+        "The detail by answer and by site shows once you have answered, so as to give nothing away before.",
+        "Le détail par réponse et par site s'affiche quand tu as répondu, pour ne rien dévoiler avant.");
+
+    public static readonly Text ByAnswer = new("By answer", "Par réponse");
+
+    public static readonly Text BySite = new("By site", "Par site");
+
+    public static readonly Text GoFurtherTitle = new("Want more?", $"Envie d'aller plus loin{NoBreak}?");
+
+    public static readonly Text GoFurtherText = new(
+        "A kata of 10 questions on the same theme is waiting for you.",
+        "Un kata de 10 questions sur le même thème t'attend.");
+
+    public static readonly Text TakeAKata = new("Take a kata →", "Faire un kata →");
+
+    public static readonly Text WhoAnswers = new("Who answers, and from where?", $"Qui répond, et d'où{NoBreak}?");
+
+    public static readonly Text WhoAnswersText = new(
+        "An anonymous count: for each answer, we keep only the question, the option chosen and the site it comes from. No cookie, no identifier.",
+        $"Un comptage anonyme{NoBreak}: pour chaque réponse, on garde seulement la question, l'option choisie et le site d'où elle vient. Ni cookie, ni identifiant.");
+
+    public static readonly Text AnswersLastDays = new("Answers, last 7 days", "Réponses, 7 derniers jours");
+
+    public static readonly Text SitesShowingIt = new("Sites showing it", "Sites qui l'affichent");
+
+    public static readonly Text MostMissed = new("Most missed question", "Question la plus ratée");
+
+    public static readonly Text AnswersPerDay = new("Answers per day", "Réponses par jour");
+
+    /// <summary>Le jour de la semaine, abrégé : « lun », « Mon ».</summary>
+    public static Text WeekDay(DayOfWeek day) => day switch
+    {
+        DayOfWeek.Monday => new("Mon", "lun"),
+        DayOfWeek.Tuesday => new("Tue", "mar"),
+        DayOfWeek.Wednesday => new("Wed", "mer"),
+        DayOfWeek.Thursday => new("Thu", "jeu"),
+        DayOfWeek.Friday => new("Fri", "ven"),
+        DayOfWeek.Saturday => new("Sat", "sam"),
+        _ => new("Sun", "dim")
+    };
+
+    /// <summary>Le nom accessible d'une barre du graphique : « lun : 12 réponses ».</summary>
+    public static Text DayBar(DayOfWeek day, int count) =>
+        new($"{WeekDay(day).En}: {AnswerCount(count).En}", $"{WeekDay(day).Fr}{NoBreak}: {AnswerCount(count).Fr}");
+
+    public static readonly Text BySource = new("By source", "Par source");
+
+    public static readonly Text Site = new("Site", "Site");
+
+    public static readonly Text Integration = new("Integration", "Intégration");
+
+    public static readonly Text Answers = new("Answers", "Réponses");
+
+    public static readonly Text Right = new("Right", "Bonnes");
+
+    public static readonly Text NoAnswerYet = new("No answer yet this week.", "Pas encore de réponse cette semaine.");
+
+    /// <summary>La source des réponses venues d'un site inconnu, telle que l'API la renvoie.</summary>
+    public const string OtherSource = "autre";
+
+    /// <summary>Le nom d'une source : le site tel quel, sauf « autre » (« other » en anglais).</summary>
+    public static Text SourceName(string source) => source == OtherSource
+        ? new("other", "autre")
+        : new(source, source);
+
+    /// <summary>La façon dont une source affiche la question : la page, le widget, ou un lien venu de l'API JSON.</summary>
+    public static Text Channel(string channel) => channel switch
+    {
+        "Widget" => new("widget", "widget"),
+        "Link" => new("API (link)", "API (lien)"),
+        _ => new("page", "page")
+    };
+
+    public static readonly Text EmbedTitle = new("Put it on your site", "Mets-la sur ton site");
+
+    public static readonly Text WidgetTitle = new("The widget", "Le widget");
+
+    public static readonly Text WidgetPill = new("2 lines, no code", "2 lignes, sans code");
+
+    public static readonly Text WidgetText = new(
+        "The card above, with the correction on the spot. You can change a few colours, the font and the corners, not the rest.",
+        "La carte ci-dessus, avec la correction sur place. Tu peux changer quelques couleurs, la police et les arrondis, pas le reste.");
+
+    public static readonly Text JsonApiTitle = new("The JSON API", "L'API JSON");
+
+    public static readonly Text JsonApiPill = new("your layout", "ta présentation");
+
+    public static readonly Text JsonApiText = new(
+        "Your server reads the question and shows it as it likes, for instance on one line in the footer, like maconsult.ltd. The answer link leads here.",
+        "Ton serveur lit la question et l'affiche comme il veut, par exemple sur une ligne en pied de page, comme maconsult.ltd. Le lien de réponse renvoie ici.");
+
+    /// <summary>La phrase des deux façons d'intégrer la question, avant le lien vers M.A CONSULT.</summary>
     public static readonly Text EmbedOriginsLead = new(
-        "Your site must first be on the list of allowed origins: ask ",
-        "Ton site doit d'abord figurer parmi les origines autorisées\u00A0: demande son ajout à ");
+        "Two ways, depending on whether you want our card as it is or your own layout. Either way, your site must first be allowed: ask ",
+        "Deux façons, selon que tu veux notre carte telle quelle ou ta propre présentation. Dans les deux cas, ton site doit d'abord être autorisé\u00A0: demande-le à ");
 
     /// <summary>La fin de la même phrase, après le lien.</summary>
-    public static readonly Text EmbedOriginsTail = new(
-        ", who runs DotDojo, to add it.",
-        ", qui édite DotDojo.");
+    public static readonly Text EmbedOriginsTail = new(", who publishes DotDojo.", ", qui édite DotDojo.");
 
     // Modes (ADR 0011): Dojo mode counts, free mode opens every level and counts nothing. A label starts with a capital
     // ("Mode libre"), a sentence does not ("repasse en mode Dojo"); Dojo is a name and keeps its capital.
@@ -458,6 +568,10 @@ internal static class UiText
     public static readonly Text PrivacyErase = new(
         "Clearing the data of this site in your browser cuts the link: your next kata starts a new progression.",
         "Effacer les données de ce site dans ton navigateur coupe le lien\u00A0: ton prochain kata démarre une nouvelle progression.");
+
+    public static readonly Text PrivacyAnonymousCount = new(
+        "The question of the day counts its answers anonymously: for each answer, DotDojo keeps only the day, the question, the option chosen, whether it is right and the site it comes from, added up per day. Nothing else: no IP address, no cookie, no identifier. To limit abuse, the address of a call stays in memory for the time of that limit, about a minute; it is never recorded or logged.",
+        $"La question du jour compte ses réponses de façon anonyme{NoBreak}: pour chaque réponse, DotDojo garde seulement le jour, la question, l'option choisie, si elle est juste et le site d'où elle vient, additionnés par jour. Rien d'autre{NoBreak}: ni adresse IP, ni cookie, ni identifiant. Pour limiter les abus, l'adresse d'un appel reste en mémoire le temps de cette limite, une minute environ{NoBreak}; elle n'est jamais enregistrée ni journalisée.");
 
     /// <summary>
     /// Le code d'erreur de l'écran, pas de l'application, quand l'adresse d'un kata nomme un thème qui n'existe pas.

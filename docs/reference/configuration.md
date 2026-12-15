@@ -8,8 +8,9 @@ les `:` deviennent `__` (`Widget:AllowedOrigins:0` → `Widget__AllowedOrigins__
 | Réglage | Défaut | Rôle |
 |---|---|---|
 | `ConnectionStrings:Database` | *(vide)* | Chaîne de connexion SQL Server. Obligatoire. |
-| `Widget:AllowedOrigins` | `https://maconsult.ltd` | Sites autorisés à afficher le widget (CORS). Une entrée par index. |
+| `Widget:AllowedOrigins` | `https://maconsult.ltd` | Sites autorisés à afficher le widget (CORS). Une entrée par index. Leurs réponses sont comptées sous leur nom, et leur nom est accepté dans `?src=` ([ADR 0012](../adr/0012-comptage-anonyme-question-du-jour.md)). |
 | `Widget:PermitPerMinute` | `60` | Appels du widget par minute et par adresse IP. |
+| `Widget:AnswersPerMinute` | `10` | Réponses à la question du jour par minute et par adresse IP, comptées en mémoire seulement. |
 | `Site:SourceCodeUrl` | `https://github.com/jock0/dotdojo` | Lien « code source » du site. |
 | `Site:DocumentationUrl` | `https://jock0.github.io/dotdojo/` | Lien « documentation » du site. |
 | `ASPNETCORE_ENVIRONMENT` | `Production` dans l'image | `Development` active OpenAPI et la création des schémas au démarrage. |

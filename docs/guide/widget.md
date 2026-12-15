@@ -18,12 +18,34 @@ sequenceDiagram
     H->>D: GET /api/widget/question-of-the-day?lang=fr
     D-->>H: question, options, correction, explication
     H->>H: l'apprenant répond, la correction s'affiche
+    H->>D: POST /api/widget/answer (une fois, sans cookie)
+    D-->>H: réponses du jour, par option et par site
 ```
 
 ## Côté DotDojo
 
 - L'origine du site doit figurer dans `Widget:AllowedOrigins` ([Configuration](../reference/configuration.md)).
 - La réponse est en cache une heure ; 60 appels par minute et par adresse.
+- La réponse du visiteur est comptée, de façon anonyme, sous le nom du site
+  ([ADR 0012](../adr/0012-comptage-anonyme-question-du-jour.md)). Le widget envoie ensuite l'événement
+  `dotdojo-answer` : la page hôte peut l'écouter pour afficher les totaux du jour (`event.detail.tally`).
+
+## Personnaliser
+
+Quelques propriétés CSS posées sur l'élément changent les couleurs, la police et les arrondis, et rien d'autre :
+
+```css
+dotdojo-question-du-jour {
+  --dotdojo-ink: #1f2937;      /* texte et bordures */
+  --dotdojo-paper: #ffffff;    /* fond de la carte */
+  --dotdojo-head: #e5e7eb;     /* bande du titre */
+  --dotdojo-accent: #0f75a0;   /* bouton et lien */
+  --dotdojo-font: "Source Sans 3", sans-serif;
+  --dotdojo-radius: 8px;       /* coins de la carte */
+}
+```
+
+Les bonnes et les mauvaises réponses gardent leurs couleurs, écrites en foncé.
 
 ## Côté site hôte
 

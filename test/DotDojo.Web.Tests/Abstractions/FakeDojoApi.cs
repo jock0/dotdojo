@@ -218,4 +218,17 @@ public sealed class FakeDojoApi : IDojoApi
                 new GradeView("Brown", "Soon", 80, 0, false, null, []),
                 new GradeView("Black", "Soon", 85, 0, false, null, [])
             ]));
+
+    /// <summary>The counter that the next reading of the question of the day page reports: none by default.</summary>
+    public QuestionOfTheDayStatsView QuestionOfTheDayStats { get; set; } =
+        QuestionOfTheDayStatsView.Empty(new DateOnly(2026, 12, 15));
+
+    /// <summary>The number of days the page asked for.</summary>
+    public int? StatsDays { get; private set; }
+
+    public Task<QuestionOfTheDayStatsView> GetQuestionOfTheDayStatsAsync(int days, CancellationToken cancellationToken = default)
+    {
+        StatsDays = days;
+        return Task.FromResult(QuestionOfTheDayStats);
+    }
 }

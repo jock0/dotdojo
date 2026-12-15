@@ -86,6 +86,7 @@ public abstract class BaseIntegrationTest : IAsyncLifetime
             DELETE FROM sessions.questions;
             DELETE FROM questions.outbox_message_consumers;
             DELETE FROM questions.outbox_messages;
+            DELETE FROM questions.question_of_the_day_answers;
             DELETE FROM questions.questions;
             DELETE FROM questions.themes;
             """);

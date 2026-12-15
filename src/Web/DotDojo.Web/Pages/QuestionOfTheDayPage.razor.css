@@ -8,33 +8,309 @@
 }
 
 .intro p {
-    margin-top: 16px;
+    margin-top: 12px;
+    font-size: 19px;
+    max-width: 720px;
 }
 
-.layout {
+/* The question on the left, today's count and the kata on the right. */
+.today-grid {
     display: grid;
-    grid-template-columns: 400px minmax(0, 1fr);
-    gap: 48px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px;
     align-items: start;
 }
 
-/* A grid column only shrinks below its content with min-width: 0; the code block scrolls instead. */
-.embed {
-    min-width: 0;
+/* The widget is 380 px wide on other sites; here it fills its column. */
+.widget dotdojo-question-du-jour {
+    max-width: none;
 }
 
-.embed pre {
-    margin-top: 16px;
-    padding: 16px;
-    border: 3px solid var(--encre);
-    border-radius: 12px;
-    background: var(--creme);
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris);
+}
+
+.today .big {
+    font-family: var(--titre);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.today .rate {
+    margin: 10px 0 6px;
+    font-size: 14px;
+}
+
+.today .progress.ok::-webkit-progress-value {
+    background: var(--vert);
+}
+
+.today .progress.ok::-moz-progress-bar {
+    background: var(--vert);
+}
+
+.today .note {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--gris);
+}
+
+/* The detail of the day, built by wwwroot/question-du-jour.js after the answer: ::deep reaches the elements it adds. */
+.detail h3 {
+    margin: 16px 0 8px;
+    font-size: 15px;
+}
+
+.detail ::deep li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 68px;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.detail ::deep .key {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--encre);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.detail ::deep .key.right {
+    background: var(--vert);
+    color: var(--sur-famille);
+}
+
+.detail ::deep .share {
+    text-align: right;
+    font-weight: 700;
+}
+
+.detail ::deep .site {
+    overflow-wrap: anywhere;
+}
+
+.by-site ::deep li {
+    grid-template-columns: minmax(0, 1fr) 68px;
+}
+
+.more p {
+    font-size: 14px;
+}
+
+.more .cta {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: var(--cta);
+    color: var(--sur-cta);
+}
+
+/* Who answers, and from where. */
+.block-title {
+    margin: 52px 0 6px;
+    font-size: 26px;
+}
+
+.block-lead {
+    margin-bottom: 16px;
+    max-width: 760px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.tile .value {
+    font-family: var(--titre);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.tile .missed-text {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 16px;
+}
+
+.charts h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+/* Answers per day: CSS only, the height of a bar is a class in steps of 5 %. */
+.bars {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    height: 180px;
+}
+
+.day {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--gris);
+}
+
+.track {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+}
+
+.bar {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    border: 2px solid var(--encre);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+}
+
+/* No answer that day: a line on the ground, not a bar. */
+.h-0 { height: 2px; border: 0; border-radius: 0; background: var(--encre); }
+.h-5 { height: 5%; }
+.h-10 { height: 10%; }
+.h-15 { height: 15%; }
+.h-20 { height: 20%; }
+.h-25 { height: 25%; }
+.h-30 { height: 30%; }
+.h-35 { height: 35%; }
+.h-40 { height: 40%; }
+.h-45 { height: 45%; }
+.h-50 { height: 50%; }
+.h-55 { height: 55%; }
+.h-60 { height: 60%; }
+.h-65 { height: 65%; }
+.h-70 { height: 70%; }
+.h-75 { height: 75%; }
+.h-80 { height: 80%; }
+.h-85 { height: 85%; }
+.h-90 { height: 90%; }
+.h-95 { height: 95%; }
+.h-100 { height: 100%; }
+
+.by-source {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.by-source th {
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris);
+    padding: 0 10px 8px;
+}
+
+.by-source td {
+    padding: 11px 10px;
+    border-top: 2px solid var(--puce);
+    overflow-wrap: anywhere;
+}
+
+.by-source .channel {
+    background: var(--puce);
+}
+
+.by-source .empty {
+    color: var(--gris);
+}
+
+/* Put it on your site: two ways side by side. */
+.embed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.way-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.way-head h3 {
+    font-size: 19px;
+}
+
+.way-head .pill {
+    background: var(--puce);
+}
+
+.way p {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+.way pre {
+    padding: 12px 14px;
+    border: 2px solid var(--encre);
+    border-radius: 10px;
+    background: var(--puce);
     overflow-x: auto;
     font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .today-grid,
+    .charts,
+    .embed {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 700px) {
-    .layout {
-        grid-template-columns: minmax(0, 1fr);
+    .intro h1 {
+        font-size: 36px;
+    }
+
+    .bars {
+        gap: 6px;
+    }
+
+    .by-source th,
+    .by-source td {
+        padding-left: 6px;
+        padding-right: 6px;
     }
 }

@@ -128,6 +128,46 @@ namespace DotDojo.Modules.Questions.Infrastructure.Database.Migrations
                     b.ToTable("outbox_message_consumers", "questions");
                 });
 
+            modelBuilder.Entity("DotDojo.Modules.Questions.Domain.Answers.DailyAnswerCount", b =>
+                {
+                    b.Property<DateOnly>("Day")
+                        .HasColumnType("date")
+                        .HasColumnName("day");
+
+                    b.Property<string>("QuestionId")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(253)
+                        .HasColumnType("nvarchar(253)")
+                        .HasColumnName("source");
+
+                    b.Property<string>("Channel")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
+                        .HasColumnName("channel");
+
+                    b.Property<string>("Option")
+                        .HasMaxLength(16)
+                        .HasColumnType("nvarchar(16)")
+                        .HasColumnName("option");
+
+                    b.Property<bool>("IsCorrect")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_correct");
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int")
+                        .HasColumnName("count");
+
+                    b.HasKey("Day", "QuestionId", "Source", "Channel", "Option", "IsCorrect")
+                        .HasName("pk_question_of_the_day_answers");
+
+                    b.ToTable("question_of_the_day_answers", "questions");
+                });
+
             modelBuilder.Entity("DotDojo.Modules.Questions.Domain.Questions.Question", b =>
                 {
                     b.Property<string>("Id")

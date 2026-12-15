@@ -1,8 +1,10 @@
 using DotDojo.Common.Infrastructure.Inbox;
 using DotDojo.Common.Infrastructure.Outbox;
 using DotDojo.Modules.Questions.Application.Abstractions.Data;
+using DotDojo.Modules.Questions.Domain.Answers;
 using DotDojo.Modules.Questions.Domain.Questions;
 using DotDojo.Modules.Questions.Domain.Themes;
+using DotDojo.Modules.Questions.Infrastructure.Answers;
 using DotDojo.Modules.Questions.Infrastructure.Questions;
 using DotDojo.Modules.Questions.Infrastructure.Themes;
 using Microsoft.EntityFrameworkCore;
@@ -15,6 +17,8 @@ public sealed class QuestionsDbContext(DbContextOptions<QuestionsDbContext> opti
 
     internal DbSet<Theme> Themes { get; set; }
 
+    internal DbSet<DailyAnswerCount> DailyAnswerCounts { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.HasDefaultSchema(Schemas.Questions);
@@ -25,5 +29,6 @@ public sealed class QuestionsDbContext(DbContextOptions<QuestionsDbContext> opti
         modelBuilder.ApplyConfiguration(new InboxMessageConsumerConfiguration());
         modelBuilder.ApplyConfiguration(new ThemeConfiguration());
         modelBuilder.ApplyConfiguration(new QuestionConfiguration());
+        modelBuilder.ApplyConfiguration(new DailyAnswerCountConfiguration());
     }
 }
