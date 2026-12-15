@@ -1,3 +1,4 @@
+using DotDojo.Common.Application.Caching;
 using DotDojo.Common.Application.Clock;
 using DotDojo.Common.Application.Messaging;
 using DotDojo.Common.Domain;
@@ -10,7 +11,8 @@ namespace DotDojo.Modules.Questions.Application.Answers.AnswerQuestionOfTheDay;
 internal sealed class AnswerQuestionOfTheDayCommandHandler(
     IQuestionRepository questionRepository,
     IDailyAnswerCountRepository answerRepository,
-    IDateTimeProvider clock)
+    IDateTimeProvider clock,
+    ICacheService cache)
     : ICommandHandler<AnswerQuestionOfTheDayCommand, QuestionOfTheDayTallyResponse>
 {
     public async Task<Result<QuestionOfTheDayTallyResponse>> Handle(
@@ -40,6 +42,9 @@ internal sealed class AnswerQuestionOfTheDayCommandHandler(
             DailyAnswerCount.One(request.Day, question.Id, request.Source, option.Value),
             cancellationToken);
 
+        // The totals the page and GET /api/widget/stats show are stale from now on.
+        await QuestionOfTheDayStatsCache.InvalidateAsync(cache, cancellationToken);
+
         DailyAnswerCount[] counts = [.. (await answerRepository.GetBetweenAsync(request.Day, request.Day, cancellationToken))
             .Where(c => c.QuestionId == question.Id)];
         var tally = AnswerTally.Of(counts);
@@ -52,11 +57,6 @@ internal sealed class AnswerQuestionOfTheDayCommandHandler(
             tally.Correct,
             [.. question.Options.Select(o => new KeyCountResponse(o.Key, byKey.GetValueOrDefault(o.Key)))],
             // One line per site: the channel does not matter to a visitor.
-            [.. counts
-                .GroupBy(c => c.Source, StringComparer.Ordinal)
-                .Select(g => (Source: g.Key, Tally: AnswerTally.Of(g)))
-                .OrderByDescending(s => s.Tally.Answers)
-                .ThenBy(s => s.Source, StringComparer.Ordinal)
-                .Select(s => new SiteCountResponse(s.Source, s.Tally.Answers, s.Tally.Correct))]);
+            [.. AnswerStatistics.BySite(counts).Select(s => new SiteCountResponse(s.Source, s.Tally.Answers, s.Tally.Correct))]);
     }
 }

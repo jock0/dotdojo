@@ -23,18 +23,11 @@ internal static class PublicWidgetExtensions
             EndpointPolicies.PublicWidget,
             policy => policy.WithOrigins(origins).WithMethods(HttpMethods.Get, HttpMethods.Post).WithHeaders("Content-Type")));
 
-        services.AddOutputCache(options =>
-        {
-            // The question changes once a day: an hour of cache spares the database and keeps the answer fresh.
-            options.AddPolicy(
-                EndpointPolicies.PublicWidget,
-                policy => policy.Expire(TimeSpan.FromHours(1)).SetVaryByQuery("lang"));
-
-            // The totals of the counter: five minutes, emptied by the tag at each new answer.
-            options.AddPolicy(
-                EndpointPolicies.PublicWidgetStats,
-                policy => policy.Expire(TimeSpan.FromMinutes(5)).SetVaryByQuery("days").Tag(EndpointPolicies.PublicWidgetStatsTag));
-        });
+        // The question changes once a day: an hour of cache spares the database and keeps the answer fresh. The totals
+        // of the counter are cached by their query instead, which the page reads too (ADR 0012).
+        services.AddOutputCache(options => options.AddPolicy(
+            EndpointPolicies.PublicWidget,
+            policy => policy.Expire(TimeSpan.FromHours(1)).SetVaryByQuery("lang")));
 
         services.AddRateLimiter(options =>
         {

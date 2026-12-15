@@ -14,6 +14,15 @@ namespace DotDojo.Web.QuestionImage;
 /// </summary>
 public static class QuestionImageEndpoint
 {
+    /// <summary>
+    /// The header that says the landscape image of a long question is drawn below the readable size
+    /// (<see cref="QuestionCardLayout.IsSquareRecommended"/>): the image is served all the same.
+    /// </summary>
+    public const string HintHeader = "X-DotDojo-Hint";
+
+    /// <summary>The value of <see cref="HintHeader"/>: the square format shows the question larger.</summary>
+    public const string SquareRecommended = "carre-recommande";
+
     // The question changes at midnight UTC (the widget); the cache also stops at midnight in Brussels.
     private static readonly TimeZoneInfo Brussels =
         TimeZoneInfo.TryFindSystemTimeZoneById("Europe/Brussels", out TimeZoneInfo? zone) ? zone : TimeZoneInfo.Utc;
@@ -21,7 +30,8 @@ public static class QuestionImageEndpoint
     /// <summary>
     /// La route <c>GET /question-du-jour/image</c> : 400 sur un paramètre invalide, 404 tant que la banque est vide ;
     /// l'image reste en mémoire et en cache HTTP jusqu'à minuit (Bruxelles) pour aujourd'hui, un jour pour une date
-    /// passée.
+    /// passée. Un énoncé trop long pour le paysage y est dessiné quand même, avec l'en-tête
+    /// <c>X-DotDojo-Hint: carre-recommande</c>.
     /// </summary>
     public static IEndpointConventionBuilder MapQuestionOfTheDayImage(this IEndpointRouteBuilder endpoints)
     {
@@ -38,7 +48,7 @@ public static class QuestionImageEndpoint
         IDojoApi api,
         IMemoryCache cache,
         TimeProvider clock,
-        IOptions<SiteLinks> links,
+        IOptions<PublicSite> site,
         CancellationToken cancellationToken)
     {
         DateTimeOffset now = clock.GetUtcNow();
@@ -62,19 +72,25 @@ public static class QuestionImageEndpoint
                 return Results.NotFound();
             }
 
-            var content = QuestionImageContent.From(question, request.Language, links.Value.SiteAddress);
+            var content = QuestionImageContent.From(question, request.Language, site.Value.Address);
+            var layout = QuestionCardLayout.Compute(content, request.Format);
             image = new CachedImage(
-                QuestionImageRenderer.Render(QuestionCardLayout.Compute(content, request.Format)),
-                request.ExpiresAt(now, Brussels));
+                QuestionImageRenderer.Render(layout),
+                request.ExpiresAt(now, Brussels),
+                layout.IsSquareRecommended);
             cache.Set(key, image, image.ExpiresAt);
         }
 
         long seconds = Math.Max(0, (long)(image.ExpiresAt - now).TotalSeconds);
         context.Response.Headers.CacheControl = string.Create(CultureInfo.InvariantCulture, $"public, max-age={seconds}");
         context.Response.Headers.ContentDisposition = $"inline; filename=\"{request.FileName}\"";
+        if (image.IsSquareRecommended)
+        {
+            context.Response.Headers[HintHeader] = SquareRecommended;
+        }
 
         return Results.File(image.Png, "image/png");
     }
 
-    private sealed record CachedImage(byte[] Png, DateTimeOffset ExpiresAt);
+    private sealed record CachedImage(byte[] Png, DateTimeOffset ExpiresAt, bool IsSquareRecommended);
 }

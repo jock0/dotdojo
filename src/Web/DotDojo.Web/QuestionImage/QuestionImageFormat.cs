@@ -18,6 +18,7 @@ internal sealed class QuestionImageFormat
         Top = 30,
         LargestStatement = 34,
         SmallestStatement = 18,
+        ReadableStatement = 22,
         // Two columns first: the four options then take two rows, which leaves the statement room.
         Columns = [2, 1]
     };
@@ -62,6 +63,12 @@ internal sealed class QuestionImageFormat
 
     /// <summary>The smallest size of the statement: below it, the texts are cut with an ellipsis instead.</summary>
     public required float SmallestStatement { get; init; }
+
+    /// <summary>
+    /// The smallest size of the statement still comfortable to read in a feed, when the other format would do better:
+    /// 22 px in landscape, where a long question shrinks fast; none in the square, the format to fall back on.
+    /// </summary>
+    public float? ReadableStatement { get; init; }
 
     /// <summary>The numbers of columns of options to try, the preferred first.</summary>
     public required IReadOnlyList<int> Columns { get; init; }

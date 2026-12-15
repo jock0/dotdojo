@@ -153,7 +153,8 @@ public sealed record ReviewView(string QuestionId, string ThemeCode, DateTime La
 
 /// <summary>
 /// Le compteur anonyme de la question du jour sur les derniers jours : la question d'aujourd'hui et ses réponses, puis
-/// les réponses par jour et par source, et la question la plus ratée.
+/// les réponses par jour et par source, et la question la plus ratée. Une seule lecture, la même que
+/// <c>GET /api/widget/stats</c> : la carte du jour, les tuiles et le tableau montrent les mêmes réponses.
 /// </summary>
 public sealed record QuestionOfTheDayStatsView(
     DateOnly Today,
@@ -161,6 +162,7 @@ public sealed record QuestionOfTheDayStatsView(
     string? ThemeCode,
     int TodayAnswers,
     int TodayCorrect,
+    IReadOnlyList<SiteCountView> TodaySources,
     int Answers,
     int Correct,
     IReadOnlyList<DayCountView> Days,
@@ -169,8 +171,11 @@ public sealed record QuestionOfTheDayStatsView(
     MostMissedView? MostMissed)
 {
     /// <summary>Un compteur sans réponse, quand les totaux ne sont pas lisibles.</summary>
-    public static QuestionOfTheDayStatsView Empty(DateOnly today) => new(today, null, null, 0, 0, 0, 0, [], [], 0, null);
+    public static QuestionOfTheDayStatsView Empty(DateOnly today) => new(today, null, null, 0, 0, [], 0, 0, [], [], 0, null);
 }
+
+/// <summary>Les réponses d'aujourd'hui venues d'un site (ou <c>autre</c>), tous canaux confondus.</summary>
+public sealed record SiteCountView(string Source, int Answers, int Correct);
 
 /// <summary>Les réponses d'un jour, pour le graphique « Réponses par jour ».</summary>
 public sealed record DayCountView(DateOnly Day, int Answers, int Correct);

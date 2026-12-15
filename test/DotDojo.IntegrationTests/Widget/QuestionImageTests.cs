@@ -97,7 +97,8 @@ public sealed class QuestionImageTests : BaseIntegrationTest
 
         using IServiceScope scope = _services.CreateScope();
         QuestionView view = (await scope.ServiceProvider.GetRequiredService<IDojoApi>().GetQuestionOfTheDayAsync(day))!;
-        string site = scope.ServiceProvider.GetRequiredService<IOptions<SiteLinks>>().Value.SiteAddress;
+        string site = scope.ServiceProvider.GetRequiredService<IOptions<PublicSite>>().Value.Address;
+        site.Should().Be("dotdojo.maconsult.ltd", "the image names the public site, not the address of the test server");
 
         // The same question as the widget that day, its options in the same order; the count of right answers only.
         view.Id.Should().Be(question.Id);
@@ -117,6 +118,47 @@ public sealed class QuestionImageTests : BaseIntegrationTest
     }
 
     [Fact]
+    public async Task Landscape_Should_RecommendTheSquare_OnlyForAStatementBelowTheReadableSize()
+    {
+        await ImportAsync();
+
+        // Every image that can be asked for in landscape, with the size its statement takes.
+        var images = new List<(DateOnly Day, string Language, float Size)>();
+        using IServiceScope scope = _services.CreateScope();
+        IDojoApi api = scope.ServiceProvider.GetRequiredService<IDojoApi>();
+        for (DateOnly day = QuestionImageRequest.FirstDay; day <= Today.AddDays(QuestionImageRequest.DaysAhead); day = day.AddDays(1))
+        {
+            QuestionView view = (await api.GetQuestionOfTheDayAsync(day))!;
+            foreach (string language in new[] { Languages.French, Languages.English })
+            {
+                var layout = QuestionCardLayout.Compute(QuestionImageContent.From(view, language, "dotdojo.maconsult.ltd"), QuestionImageFormat.Landscape);
+                images.Add((day, language, layout.Statement.Size));
+            }
+        }
+
+        (DateOnly roomyDay, string roomyLanguage, _) = images.MaxBy(i => i.Size);
+        HttpResponseMessage plain = await Client.GetAsync(ImagePath(roomyDay, roomyLanguage, "paysage"));
+        plain.StatusCode.Should().Be(HttpStatusCode.OK);
+        plain.Headers.Contains(QuestionImageEndpoint.HintHeader).Should().BeFalse();
+
+        // Only a few questions of the bank go below 22 px (7 of 1244 statements on 15/12/2026): the days open to the
+        // image may have none, and the layout tests check them on the whole bank.
+        (DateOnly tightDay, string tightLanguage, float tightSize) = images.MinBy(i => i.Size);
+        if (tightSize < 22)
+        {
+            HttpResponseMessage hinted = await Client.GetAsync(ImagePath(tightDay, tightLanguage, "paysage"));
+            hinted.StatusCode.Should().Be(HttpStatusCode.OK, "the landscape image is served all the same");
+            hinted.Headers.GetValues(QuestionImageEndpoint.HintHeader).Should().Equal("carre-recommande");
+
+            // From the memory cache, the second time: the hint stays.
+            (await Client.GetAsync(ImagePath(tightDay, tightLanguage, "paysage"))).Headers.GetValues(QuestionImageEndpoint.HintHeader)
+                .Should().Equal("carre-recommande");
+            (await Client.GetAsync(ImagePath(tightDay, tightLanguage, "carre"))).Headers.Contains(QuestionImageEndpoint.HintHeader)
+                .Should().BeFalse();
+        }
+    }
+
+    [Fact]
     public async Task Image_Should_StayInCacheADay_ForAPastDay()
     {
         await ImportAsync();
@@ -127,6 +169,9 @@ public sealed class QuestionImageTests : BaseIntegrationTest
         response.StatusCode.Should().Be(HttpStatusCode.OK);
         response.Headers.CacheControl!.MaxAge.Should().BeCloseTo(TimeSpan.FromDays(1), TimeSpan.FromMinutes(1));
     }
+
+    private static string ImagePath(DateOnly day, string language, string format) =>
+        string.Create(CultureInfo.InvariantCulture, $"{Path}?lang={language}&format={format}&date={day:yyyy-MM-dd}");
 
     private async Task ImportAsync()
     {

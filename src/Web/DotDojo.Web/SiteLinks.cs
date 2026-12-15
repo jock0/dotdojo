@@ -17,10 +17,4 @@ internal sealed class SiteLinks
 
     /// <summary>L'adresse du site de M.A CONSULT.</summary>
     public string CompanyUrl { get; init; } = "https://maconsult.ltd";
-
-    /// <summary>
-    /// L'adresse publique du site, sans schéma, écrite au pied de l'image de la question du jour : celle de la
-    /// production, même quand l'image est produite ailleurs.
-    /// </summary>
-    public string SiteAddress { get; init; } = "dotdojo.maconsult.ltd";
 }

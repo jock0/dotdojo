@@ -3,9 +3,12 @@
 La question du jour s'affiche sur n'importe quel site autorisé, en deux lignes :
 
 ```html
-<script src="https://<dotdojo>/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+<script src="https://dotdojo.maconsult.ltd/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
 <dotdojo-question-du-jour lang="fr"></dotdojo-question-du-jour>
 ```
+
+La page Question du jour donne ces deux lignes à copier, avec l'adresse publique du site
+(`DotDojo:PublicBaseUrl`), jamais celle par laquelle la page a été demandée.
 
 C'est un web component natif de 6 Ko. Tous les visiteurs voient la même question ce jour-là. La correction se fait
 sur la page hôte, avec un lien vers un kata du thème.
@@ -29,6 +32,11 @@ sequenceDiagram
 - La réponse du visiteur est comptée, de façon anonyme, sous le nom du site
   ([ADR 0012](../adr/0012-comptage-anonyme-question-du-jour.md)). Le widget envoie ensuite l'événement
   `dotdojo-answer` : la page hôte peut l'écouter pour afficher les totaux du jour (`event.detail.tally`).
+- Sur la page Question du jour de DotDojo, le détail par réponse vient de cet événement ; la carte « Aujourd'hui »,
+  les tuiles, le graphique et le tableau sont repris de la page servie de nouveau après la réponse, qui lit les mêmes
+  totaux que `GET /api/widget/stats`. Dans le tableau, le canal vaut `page` (la page ouverte directement), `lien`
+  (la page ouverte par un lien qui nomme sa source, `?src=linkedin`) ou `widget` (le widget posé sur un site,
+  toujours pour `autre`).
 
 ## Personnaliser
 
@@ -73,6 +81,11 @@ GET /question-du-jour/image?lang=fr&format=paysage&date=2026-12-20
 | `date` | `AAAA-MM-JJ`, du 13/12/2026 (mise en ligne) à aujourd'hui + 60 jours | aujourd'hui (UTC, comme le widget) |
 
 L'image montre le niveau, l'énoncé et les options dans l'ordre du widget, jamais la bonne réponse ni l'explication.
-Un paramètre invalide donne `400`. L'image reste en cache jusqu'à minuit (Bruxelles) pour aujourd'hui et les jours à
+Un paramètre invalide donne `400`.
+
+Une question longue rapetisse en paysage. Quand son énoncé ne tient plus en 22 px au moins, l'image paysage est
+rendue quand même, avec l'en-tête `X-DotDojo-Hint: carre-recommande` : le carré la montre plus grande. DotDojo n'a
+pas de page d'administration ; l'en-tête se lit avec `curl -s -D - -o /dev/null "<adresse de l'image>"`. Le
+15/12/2026, 4 énoncés sur 622 sont concernés en français, 3 en anglais. L'image reste en cache jusqu'à minuit (Bruxelles) pour aujourd'hui et les jours à
 venir, un jour pour une date passée. Le choix de SkiaSharp, les polices et les limites de la mise en page sont dans
 l'[ADR 0013](../adr/0013-image-de-la-question-du-jour.md).

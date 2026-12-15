@@ -13,7 +13,8 @@ les `:` deviennent `__` (`Widget:AllowedOrigins:0` → `Widget__AllowedOrigins__
 | `Widget:AnswersPerMinute` | `10` | Réponses à la question du jour par minute et par adresse IP, comptées en mémoire seulement. |
 | `Site:SourceCodeUrl` | `https://github.com/jock0/dotdojo` | Lien « code source » du site. |
 | `Site:DocumentationUrl` | `https://jock0.github.io/dotdojo/` | Lien « documentation » du site. |
-| `Site:SiteAddress` | `dotdojo.maconsult.ltd` | Adresse du site, sans schéma, au pied de l'image de la question du jour. || `ASPNETCORE_ENVIRONMENT` | `Production` dans l'image | `Development` active OpenAPI et la création des schémas au démarrage. |
+| `DotDojo:PublicBaseUrl` | `https://dotdojo.maconsult.ltd` | Adresse publique du site, celle qu'il écrit pour qu'on la recopie : extraits « Mets-la sur ton site » de la page Question du jour, et, sans le schéma, pied de l'image de la question du jour. Jamais lue dans la requête (`Host`). Adresse absolue en `http` ou `https`, vérifiée au démarrage. Remplace `Site:SiteAddress`. |
+| `ASPNETCORE_ENVIRONMENT` | `Production` dans l'image | `Development` active OpenAPI et la création des schémas au démarrage. |
 | `ASPNETCORE_HTTP_PORTS` | `8080` dans l'image | Port d'écoute. |
 | `ASPNETCORE_FORWARDEDHEADERS_ENABLED` | `true` dans l'image | Prend en compte `X-Forwarded-For` et `X-Forwarded-Proto`. |
 

@@ -20,17 +20,33 @@ public static class AnswerStatistics
         return days;
     }
 
-    /// <summary>Les réponses par source et par canal, de la plus active à la moins active.</summary>
+    /// <summary>
+    /// Les réponses par source et par canal, de la plus active à la moins active. <c>autre</c> est toujours un widget
+    /// posé sur un site non autorisé : ses lignes comptées par un lien avant le 15/12/2026, quand une source inconnue
+    /// de <c>?src=</c> la donnait encore, rejoignent celles du widget.
+    /// </summary>
     public static IReadOnlyList<SourceTally> BySource(IReadOnlyCollection<DailyAnswerCount> counts)
     {
         ArgumentNullException.ThrowIfNull(counts);
 
         return [.. counts
-            .GroupBy(c => (c.Source, c.Channel))
+            .GroupBy(c => (c.Source, Channel: c.Source == AnswerSources.Other ? AnswerChannel.Widget : c.Channel))
             .Select(g => new SourceTally(g.Key.Source, g.Key.Channel, AnswerTally.Of(g)))
             .OrderByDescending(s => s.Tally.Answers)
             .ThenBy(s => s.Source, StringComparer.Ordinal)
             .ThenBy(s => s.Channel)];
+    }
+
+    /// <summary>Les réponses par site, tous canaux confondus, du plus actif au moins actif.</summary>
+    public static IReadOnlyList<SiteTally> BySite(IReadOnlyCollection<DailyAnswerCount> counts)
+    {
+        ArgumentNullException.ThrowIfNull(counts);
+
+        return [.. counts
+            .GroupBy(c => c.Source, StringComparer.Ordinal)
+            .Select(g => new SiteTally(g.Key, AnswerTally.Of(g)))
+            .OrderByDescending(s => s.Tally.Answers)
+            .ThenBy(s => s.Source, StringComparer.Ordinal)];
     }
 
     /// <summary>

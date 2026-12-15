@@ -16,10 +16,4 @@ public static class EndpointPolicies
     /// basse, tenue en mémoire seulement.
     /// </summary>
     public const string PublicWidgetAnswer = "PublicWidgetAnswer";
-
-    /// <summary>Les totaux du compteur de la question du jour : mêmes origines, réponse en cache cinq minutes.</summary>
-    public const string PublicWidgetStats = "PublicWidgetStats";
-
-    /// <summary>L'étiquette du cache des totaux, vidé à chaque nouvelle réponse.</summary>
-    public const string PublicWidgetStatsTag = "question-of-the-day-stats";
 }

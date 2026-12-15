@@ -113,6 +113,12 @@ internal sealed class QuestionCardLayout
     /// <summary>True when a text had to be cut with an ellipsis.</summary>
     public bool IsTruncated { get; private set; }
 
+    /// <summary>
+    /// True when the statement had to go below the readable size of the format to fit
+    /// (<see cref="QuestionImageFormat.ReadableStatement"/>, 22 px in landscape): the square shows it larger.
+    /// </summary>
+    public bool IsSquareRecommended => Format.ReadableStatement is { } readable && Statement.Size < readable;
+
     /// <summary>Every text the image draws, in drawing order: nothing else reaches the picture.</summary>
     public IEnumerable<string> Texts =>
         new[] { Title, Level, Statement }

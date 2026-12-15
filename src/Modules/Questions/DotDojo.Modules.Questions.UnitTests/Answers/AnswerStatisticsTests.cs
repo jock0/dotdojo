@@ -62,6 +62,36 @@ public class AnswerStatisticsTests
     }
 
     [Fact]
+    public void BySource_Should_ShowOtherAsAWidget_EvenForALineCountedByALink()
+    {
+        // Before 15/12/2026 an unknown ?src= was counted as « autre » by a link; it is a widget on a site not allowed.
+        DailyAnswerCount[] counts =
+        [
+            One(Monday, "q-1", Other, "B", true),
+            One(Monday, "q-1", new AnswerSource(AnswerSources.Other, AnswerChannel.Link), "A", false)
+        ];
+
+        AnswerStatistics.BySource(counts).Should().Equal(
+            new SourceTally(AnswerSources.Other, AnswerChannel.Widget, new AnswerTally(2, 1)));
+    }
+
+    [Fact]
+    public void BySite_Should_AddTheChannelsOfASite_TheBusiestFirst()
+    {
+        DailyAnswerCount[] counts =
+        [
+            One(Monday, "q-1", Page, "B", true),
+            One(Monday, "q-1", Blog, "B", true),
+            One(Monday, "q-1", Blog, "A", false),
+            One(Monday, "q-1", new AnswerSource("maconsult.ltd", AnswerChannel.Link), "B", true)
+        ];
+
+        AnswerStatistics.BySite(counts).Should().Equal(
+            new SiteTally("maconsult.ltd", new AnswerTally(3, 2)),
+            new SiteTally(AnswerSources.Site, new AnswerTally(1, 1)));
+    }
+
+    [Fact]
     public void ByKey_Should_CountEachKeyOfSeveralAnswers()
     {
         DailyAnswerCount[] counts = [One(Monday, "q-1", Page, "A,C", true), One(Monday, "q-1", Page, "A", false)];

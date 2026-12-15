@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using DotDojo.Common.Domain;
 using DotDojo.IntegrationTests.Abstractions;
 using DotDojo.Modules.Questions.Application.Questions.ImportQuestions;
@@ -154,6 +155,49 @@ public sealed class QuestionOfTheDayAnswerTests(IntegrationTestWebAppFactory fac
     }
 
     [Fact]
+    public async Task Page_AfterAnAnswer_Should_ShowInTheCardTheTilesAndTheTable_TheTotalsOfTheStats()
+    {
+        JsonNode question = await QuestionAsync();
+        string key = Keys(question).First();
+
+        // The page and the stats read once before the answers: their totals are cached, as on a visited site.
+        await Client.GetStringAsync("/question-du-jour");
+        await Client.GetFromJsonAsync<JsonNode>("api/widget/stats?days=7");
+
+        (await PostAsync(question, key)).EnsureSuccessStatusCode();
+        (await PostAsync(question, key)).EnsureSuccessStatusCode();
+        (await PostAsync(question, key, src: "linkedin")).EnsureSuccessStatusCode();
+        (await PostAsync(question, key, origin: "https://maconsult.ltd")).EnsureSuccessStatusCode();
+        (await PostAsync(question, key, origin: "https://someone-else.example")).EnsureSuccessStatusCode();
+
+        JsonNode stats = (await Client.GetFromJsonAsync<JsonNode>("api/widget/stats?days=7"))!;
+        string html = WebUtility.HtmlDecode(await Client.GetStringAsync("/question-du-jour"));
+
+        // Around midnight UTC the cached question may be yesterday's: its answers then count on another day than today.
+        if (question["day"]!.GetValue<string>() == stats["today"]!["day"]!.GetValue<string>())
+        {
+            // Every answer is today's: the card, the tiles and the table give the same number.
+            stats["today"]!["answers"]!.GetValue<int>().Should().Be(5);
+            stats["answers"]!.GetValue<int>().Should().Be(5);
+            stats["sources"]!.AsArray().Sum(s => s!["answers"]!.GetValue<int>()).Should().Be(5);
+            stats["today"]!["sources"]!.AsArray().Sum(s => s!["answers"]!.GetValue<int>()).Should().Be(5);
+        }
+
+        // The page served after the answers shows the numbers of GET /api/widget/stats, in each of its parts.
+        Number(html, """data-live="today-answers"[^>]*>(?<n>\d+) """).Should().Be(stats["today"]!["answers"]!.GetValue<int>());
+        Number(html, """data-tile="answers"[^>]*>(?<n>\d+)<""").Should().Be(stats["answers"]!.GetValue<int>());
+        Number(html, """data-tile="sites"[^>]*>(?<n>\d+)<""").Should().Be(stats["sites"]!.GetValue<int>());
+        Matches(html, """<span class="count"[^>]*>(?<n>\d+)</span>""")
+            .Should().Equal(stats["days"]!.AsArray().Select(d => d!["answers"]!.GetValue<int>().ToString(CultureInfo.InvariantCulture)));
+        Matches(html, """<tr data-source="(?<s>[^"]+)" data-channel="(?<c>[^"]+)" data-answers="(?<n>\d+)""", "s", "c", "n")
+            .Should().Equal(stats["sources"]!.AsArray().Select(s => $"{s!["source"]}|{s["channel"]}|{s["answers"]}"));
+        Matches(html, """<li data-source="(?<s>[^"]+)"[^>]*><span class="site"[^>]*>[^<]*</span><span class="share"[^>]*>(?<n>\d+)<""", "s", "n")
+            .Should().Equal(stats["today"]!["sources"]!.AsArray().Select(s => $"{s!["source"]}|{s["answers"]}"));
+        stats["sources"]!.AsArray().Select(s => $"{s!["source"]}|{s["channel"]}")
+            .Should().Contain("autre|Widget").And.Contain("linkedin|Link").And.Contain("dotdojo.maconsult.ltd|Page");
+    }
+
+    [Fact]
     public async Task Page_Should_HandTheSourceOfItsLinkToTheWidget_AndShowTheCounter()
     {
         await QuestionAsync();
@@ -209,6 +253,12 @@ public sealed class QuestionOfTheDayAnswerTests(IntegrationTestWebAppFactory fac
         await QuestionsDb.Database
             .SqlQueryRaw<int>("SELECT COALESCE(SUM([count]), 0) AS [Value] FROM questions.question_of_the_day_answers")
             .SingleAsync();
+
+    private static int Number(string html, string pattern) =>
+        int.Parse(Regex.Match(html, pattern).Groups["n"].Value, CultureInfo.InvariantCulture);
+
+    private static List<string> Matches(string html, string pattern, params string[] groups) =>
+        [.. Regex.Matches(html, pattern).Select(m => string.Join('|', (groups.Length == 0 ? ["n"] : groups).Select(g => m.Groups[g].Value)))];
 
     private static int AnswersOn(JsonNode stats, string day) =>
         stats["days"]!.AsArray().Single(d => d!["day"]!.GetValue<string>() == day)!["answers"]!.GetValue<int>();

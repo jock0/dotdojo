@@ -5,6 +5,7 @@
    by enhanced navigation would not run. No style attribute anywhere (CSP): the bars of the chart take a class. *@
 @inject NavigationManager Navigation
 @inject IOptions<SiteLinks> Links
+@inject IOptions<PublicSite> Site
 @inject IDojoApi Api
 
 <PageTitle>DotDojo — @UiText.QuestionOfTheDayTitle.In(language)</PageTitle>
@@ -23,23 +24,25 @@
         </div>
 
         <div class="side">
-            @* Filled in again by wwwroot/question-du-jour.js once the visitor has answered: the texts come from the data
-               attributes, in the language of the page. *@
-            <div class="card today" data-today
-                 data-answers-one="@UiText.AnswerCountOneTemplate.In(language)"
-                 data-answers-many="@UiText.AnswerCountManyTemplate.In(language)"
-                 data-percent="@UiText.PercentTemplate.In(language)"
-                 data-other-source="@UiText.SourceName(UiText.OtherSource).In(language)">
+            @* Once the visitor has answered, wwwroot/question-du-jour.js fills in the detail by answer from the answer
+               itself, and takes every [data-live] element again from this page served anew: the card, the tiles, the
+               chart and the table then show the same totals, read once (ADR 0012). *@
+            <div class="card today" data-today data-percent="@UiText.PercentTemplate.In(language)">
                 <p class="label">@UiText.Today.In(language)</p>
-                <p class="big" data-today-answers>@UiText.AnswerCount(stats.TodayAnswers).In(language)</p>
-                <p class="rate">@Typography.Colon(UiText.RightAnswers).In(language) <b data-today-rate>@Rate(stats.TodayCorrect, stats.TodayAnswers)</b></p>
-                <progress class="progress ok" max="100" value="@(Percent(stats.TodayCorrect, stats.TodayAnswers) ?? 0)" data-today-bar aria-label="@UiText.RightAnswers.In(language)"></progress>
+                <p class="big" data-today-answers data-live="today-answers">@UiText.AnswerCount(stats.TodayAnswers).In(language)</p>
+                <p class="rate" data-live="today-rate">@Typography.Colon(UiText.RightAnswers).In(language) <b data-today-rate>@Rate(stats.TodayCorrect, stats.TodayAnswers)</b></p>
+                <progress class="progress ok" max="100" value="@(Percent(stats.TodayCorrect, stats.TodayAnswers) ?? 0)" data-today-bar data-live="today-bar" aria-label="@UiText.RightAnswers.In(language)"></progress>
                 <p class="note" data-detail-note>@UiText.DetailAfterAnswer.In(language)</p>
                 <div class="detail" data-detail hidden>
                     <h3>@UiText.ByAnswer.In(language)</h3>
                     <ol class="by-answer" data-by-answer></ol>
                     <h3>@UiText.BySite.In(language)</h3>
-                    <ul class="by-site" data-by-site></ul>
+                    <ul class="by-site" data-by-site data-live="today-sites">
+                        @foreach (SiteCountView site in stats.TodaySources)
+                        {
+                            <li data-source="@site.Source"><span class="site">@UiText.SourceName(site.Source).In(language)</span><span class="share">@site.Answers</span></li>
+                        }
+                    </ul>
                 </div>
             </div>
             <div class="card more">
@@ -51,7 +54,7 @@
 
     <h2 class="block-title">@UiText.WhoAnswers.In(language)</h2>
     <p class="block-lead">@UiText.WhoAnswersText.In(language)</p>
-    <div class="tiles">
+    <div class="tiles" data-live="tiles">
         <div class="card tile">
             <p class="label">@UiText.AnswersLastDays.In(language)</p>
             <p class="value" data-tile="answers">@stats.Answers</p>
@@ -79,7 +82,7 @@
         </div>
     </div>
 
-    <div class="charts">
+    <div class="charts" data-live="charts">
         <div class="card chart">
             <h3>@UiText.AnswersPerDay.In(language)</h3>
             <ol class="bars" data-days>
@@ -111,7 +114,7 @@
                     }
                     @foreach (SourceCountView source in stats.Sources)
                     {
-                        <tr data-source="@source.Source" data-channel="@source.Channel">
+                        <tr data-source="@source.Source" data-channel="@source.Channel" data-answers="@source.Answers">
                             <td><b>@UiText.SourceName(source.Source).In(language)</b></td>
                             <td><span class="pill channel">@UiText.Channel(source.Channel).In(language)</span></td>
                             <td>@source.Answers</td>
@@ -168,15 +171,17 @@
         ? SiteLanguage.Href(language, $"katas/new/{Uri.EscapeDataString(theme)}")
         : SiteLanguage.Href(language, "katas");
 
+    // The snippets are copied onto other sites: the public address of DotDojo (DotDojo:PublicBaseUrl), never the address
+    // this request came by, which is a local or internal one behind the proxy.
     private string WidgetSnippet =>
         $"""
-         <script src="{Navigation.BaseUri}_content/DotDojo.Web/widget/dotdojo-question-du-jour.js" defer></script>
+         <script src="{Site.Value.Url("_content/DotDojo.Web/widget/dotdojo-question-du-jour.js")}" defer></script>
          <dotdojo-question-du-jour lang="{language}"></dotdojo-question-du-jour>
          """;
 
     private string ApiSnippet =>
         $"""
-         GET {Navigation.BaseUri}api/widget/question-of-the-day?lang={language}
+         GET {Site.Value.Url("api/widget/question-of-the-day")}?lang={language}
          → {"{"} "day", "id", "level", "statement", "options", "correctKeys", "explanation" {"}"}
          """;
 

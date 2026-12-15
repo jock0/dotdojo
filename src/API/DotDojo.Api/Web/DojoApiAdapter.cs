@@ -221,6 +221,7 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             stats.Today.ThemeCode,
             stats.Today.Answers,
             stats.Today.Correct,
+            [.. stats.Today.Sources.Select(s => new SiteCountView(s.Source, s.Answers, s.Correct))],
             stats.Answers,
             stats.Correct,
             [.. stats.Days.Select(d => new DayCountView(d.Day, d.Answers, d.Correct))],

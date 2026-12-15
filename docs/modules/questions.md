@@ -40,7 +40,8 @@ adresse.
 
 `POST /api/widget/answer` et `GET /api/widget/stats?days=7` : le comptage anonyme des réponses et ses totaux
 ([ADR 0012](../adr/0012-comptage-anonyme-question-du-jour.md)). 10 réponses par minute et par adresse, limite tenue
-en mémoire ; totaux en cache cinq minutes, vidés par une nouvelle réponse.
+en mémoire ; totaux en cache cinq minutes dans la requête `GetQuestionOfTheDayStatsQuery`, que lisent aussi la
+page Question du jour, vidés par la commande qui compte une nouvelle réponse.
 
 ## Événements
 

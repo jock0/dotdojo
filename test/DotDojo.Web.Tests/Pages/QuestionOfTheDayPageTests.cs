@@ -5,6 +5,7 @@ using DotDojo.Web.Tests.Abstractions;
 using FluentAssertions;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace DotDojo.Web.Tests.Pages;
 
@@ -35,6 +36,7 @@ public sealed class QuestionOfTheDayPageTests : BunitContext
             "dotnet.csharp",
             TodayAnswers: 8,
             TodayCorrect: 5,
+            TodaySources: [new SiteCountView("dotdojo.maconsult.ltd", 6, 4), new SiteCountView("autre", 2, 1)],
             Answers: 40,
             Correct: 26,
             Days: [.. Enumerable.Range(0, 7).Select(i => new DayCountView(Today.AddDays(i - 6), DailyAnswers[i], 1))],
@@ -66,6 +68,28 @@ public sealed class QuestionOfTheDayPageTests : BunitContext
         page.Find("[data-detail]").HasAttribute("hidden").Should().BeTrue("the detail would give the answer away");
         page.Find("[data-detail-note]").TextContent.Should().Contain("quand tu as répondu");
         api.StatsDays.Should().Be(7);
+    }
+
+    [Fact]
+    public void Today_Should_ListItsSites_FromTheSameTotals_HiddenUntilTheAnswer()
+    {
+        IRenderedComponent<QuestionOfTheDayPage> page = Render<QuestionOfTheDayPage>();
+
+        page.FindAll("[data-by-site] li").Select(li => $"{li.QuerySelector(".site")!.TextContent} {li.QuerySelector(".share")!.TextContent}")
+            .Should().Equal("dotdojo.maconsult.ltd 6", "autre 2");
+        page.Find("[data-by-site]").Closest("[data-detail]")!.HasAttribute("hidden").Should().BeTrue();
+    }
+
+    [Fact]
+    public void Totals_Should_BeMarkedLive_ForTheScriptToTakeThemAgainAfterAnAnswer()
+    {
+        IRenderedComponent<QuestionOfTheDayPage> page = Render<QuestionOfTheDayPage>();
+
+        // wwwroot/question-du-jour.js replaces each of them by the same element of the page served after the answer.
+        page.FindAll("[data-live]").Select(e => e.GetAttribute("data-live"))
+            .Should().Equal("today-answers", "today-rate", "today-bar", "today-sites", "tiles", "charts");
+        page.Find(".by-source").Closest("[data-live]")!.GetAttribute("data-live").Should().Be("charts");
+        page.Find("[data-by-answer]").Closest("[data-live]").Should().BeNull("the detail by answer comes from the answer itself");
     }
 
     [Fact]
@@ -109,9 +133,20 @@ public sealed class QuestionOfTheDayPageTests : BunitContext
         page.FindAll(".by-source tbody tr").Select(r => string.Join(" | ", r.QuerySelectorAll("td").Select(c => c.TextContent.Trim())))
             .Should().Equal(
                 $"dotdojo.maconsult.ltd | page | 25 | 72{N}%",
-                $"maconsult.ltd | API (lien) | 10 | 50{N}%",
+                $"maconsult.ltd | lien | 10 | 50{N}%",
                 $"maconsult.ltd | widget | 4 | 75{N}%",
                 $"autre | widget | 1 | 0{N}%");
+    }
+
+    [Fact]
+    public void Sources_Should_NameTheChannels_InEnglish()
+    {
+        Navigation.NavigateTo("en/question-du-jour");
+
+        IRenderedComponent<QuestionOfTheDayPage> page = Render<QuestionOfTheDayPage>();
+
+        page.FindAll(".by-source .channel").Select(c => c.TextContent).Should().Equal("page", "link", "widget", "widget");
+        page.FindAll(".by-source tbody tr b").Select(c => c.TextContent).Last().Should().Be("other");
     }
 
     [Fact]
@@ -147,16 +182,30 @@ public sealed class QuestionOfTheDayPageTests : BunitContext
     }
 
     [Fact]
-    public void Embed_Should_GiveTheRealAddresses_OfTheScriptAndTheApi()
+    public void Embed_Should_GiveThePublicAddress_NotTheOneOfTheRequest()
     {
+        // bUnit serves the page from http://localhost/: the snippets still name the production site.
         IRenderedComponent<QuestionOfTheDayPage> page = Render<QuestionOfTheDayPage>();
 
         page.Find("[data-snippet=widget]").TextContent.Should()
-            .Contain("<script src=\"http://localhost/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js\" defer></script>")
+            .Contain("<script src=\"https://dotdojo.maconsult.ltd/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js\" defer></script>")
             .And.Contain("<dotdojo-question-du-jour lang=\"fr\"></dotdojo-question-du-jour>");
         page.Find("[data-snippet=api]").TextContent.Should()
-            .StartWith("GET http://localhost/api/widget/question-of-the-day?lang=fr");
+            .StartWith("GET https://dotdojo.maconsult.ltd/api/widget/question-of-the-day?lang=fr");
+        page.Markup.Should().NotContain("localhost");
         page.Find(".block-lead a").GetAttribute("href").Should().Be("https://maconsult.ltd");
+    }
+
+    [Fact]
+    public void Embed_Should_FollowTheSetting_DotDojoPublicBaseUrl()
+    {
+        Services.AddSingleton(Options.Create(new PublicSite { PublicBaseUrl = "https://staging.example/" }));
+
+        IRenderedComponent<QuestionOfTheDayPage> page = Render<QuestionOfTheDayPage>();
+
+        page.Find("[data-snippet=widget]").TextContent.Should()
+            .Contain("<script src=\"https://staging.example/_content/DotDojo.Web/widget/dotdojo-question-du-jour.js\" defer></script>");
+        page.Find("[data-snippet=api]").TextContent.Should().StartWith("GET https://staging.example/api/widget/question-of-the-day?lang=fr");
     }
 
     [Fact]
@@ -172,6 +221,6 @@ public sealed class QuestionOfTheDayPageTests : BunitContext
         page.Find(".more a").TextContent.Should().Be("Take a kata →");
         page.Find(".more a").GetAttribute("href").Should().Be("en/katas/new/dotnet.csharp");
         page.Find("[data-today-rate]").TextContent.Should().Be("63%");
-        page.Find("[data-today]").GetAttribute("data-other-source").Should().Be("other");
+        page.FindAll("[data-by-site] .site").Select(s => s.TextContent).Should().Equal("dotdojo.maconsult.ltd", "other");
     }
 }

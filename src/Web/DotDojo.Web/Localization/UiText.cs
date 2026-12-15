@@ -106,15 +106,6 @@ internal static class UiText
         ? new("1 answer", "1 réponse")
         : new($"{count} answers", $"{count} réponses");
 
-    /// <summary>
-    /// Le même nombre, complété dans le navigateur (wwwroot/question-du-jour.js) : un modèle pour une réponse, un pour
-    /// plusieurs.
-    /// </summary>
-    public static readonly Text AnswerCountOneTemplate = new("{0} answer", "{0} réponse");
-
-    /// <summary>Voir <see cref="AnswerCountOneTemplate"/>.</summary>
-    public static readonly Text AnswerCountManyTemplate = new("{0} answers", "{0} réponses");
-
     public static readonly Text RightAnswers = new("Right answers", "Bonnes réponses");
 
     /// <summary>Ce qui s'affiche à la place d'un taux tant que personne n'a répondu.</summary>
@@ -186,11 +177,14 @@ internal static class UiText
         ? new("other", "autre")
         : new(source, source);
 
-    /// <summary>La façon dont une source affiche la question : la page, le widget, ou un lien venu de l'API JSON.</summary>
+    /// <summary>
+    /// La façon dont une source amène la réponse : le widget posé sur un site (et toujours pour « autre »), la page de
+    /// DotDojo ouverte par un lien qui nomme sa source (<c>?src=linkedin</c>), ou la page ouverte directement.
+    /// </summary>
     public static Text Channel(string channel) => channel switch
     {
         "Widget" => new("widget", "widget"),
-        "Link" => new("API (link)", "API (lien)"),
+        "Link" => new("link", "lien"),
         _ => new("page", "page")
     };
 

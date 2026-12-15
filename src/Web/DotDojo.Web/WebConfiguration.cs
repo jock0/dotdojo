@@ -14,6 +14,12 @@ public static class WebConfiguration
         services.AddScoped<BrowserStore>();
         services.Configure<SiteLinks>(configuration.GetSection(SiteLinks.Section));
 
+        // The address the site writes for others to copy: checked at start-up rather than at the first page.
+        services.AddOptions<PublicSite>()
+            .Bind(configuration.GetSection(PublicSite.Section))
+            .Validate(site => PublicSite.IsValid(site.PublicBaseUrl), "DotDojo:PublicBaseUrl must be an absolute http(s) address.")
+            .ValidateOnStart();
+
         // The image of the question of the day: kept in memory until it expires, dated by the clock of the system.
         services.AddMemoryCache();
         services.TryAddSingleton(TimeProvider.System);

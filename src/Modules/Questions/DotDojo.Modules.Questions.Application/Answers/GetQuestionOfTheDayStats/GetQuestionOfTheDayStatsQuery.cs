@@ -1,4 +1,5 @@
 using DotDojo.Common.Application.Messaging;
+using DotDojo.Modules.Questions.Application.Answers.AnswerQuestionOfTheDay;
 using DotDojo.Modules.Questions.Application.Questions.GetQuestionOfTheDay;
 
 namespace DotDojo.Modules.Questions.Application.Answers.GetQuestionOfTheDayStats;
@@ -41,7 +42,14 @@ public sealed record QuestionOfTheDayStatsResponse(
 /// <param name="ThemeCode">Son thème, pour le lien vers un kata.</param>
 /// <param name="Answers">Les réponses d'aujourd'hui.</param>
 /// <param name="Correct">Les bonnes réponses parmi elles.</param>
-public sealed record TodayResponse(DateOnly Day, string? QuestionId, string? ThemeCode, int Answers, int Correct);
+/// <param name="Sources">Ces réponses par site, tous canaux confondus, du plus actif au moins actif.</param>
+public sealed record TodayResponse(
+    DateOnly Day,
+    string? QuestionId,
+    string? ThemeCode,
+    int Answers,
+    int Correct,
+    IReadOnlyList<SiteCountResponse> Sources);
 
 /// <summary>Les réponses d'un jour.</summary>
 /// <param name="Day">Le jour UTC.</param>

@@ -98,6 +98,50 @@ public sealed class QuestionCardLayoutTests
         ShouldStayInsideTheCard(layout);
     }
 
+    [Theory]
+    [InlineData("fr")]
+    [InlineData("en")]
+    public void ShortStatement_Should_NotRecommendTheSquare(string language)
+    {
+        var layout = QuestionCardLayout.Compute(QuestionImageContent.From(Short, language, Site), QuestionImageFormat.Landscape);
+
+        layout.Statement.Size.Should().Be(34);
+        layout.IsSquareRecommended.Should().BeFalse();
+    }
+
+    [Theory]
+    [InlineData("fr")]
+    [InlineData("en")]
+    public void LongestStatementOfTheBank_Should_FitAt22Px_WithoutHint(string language)
+    {
+        // The longest statement in characters (dotnet.messaging-0018 on 15/12/2026) has short options: it still fits
+        // at 22 px, the readable size itself, so the landscape needs no hint. The size depends on the whole card.
+        QuestionView longest = PublishedQuestions().MaxBy(q => q.Statement.In(language).Length)!;
+
+        var landscape = QuestionCardLayout.Compute(QuestionImageContent.From(longest, language, Site), QuestionImageFormat.Landscape);
+
+        landscape.Statement.Size.Should().BeGreaterThanOrEqualTo(22, $"{longest.Id} is the longest statement");
+        landscape.IsSquareRecommended.Should().BeFalse("22 px is readable: « at least 22 px »");
+    }
+
+    [Theory]
+    [InlineData("fr")]
+    [InlineData("en")]
+    public void TightestQuestionOfTheBank_Should_RecommendTheSquare_InLandscapeOnly(string language)
+    {
+        // The question whose statement shrinks the most in landscape: dotnet.messaging-0014, at 18 px in French.
+        (QuestionView tightest, QuestionCardLayout landscape) = PublishedQuestions()
+            .Select(q => (q, QuestionCardLayout.Compute(QuestionImageContent.From(q, language, Site), QuestionImageFormat.Landscape)))
+            .MinBy(pair => pair.Item2.Statement.Size);
+        var square = QuestionCardLayout.Compute(QuestionImageContent.From(tightest, language, Site), QuestionImageFormat.Square);
+
+        landscape.Statement.Size.Should().BeLessThan(22, tightest.Id);
+        landscape.IsSquareRecommended.Should().BeTrue();
+        landscape.IsTruncated.Should().BeFalse("the image is drawn whole all the same");
+        square.IsSquareRecommended.Should().BeFalse("the square is the format to fall back on");
+        square.Statement.Size.Should().BeGreaterThan(landscape.Statement.Size);
+    }
+
     [Fact]
     public void Bank_Should_FitTheCard_WithoutCuts_InBothLanguagesAndFormats()
     {

@@ -6,7 +6,6 @@ using DotDojo.Modules.Questions.Domain.Answers;
 using MediatR;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.OutputCaching;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Options;
 
@@ -24,7 +23,6 @@ internal sealed class AnswerQuestionOfTheDay : IEndpoint
             HttpContext context,
             IOptions<WidgetOptions> options,
             ISender sender,
-            IOutputCacheStore cache,
             CancellationToken cancellationToken) =>
         {
             string origin = context.Request.Headers.Origin.ToString();
@@ -38,12 +36,7 @@ internal sealed class AnswerQuestionOfTheDay : IEndpoint
                 new AnswerQuestionOfTheDayCommand(request.Date, request.QuestionId, request.Option, source),
                 cancellationToken);
 
-            if (result.IsSuccess)
-            {
-                // The totals of the page are cached for five minutes; a new answer makes them stale at once.
-                await cache.EvictByTagAsync(EndpointPolicies.PublicWidgetStatsTag, cancellationToken);
-            }
-
+            // The command also makes the cached totals stale: the page and GET widget/stats follow at once.
             return result.Match(Results.Ok, ApiResults.Problem);
         })
         .RequireCors(EndpointPolicies.PublicWidget)

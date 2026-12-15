@@ -41,6 +41,11 @@ public sealed record DayTally(DateOnly Day, AnswerTally Tally);
 /// <param name="Tally">Ses réponses et ses bonnes réponses.</param>
 public sealed record SourceTally(string Source, AnswerChannel Channel, AnswerTally Tally);
 
+/// <summary>Les réponses venues d'un site, tous canaux confondus.</summary>
+/// <param name="Source">Le site, ou <c>autre</c>.</param>
+/// <param name="Tally">Ses réponses et ses bonnes réponses.</param>
+public sealed record SiteTally(string Source, AnswerTally Tally);
+
 /// <summary>La question la moins réussie d'une période.</summary>
 /// <param name="QuestionId">La question.</param>
 /// <param name="Tally">Ses réponses et ses bonnes réponses.</param>

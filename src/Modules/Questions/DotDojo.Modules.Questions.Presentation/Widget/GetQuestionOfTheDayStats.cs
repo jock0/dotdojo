@@ -16,8 +16,9 @@ internal sealed class GetQuestionOfTheDayStats : IEndpoint
 
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
-        // The totals of the anonymous counter, without the detail of today's answers: that one comes back to whoever
-        // answers. Cached for five minutes, emptied by a new answer.
+        // The totals of the anonymous counter, without the detail of today's answers by option: that one comes back to
+        // whoever answers. The query keeps them five minutes in the cache the page reads too, emptied by a new answer;
+        // no output cache here, which would be a second copy.
         app.MapGet("widget/stats", async (int? days, ISender sender, CancellationToken cancellationToken) =>
         {
             Result<QuestionOfTheDayStatsResponse> result = await sender.Send(
@@ -28,7 +29,6 @@ internal sealed class GetQuestionOfTheDayStats : IEndpoint
         })
         .RequireCors(EndpointPolicies.PublicWidget)
         .RequireRateLimiting(EndpointPolicies.PublicWidget)
-        .CacheOutput(EndpointPolicies.PublicWidgetStats)
         .WithTags(Tags.Widget);
     }
 }

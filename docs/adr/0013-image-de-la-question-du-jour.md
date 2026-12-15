@@ -47,4 +47,12 @@ L'image doit se dessiner dans le conteneur du site (`mcr.microsoft.com/dotnet/as
   colonnes), de 46 à 24 px en carré (une colonne). Au plus petit, les options sont coupées à trois, deux puis une
   ligne avec une ellipse, l'énoncé en dernier. Toute la banque publiée tient sans coupure dans les deux langues et les
   deux formats (test) ; la plus serrée, `dotnet.messaging-0014`, descend à 18 px en paysage.
-- Le pied écrit `Site:SiteAddress` (`dotdojo.maconsult.ltd`), suivi de `/question-du-jour` ou `/en/question-du-jour`.
+- **Carré recommandé** (15/12/2026) : en dessous de 22 px pour l'énoncé, la taille de son texte, le paysage se lit
+  mal dans un fil. L'image paysage est rendue quand même, avec l'en-tête `X-DotDojo-Hint: carre-recommande` ; le
+  carré n'en porte jamais. La taille dépend de toute la carte, options comprises, pas de la seule longueur de
+  l'énoncé : le plus long de la banque, `dotnet.messaging-0018` (440 caractères en français), a des options courtes
+  et tient à 22 px, sans en-tête ; sont concernés 4 énoncés sur 622 en français (de 18 à 21 px), 3 en anglais. Il
+  n'y a pas de page d'administration où le signaler : l'en-tête suffit.
+- Le pied écrit l'adresse de `DotDojo:PublicBaseUrl` sans son schéma (`dotdojo.maconsult.ltd`), suivie de
+  `/question-du-jour` ou `/en/question-du-jour` : le réglage qui donne aussi l'adresse des extraits de la page
+  Question du jour. Il remplace `Site:SiteAddress`, qui disait la même chose.
