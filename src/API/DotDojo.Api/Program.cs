@@ -1,12 +1,16 @@
 using System.Reflection;
+using DotDojo.Api.Diffusion;
 using DotDojo.Api.Extensions;
 using DotDojo.Api.Middleware;
 using DotDojo.Api.Web;
 using DotDojo.Common.Application;
 using DotDojo.Common.Infrastructure;
 using DotDojo.Common.Infrastructure.Configuration;
+using DotDojo.Common.Infrastructure.Email;
 using DotDojo.Common.Infrastructure.EventBus;
 using DotDojo.Common.Presentation.Endpoints;
+using DotDojo.Modules.Diffusion.Application.Abstractions.Cards;
+using DotDojo.Modules.Diffusion.Infrastructure;
 using DotDojo.Modules.Progression.Infrastructure;
 using DotDojo.Modules.Questions.Infrastructure;
 using DotDojo.Modules.Sessions.Infrastructure;
@@ -22,7 +26,7 @@ WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseSerilog((context, loggerConfig) => loggerConfig.ReadFrom.Configuration(context.Configuration));
 
-builder.Configuration.AddModuleConfiguration(["questions", "sessions", "progression"]);
+builder.Configuration.AddModuleConfiguration(["questions", "sessions", "progression", "diffusion"]);
 
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
@@ -32,7 +36,8 @@ builder.Services.AddOpenApi();
 Assembly[] moduleApplicationAssemblies = [
     DotDojo.Modules.Questions.Application.AssemblyReference.Assembly,
     DotDojo.Modules.Sessions.Application.AssemblyReference.Assembly,
-    DotDojo.Modules.Progression.Application.AssemblyReference.Assembly];
+    DotDojo.Modules.Progression.Application.AssemblyReference.Assembly,
+    DotDojo.Modules.Diffusion.Application.AssemblyReference.Assembly];
 
 builder.Services.AddApplication(moduleApplicationAssemblies);
 
@@ -54,6 +59,14 @@ builder.Services.AddQuestionsModule(builder.Configuration);
 builder.Services.AddSessionsModule(builder.Configuration);
 
 builder.Services.AddProgressionModule(builder.Configuration);
+
+// The LinkedIn post of the question of the day: off by default, a dry run once on. The image comes from the engine
+// of the site, which only the host can hand to the module.
+builder.Services.AddDiffusionModule(builder.Configuration);
+builder.Services.AddScoped<IQuestionOfTheDayCardSource, QuestionOfTheDayCardSource>();
+
+// Alerts to the site owner: written to the log by default, sent through Brevo when Email:Provider says so.
+builder.Services.AddEmail(builder.Configuration);
 
 // User interface: static rendering for public pages, Interactive Server for katas and progress.
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();

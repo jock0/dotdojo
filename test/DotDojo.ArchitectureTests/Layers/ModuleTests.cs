@@ -25,6 +25,19 @@ public class ModuleTests : BaseTest
             .ShouldBeSuccessful();
     }
 
+    [Theory]
+    [MemberData(nameof(ModuleNames))]
+    public void Module_ShouldNotDependOn_TheUserInterface(string module)
+    {
+        // What a module needs from the site (the image of the question of the day for Diffusion) goes through a port
+        // of its Application that the host implements.
+        Types.InAssemblies(Modules[module])
+            .Should()
+            .NotHaveDependencyOn("DotDojo.Web")
+            .GetResult()
+            .ShouldBeSuccessful();
+    }
+
     [Fact]
     public void EveryModuleProject_IsCovered()
     {

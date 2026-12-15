@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Infrastructure\DotDojo.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Diffusion.Application\DotDojo.Modules.Diffusion.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The job, its schedule and its options are internal: their tests see them. -->
+    <InternalsVisibleTo Include="DotDojo.Modules.Diffusion.UnitTests" />
+    <InternalsVisibleTo Include="DotDojo.Modules.Diffusion.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

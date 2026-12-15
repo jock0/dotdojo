@@ -1,4 +1,5 @@
 using System.Reflection;
+using DotDojo.Modules.Diffusion.Infrastructure;
 using DotDojo.Modules.Progression.Infrastructure;
 using DotDojo.Modules.Questions.Infrastructure;
 using DotDojo.Modules.Sessions.Infrastructure;
@@ -36,6 +37,13 @@ public abstract class BaseTest
             DotDojo.Modules.Progression.Presentation.AssemblyReference.Assembly,
             DotDojo.Modules.Progression.IntegrationEvents.AssemblyReference.Assembly,
             typeof(ProgressionModule).Assembly
+        ],
+        ["Diffusion"] =
+        [
+            DotDojo.Modules.Diffusion.Domain.AssemblyReference.Assembly,
+            DotDojo.Modules.Diffusion.Application.AssemblyReference.Assembly,
+            DotDojo.Modules.Diffusion.IntegrationEvents.AssemblyReference.Assembly,
+            typeof(DiffusionModule).Assembly
         ]
     };
 

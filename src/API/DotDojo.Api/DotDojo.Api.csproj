@@ -18,6 +18,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Modules\Diffusion\DotDojo.Modules.Diffusion.Infrastructure\DotDojo.Modules.Diffusion.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Progression\DotDojo.Modules.Progression.Infrastructure\DotDojo.Modules.Progression.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Questions\DotDojo.Modules.Questions.Infrastructure\DotDojo.Modules.Questions.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Modules\Sessions\DotDojo.Modules.Sessions.Infrastructure\DotDojo.Modules.Sessions.Infrastructure.csproj" />

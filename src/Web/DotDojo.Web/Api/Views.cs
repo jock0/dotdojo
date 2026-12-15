@@ -53,7 +53,8 @@ public sealed record KataAnswerView(string QuestionId, Text Statement, bool IsCo
 
 /// <summary>
 /// Une question telle qu'on la montre avant la réponse : jamais ses bonnes réponses, seulement leur nombre
-/// (<paramref name="AnswerCount"/>), affiché pour une question à plusieurs réponses.
+/// (<paramref name="AnswerCount"/>), affiché pour une question à plusieurs réponses. <paramref name="ThemeCode"/>
+/// (<c>dotnet.efcore</c>) n'est rempli que pour la question du jour, dont l'image et le post LinkedIn nomment le thème.
 /// </summary>
 public sealed record QuestionView(
     string Id,
@@ -61,7 +62,8 @@ public sealed record QuestionView(
     bool HasSeveralAnswers,
     int AnswerCount,
     Text Statement,
-    IReadOnlyList<OptionView> Options);
+    IReadOnlyList<OptionView> Options,
+    string ThemeCode = "");
 
 /// <summary>Une réponse possible à l'écran, avec sa lettre.</summary>
 public sealed record OptionView(string Key, Text Text);

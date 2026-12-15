@@ -1,3 +1,4 @@
+using DotDojo.Modules.Diffusion.Infrastructure.Database;
 using DotDojo.Modules.Progression.Infrastructure.Database;
 using DotDojo.Modules.Questions.Infrastructure.Database;
 using DotDojo.Modules.Sessions.Infrastructure.Database;
@@ -14,6 +15,7 @@ internal static class MigrationExtensions
         ApplyMigration<QuestionsDbContext>(scope);
         ApplyMigration<SessionsDbContext>(scope);
         ApplyMigration<ProgressionDbContext>(scope);
+        ApplyMigration<DiffusionDbContext>(scope);
     }
 
     private static void ApplyMigration<TDbContext>(IServiceScope scope)

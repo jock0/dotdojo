@@ -61,7 +61,10 @@ public sealed class FakeDojoApi : IDojoApi
 
     /// <summary>The question of every day: the one with several answers.</summary>
     public Task<QuestionView?> GetQuestionOfTheDayAsync(DateOnly day, CancellationToken cancellationToken = default) =>
-        Task.FromResult<QuestionView?>(SeveralAnswers);
+        Task.FromResult(QuestionOfTheDay);
+
+    /// <summary>The question every day returns; null stands for an empty bank.</summary>
+    public QuestionView? QuestionOfTheDay { get; set; } = SeveralAnswers;
 
     public Task<ApiResult<Guid>> StartKataAsync(
         string themeCode,

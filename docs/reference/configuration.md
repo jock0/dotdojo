@@ -31,6 +31,35 @@ les `:` deviennent `__` (`Widget:AllowedOrigins:0` → `Widget__AllowedOrigins__
 `{Module}` vaut `Questions`, `Sessions` ou `Progression`. Les fichiers `modules.*.json` passent avant les secrets
 utilisateur, les variables d'environnement et la ligne de commande : ces trois sources ont le dernier mot.
 
+## Diffusion
+
+Publication de la question du jour sur LinkedIn, dans `modules.diffusion.json`.
+
+| Réglage | Défaut | Rôle |
+|---|---|---|
+| `Diffusion:LinkedIn:Enabled` | `false` | Interrupteur général. À `false`, la tâche n'est pas planifiée. |
+| `Diffusion:LinkedIn:DryRun` | `true` | Mode essai : la tâche prépare le post, journalise la requête qui serait envoyée (sans jeton), écrit l'image et la requête sur disque, et n'envoie rien. Seul mode disponible pour l'instant. |
+| `Diffusion:LinkedIn:Schedule` | `0 30 8 ? * TUE,THU` | Expression cron Quartz : mardi et jeudi à 08:30. |
+| `Diffusion:LinkedIn:TimeZone` | `Europe/Brussels` | Fuseau de `Schedule`. |
+| `Diffusion:LinkedIn:Language` | `fr` | Langue du texte et de l'image : `fr` ou `en`. |
+| `Diffusion:LinkedIn:ApiVersion` | `202611` | Version mensuelle de l'API LinkedIn (en-tête `LinkedIn-Version`), au format AAAAMM. |
+| `Diffusion:LinkedIn:DryRunOutputDirectory` | *(vide)* | Dossier des fichiers du mode essai ; vide : `dotdojo-diffusion` dans le dossier temporaire. |
+| `Diffusion__LinkedIn__ClientId`, `Diffusion__LinkedIn__ClientSecret` | *(aucun)* | Identifiants de l'application LinkedIn. Secrets : variables d'environnement seulement, jamais dans un fichier du dépôt. |
+
+Une fois activée, la configuration est vérifiée au démarrage : une expression cron, un fuseau, une langue ou une
+version invalide arrête l'hôte.
+
+## Mails
+
+Alertes envoyées au propriétaire du site, section `Email` de `appsettings.json`.
+
+| Réglage | Défaut | Rôle |
+|---|---|---|
+| `Email:Provider` | `Log` | `Log` : le destinataire et le sujet vont au journal, rien n'est envoyé. `Brevo` : envoi par l'API HTTP de Brevo. |
+| `Email:From`, `Email:FromName` | `info@maconsult.ltd`, `DotDojo` | Expéditeur. |
+| `Email:DefaultTo` | `info@maconsult.ltd` | Destinataire d'un message qui n'en nomme pas. |
+| `Email__Brevo__ApiKey` | *(aucun)* | Clé de l'API Brevo, envoyée dans l'en-tête `api-key`. Secret : variable d'environnement seulement, jamais journalisée. |
+
 ## Journaux
 
 Serilog, configuré dans la section `Serilog`. L'image écrit en JSON compact sur la sortie standard.

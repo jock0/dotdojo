@@ -72,12 +72,8 @@ public static class QuestionImageEndpoint
                 return Results.NotFound();
             }
 
-            var content = QuestionImageContent.From(question, request.Language, site.Value.Address);
-            var layout = QuestionCardLayout.Compute(content, request.Format);
-            image = new CachedImage(
-                QuestionImageRenderer.Render(layout),
-                request.ExpiresAt(now, Brussels),
-                layout.IsSquareRecommended);
+            DrawnCard card = QuestionCardDrawing.Draw(question, request.Language, site.Value.Address, request.Format);
+            image = new CachedImage(card.Png, request.ExpiresAt(now, Brussels), card.IsSquareRecommended);
             cache.Set(key, image, image.ExpiresAt);
         }
 

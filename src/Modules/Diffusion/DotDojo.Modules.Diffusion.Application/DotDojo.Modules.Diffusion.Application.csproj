@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Application\DotDojo.Common.Application.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Diffusion.Domain\DotDojo.Modules.Diffusion.Domain.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Diffusion.IntegrationEvents\DotDojo.Modules.Diffusion.IntegrationEvents.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The handler of the command is internal (architecture tests): its unit tests see it. -->
+    <InternalsVisibleTo Include="DotDojo.Modules.Diffusion.UnitTests" />
+  </ItemGroup>
+
+</Project>

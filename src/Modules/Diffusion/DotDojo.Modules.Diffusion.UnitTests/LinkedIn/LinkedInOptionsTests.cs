@@ -1,0 +1,125 @@
+using System.Text.Json;
+using DotDojo.Modules.Diffusion.Infrastructure.LinkedIn;
+using FluentAssertions;
+using Microsoft.Extensions.Configuration;
+
+namespace DotDojo.Modules.Diffusion.UnitTests.LinkedIn;
+
+public class LinkedInOptionsTests
+{
+    private static readonly LinkedInOptionsValidator Validator = new();
+
+    private static string ApiFolder { get; } = Path.Combine(FindRepositoryRoot(), "src", "API", "DotDojo.Api");
+
+    [Fact]
+    public void Defaults_Should_BeOff_ThenADryRun()
+    {
+        var options = new LinkedInOptions();
+
+        options.Enabled.Should().BeFalse();
+        options.DryRun.Should().BeTrue();
+        options.Language.Should().Be("fr");
+        options.TimeZone.Should().Be("Europe/Brussels");
+        options.Schedule.Should().Be("0 30 8 ? * TUE,THU");
+        options.OutputDirectory.Should().Be(LinkedInOptions.DefaultDryRunOutputDirectory);
+    }
+
+    [Fact]
+    public void TheModuleFile_Should_KeepDiffusionOff_AndInDryRun()
+    {
+        IConfiguration configuration = new ConfigurationBuilder()
+            .AddJsonFile(Path.Combine(ApiFolder, "modules.diffusion.json"))
+            .Build();
+
+        LinkedInOptions options = configuration.GetSection(LinkedInOptions.Section).Get<LinkedInOptions>()!;
+
+        options.Enabled.Should().BeFalse();
+        options.DryRun.Should().BeTrue();
+        Validator.Validate(null, new LinkedInOptions
+        {
+            Enabled = true,
+            Schedule = options.Schedule,
+            TimeZone = options.TimeZone,
+            Language = options.Language,
+            ApiVersion = options.ApiVersion
+        }).Succeeded.Should().BeTrue();
+    }
+
+    [Fact]
+    public void NoSettingsFile_Should_HoldASecret()
+    {
+        // ClientId, ClientSecret and the Brevo key come from the environment only.
+        foreach (string file in Directory.GetFiles(ApiFolder, "*.json"))
+        {
+            using var json = JsonDocument.Parse(File.ReadAllText(file));
+            string[] names = [.. Names(json.RootElement)];
+
+            names.Should().NotContain(["ClientId", "ClientSecret", "ApiKey"], file);
+        }
+    }
+
+    [Fact]
+    public void ToString_Should_NeverPrintTheSecrets()
+    {
+        var options = new LinkedInOptions { ClientId = "client-id-value", ClientSecret = "client-secret-value" };
+
+        options.ToString().Should().NotContain("client-id-value").And.NotContain("client-secret-value");
+    }
+
+    [Fact]
+    public void ADisabledDiffusion_Should_NotBeChecked()
+    {
+        Validator.Validate(null, new LinkedInOptions { Enabled = false, Schedule = "never", Language = "de" })
+            .Succeeded.Should().BeTrue();
+    }
+
+    [Theory]
+    [InlineData("Schedule", "every tuesday")]
+    [InlineData("TimeZone", "Europe/Nowhere")]
+    [InlineData("Language", "de")]
+    [InlineData("ApiVersion", "2026-11")]
+    public void AnEnabledDiffusion_Should_RefuseAWrongSetting(string setting, string value)
+    {
+        var options = new LinkedInOptions { Enabled = true };
+        typeof(LinkedInOptions).GetProperty(setting)!.SetValue(options, value);
+
+        Microsoft.Extensions.Options.ValidateOptionsResult result = Validator.Validate(null, options);
+
+        result.Failed.Should().BeTrue();
+        result.FailureMessage.Should().Contain($"Diffusion:LinkedIn:{setting}");
+    }
+
+    private static IEnumerable<string> Names(JsonElement element)
+    {
+        if (element.ValueKind == JsonValueKind.Object)
+        {
+            foreach (JsonProperty property in element.EnumerateObject())
+            {
+                yield return property.Name;
+                foreach (string name in Names(property.Value))
+                {
+                    yield return name;
+                }
+            }
+        }
+        else if (element.ValueKind == JsonValueKind.Array)
+        {
+            foreach (string name in element.EnumerateArray().SelectMany(Names))
+            {
+                yield return name;
+            }
+        }
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        DirectoryInfo? folder = new(AppContext.BaseDirectory);
+
+        while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "DotDojo.slnx")))
+        {
+            folder = folder.Parent;
+        }
+
+        return folder?.FullName ?? throw new InvalidOperationException("DotDojo.slnx not found above the test folder");
+    }
+}

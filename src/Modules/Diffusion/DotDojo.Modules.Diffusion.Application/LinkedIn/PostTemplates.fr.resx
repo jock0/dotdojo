@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The French texts of the LinkedIn post (PostTemplates.resx holds the English ones and the placeholders).
+  A no-break space (&#160;) precedes ? and :, as on the site.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Commentary" xml:space="preserve">
+    <value>Question du jour {0} · {1} · {2}. Tu as la réponse&#160;? Viens la vérifier&#160;: {3}</value>
+  </data>
+  <data name="AltText" xml:space="preserve">
+    <value>Question du jour DotDojo&#160;: {0}, niveau {1}. La question et ses réponses possibles, sans la bonne réponse.</value>
+  </data>
+</root>

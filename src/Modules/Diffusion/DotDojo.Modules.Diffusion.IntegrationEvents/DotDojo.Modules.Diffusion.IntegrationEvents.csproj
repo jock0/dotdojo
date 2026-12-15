@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Application\DotDojo.Common.Application.csproj" />
+  </ItemGroup>
+
+</Project>

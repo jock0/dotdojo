@@ -9,6 +9,15 @@
     <Project Path="src/Common/DotDojo.Common.Presentation/DotDojo.Common.Presentation.csproj" />
   </Folder>
   <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Diffusion/">
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.Application/DotDojo.Modules.Diffusion.Application.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.ArchitectureTests/DotDojo.Modules.Diffusion.ArchitectureTests.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.Domain/DotDojo.Modules.Diffusion.Domain.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.Infrastructure/DotDojo.Modules.Diffusion.Infrastructure.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.IntegrationEvents/DotDojo.Modules.Diffusion.IntegrationEvents.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.IntegrationTests/DotDojo.Modules.Diffusion.IntegrationTests.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.UnitTests/DotDojo.Modules.Diffusion.UnitTests.csproj" />
+  </Folder>
   <Folder Name="/Modules/Progression/">
     <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.Application/DotDojo.Modules.Progression.Application.csproj" />
     <Project Path="src/Modules/Progression/DotDojo.Modules.Progression.ArchitectureTests/DotDojo.Modules.Progression.ArchitectureTests.csproj" />
@@ -42,6 +51,7 @@
   </Folder>
   <Folder Name="/Tests/">
     <Project Path="test/DotDojo.ArchitectureTests/DotDojo.ArchitectureTests.csproj" />
+    <Project Path="test/DotDojo.Common.Tests/DotDojo.Common.Tests.csproj" />
     <Project Path="test/DotDojo.IntegrationTests/DotDojo.IntegrationTests.csproj" />
   </Folder>
   <Folder Name="/Web/">

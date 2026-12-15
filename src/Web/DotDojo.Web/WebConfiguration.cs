@@ -1,7 +1,10 @@
+using DotDojo.Web.Api;
 using DotDojo.Web.Browser;
+using DotDojo.Web.QuestionImage;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 namespace DotDojo.Web;
 
@@ -23,6 +26,11 @@ public static class WebConfiguration
         // The image of the question of the day: kept in memory until it expires, dated by the clock of the system.
         services.AddMemoryCache();
         services.TryAddSingleton(TimeProvider.System);
+
+        // The same image, drawn in memory for a post on a social network (the host hands it to Diffusion).
+        services.AddScoped(sp => new QuestionPostImages(
+            sp.GetRequiredService<IDojoApi>(),
+            sp.GetRequiredService<IOptions<PublicSite>>()));
 
         return services;
     }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The texts of the LinkedIn post, in English (neutral culture); PostTemplates.fr.resx holds the French ones.
+  Placeholders: {0} the subject (.NET or Scrum), {1} the theme, {2} the level, {3} the link to the page.
+  Plain text: PostCommentary escapes it for the little format, then appends the hashtags. Never the answer.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Commentary" xml:space="preserve">
+    <value>{0} question of the day · {1} · {2}. Got the answer? Come and check it: {3}</value>
+  </data>
+  <data name="AltText" xml:space="preserve">
+    <value>DotDojo question of the day: {0}, {1} level. The question and its options, without the answer.</value>
+  </data>
+</root>

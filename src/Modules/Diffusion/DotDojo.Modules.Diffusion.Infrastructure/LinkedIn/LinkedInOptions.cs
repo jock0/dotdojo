@@ -1,0 +1,99 @@
+using System.Globalization;
+using DotDojo.Modules.Diffusion.Application.LinkedIn;
+using Microsoft.Extensions.Options;
+using Quartz;
+
+namespace DotDojo.Modules.Diffusion.Infrastructure.LinkedIn;
+
+/// <summary>
+/// The settings of <c>Diffusion:LinkedIn</c>. Off by default; once on, a dry run by default. <see cref="ClientId"/>
+/// and <see cref="ClientSecret"/> come from the environment only (<c>Diffusion__LinkedIn__ClientId</c>,
+/// <c>Diffusion__LinkedIn__ClientSecret</c>), never from a file of the repository.
+/// </summary>
+internal sealed class LinkedInOptions
+{
+    public const string Section = "Diffusion:LinkedIn";
+
+    /// <summary>Tuesday and Thursday at 08:30 (Quartz cron: seconds, minutes, hours, day, month, weekday).</summary>
+    public const string DefaultSchedule = "0 30 8 ? * TUE,THU";
+
+    public const string DefaultTimeZone = "Europe/Brussels";
+
+    /// <summary>The monthly version of the LinkedIn API (header <c>LinkedIn-Version</c>), AAAAMM.</summary>
+    public const string DefaultApiVersion = "202611";
+
+    /// <summary>The folder of the dry runs when none is set: a subfolder of the temporary folder.</summary>
+    public static readonly string DefaultDryRunOutputDirectory = Path.Combine(Path.GetTempPath(), "dotdojo-diffusion");
+
+    /// <summary>The switch: off, the job is not even scheduled.</summary>
+    public bool Enabled { get; set; }
+
+    /// <summary>On (the default), the job prepares the post, logs it and writes the image, and sends nothing.</summary>
+    public bool DryRun { get; set; } = true;
+
+    public string Schedule { get; set; } = DefaultSchedule;
+
+    public string TimeZone { get; set; } = DefaultTimeZone;
+
+    public string Language { get; set; } = Languages.French;
+
+    public string ApiVersion { get; set; } = DefaultApiVersion;
+
+    /// <summary>Where a dry run writes the image and the request; empty for <see cref="DefaultDryRunOutputDirectory"/>.</summary>
+    public string DryRunOutputDirectory { get; set; } = string.Empty;
+
+    /// <summary>A secret of the LinkedIn app, read from the environment. Unused before the connection to LinkedIn.</summary>
+    public string ClientId { get; set; } = string.Empty;
+
+    /// <summary>A secret of the LinkedIn app, read from the environment. Unused before the connection to LinkedIn.</summary>
+    public string ClientSecret { get; set; } = string.Empty;
+
+    public string OutputDirectory =>
+        string.IsNullOrWhiteSpace(DryRunOutputDirectory) ? DefaultDryRunOutputDirectory : DryRunOutputDirectory;
+
+    /// <summary>The time zone of <see cref="Schedule"/>; throws when the system does not know it.</summary>
+    public TimeZoneInfo ScheduleTimeZone => TimeZoneInfo.FindSystemTimeZoneById(TimeZone);
+
+    /// <summary>Never prints the client identifier nor the secret.</summary>
+    public override string ToString() =>
+        string.Create(
+            CultureInfo.InvariantCulture,
+            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}");
+}
+
+/// <summary>Checks <c>Diffusion:LinkedIn</c> at start-up, once it is enabled: a wrong value stops the host.</summary>
+internal sealed class LinkedInOptionsValidator : IValidateOptions<LinkedInOptions>
+{
+    public ValidateOptionsResult Validate(string? name, LinkedInOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+
+        if (!options.Enabled)
+        {
+            return ValidateOptionsResult.Success;
+        }
+
+        List<string> failures = [];
+        if (!CronExpression.IsValidExpression(options.Schedule))
+        {
+            failures.Add($"Diffusion:LinkedIn:Schedule is not a Quartz cron expression: '{options.Schedule}'.");
+        }
+
+        if (!TimeZoneInfo.TryFindSystemTimeZoneById(options.TimeZone, out _))
+        {
+            failures.Add($"Diffusion:LinkedIn:TimeZone is not a time zone of this system: '{options.TimeZone}'.");
+        }
+
+        if (!Languages.IsSupported(options.Language))
+        {
+            failures.Add("Diffusion:LinkedIn:Language must be fr or en.");
+        }
+
+        if (options.ApiVersion.Length != 6 || !options.ApiVersion.All(char.IsAsciiDigit))
+        {
+            failures.Add("Diffusion:LinkedIn:ApiVersion must be a month written AAAAMM (yyyyMM).");
+        }
+
+        return failures.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(failures);
+    }
+}

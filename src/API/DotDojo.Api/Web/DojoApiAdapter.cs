@@ -249,7 +249,8 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
             question.HasSeveralAnswers,
             question.CorrectKeys.Count,
             ToText(question.Statement),
-            [.. question.Options.Select(o => new OptionView(o.Key, ToText(o.Text)))]);
+            [.. question.Options.Select(o => new OptionView(o.Key, ToText(o.Text)))],
+            question.ThemeCode);
     }
 
     // The statements live in Sessions, the answers in Progression: the host joins them for the screen.

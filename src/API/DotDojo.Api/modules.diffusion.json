@@ -1,0 +1,13 @@
+{
+  "Diffusion": {
+    "LinkedIn": {
+      "Enabled": false,
+      "DryRun": true,
+      "Schedule": "0 30 8 ? * TUE,THU",
+      "TimeZone": "Europe/Brussels",
+      "Language": "fr",
+      "ApiVersion": "202611",
+      "DryRunOutputDirectory": ""
+    }
+  }
+}
