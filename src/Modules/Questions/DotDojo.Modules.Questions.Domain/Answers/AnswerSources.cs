@@ -17,7 +17,7 @@ public static class AnswerSources
     /// Les sources qu'un lien vers la page peut nommer par <c>?src=</c>, en plus des sites autorisés à afficher le
     /// widget (<c>Widget:AllowedOrigins</c>) : la seule liste à compléter pour en accepter une nouvelle.
     /// </summary>
-    public static IReadOnlyList<string> LinkNames { get; } = [];
+    public static IReadOnlyList<string> LinkNames { get; } = ["linkedin"];
 
     /// <summary>
     /// Les sources acceptées dans <c>?src=</c> : le nom des sites autorisés (<c>https://maconsult.ltd</c> →
@@ -42,8 +42,8 @@ public static class AnswerSources
 
     /// <summary>
     /// La source d'une réponse. Un appel venu d'un autre site (en-tête <c>Origin</c>) prend le nom de ce site s'il est
-    /// autorisé, sinon <see cref="Other"/> ; un appel de la page de DotDojo prend <see cref="Site"/>, ou la source que
-    /// nomme son lien si elle est acceptée (sinon <see cref="Other"/>).
+    /// autorisé, sinon <see cref="Other"/> ; un appel de la page de DotDojo prend la source que nomme son lien si elle
+    /// est acceptée, sinon <see cref="Site"/>, comme sans lien (brief du 14/12).
     /// </summary>
     /// <param name="origin">L'en-tête <c>Origin</c> de l'appel, absent hors navigateur.</param>
     /// <param name="host">L'hôte que l'appel a visé (<c>Host</c>), pour reconnaître la page de DotDojo.</param>
@@ -78,6 +78,8 @@ public static class AnswerSources
         }
 
         string name = requestedSource.Trim().ToLowerInvariant();
-        return new AnswerSource(Accepted(allowedOrigins).Contains(name) ? name : Other, AnswerChannel.Link);
+        return Accepted(allowedOrigins).Contains(name)
+            ? new AnswerSource(name, AnswerChannel.Link)
+            : new AnswerSource(Site, AnswerChannel.Page);
     }
 }

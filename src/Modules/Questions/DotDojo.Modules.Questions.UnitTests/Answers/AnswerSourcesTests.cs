@@ -52,12 +52,20 @@ public class AnswerSourcesTests
     [InlineData("maconsult.ltd", "maconsult.ltd")]
     [InlineData(" MaConsult.LTD ", "maconsult.ltd")]
     [InlineData("blog.example", "blog.example")]
-    [InlineData("linkedin", AnswerSources.Other)]
-    [InlineData("<script>", AnswerSources.Other)]
-    public void Page_FromALink_Should_KeepAnAcceptedSource_AndCountAnyOtherAsOther(string source, string expected)
+    [InlineData("linkedin", "linkedin")]
+    public void Page_FromALink_Should_KeepAnAcceptedSource(string source, string expected)
     {
         AnswerSources.Resolve("https://dotdojo.example", Host, source, Allowed)
             .Should().Be(new AnswerSource(expected, AnswerChannel.Link));
+    }
+
+    [Theory]
+    [InlineData("nowhere.example")]
+    [InlineData("<script>")]
+    public void Page_FromALink_WithAnUnknownSource_Should_BeTheSite(string source)
+    {
+        AnswerSources.Resolve("https://dotdojo.example", Host, source, Allowed)
+            .Should().Be(new AnswerSource(AnswerSources.Site, AnswerChannel.Page));
     }
 
     [Fact]

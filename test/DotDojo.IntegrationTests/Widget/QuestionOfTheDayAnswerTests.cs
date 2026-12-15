@@ -71,16 +71,17 @@ public sealed class QuestionOfTheDayAnswerTests(IntegrationTestWebAppFactory fac
     }
 
     [Theory]
-    [InlineData("maconsult.ltd", "maconsult.ltd")]
-    [InlineData("nowhere.example", "autre")]
-    public async Task Page_OpenedFromALink_Should_BeCountedUnderAnAcceptedSourceOnly(string src, string source)
+    [InlineData("maconsult.ltd", "maconsult.ltd|Link|1")]
+    [InlineData("linkedin", "linkedin|Link|1")]
+    [InlineData("nowhere.example", "dotdojo.maconsult.ltd|Page|1")]
+    public async Task Page_OpenedFromALink_Should_BeCountedUnderAnAcceptedSource_OrAsThePage(string src, string row)
     {
         JsonNode question = await QuestionAsync();
 
         HttpResponseMessage response = await PostAsync(question, Keys(question).First(), src: src);
 
         response.StatusCode.Should().Be(HttpStatusCode.OK);
-        (await SourcesAsync()).Should().Equal($"{source}|Link|1");
+        (await SourcesAsync()).Should().Equal(row);
     }
 
     [Fact]

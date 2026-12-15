@@ -17,8 +17,8 @@ et dans le widget posé sur d'autres sites, sans compte et sans rien qui désign
 - **La source vient du serveur** : un appel d'un autre site prend le nom de son `Origin` s'il figure dans
   `Widget:AllowedOrigins`, sinon `autre`. La page de DotDojo compte sous `dotdojo.maconsult.ltd`, ou sous la source
   de son lien (`?src=maconsult.ltd`) si elle est acceptée : les sites autorisés et la liste
-  `AnswerSources.LinkNames`, seul endroit à compléter pour une nouvelle source. Une source inconnue compte comme
-  `autre`.
+  `AnswerSources.LinkNames` (`linkedin`, pour les posts), seul endroit à compléter pour une nouvelle source. Une
+  source inconnue dans `?src=` compte comme la page elle-même, sous `dotdojo.maconsult.ltd`.
 - **Le canal** (page, widget, lien) distingue un même site qui affiche le widget et renvoie aussi vers la page.
 - **Les abus** : une limite d'appels par adresse, tenue en mémoire par le limiteur d'ASP.NET Core (10 par minute
   par défaut, `Widget:AnswersPerMinute`). L'adresse n'est ni enregistrée ni journalisée.
