@@ -29,41 +29,49 @@ internal sealed class PublishQuestionOfTheDayCommandHandler(
         PublishQuestionOfTheDayCommand request,
         CancellationToken cancellationToken)
     {
-        // A day is handled once per channel, whatever came of it: a second run never posts again.
-        if (await repository.GetAsync(request.Day, Channels.LinkedIn, cancellationToken) is not null)
+        DiffusionPost? existing = await repository.GetAsync(request.Day, Channels.LinkedIn, cancellationToken);
+
+        // A dry run happens once per day and channel. A real post too; but a dry run sent nothing, so a real
+        // publication takes its row over. Planned, Published and Failed stop everything.
+        if (existing is not null && (request.DryRun || existing.Status != PostStatus.DryRun))
         {
             return PublishOutcome.AlreadyHandled;
         }
 
         return request.DryRun
             ? await RehearseAsync(request, cancellationToken)
-            : await PublishAsync(request, cancellationToken);
+            : await PublishAsync(request, existing, cancellationToken);
     }
 
     private async Task<Result<PublishOutcome>> RehearseAsync(
         PublishQuestionOfTheDayCommand request,
         CancellationToken cancellationToken)
     {
-        (Result<PublishOutcome>? stop, DiffusionPost? post, LinkedInPostDraft? draft) =
-            await PrepareAsync(request, cancellationToken);
-        if (stop is not null)
+        QuestionOfTheDayCard? card = await cards.GetAsync(request.Day, request.Language, cancellationToken);
+        if (card is null)
         {
-            return stop;
+            return PublishOutcome.NoQuestion;
+        }
+
+        DiffusionPost? post = await ReserveAsync(request, null, cancellationToken);
+        if (post is null)
+        {
+            return PublishOutcome.AlreadyHandled;
         }
 
         // The dry run never reads the token: without a connection, the author stays a placeholder.
         try
         {
-            await dryRun.RecordAsync(draft!, cancellationToken);
+            await dryRun.RecordAsync(Draft(request, card), cancellationToken);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            post!.RecordFailure(exception.Message, clock.UtcNow);
+            post.RecordFailure(exception.Message, clock.UtcNow);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             return Result.Failure<PublishOutcome>(DiffusionErrors.DryRunFailed(exception.Message));
         }
 
-        post!.RecordDryRun(clock.UtcNow);
+        post.RecordDryRun(clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return PublishOutcome.DryRun;
@@ -71,6 +79,7 @@ internal sealed class PublishQuestionOfTheDayCommandHandler(
 
     private async Task<Result<PublishOutcome>> PublishAsync(
         PublishQuestionOfTheDayCommand request,
+        DiffusionPost? dryRunRow,
         CancellationToken cancellationToken)
     {
         DateTime now = clock.UtcNow;
@@ -90,8 +99,8 @@ internal sealed class PublishQuestionOfTheDayCommandHandler(
         {
             // No usable token: the day is marked as failed, so neither a rerun nor a retry loop tries it again, and
             // the owner is told by mail.
-            var failed = DiffusionPost.Plan(request.Day, Channels.LinkedIn, request.Language, now);
-            if (!await ReserveAsync(failed, cancellationToken))
+            DiffusionPost? failed = await ReserveAsync(request, dryRunRow, cancellationToken);
+            if (failed is null)
             {
                 return PublishOutcome.AlreadyHandled;
             }
@@ -103,70 +112,81 @@ internal sealed class PublishQuestionOfTheDayCommandHandler(
             return Result.Failure<PublishOutcome>(blocked);
         }
 
-        (Result<PublishOutcome>? stop, DiffusionPost? post, LinkedInPostDraft? draft) =
-            await PrepareAsync(request, cancellationToken);
-        if (stop is not null)
+        QuestionOfTheDayCard? card = await cards.GetAsync(request.Day, request.Language, cancellationToken);
+        if (card is null)
         {
-            return stop;
+            return PublishOutcome.NoQuestion;
         }
 
         // The day is reserved (Planned) before anything leaves: whatever happens from here, it is never sent again.
-        Result<string> published = await linkedIn.PublishAsync(accessToken!, connection!.AuthorUrn, draft!, cancellationToken);
+        DiffusionPost? post = await ReserveAsync(request, dryRunRow, cancellationToken);
+        if (post is null)
+        {
+            return PublishOutcome.AlreadyHandled;
+        }
+
+        Result<string> published = await linkedIn.PublishAsync(
+            accessToken!,
+            connection!.AuthorUrn,
+            Draft(request, card),
+            cancellationToken);
         if (published.IsFailure)
         {
-            post!.RecordFailure(published.Error.Description, clock.UtcNow);
+            post.RecordFailure(published.Error.Description, clock.UtcNow);
             await unitOfWork.SaveChangesAsync(cancellationToken);
             await email.SendAsync(LinkedInAlerts.PublishFailed(request.Day, published.Error), cancellationToken);
 
             return Result.Failure<PublishOutcome>(published.Error);
         }
 
-        post!.RecordPublished(published.Value, clock.UtcNow);
+        post.RecordPublished(published.Value, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
 
         return PublishOutcome.Published;
     }
 
-    // Draws the card and reserves the day; returns an outcome when there is nothing to send.
-    private async Task<(Result<PublishOutcome>? Stop, DiffusionPost? Post, LinkedInPostDraft? Draft)> PrepareAsync(
+    /// <summary>
+    /// The row of the day in the Planned state, or null when another run has it: a new row, refused by the unique index
+    /// (day, channel) to a concurrent run; or the row of a dry run, taken over by a conditional update that only one
+    /// run wins.
+    /// </summary>
+    private async Task<DiffusionPost?> ReserveAsync(
         PublishQuestionOfTheDayCommand request,
+        DiffusionPost? dryRunRow,
         CancellationToken cancellationToken)
     {
-        QuestionOfTheDayCard? card = await cards.GetAsync(request.Day, request.Language, cancellationToken);
-        if (card is null)
+        DateTime now = clock.UtcNow;
+        if (dryRunRow is not null)
         {
-            return (PublishOutcome.NoQuestion, null, null);
+            if (!await repository.TryResumeDryRunAsync(request.Day, Channels.LinkedIn, now, cancellationToken))
+            {
+                return null;
+            }
+
+            // The database row is Planned already; the tracked entity follows it.
+            dryRunRow.ResumeFromDryRun(now);
+            return dryRunRow;
         }
 
-        // The unique index (day, channel) refuses a concurrent run.
-        var post = DiffusionPost.Plan(request.Day, Channels.LinkedIn, request.Language, clock.UtcNow);
-        if (!await ReserveAsync(post, cancellationToken))
+        var post = DiffusionPost.Plan(request.Day, Channels.LinkedIn, request.Language, now);
+        repository.Add(post);
+        try
         {
-            return (PublishOutcome.AlreadyHandled, null, null);
+            await unitOfWork.SaveChangesAsync(cancellationToken);
+            return post;
         }
+        catch (PostAlreadyExistsException)
+        {
+            return null;
+        }
+    }
 
-        var draft = new LinkedInPostDraft(
+    private static LinkedInPostDraft Draft(PublishQuestionOfTheDayCommand request, QuestionOfTheDayCard card) =>
+        new(
             request.Day,
             request.Language,
             card.Format,
             PostCommentary.Compose(card, request.Language, request.PublicBaseUrl),
             PostCommentary.AltText(card, request.Language),
             card.Png);
-
-        return (null, post, draft);
-    }
-
-    private async Task<bool> ReserveAsync(DiffusionPost post, CancellationToken cancellationToken)
-    {
-        repository.Add(post);
-        try
-        {
-            await unitOfWork.SaveChangesAsync(cancellationToken);
-            return true;
-        }
-        catch (PostAlreadyExistsException)
-        {
-            return false;
-        }
-    }
 }

@@ -11,7 +11,8 @@
       "DryRunOutputDirectory": "",
       "RedirectUri": "",
       "ImageAvailabilityAttempts": 10,
-      "ImageAvailabilityDelay": "00:00:03"
+      "ImageAvailabilityDelay": "00:00:03",
+      "ImageReadyFallbackDelaySeconds": 10
     },
     "Management": {
       "Port": null

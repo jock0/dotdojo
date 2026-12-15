@@ -1,15 +1,11 @@
 using System.Security.Cryptography;
 using System.Text;
-using DotDojo.Common.Application.Clock;
 using DotDojo.Common.Domain;
-using DotDojo.Modules.Diffusion.Application.Abstractions.Publishing;
 using DotDojo.Modules.Diffusion.Application.Connections;
 using DotDojo.Modules.Diffusion.Application.Connections.ConnectLinkedIn;
 using DotDojo.Modules.Diffusion.Application.Connections.GetLinkedInAuthorizationUrl;
 using DotDojo.Modules.Diffusion.Application.Connections.GetLinkedInConnection;
-using DotDojo.Modules.Diffusion.Application.Posts.PublishQuestionOfTheDay;
 using MediatR;
-using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
@@ -22,12 +18,12 @@ namespace DotDojo.Modules.Diffusion.Presentation.Management;
 
 /// <summary>
 /// Les pages de gestion de la connexion à LinkedIn : l'état de la connexion, le départ vers LinkedIn, l'adresse de
-/// rappel et « Publier maintenant ». Elles ne répondent que sur le port de gestion, deux fois gardé : la route exige ce
-/// port dans l'en-tête <c>Host</c> (<c>RequireHost</c>), et un filtre vérifie le port local de la connexion TCP,
-/// qu'aucun en-tête ne peut imiter. Sur le port public, elles n'existent pas (404). Le <c>state</c> anti-CSRF est
-/// aléatoire, à usage unique, expire après dix minutes et reste lié au navigateur par un cookie chiffré (Data
-/// Protection), HttpOnly. « Publier maintenant » est un POST qui exige le jeton antiforgery d'ASP.NET Core posé par la
-/// page de gestion ; il publie le post du jour pour de bon, une seule fois par jour et par canal.
+/// rappel, et les deux boutons du jour, « Essai » et « Publier pour de vrai ». Elles ne répondent que sur le port de
+/// gestion, deux fois gardé : la route exige ce port dans l'en-tête <c>Host</c> (<c>RequireHost</c>), et un filtre
+/// vérifie le port local de la connexion TCP, qu'aucun en-tête ne peut imiter. Sur le port public, elles n'existent pas
+/// (404). Le <c>state</c> anti-CSRF est aléatoire, à usage unique, expire après dix minutes et reste lié au navigateur
+/// par un cookie chiffré (Data Protection), HttpOnly. Chaque bouton est un POST qui exige le jeton antiforgery d'ASP.NET
+/// Core posé par la page de gestion.
 /// </summary>
 public static partial class LinkedInManagement
 {
@@ -39,11 +35,6 @@ public static partial class LinkedInManagement
 
     /// <summary>L'adresse de rappel, celle que l'application LinkedIn déclare.</summary>
     public const string CallbackPath = "/diffusion/linkedin/callback";
-
-    /// <summary>
-    /// « Publier maintenant » (POST seulement, avec le jeton anti-CSRF de la page) ; <c>/en</c> devant pour l'anglais.
-    /// </summary>
-    public const string PublishPath = "/diffusion/linkedin/publish";
 
     /// <summary>Le cookie qui lie le <c>state</c> au navigateur qui a lancé la connexion.</summary>
     public const string StateCookie = "dotdojo.linkedin.state";
@@ -80,8 +71,7 @@ public static partial class LinkedInManagement
         group.MapGet(ConnectPath, (HttpContext context, ISender sender) => ConnectAsync(context, sender, French));
         group.MapGet($"/en{ConnectPath}", (HttpContext context, ISender sender) => ConnectAsync(context, sender, English));
         group.MapGet(CallbackPath, CallbackAsync);
-        group.MapPost(PublishPath, (HttpContext context, ISender sender) => PublishNowAsync(context, sender, French));
-        group.MapPost($"/en{PublishPath}", (HttpContext context, ISender sender) => PublishNowAsync(context, sender, English));
+        MapPublication(group);
 
         return group;
     }
@@ -105,17 +95,12 @@ public static partial class LinkedInManagement
         });
         paragraphs.Add(ManagementPage.Text("Limit", language));
 
-        // « Publish now » only with a usable connection; its form carries the antiforgery token of this browser.
-        PageForm? publish = null;
+        // The two buttons of the day: a dry run always, a real post with a usable connection only.
+        paragraphs.Add(ManagementPage.Text("ActionsIntro", language));
+        List<PageForm> forms = [ActionForm(context, language, DryRunPath, "DryRunButton")];
         if (view is { Connected: true, Expired: false })
         {
-            paragraphs.Add(ManagementPage.Text("PublishNowIntro", language));
-            AntiforgeryTokenSet tokens = context.RequestServices.GetRequiredService<IAntiforgery>().GetAndStoreTokens(context);
-            publish = new PageForm(
-                In(language, PublishPath),
-                tokens.FormFieldName,
-                tokens.RequestToken!,
-                ManagementPage.Text("PublishNow", language));
+            forms.Add(ActionForm(context, language, PublishPath, "PublishButton"));
         }
 
         return Page(
@@ -125,48 +110,7 @@ public static partial class LinkedInManagement
             PagePath,
             paragraphs,
             [(ManagementPage.Text(view.Connected ? "Reconnect" : "Connect", language), In(language, ConnectPath))],
-            publish);
-    }
-
-    // « Publish now »: the post of today, for real whatever Diffusion:LinkedIn:DryRun says, once per day and channel.
-    private static async Task<IResult> PublishNowAsync(HttpContext context, ISender sender, string language)
-    {
-        ILogger logger = context.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(LogCategory);
-
-        if (!await context.RequestServices.GetRequiredService<IAntiforgery>().IsRequestValidAsync(context))
-        {
-            LogPublishRefused(logger, "the antiforgery token is missing or invalid");
-            return Message(context, StatusCodes.Status400BadRequest, language, "FormInvalid");
-        }
-
-        IPublicationSettings settings = context.RequestServices.GetRequiredService<IPublicationSettings>();
-        if (!settings.Enabled)
-        {
-            LogPublishRefused(logger, "Diffusion:LinkedIn:Enabled is false");
-            return Message(context, StatusCodes.Status409Conflict, language, "PublishDisabled");
-        }
-
-        var day = DateOnly.FromDateTime(context.RequestServices.GetRequiredService<IDateTimeProvider>().UtcNow);
-        Result<PublishOutcome> result = await sender.Send(
-            new PublishQuestionOfTheDayCommand(day, settings.Language, settings.PublicBaseUrl, DryRun: false),
-            context.RequestAborted);
-
-        if (result.IsFailure)
-        {
-            LogPublishFailed(logger, day, result.Error.Code);
-            int status = result.Error.Type == ErrorType.Failure
-                ? StatusCodes.Status502BadGateway
-                : StatusCodes.Status409Conflict;
-            return Message(context, status, language, "PublishFailed", result.Error.Code);
-        }
-
-        LogPublishedNow(logger, day, result.Value);
-        return result.Value switch
-        {
-            PublishOutcome.Published => Message(context, StatusCodes.Status200OK, language, "PublishedNow"),
-            PublishOutcome.NoQuestion => Message(context, StatusCodes.Status409Conflict, language, "PublishNoQuestion"),
-            _ => Message(context, StatusCodes.Status409Conflict, language, "PublishAlreadyHandled")
-        };
+            forms);
     }
 
     private static async Task<IResult> ConnectAsync(HttpContext context, ISender sender, string language)
@@ -261,11 +205,11 @@ public static partial class LinkedInManagement
         string path,
         IEnumerable<string> paragraphs,
         IEnumerable<(string Text, string Path)> links,
-        PageForm? form = null)
+        IEnumerable<PageForm>? forms = null)
     {
         Secure(context);
         string otherLanguage = language == English ? French : English;
-        string html = ManagementPage.Render(language, In(otherLanguage, path), paragraphs, links, form);
+        string html = ManagementPage.Render(language, In(otherLanguage, path), paragraphs, links, forms ?? []);
         return Results.Content(html, "text/html; charset=utf-8", Encoding.UTF8, status);
     }
 
@@ -333,13 +277,4 @@ public static partial class LinkedInManagement
 
     [LoggerMessage(Level = LogLevel.Information, Message = "LinkedIn connected as {AuthorUrn}, token valid until {ExpiresOnUtc:u}")]
     private static partial void LogConnected(ILogger logger, string authorUrn, DateTime expiresOnUtc);
-
-    [LoggerMessage(Level = LogLevel.Warning, Message = "LinkedIn publish now refused: {Reason}")]
-    private static partial void LogPublishRefused(ILogger logger, string reason);
-
-    [LoggerMessage(Level = LogLevel.Error, Message = "LinkedIn publish now of {Day} failed: {Code}")]
-    private static partial void LogPublishFailed(ILogger logger, DateOnly day, string code);
-
-    [LoggerMessage(Level = LogLevel.Information, Message = "LinkedIn publish now of {Day}: {Outcome}")]
-    private static partial void LogPublishedNow(ILogger logger, DateOnly day, PublishOutcome outcome);
 }

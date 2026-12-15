@@ -38,7 +38,7 @@ Publication de la question du jour sur LinkedIn, dans `modules.diffusion.json`.
 | Réglage | Défaut | Rôle |
 |---|---|---|
 | `Diffusion:LinkedIn:Enabled` | `false` | Interrupteur général. À `false`, la tâche n'est pas planifiée. |
-| `Diffusion:LinkedIn:DryRun` | `true` | Mode essai : la tâche prépare le post, journalise la requête qui serait envoyée (sans jeton), écrit l'image et la requête sur disque, et n'envoie rien. Il ne demande pas de connexion à LinkedIn. À `false`, la tâche publie pour de bon ; sans jeton valide, ou si LinkedIn refuse, le jour passe en échec et une alerte part. « Publier maintenant », sur la page de gestion, publie même en mode essai. |
+| `Diffusion:LinkedIn:DryRun` | `true` | Mode essai : la tâche prépare le post, journalise la requête qui serait envoyée (sans jeton), écrit l'image et la requête sur disque, et n'envoie rien. Il ne demande pas de connexion à LinkedIn. À `false`, la tâche publie pour de bon, y compris un jour déjà essayé ; sans jeton valide, ou si LinkedIn refuse, le jour passe en échec et une alerte part. Sur la page de gestion, « Essai » et « Publier pour de vrai » ignorent ce réglage. |
 | `Diffusion:LinkedIn:Schedule` | `0 30 8 ? * TUE,THU` | Expression cron Quartz : mardi et jeudi à 08:30. |
 | `Diffusion:LinkedIn:TimeZone` | `Europe/Brussels` | Fuseau de `Schedule`. |
 | `Diffusion:LinkedIn:Language` | `fr` | Langue du texte et de l'image : `fr` ou `en`. |
@@ -48,6 +48,7 @@ Publication de la question du jour sur LinkedIn, dans `modules.diffusion.json`.
 | `Diffusion:LinkedIn:RedirectUri` | *(vide)* | Adresse de rappel déclarée dans l'application LinkedIn ; vide : `http://localhost:{Diffusion:Management:Port}/diffusion/linkedin/callback`. |
 | `Diffusion:LinkedIn:ImageAvailabilityAttempts` | `10` | Nombre de lectures de l'état de l'image envoyée avant d'abandonner (le jour passe en échec), de 1 à 60. |
 | `Diffusion:LinkedIn:ImageAvailabilityDelay` | `00:00:03` | Attente entre deux lectures de l'état de l'image, une minute au plus. |
+| `Diffusion:LinkedIn:ImageReadyFallbackDelaySeconds` | `10` | Attente fixe avant de publier quand LinkedIn refuse de lire l'état de l'image (403, jeton `w_member_social` seul), de 0 à 120 secondes. |
 | `Diffusion__LinkedIn__ClientId`, `Diffusion__LinkedIn__ClientSecret` | *(aucun)* | Identifiants de l'application LinkedIn. Secrets : variables d'environnement seulement, jamais dans un fichier du dépôt ni dans un journal. |
 | `Diffusion:Management:Port` | *(aucun)* | Port de gestion, 8081 en production : les pages de connexion à LinkedIn ne répondent que sur lui, jamais sur le port public. Sans port, elles n'existent pas. À publier sur `127.0.0.1` seulement ([ADR 0014](../adr/0014-publication-linkedin-par-api-officielle.md)). |
 

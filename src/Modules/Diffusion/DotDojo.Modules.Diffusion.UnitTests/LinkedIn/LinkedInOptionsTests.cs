@@ -42,6 +42,20 @@ public class LinkedInOptionsTests
         Validator.Validate(null, new LinkedInOptions { Enabled = true }).Succeeded.Should().BeTrue();
     }
 
+    [Theory]
+    [InlineData(-1, false)]
+    [InlineData(0, true)]
+    [InlineData(10, true)]
+    [InlineData(120, true)]
+    [InlineData(121, false)]
+    public void TheFallbackDelayOfTheImage_Should_StayBounded(int seconds, bool valid)
+    {
+        var options = new LinkedInOptions { Enabled = true, ImageReadyFallbackDelaySeconds = seconds };
+
+        Validator.Validate(null, options).Succeeded.Should().Be(valid);
+        new LinkedInOptions().ImageReadyFallbackDelaySeconds.Should().Be(10);
+    }
+
     [Fact]
     public void ThePublicationSettings_Should_ReadTheSwitch_TheLanguage_AndThePublicAddress()
     {

@@ -60,6 +60,15 @@ public sealed class FakeLinkedInApi : IDisposable
         return this;
     }
 
+    /// <summary>The image status refused (403), as for a token with w_member_social only.</summary>
+    public FakeLinkedInApi ImageStatusRefused()
+    {
+        Server.Given(Request.Create().WithPath(new WildcardMatcher("/rest/images/*")).UsingGet())
+            .RespondWith(Response.Create().WithStatusCode(403).WithHeader("Content-Type", "application/json")
+                .WithBody("""{"message":"Accessing this image resource is forbidden.","status":403}"""));
+        return this;
+    }
+
     public FakeLinkedInApi Posts(int status = 201)
     {
         IResponseBuilder response = Response.Create().WithStatusCode(status);

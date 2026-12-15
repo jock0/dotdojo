@@ -119,6 +119,90 @@ public class PublishQuestionOfTheDayCommandHandlerTests
     }
 
     [Fact]
+    public async Task ARealPublication_Should_TakeTheRowOfADryRunOver_AndPost()
+    {
+        Connect(Now.AddDays(10));
+        await RunAsync(dryRun: true);
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Value.Should().Be(PublishOutcome.Published);
+        _linkedIn.Published.Should().ContainSingle();
+        DiffusionPost post = _posts.Saved.Should().ContainSingle("the dry-run row is taken over, not duplicated").Subject;
+        post.Status.Should().Be(PostStatus.Published);
+        post.PostUrn.Should().Be("urn:li:share:7000000000000000001");
+    }
+
+    [Fact]
+    public async Task ARealPublication_WithoutToken_OnADryRunDay_Should_FailThatRow()
+    {
+        await RunAsync(dryRun: true);
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Error.Code.Should().Be("Diffusion.LinkedIn.NotConnected");
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(PostStatus.Failed);
+    }
+
+    [Fact]
+    public async Task ARealPublication_ThatLosesTheDryRunRow_Should_SendNothing()
+    {
+        Connect(Now.AddDays(10));
+        await RunAsync(dryRun: true);
+        _posts.ResumeLostOnNextTry = true;
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Value.Should().Be(PublishOutcome.AlreadyHandled);
+        _linkedIn.Published.Should().BeEmpty();
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(PostStatus.DryRun);
+    }
+
+    [Fact]
+    public async Task ASecondDryRun_OnADryRunDay_Should_WriteNothing()
+    {
+        await RunAsync(dryRun: true);
+
+        Result<PublishOutcome> again = await RunAsync(dryRun: true);
+
+        again.Value.Should().Be(PublishOutcome.AlreadyHandled);
+        _dryRun.Recorded.Should().ContainSingle();
+    }
+
+    [Theory]
+    [InlineData(PostStatus.Published)]
+    [InlineData(PostStatus.Failed)]
+    public async Task APublishedOrFailedDay_Should_BlockARealPublication(PostStatus status)
+    {
+        Connect(Now.AddDays(10));
+        if (status == PostStatus.Failed)
+        {
+            _linkedIn.Answer = Result.Failure<string>(LinkedInErrors.RateLimited("POST /rest/posts"));
+        }
+
+        await RunAsync(dryRun: false);
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(status);
+        _linkedIn.Answer = "urn:li:share:7000000000000000002";
+
+        Result<PublishOutcome> again = await RunAsync(dryRun: false);
+
+        again.Value.Should().Be(PublishOutcome.AlreadyHandled);
+        _linkedIn.Published.Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task APlannedDay_Should_BlockEverything()
+    {
+        Connect(Now.AddDays(10));
+        _posts.Add(DiffusionPost.Plan(Day, Channels.LinkedIn, "fr", Now));
+        await _posts.SaveChangesAsync();
+
+        (await RunAsync(dryRun: false)).Value.Should().Be(PublishOutcome.AlreadyHandled);
+        (await RunAsync(dryRun: true)).Value.Should().Be(PublishOutcome.AlreadyHandled);
+        _linkedIn.Published.Should().BeEmpty();
+    }
+
+    [Fact]
     public async Task APublishedDay_Should_NeverBePostedAgain()
     {
         Connect(Now.AddDays(10));

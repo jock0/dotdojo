@@ -110,6 +110,26 @@ internal sealed class InMemoryPosts : IDiffusionPostRepository, IUnitOfWork
 
     public void Add(DiffusionPost post) => _pending.Add(post);
 
+    /// <summary>Simulates a concurrent run that took the dry-run row over between the read and the update.</summary>
+    public bool ResumeLostOnNextTry { get; set; }
+
+    // As the conditional UPDATE: true only while the saved row is a dry run. The handler moves the entity itself.
+    public Task<bool> TryResumeDryRunAsync(
+        DateOnly questionDay,
+        string channel,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default)
+    {
+        if (ResumeLostOnNextTry)
+        {
+            ResumeLostOnNextTry = false;
+            return Task.FromResult(false);
+        }
+
+        return Task.FromResult(Saved.Any(p =>
+            p.QuestionDay == questionDay && p.Channel == channel && p.Status == PostStatus.DryRun));
+    }
+
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         Saves++;

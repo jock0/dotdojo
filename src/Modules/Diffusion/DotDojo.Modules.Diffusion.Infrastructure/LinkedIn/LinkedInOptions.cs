@@ -66,6 +66,14 @@ internal sealed class LinkedInOptions
     /// <summary>The wait between two reads of the image status, at most <see cref="MaxImageAvailabilityDelay"/>.</summary>
     public TimeSpan ImageAvailabilityDelay { get; set; } = TimeSpan.FromSeconds(3);
 
+    /// <summary>
+    /// The fixed wait before posting when LinkedIn refuses to read the image status (403: a token with
+    /// <c>w_member_social</c> only), between 0 and <see cref="MaxImageReadyFallbackDelaySeconds"/> seconds.
+    /// </summary>
+    public int ImageReadyFallbackDelaySeconds { get; set; } = 10;
+
+    public const int MaxImageReadyFallbackDelaySeconds = 120;
+
     public const int MinImageAvailabilityAttempts = 1;
 
     public const int MaxImageAvailabilityAttempts = 60;
@@ -92,7 +100,7 @@ internal sealed class LinkedInOptions
     public override string ToString() =>
         string.Create(
             CultureInfo.InvariantCulture,
-            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}, ExpiryCheckSchedule={ExpiryCheckSchedule}, ImageAvailabilityAttempts={ImageAvailabilityAttempts}, ImageAvailabilityDelay={ImageAvailabilityDelay}, Credentials={(HasClientCredentials ? "set" : "missing")}");
+            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}, ExpiryCheckSchedule={ExpiryCheckSchedule}, ImageAvailabilityAttempts={ImageAvailabilityAttempts}, ImageAvailabilityDelay={ImageAvailabilityDelay}, ImageReadyFallbackDelaySeconds={ImageReadyFallbackDelaySeconds}, Credentials={(HasClientCredentials ? "set" : "missing")}");
 }
 
 /// <summary>Checks <c>Diffusion:LinkedIn</c> at start-up, once it is enabled: a wrong value stops the host.</summary>
@@ -148,6 +156,13 @@ internal sealed class LinkedInOptionsValidator : IValidateOptions<LinkedInOption
         if (options.ImageAvailabilityDelay < TimeSpan.Zero || options.ImageAvailabilityDelay > LinkedInOptions.MaxImageAvailabilityDelay)
         {
             failures.Add("Diffusion:LinkedIn:ImageAvailabilityDelay must be between 00:00:00 and 00:01:00.");
+        }
+
+        if (options.ImageReadyFallbackDelaySeconds is < 0 or > LinkedInOptions.MaxImageReadyFallbackDelaySeconds)
+        {
+            failures.Add(string.Create(
+                CultureInfo.InvariantCulture,
+                $"Diffusion:LinkedIn:ImageReadyFallbackDelaySeconds must be between 0 and {LinkedInOptions.MaxImageReadyFallbackDelaySeconds}."));
         }
 
         return failures.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(failures);

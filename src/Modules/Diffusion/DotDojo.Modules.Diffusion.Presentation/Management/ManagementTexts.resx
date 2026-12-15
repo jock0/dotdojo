@@ -2,7 +2,8 @@
 <!--
   The texts of the LinkedIn management page, in English (neutral culture); ManagementTexts.fr.resx holds the French
   ones, with the same keys (a test checks it). Placeholders: Connected and Expired {0} the author, {1} the expiry
-  (UTC), {2} the days left; Denied, Failed and PublishFailed {0} an error code.
+  (UTC), {2} the days left; Denied, Failed, PublishFailed and DryRunFailed {0} an error code; ConfirmIntro {0} the
+  day and {1} the language of the post; ConfirmQuestion {0} the theme and {1} the level; ConfirmText {0} the text.
 -->
 <root>
   <resheader name="resmimetype">
@@ -65,11 +66,44 @@
   <data name="OtherLanguage" xml:space="preserve">
     <value>Français</value>
   </data>
-  <data name="PublishNowIntro" xml:space="preserve">
-    <value>Publish now sends today's question to LinkedIn for real, even in dry-run mode. Once per day: a second click sends nothing.</value>
+  <data name="ActionsIntro" xml:space="preserve">
+    <value>Today's question: "Dry run" prepares the post without sending it (log, image and request written to disk); "Publish for real" sends it to LinkedIn after a confirmation, even in dry-run mode. Once per day each: a dry run does not prevent the real post.</value>
   </data>
-  <data name="PublishNow" xml:space="preserve">
-    <value>Publish now</value>
+  <data name="DryRunButton" xml:space="preserve">
+    <value>Dry run</value>
+  </data>
+  <data name="PublishButton" xml:space="preserve">
+    <value>Publish for real</value>
+  </data>
+  <data name="DryRunDone" xml:space="preserve">
+    <value>Dry run done: the request is in the log, the image and the request are in the dry-run folder. Nothing was sent.</value>
+  </data>
+  <data name="DryRunAlreadyHandled" xml:space="preserve">
+    <value>Today's post was already handled: no dry run was written again.</value>
+  </data>
+  <data name="DryRunFailed" xml:space="preserve">
+    <value>The dry run failed ({0}).</value>
+  </data>
+  <data name="ConfirmIntro" xml:space="preserve">
+    <value>You are about to publish for real on LinkedIn the post of the question of {0:MMMM d, yyyy}, in {1}.</value>
+  </data>
+  <data name="ConfirmQuestion" xml:space="preserve">
+    <value>Question: {0}, level {1}.</value>
+  </data>
+  <data name="ConfirmText" xml:space="preserve">
+    <value>Text of the post: {0}</value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>Confirm the publication</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel and go back to the management page</value>
+  </data>
+  <data name="ConfirmExpired" xml:space="preserve">
+    <value>This confirmation has expired or does not come from the management page. Start again from the management page.</value>
+  </data>
+  <data name="PublishNotConnected" xml:space="preserve">
+    <value>DotDojo is not connected to LinkedIn, or its token has expired: connect before publishing. Nothing was sent.</value>
   </data>
   <data name="PublishedNow" xml:space="preserve">
     <value>Today's post is published on LinkedIn.</value>

@@ -21,7 +21,8 @@ namespace DotDojo.Modules.Diffusion.IntegrationTests.Posts;
 
 /// <summary>
 /// The real publication against a fake LinkedIn (WireMock on a local port): the image, the post, the retries, the
-/// failures, a rerun of the same day, « Publish now » on the management port, and the log. No call reaches LinkedIn.
+/// failures, a rerun of the same day, a real post over a dry run, the « Dry run » and « Publish for real » buttons of
+/// the management port, and the log. No call reaches LinkedIn.
 /// </summary>
 [Collection(nameof(IntegrationTestCollection))]
 public sealed partial class PublishToLinkedInTests(IntegrationTestWebAppFactory factory) : IAsyncLifetime
@@ -170,88 +171,180 @@ public sealed partial class PublishToLinkedInTests(IntegrationTestWebAppFactory 
     }
 
     [Fact]
-    public async Task PublishNow_Should_NotExist_OnThePublicPort()
+    public async Task A403OnTheImageStatus_Should_WaitTheFallbackDelay_ThenPost()
+    {
+        factory.LinkedInApi.InitializeUpload(FakeLinkedInApi.Initialized).Upload().ImageStatusRefused().Posts();
+
+        Result<PublishOutcome> result = await PublishAsync();
+
+        result.Value.Should().Be(PublishOutcome.Published);
+        IReadOnlyList<IRequestMessage> calls = factory.LinkedInApi.Requests;
+        factory.LinkedInApi.CallsTo("GET", "/rest/images/").Should().Be(1, "a 403 is not read again");
+        factory.LinkedInApi.CallsTo("POST", "/rest/posts").Should().Be(1);
+        (calls[3].DateTime - calls[2].DateTime).Should().BeGreaterThanOrEqualTo(
+            TimeSpan.FromMilliseconds(950),
+            "Diffusion:LinkedIn:ImageReadyFallbackDelaySeconds is 1 here");
+        (await PostsAsync()).Should().ContainSingle().Which.PostUrn.Should().Be(FakeLinkedInApi.PostUrn);
+        CapturedLog.Lines.Should().Contain(line =>
+            line.StartsWith("Warning", StringComparison.Ordinal) &&
+            line.Contains("image status not readable (403), fallback delay", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task ConcurrentRealPublications_OfADryRunDay_Should_SendOnePostOnly()
+    {
+        factory.LinkedInApi.Succeeding();
+        (await PublishAsync(dryRun: true)).Value.Should().Be(PublishOutcome.DryRun);
+
+        Result<PublishOutcome>[] results = await Task.WhenAll(PublishAsync(), PublishAsync(), PublishAsync(), PublishAsync());
+
+        results.Select(r => r.Value).Should().ContainSingle(outcome => outcome == PublishOutcome.Published);
+        results.Select(r => r.Value).Where(outcome => outcome != PublishOutcome.Published)
+            .Should().AllBeEquivalentTo(PublishOutcome.AlreadyHandled);
+        factory.LinkedInApi.CallsTo("POST", "/rest/posts").Should().Be(1, "the conditional update lets one run take the row");
+        DiffusionPost post = (await PostsAsync()).Should().ContainSingle().Subject;
+        post.Status.Should().Be(PostStatus.Published);
+        post.PostUrn.Should().Be(FakeLinkedInApi.PostUrn);
+    }
+
+    [Fact]
+    public async Task ADryRunDay_Should_StillBlockASecondDryRun()
+    {
+        (await PublishAsync(dryRun: true)).Value.Should().Be(PublishOutcome.DryRun);
+
+        (await PublishAsync(dryRun: true)).Value.Should().Be(PublishOutcome.AlreadyHandled);
+        (await PostsAsync()).Should().ContainSingle().Which.Status.Should().Be(PostStatus.DryRun);
+    }
+
+    public static TheoryData<string> ButtonPaths => new()
+    {
+        LinkedInManagement.DryRunPath,
+        $"/en{LinkedInManagement.DryRunPath}",
+        LinkedInManagement.PublishPath,
+        $"/en{LinkedInManagement.PublishPath}",
+        LinkedInManagement.ConfirmPath,
+        $"/en{LinkedInManagement.ConfirmPath}"
+    };
+
+    [Theory]
+    [MemberData(nameof(ButtonPaths))]
+    public async Task TheButtons_Should_NotExist_OnThePublicPort(string path)
     {
         factory.Publication.Enabled = true;
         factory.LinkedInApi.Succeeding();
 
-        foreach (string path in new[] { LinkedInManagement.PublishPath, $"/en{LinkedInManagement.PublishPath}" })
-        {
-            Answer onPublic = await factory.Server.PostFormAsync(path, Public, new Dictionary<string, string>());
-            Answer forgedHost = await factory.Server.PostFormAsync(path, Public, new Dictionary<string, string>(), hostPort: Management);
+        Answer onPublic = await factory.Server.PostFormAsync(path, Public, new Dictionary<string, string>());
+        Answer forgedHost = await factory.Server.PostFormAsync(path, Public, new Dictionary<string, string>(), hostPort: Management);
 
-            onPublic.Status.Should().Be(404);
-            forgedHost.Status.Should().Be(404, "a Host header naming the management port is not enough");
-        }
-
+        onPublic.Status.Should().Be(404);
+        forgedHost.Status.Should().Be(404, "a Host header naming the management port is not enough");
         factory.LinkedInApi.Requests.Should().BeEmpty();
     }
 
-    [Fact]
-    public async Task PublishNow_WithoutTheAntiforgeryToken_Should_BeRefused_BeforeAnythingIsSent()
+    [Theory]
+    [MemberData(nameof(ButtonPaths))]
+    public async Task TheButtons_WithoutTheAntiforgeryToken_Should_BeRefused_BeforeAnythingIsDone(string path)
     {
+        await MoveToADayOfItsOwnAsync();
         factory.Publication.Enabled = true;
         factory.LinkedInApi.Succeeding();
         (_, string cookie) = await PageAsync();
 
-        Answer withoutToken = await factory.Server.PostFormAsync(LinkedInManagement.PublishPath, Management, new Dictionary<string, string>(), cookie: cookie);
-        Answer forgedToken = await factory.Server.PostFormAsync(
-            LinkedInManagement.PublishPath,
-            Management,
-            new Dictionary<string, string> { ["__RequestVerificationToken"] = "forged" },
-            cookie: cookie);
-        Answer withoutCookie = await factory.Server.PostFormAsync(
-            LinkedInManagement.PublishPath,
-            Management,
-            new Dictionary<string, string> { ["__RequestVerificationToken"] = (await PageAsync()).Token });
+        Answer withoutToken = await factory.Server.PostFormAsync(path, Management, new Dictionary<string, string>(), cookie: cookie);
+        Answer forgedToken = await factory.Server.PostFormAsync(path, Management, Form("forged"), cookie: cookie);
+        Answer withoutCookie = await factory.Server.PostFormAsync(path, Management, Form((await PageAsync()).Token));
 
         foreach (Answer refused in new[] { withoutToken, forgedToken, withoutCookie })
         {
             refused.Status.Should().Be(400);
-            refused.Body.Should().Contain("ne vient pas de la page de gestion");
+            refused.Body.Should().ContainAny("ne vient pas de la page de gestion", "does not come from the management page");
         }
 
         factory.LinkedInApi.Requests.Should().BeEmpty();
+        (await PostsAsync(Today)).Should().BeEmpty("nothing is reserved");
     }
 
     [Fact]
-    public async Task PublishNow_Should_PublishToday_ThenAnswerAlreadyHandled_TheSameDay()
+    public async Task DryRun_ThenPublishForReal_Should_RehearseOnce_ThenConfirm_ThenPostOnce()
     {
-        // Today, for this test, is a day of its own: the clock moves to it.
-        var target = new DateOnly(2031, 1, 1).AddDays(Interlocked.Increment(ref _nextDay)).ToDateTime(new TimeOnly(9, 0));
-        factory.Clock.Offset = target - DateTime.UtcNow;
-        await ConnectAsync();
+        await MoveToADayOfItsOwnAsync();
         factory.Publication.Enabled = true;
         factory.LinkedInApi.Succeeding();
-
         (string token, string cookie) = await PageAsync();
-        var form = new Dictionary<string, string> { ["__RequestVerificationToken"] = token };
-        Answer first = await factory.Server.PostFormAsync(LinkedInManagement.PublishPath, Management, form, cookie: cookie);
-        int calls = factory.LinkedInApi.Requests.Count;
-        Answer second = await factory.Server.PostFormAsync($"/en{LinkedInManagement.PublishPath}", Management, form, cookie: cookie);
 
-        first.Status.Should().Be(200);
-        first.Body.Should().Contain("Le post du jour est publié sur LinkedIn.");
-        second.Status.Should().Be(409);
-        second.Body.Should().Contain("already handled: nothing was sent again");
-        factory.LinkedInApi.Requests.Should().HaveCount(calls, "the second click calls nothing");
+        // Dry run: the files of the day, a DryRun row, nothing sent; a second click writes nothing.
+        Answer dryRun = await factory.Server.PostFormAsync(LinkedInManagement.DryRunPath, Management, Form(token), cookie: cookie);
+        Answer dryRunAgain = await factory.Server.PostFormAsync(LinkedInManagement.DryRunPath, Management, Form(token), cookie: cookie);
+
+        dryRun.Status.Should().Be(200);
+        dryRun.Body.Should().Contain("Essai fait");
+        dryRunAgain.Status.Should().Be(409);
+        dryRunAgain.Body.Should().Contain("déjà traité").And.Contain("été réécrit");
+        Directory.GetFiles(factory.DryRunFolder, $"dotdojo-linkedin-{Today:yyyy-MM-dd}-fr-paysage.*").Should().HaveCount(2);
+        (await PostsAsync(Today)).Should().ContainSingle().Which.Status.Should().Be(PostStatus.DryRun);
+        factory.LinkedInApi.Requests.Should().BeEmpty();
+
+        // Publish for real, first step: the confirmation page, nothing sent.
+        Answer confirmation = await factory.Server.PostFormAsync(LinkedInManagement.PublishPath, Management, Form(token), cookie: cookie);
+
+        confirmation.Status.Should().Be(200);
+        confirmation.Body.Should().Contain("Tu vas publier pour de bon").And.Contain(", en fr.")
+            .And.Contain("Question : C#, niveau Senior.").And.Contain("Texte du post : Question du jour .NET")
+            .And.Contain($"action=\"{LinkedInManagement.ConfirmPath}\"").And.Contain("Confirmer la publication");
+        factory.LinkedInApi.Requests.Should().BeEmpty("the confirmation page sends nothing");
+
+        // Confirmed: the dry-run row is taken over and posted, once.
+        var confirmed = new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = TokenField().Match(confirmation.Body).Groups[1].Value,
+            [LinkedInManagement.ConfirmationField] = ConfirmationValue().Match(confirmation.Body).Groups[1].Value
+        };
+        Answer published = await factory.Server.PostFormAsync(LinkedInManagement.ConfirmPath, Management, confirmed, cookie: cookie);
+        Answer again = await factory.Server.PostFormAsync($"/en{LinkedInManagement.ConfirmPath}", Management, confirmed, cookie: cookie);
+
+        published.Status.Should().Be(200);
+        published.Body.Should().Contain("Le post du jour est publié sur LinkedIn.");
+        again.Status.Should().Be(409);
+        again.Body.Should().Contain("already handled: nothing was sent again");
         factory.LinkedInApi.CallsTo("POST", "/rest/posts").Should().Be(1);
-
-        List<DiffusionPost> today = await PostsAsync(DateOnly.FromDateTime(target));
-        today.Should().ContainSingle().Which.PostUrn.Should().Be(FakeLinkedInApi.PostUrn);
+        DiffusionPost post = (await PostsAsync(Today)).Should().ContainSingle().Subject;
+        post.Status.Should().Be(PostStatus.Published);
+        post.PostUrn.Should().Be(FakeLinkedInApi.PostUrn);
     }
 
     [Fact]
-    public async Task PublishNow_WhileThePublicationIsOff_Should_SendNothing()
+    public async Task TheConfirmation_Should_BeRequired_ToPublishForReal()
     {
+        await MoveToADayOfItsOwnAsync();
+        factory.Publication.Enabled = true;
         factory.LinkedInApi.Succeeding();
         (string token, string cookie) = await PageAsync();
 
-        Answer answer = await factory.Server.PostFormAsync(
-            LinkedInManagement.PublishPath,
+        Answer withoutConfirmation = await factory.Server.PostFormAsync(LinkedInManagement.ConfirmPath, Management, Form(token), cookie: cookie);
+        Answer forgedConfirmation = await factory.Server.PostFormAsync(
+            LinkedInManagement.ConfirmPath,
             Management,
-            new Dictionary<string, string> { ["__RequestVerificationToken"] = token },
+            new Dictionary<string, string> { ["__RequestVerificationToken"] = token, [LinkedInManagement.ConfirmationField] = $"{Today:yyyy-MM-dd}" },
             cookie: cookie);
+
+        foreach (Answer refused in new[] { withoutConfirmation, forgedConfirmation })
+        {
+            refused.Status.Should().Be(400);
+            refused.Body.Should().Contain("Cette confirmation a expiré");
+        }
+
+        factory.LinkedInApi.Requests.Should().BeEmpty();
+        (await PostsAsync(Today)).Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task PublishForReal_WhileThePublicationIsOff_Should_SendNothing()
+    {
+        await MoveToADayOfItsOwnAsync();
+        factory.LinkedInApi.Succeeding();
+        (string token, string cookie) = await PageAsync();
+
+        Answer answer = await factory.Server.PostFormAsync(LinkedInManagement.PublishPath, Management, Form(token), cookie: cookie);
 
         answer.Status.Should().Be(409);
         answer.Body.Should().Contain("La publication est éteinte");
@@ -276,11 +369,24 @@ public sealed partial class PublishToLinkedInTests(IntegrationTestWebAppFactory 
         lines.Should().NotContain(line => line.Contains(Token, StringComparison.Ordinal));
     }
 
-    private async Task<Result<PublishOutcome>> PublishAsync()
+    // Today by the clock of the site: the day the buttons act on.
+    private DateOnly Today => DateOnly.FromDateTime(factory.Clock.UtcNow);
+
+    private static Dictionary<string, string> Form(string token) => new() { ["__RequestVerificationToken"] = token };
+
+    private async Task<Result<PublishOutcome>> PublishAsync(bool dryRun = false)
     {
         await using AsyncServiceScope scope = factory.Services.CreateAsyncScope();
         return await scope.ServiceProvider.GetRequiredService<ISender>()
-            .Send(new PublishQuestionOfTheDayCommand(_day, "fr", Site, DryRun: false));
+            .Send(new PublishQuestionOfTheDayCommand(_day, "fr", Site, dryRun));
+    }
+
+    // The buttons act on today: the clock of the site moves to a day of this test's own, the connection with it.
+    private async Task MoveToADayOfItsOwnAsync()
+    {
+        var target = new DateOnly(2031, 1, 1).AddDays(Interlocked.Increment(ref _nextDay)).ToDateTime(new TimeOnly(9, 0));
+        factory.Clock.Offset = target - DateTime.UtcNow;
+        await ConnectAsync();
     }
 
     // The single LinkedIn connection, valid for 30 more days by the clock of the site.
@@ -334,4 +440,7 @@ public sealed partial class PublishToLinkedInTests(IntegrationTestWebAppFactory 
 
     [GeneratedRegex("name=\"__RequestVerificationToken\" value=\"([^\"]+)\"")]
     private static partial Regex TokenField();
+
+    [GeneratedRegex("name=\"confirmation\" value=\"([^\"]+)\"")]
+    private static partial Regex ConfirmationValue();
 }

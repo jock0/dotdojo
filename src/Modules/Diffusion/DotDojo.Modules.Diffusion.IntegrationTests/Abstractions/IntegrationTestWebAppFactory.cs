@@ -41,7 +41,7 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
     /// <summary>LinkedIn's REST API (images and posts), as a WireMock server.</summary>
     public FakeLinkedInApi LinkedInApi { get; } = new();
 
-    /// <summary>What « Publish now » reads: off by default, as in production; a test switches it on.</summary>
+    /// <summary>What the buttons of the management page read: off by default, as in production; a test switches it on.</summary>
     public SwitchablePublicationSettings Publication { get; } = new();
 
     /// <summary>The mails the site would have sent.</summary>
@@ -60,6 +60,7 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
         Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ClientSecret", ClientSecret);
         Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ImageAvailabilityAttempts", "3");
         Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ImageAvailabilityDelay", "00:00:00.050");
+        Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ImageReadyFallbackDelaySeconds", "1");
         CapturedLog.Install();
 
         builder.ConfigureTestServices(services =>
@@ -109,7 +110,7 @@ public sealed class CountingCardSource : IQuestionOfTheDayCardSource
     }
 }
 
-/// <summary>The settings of « Publish now », switched on by the tests that need it.</summary>
+/// <summary>The settings of the buttons of the management page, switched on by the tests that need it.</summary>
 public sealed class SwitchablePublicationSettings : IPublicationSettings
 {
     public bool Enabled { get; set; }

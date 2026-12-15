@@ -8,4 +8,15 @@ public interface IDiffusionPostRepository
 
     /// <summary>Ajoute un post ; l'unité de travail l'enregistre.</summary>
     void Add(DiffusionPost post);
+
+    /// <summary>
+    /// Fait passer en une seule mise à jour conditionnelle le post du jour <paramref name="questionDay"/> sur
+    /// <paramref name="channel"/> de l'état essai à l'état planifié. Vrai pour une seule de deux exécutions
+    /// concurrentes : l'autre trouve la ligne déjà reprise et n'envoie rien.
+    /// </summary>
+    Task<bool> TryResumeDryRunAsync(
+        DateOnly questionDay,
+        string channel,
+        DateTime utcNow,
+        CancellationToken cancellationToken = default);
 }

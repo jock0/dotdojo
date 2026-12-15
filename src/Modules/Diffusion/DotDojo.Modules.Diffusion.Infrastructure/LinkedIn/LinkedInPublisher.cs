@@ -193,6 +193,16 @@ internal sealed partial class LinkedInPublisher(
 
             using HttpRequestMessage request = Rest(HttpMethod.Get, url, accessToken);
             using HttpResponseMessage response = await httpClient.SendAsync(request, cancellationToken);
+            if (response.StatusCode == HttpStatusCode.Forbidden)
+            {
+                // The Images API: a token with w_member_social only cannot read rest/images through the versioned
+                // gateway. The status stays unknown: wait a fixed delay for the processing, then post.
+                int seconds = Math.Clamp(linkedIn.ImageReadyFallbackDelaySeconds, 0, LinkedInOptions.MaxImageReadyFallbackDelaySeconds);
+                LogImageStatusUnreadable(logger, image, seconds);
+                await Task.Delay(TimeSpan.FromSeconds(seconds), cancellationToken);
+                return image;
+            }
+
             if (!response.IsSuccessStatusCode)
             {
                 return Result.Failure<string>(Refusal(StatusStep, response.StatusCode));
@@ -312,6 +322,9 @@ internal sealed partial class LinkedInPublisher(
 
     [LoggerMessage(Level = LogLevel.Error, Message = "LinkedIn image {ImageUrn} not available after {Attempts} checks (last status {Status})")]
     private static partial void LogImageNotAvailable(ILogger logger, string imageUrn, int attempts, string status);
+
+    [LoggerMessage(Level = LogLevel.Warning, Message = "LinkedIn image {ImageUrn}: image status not readable (403), fallback delay of {Seconds} s before posting")]
+    private static partial void LogImageStatusUnreadable(ILogger logger, string imageUrn, int seconds);
 
     [LoggerMessage(Level = LogLevel.Information, Message = "LinkedIn post created: {PostUrn}")]
     private static partial void LogPostCreated(ILogger logger, string postUrn);

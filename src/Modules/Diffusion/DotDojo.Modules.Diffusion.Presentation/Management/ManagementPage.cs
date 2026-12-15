@@ -30,16 +30,18 @@ internal static class ManagementPage
     }
 
     /// <summary>
-    /// Une page : le titre, les paragraphes donnés, le formulaire s'il y en a un, puis les liens (texte, adresse
-    /// relative) et le lien vers l'autre langue.
+    /// Une page : le titre, les paragraphes donnés, les formulaires, puis les liens (texte, adresse relative) et le lien
+    /// vers l'autre langue.
     /// </summary>
     public static string Render(
         string language,
         string otherLanguagePath,
         IEnumerable<string> paragraphs,
         IEnumerable<(string Text, string Path)> links,
-        PageForm? form = null)
+        IEnumerable<PageForm> forms)
     {
+        ArgumentNullException.ThrowIfNull(forms);
+
         HtmlEncoder html = Encoder;
         string title = html.Encode(Text("Title", language));
 
@@ -52,11 +54,17 @@ internal static class ManagementPage
             page.Append(CultureInfo.InvariantCulture, $"<p>{html.Encode(paragraph)}</p>\n");
         }
 
-        if (form is not null)
+        foreach (PageForm form in forms)
         {
             page.Append(CultureInfo.InvariantCulture, $"<form method=\"post\" action=\"{html.Encode(form.Action)}\">\n");
             page.Append(CultureInfo.InvariantCulture,
                 $"<input type=\"hidden\" name=\"{html.Encode(form.TokenField)}\" value=\"{html.Encode(form.Token)}\">\n");
+            foreach ((string name, string value) in form.Fields ?? [])
+            {
+                page.Append(CultureInfo.InvariantCulture,
+                    $"<input type=\"hidden\" name=\"{html.Encode(name)}\" value=\"{html.Encode(value)}\">\n");
+            }
+
             page.Append(CultureInfo.InvariantCulture, $"<button type=\"submit\">{html.Encode(form.Button)}</button>\n</form>\n");
         }
 
@@ -80,4 +88,10 @@ internal static class ManagementPage
 /// <param name="TokenField">Le nom du champ du jeton anti-CSRF.</param>
 /// <param name="Token">Le jeton anti-CSRF de la requête.</param>
 /// <param name="Button">Le texte du bouton.</param>
-internal sealed record PageForm(string Action, string TokenField, string Token, string Button);
+/// <param name="Fields">D'autres champs cachés (nom, valeur), ou null.</param>
+internal sealed record PageForm(
+    string Action,
+    string TokenField,
+    string Token,
+    string Button,
+    IReadOnlyList<(string Name, string Value)>? Fields = null);

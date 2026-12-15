@@ -58,6 +58,23 @@ public sealed class DiffusionPost : Entity
     /// <summary>L'essai est fait : la requête est au journal, l'image sur disque.</summary>
     public Result RecordDryRun(DateTime utcNow) => Move(PostStatus.DryRun, utcNow);
 
+    /// <summary>
+    /// Une publication réelle reprend le jour d'un essai : un essai n'a rien envoyé, aucun doublon n'est possible. Le
+    /// post repasse à l'état planifié, puis sera publié ou en échec. Seul un essai se reprend ; la base le garantit
+    /// d'abord par une mise à jour conditionnelle (<see cref="IDiffusionPostRepository.TryResumeDryRunAsync"/>).
+    /// </summary>
+    public Result ResumeFromDryRun(DateTime utcNow)
+    {
+        if (Status != PostStatus.DryRun)
+        {
+            return Result.Failure(DiffusionPostErrors.NotDryRun(Status));
+        }
+
+        Status = PostStatus.Planned;
+        UpdatedOnUtc = utcNow;
+        return Result.Success();
+    }
+
     /// <summary>Le réseau a accepté le post sous l'identifiant <paramref name="postId"/> (<c>urn:li:share:…</c>).</summary>
     public Result RecordPublished(string postId, DateTime utcNow)
     {

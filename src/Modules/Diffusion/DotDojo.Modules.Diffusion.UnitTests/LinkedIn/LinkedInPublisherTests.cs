@@ -180,6 +180,40 @@ public sealed class LinkedInPublisherTests : IDisposable
     }
 
     [Fact]
+    public async Task A403OnTheImageStatus_Should_WaitTheConfiguredFallbackDelay_ThenPost()
+    {
+        Result<string> result = await PublisherWith(
+            stub => stub
+                .Answer(LinkedInPublisher.ImagesEndpoint, HttpStatusCode.OK, InitializeJson)
+                .Answer("https://www.linkedin.com/dms-uploads/C4E10AQFoyyAjHPMQuQ/uploaded-image/0", HttpStatusCode.Created)
+                .Answer(StatusUrl, HttpStatusCode.Forbidden)
+                .Answer(LinkedInPublisher.PostsEndpoint, Created),
+            fallbackDelaySeconds: 1);
+
+        result.Value.Should().Be(PostUrn);
+        _last!.CallsTo(StatusUrl).Should().Be(1, "a 403 is not read again");
+        (_last.Times[3] - _last.Times[2]).Should().BeGreaterThanOrEqualTo(
+            TimeSpan.FromMilliseconds(950),
+            "Diffusion:LinkedIn:ImageReadyFallbackDelaySeconds is 1 here");
+        _lastLogs!.Lines.Should().Contain(line =>
+            line.StartsWith("Warning", StringComparison.Ordinal) &&
+            line.Contains("image status not readable (403), fallback delay of 1 s", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public async Task AnotherRefusalOfTheImageStatus_Should_StillFail()
+    {
+        Result<string> result = await PublisherWith(stub => stub
+            .Answer(LinkedInPublisher.ImagesEndpoint, HttpStatusCode.OK, InitializeJson)
+            .Answer("https://www.linkedin.com/dms-uploads/C4E10AQFoyyAjHPMQuQ/uploaded-image/0", HttpStatusCode.Created)
+            .Answer(StatusUrl, HttpStatusCode.NotFound)
+            .Answer(LinkedInPublisher.PostsEndpoint, Created));
+
+        result.Error.Code.Should().Be("Diffusion.LinkedIn.Refused");
+        _last!.CallsTo(LinkedInPublisher.PostsEndpoint).Should().Be(0);
+    }
+
+    [Fact]
     public async Task AnImageThatFailsProcessing_Should_StopAtOnce()
     {
         _linkedIn
@@ -267,7 +301,7 @@ public sealed class LinkedInPublisherTests : IDisposable
     }
 
     // A publisher of its own, on a fresh stub: for the tests whose queues would mix with Succeeding.
-    private async Task<Result<string>> PublisherWith(Action<StubLinkedIn> arrange)
+    private async Task<Result<string>> PublisherWith(Action<StubLinkedIn> arrange, int fallbackDelaySeconds = 0)
     {
         _last = new StubLinkedIn();
         _lastLogs = new CapturingLoggerProvider();
@@ -275,7 +309,11 @@ public sealed class LinkedInPublisherTests : IDisposable
 
         var services = new ServiceCollection();
         services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Trace).AddProvider(_lastLogs));
-        services.AddOptions<LinkedInOptions>().Configure(o => o.ImageAvailabilityDelay = TimeSpan.Zero);
+        services.AddOptions<LinkedInOptions>().Configure(o =>
+        {
+            o.ImageAvailabilityDelay = TimeSpan.Zero;
+            o.ImageReadyFallbackDelaySeconds = fallbackDelaySeconds;
+        });
         StubLinkedIn stub = _last;
         services.AddLinkedInPublisher(TimeSpan.Zero).ConfigurePrimaryHttpMessageHandler(() => stub);
         await using ServiceProvider provider = services.BuildServiceProvider();

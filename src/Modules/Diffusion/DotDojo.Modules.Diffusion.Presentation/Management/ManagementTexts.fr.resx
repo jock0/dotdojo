@@ -61,11 +61,44 @@
   <data name="OtherLanguage" xml:space="preserve">
     <value>English</value>
   </data>
-  <data name="PublishNowIntro" xml:space="preserve">
-    <value>« Publier maintenant » envoie pour de bon la question du jour sur LinkedIn, même en mode essai. Une fois par jour : un second clic n'envoie rien.</value>
+  <data name="ActionsIntro" xml:space="preserve">
+    <value>Question du jour : « Essai » prépare le post sans l'envoyer (journal, image et requête écrites sur disque) ; « Publier pour de vrai » l'envoie sur LinkedIn après une confirmation, même en mode essai. Une fois par jour chacun : un essai n'empêche pas le post réel.</value>
   </data>
-  <data name="PublishNow" xml:space="preserve">
-    <value>Publier maintenant</value>
+  <data name="DryRunButton" xml:space="preserve">
+    <value>Essai</value>
+  </data>
+  <data name="PublishButton" xml:space="preserve">
+    <value>Publier pour de vrai</value>
+  </data>
+  <data name="DryRunDone" xml:space="preserve">
+    <value>Essai fait : la requête est au journal, l'image et la requête sont dans le dossier d'essai. Rien n'a été envoyé.</value>
+  </data>
+  <data name="DryRunAlreadyHandled" xml:space="preserve">
+    <value>Le post du jour est déjà traité : aucun essai n'a été réécrit.</value>
+  </data>
+  <data name="DryRunFailed" xml:space="preserve">
+    <value>L'essai a échoué ({0}).</value>
+  </data>
+  <data name="ConfirmIntro" xml:space="preserve">
+    <value>Tu vas publier pour de bon sur LinkedIn le post de la question du {0:d MMMM yyyy}, en {1}.</value>
+  </data>
+  <data name="ConfirmQuestion" xml:space="preserve">
+    <value>Question : {0}, niveau {1}.</value>
+  </data>
+  <data name="ConfirmText" xml:space="preserve">
+    <value>Texte du post : {0}</value>
+  </data>
+  <data name="ConfirmButton" xml:space="preserve">
+    <value>Confirmer la publication</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler et revenir à la page de gestion</value>
+  </data>
+  <data name="ConfirmExpired" xml:space="preserve">
+    <value>Cette confirmation a expiré ou ne vient pas de la page de gestion. Recommence depuis la page de gestion.</value>
+  </data>
+  <data name="PublishNotConnected" xml:space="preserve">
+    <value>DotDojo n'est pas connecté à LinkedIn, ou son jeton a expiré : connecte-toi avant de publier. Rien n'a été envoyé.</value>
   </data>
   <data name="PublishedNow" xml:space="preserve">
     <value>Le post du jour est publié sur LinkedIn.</value>

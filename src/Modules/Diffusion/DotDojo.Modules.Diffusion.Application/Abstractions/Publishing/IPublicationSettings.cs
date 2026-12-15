@@ -1,7 +1,7 @@
 namespace DotDojo.Modules.Diffusion.Application.Abstractions.Publishing;
 
 /// <summary>
-/// Les réglages de la publication que la page de gestion lit pour « Publier maintenant » : l'interrupteur général, la
+/// Les réglages que la page de gestion lit pour « Essai » et « Publier pour de vrai » : l'interrupteur général, la
 /// langue du post et l'adresse publique du site. L'infrastructure les tire de la configuration.
 /// </summary>
 public interface IPublicationSettings

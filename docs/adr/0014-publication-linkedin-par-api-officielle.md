@@ -153,7 +153,7 @@ la tâche publie. Trois appels à l'Images API, puis un à la Posts API, tous av
 3. `GET /rest/images/{URN encodée}`, jusqu'à l'état `AVAILABLE` : au plus `Diffusion:LinkedIn:ImageAvailabilityAttempts`
    lectures (10 par défaut, de 1 à 60), espacées de `Diffusion:LinkedIn:ImageAvailabilityDelay` (3 secondes par
    défaut, une minute au plus). `PROCESSING_FAILED`, ou des lectures épuisées, font passer le jour à `Failed` avec la
-   raison, sans post.
+   raison, sans post. Un 403 sur cette lecture n'est pas un échec : voir « La lecture de l'état de l'image » plus bas.
 4. `POST /rest/posts` : `author`, `commentary` (le texte au format little), `visibility: PUBLIC`,
    `distribution.feedDistribution: MAIN_FEED`, `targetEntities` et `thirdPartyDistributionChannels` vides,
    `content.media` (l'URN de l'image et sa description `altText`), `lifecycleState: PUBLISHED`,
@@ -172,8 +172,17 @@ statuts. Les mêmes tests que pour la connexion le vérifient, tous niveaux ouve
 
 - **Le jour est réservé avant tout envoi.** La ligne (jour, canal) est écrite en base à l'état `Planned` avant le
   premier appel à LinkedIn ; l'index unique (jour, canal) refuse une seconde exécution, même simultanée.
-- **Une ligne existante arrête tout**, quel que soit son état : `Published`, `Failed`, `DryRun` ou `Planned` (une
-  exécution arrêtée en route). Une relance du même jour répond « déjà traité » et n'appelle pas LinkedIn.
+- **`Planned`, `Published` et `Failed` arrêtent tout** : une relance du même jour, essai ou publication réelle, répond
+  « déjà traité » et n'appelle pas LinkedIn. `Planned` est aussi l'état d'une exécution arrêtée en route.
+- **Un essai n'empêche pas la publication réelle.** Un essai n'a rien envoyé : il n'y a aucun doublon à craindre. La
+  publication réelle reprend la ligne `DryRun` : elle passe à `Planned`, puis à `Published` ou `Failed`. La reprise
+  est une mise à jour conditionnelle (`UPDATE … SET status = 'Planned' WHERE … AND status = 'DryRun'`) : de deux
+  publications concurrentes, une seule trouve la ligne encore à `DryRun` et part ; l'autre répond « déjà traité ». Un
+  test d'intégration lance quatre publications simultanées sur un jour d'essai et vérifie qu'un seul
+  `POST /rest/posts` atteint le faux LinkedIn. La tâche planifiée avec `DryRun` à `false` reprend de même un jour
+  resté à `DryRun`.
+- **Un essai est fait une fois par jour** : un second essai sur une ligne `DryRun` répond « déjà traité » et ne réécrit
+  ni la ligne ni les fichiers. Le bouton « Essai » suit la même règle que la tâche, sans cas particulier.
 - **Un post publié dont l'enregistrement échoue** reste à `Planned` : il n'est pas renvoyé non plus.
 - **La création du post n'est jamais réessayée sur une réponse ambiguë.** Un délai dépassé après l'envoi, une
   connexion coupée, une réponse 5xx ou un 201 sans `x-restli-id` laissent ouverte la possibilité que LinkedIn ait créé
@@ -197,27 +206,43 @@ Polly, derrière le client HTTP typé de la publication :
 Le jeton refusé (401) n'est jamais réessayé, ni par Polly ni par la tâche : le jour est en échec, et il faut se
 reconnecter.
 
-### « Publier maintenant »
+### Les deux boutons de la page de gestion : « Essai » et « Publier pour de vrai »
 
-- **Un POST sur le port de gestion seulement**, `/diffusion/linkedin/publish` (et `/en/…`), avec les deux mêmes
-  gardes que les autres pages : 404 sur le port public, même avec un en-tête `Host` forgé.
-- **Protégé contre la falsification de requête** par le jeton antiforgery d'ASP.NET Core : la page de gestion pose
-  son cookie et place le jeton dans un champ caché du formulaire ; un POST sans jeton, avec un jeton forgé ou sans le
-  cookie répond 400, avant tout appel à LinkedIn. La politique de sécurité du contenu des pages passe de
-  `form-action 'none'` à `form-action 'self'`.
-- **Il publie le post du jour pour de bon**, même quand `Diffusion:LinkedIn:DryRun` vaut `true` : c'est le premier post
-  réel, déclenché à la main avant de quitter le mode essai. Il exige `Diffusion:LinkedIn:Enabled` à `true` et un jeton
-  valide ; le bouton n'apparaît qu'avec une connexion valide.
-- **Il respecte l'unicité (jour, canal)** : un second clic le même jour répond « déjà traité » (409) et n'appelle pas
-  LinkedIn. Un jour déjà traité par la tâche, en essai compris, l'est aussi pour le bouton.
+- **Des POST sur le port de gestion seulement** (`/diffusion/linkedin/dry-run`, `/diffusion/linkedin/publish`,
+  `/diffusion/linkedin/publish/confirm`, et `/en/…`), avec les deux mêmes gardes que les autres pages : 404 sur le
+  port public, même avec un en-tête `Host` forgé.
+- **Protégés contre la falsification de requête** par le jeton antiforgery d'ASP.NET Core : la page de gestion pose
+  son cookie et place le jeton dans un champ caché de chaque formulaire ; un POST sans jeton, avec un jeton forgé ou
+  sans le cookie répond 400, avant toute réservation et tout appel à LinkedIn. La politique de sécurité du contenu
+  des pages passe de `form-action 'none'` à `form-action 'self'`. Aucune page n'a de script.
+- **« Essai »** fait le mode essai pour la question du jour, quel que soit `Diffusion:LinkedIn:DryRun` : la requête au
+  journal, l'image et la requête sur disque, une ligne `DryRun`. Il ne demande ni connexion ni `Enabled`, et suit la
+  règle d'unicité de la tâche.
+- **« Publier pour de vrai »** publie le post du jour, quel que soit `DryRun` : c'est le premier post réel, déclenché
+  à la main avant de quitter le mode essai. Il exige `Diffusion:LinkedIn:Enabled` à `true` et une connexion valide ;
+  le bouton n'apparaît qu'avec une connexion valide. Il passe par une page de confirmation qui rappelle le jour, la
+  langue, le thème, le niveau et le texte du post, sans rien envoyer ni réserver. Son formulaire porte son propre
+  jeton antiforgery et une preuve de confirmation : le jour, chiffré par Data Protection, valable dix minutes. Sans
+  cette preuve, ou avec celle d'un autre jour, la publication est refusée (400).
+- **Les deux respectent l'unicité (jour, canal)** décrite plus haut : un essai le matin n'empêche pas le post réel ; un
+  second clic sur « Publier pour de vrai » le même jour répond « déjà traité » (409) et n'appelle pas LinkedIn.
+
+### La lecture de l'état de l'image avec `w_member_social` seul
+
+L'Images API indique qu'un jeton qui n'a que `w_member_social` ne peut pas faire le `GET` de `rest/images` par la
+passerelle versionnée (403). Le jeton de DotDojo est dans ce cas.
+
+- **L'attente de l'état `AVAILABLE` reste la règle** : elle vaut dès que LinkedIn répond.
+- **Sur un 403 de `GET /rest/images/{urn}`, et sur lui seul**, la publication n'échoue pas : elle attend un délai
+  fixe, `Diffusion:LinkedIn:ImageReadyFallbackDelaySeconds` (10 secondes par défaut, de 0 à 120, vérifié au
+  démarrage), puis publie. Un avertissement va au journal : « image status not readable (403), fallback delay ».
+- **Les autres réponses ne changent pas** : un 401 est un jeton refusé, une autre erreur 4xx fait échouer le jour.
+- **Le risque accepté** : une image encore en traitement au moment du post. La documentation de l'ancienne Assets API
+  prévient qu'un post créé avant la fin du traitement de son image n'est pas visible. La durée de ce traitement n'est
+  pas documentée ; le délai se règle sans changer le code.
 
 ### Ce que la documentation ne tranche pas
 
-- **La lecture de l'état de l'image avec `w_member_social` seul.** L'Images API indique qu'un jeton qui n'a que
-  `w_member_social` ne peut pas faire le `GET` de `rest/images` par la passerelle versionnée (403), et que ce droit
-  suffit pour l'ancien `GET`. **Non vérifié** contre LinkedIn. Si l'attente de l'état répond 403, le jour passe à
-  `Failed` (`Diffusion.LinkedIn.Refused`, 403) sans post ; la parade serait de publier sans attendre l'état, ou de le
-  lire sans l'en-tête `LinkedIn-Version`.
 - **Le type de contenu de l'envoi de l'image** : l'exemple de la documentation (`curl --upload-file`) n'en donne pas ;
   le PNG part sans en-tête `Content-Type`.
 
@@ -242,9 +267,13 @@ reconnecter.
   rattrapées, au prix d'un doublon possible au nom du membre. LinkedIn ne documente pas de clé d'idempotence pour
   `POST /rest/posts`, et vérifier l'existence du post avant de le renvoyer demanderait `r_member_social`, réservé aux
   partenaires.
-- **Un formulaire « Publier maintenant » protégé par le seul port de gestion** : une page d'un autre site ouverte dans
-  le même navigateur peut soumettre un formulaire vers `http://localhost:8081` tant que le tunnel est ouvert ; le
-  jeton antiforgery l'en empêche.
+- **Des boutons protégés par le seul port de gestion** : une page d'un autre site ouverte dans le même navigateur peut
+  soumettre un formulaire vers `http://localhost:8081` tant que le tunnel est ouvert ; le jeton antiforgery l'en
+  empêche.
+- **Une ligne d'essai qui bloque le jour** : la tâche en essai du matin, ou un clic sur « Essai », empêcherait alors le
+  premier post réel du même jour, alors qu'un essai n'a rien envoyé.
+- **Un 403 sur l'état de l'image traité comme un échec** : avec un jeton `w_member_social`, chaque publication réelle
+  échouerait sans post.
 
 ## Conséquences et limites
 

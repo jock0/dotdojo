@@ -5,7 +5,7 @@ using Microsoft.Extensions.Options;
 namespace DotDojo.Modules.Diffusion.Infrastructure.LinkedIn;
 
 /// <summary>
-/// The settings the management page reads for « Publish now »: <c>Diffusion:LinkedIn:Enabled</c> and
+/// The settings the management page reads for its « Dry run » and « Publish for real » buttons: <c>Diffusion:LinkedIn:Enabled</c> and
 /// <c>Diffusion:LinkedIn:Language</c>, and the public address of the site (<c>DotDojo:PublicBaseUrl</c>, read as plain
 /// configuration, as the job does).
 /// </summary>
