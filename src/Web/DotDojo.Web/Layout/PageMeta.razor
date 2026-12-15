@@ -25,7 +25,7 @@
     <meta property="og:url" content="@address" />
     <meta property="og:image" content="@image" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="627" />
     <meta property="og:locale" content="@(language == Languages.English ? "en_GB" : "fr_FR")" />
 </HeadContent>
 
@@ -79,7 +79,10 @@
         french = Site.Value.Url(frenchPath);
         english = Site.Value.Url(frenchPath.Length == 0 ? EnglishPrefix : $"{EnglishPrefix}/{frenchPath}");
         address = inEnglish ? english : french;
-        // A raster image of the home page at the Open Graph size: link previews do not show SVG.
-        image = Site.Value.Url("_content/DotDojo.Web/dotdojo-apercu.png");
+        // A raster image of the home page in the language of the page, 1200x627 as LinkedIn recommends: link previews do
+        // not show SVG.
+        image = Site.Value.Url(language == Languages.English
+            ? "_content/DotDojo.Web/dotdojo-apercu-en.png"
+            : "_content/DotDojo.Web/dotdojo-apercu.png");
     }
 }

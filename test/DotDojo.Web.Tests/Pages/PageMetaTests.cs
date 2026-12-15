@@ -40,7 +40,9 @@ public sealed class PageMetaTests : BunitContext
         Meta(head, "property", "og:type").Should().Be("website");
         Meta(head, "property", "og:locale").Should().Be("en_GB");
         Meta(head, "property", "og:url").Should().Be("https://dotdojo.maconsult.ltd/en/a-propos");
-        Meta(head, "property", "og:image").Should().Be("https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu.png");
+        Meta(head, "property", "og:image").Should().Be("https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu-en.png");
+        Meta(head, "property", "og:image:width").Should().Be("1200");
+        Meta(head, "property", "og:image:height").Should().Be("627");
         head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("https://dotdojo.maconsult.ltd/en/a-propos", "a query is not another page");
         Alternates(head).Should().Equal(
             "fr https://dotdojo.maconsult.ltd/a-propos",
@@ -57,6 +59,7 @@ public sealed class PageMetaTests : BunitContext
 
         Meta(head, "name", "description").Should().Be(PageText.HomeDescription.Fr);
         Meta(head, "property", "og:locale").Should().Be("fr_FR");
+        Meta(head, "property", "og:image").Should().Be("https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu.png");
         head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("https://dotdojo.maconsult.ltd/");
         Alternates(head).Should().Equal("fr https://dotdojo.maconsult.ltd/", "en https://dotdojo.maconsult.ltd/en", "x-default https://dotdojo.maconsult.ltd/");
     }

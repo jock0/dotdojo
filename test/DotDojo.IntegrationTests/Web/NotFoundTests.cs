@@ -47,6 +47,6 @@ public sealed class NotFoundTests(IntegrationTestWebAppFactory factory) : BaseIn
         html.Should().Contain("<link rel=\"canonical\" href=\"https://dotdojo.maconsult.ltd/en/a-propos\"");
         html.Should().Contain("<link rel=\"alternate\" hreflang=\"fr\" href=\"https://dotdojo.maconsult.ltd/a-propos\"");
         html.Should().Contain("<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://dotdojo.maconsult.ltd/a-propos\"");
-        html.Should().Contain("<meta property=\"og:image\" content=\"https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu.png\"");
+        html.Should().Contain("<meta property=\"og:image\" content=\"https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu-en.png\"");
     }
 }
