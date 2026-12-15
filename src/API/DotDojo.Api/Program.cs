@@ -13,6 +13,7 @@ using DotDojo.Modules.Sessions.Infrastructure;
 using DotDojo.Web;
 using DotDojo.Web.Api;
 using DotDojo.Web.Browser;
+using DotDojo.Web.QuestionImage;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
@@ -109,6 +110,9 @@ app.MapEndpoints(app.MapGroup("api"));
 // The colour theme chosen in the header, kept in a cookie (no script: the CSP).
 app.MapThemeChoice();
 app.MapModeChoice();
+
+// The image of the question of the day for LinkedIn posts (ADR 0013): drawing costs, so calls are limited per address.
+app.MapQuestionOfTheDayImage().RequireRateLimiting(EndpointPolicies.PublicWidget);
 
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

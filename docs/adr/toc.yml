@@ -22,3 +22,5 @@
   href: 0011-ceinture-globale-par-examen-de-grade.md
 - name: "0012 — Question du jour : un comptage anonyme, en totaux par jour"
   href: 0012-comptage-anonyme-question-du-jour.md
+- name: "0013 — L'image de la question du jour, dessinée par SkiaSharp"
+  href: 0013-image-de-la-question-du-jour.md

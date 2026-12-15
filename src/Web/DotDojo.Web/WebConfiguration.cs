@@ -1,6 +1,7 @@
 using DotDojo.Web.Browser;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace DotDojo.Web;
 
@@ -12,6 +13,10 @@ public static class WebConfiguration
     {
         services.AddScoped<BrowserStore>();
         services.Configure<SiteLinks>(configuration.GetSection(SiteLinks.Section));
+
+        // The image of the question of the day: kept in memory until it expires, dated by the clock of the system.
+        services.AddMemoryCache();
+        services.TryAddSingleton(TimeProvider.System);
 
         return services;
     }

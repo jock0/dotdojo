@@ -37,6 +37,13 @@
     <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup Label="Web">
+    <!-- The image of the question of the day, drawn on the server without a browser (ADR 0012). MIT. The Linux
+      native library without system dependencies: no fontconfig in the container, the fonts are embedded. -->
+    <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+  </ItemGroup>
+
   <ItemGroup Label="Api">
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
     <PackageVersion Include="Serilog.AspNetCore" Version="10.0.0" />

@@ -2,6 +2,7 @@ using DotDojo.Common.Domain;
 using DotDojo.Common.Domain.Grades;
 using DotDojo.Modules.Progression.Application.Progress.GetProgress;
 using DotDojo.Modules.Questions.Application.Answers.GetQuestionOfTheDayStats;
+using DotDojo.Modules.Questions.Application.Questions.GetQuestionOfTheDay;
 using DotDojo.Modules.Sessions.Application.Grades.StartGradeExam;
 using DotDojo.Modules.Sessions.Application.Exams.FinishExam;
 using DotDojo.Modules.Sessions.Application.Exams.GetExam;
@@ -230,6 +231,26 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
                 : null);
     }
 
+    public async Task<QuestionView?> GetQuestionOfTheDayAsync(DateOnly day, CancellationToken cancellationToken = default)
+    {
+        Result<QuestionOfTheDayResponse> result = await sender.Send(new GetQuestionOfTheDayQuery(day), cancellationToken);
+        if (result.IsFailure)
+        {
+            return null;
+        }
+
+        // What shows before the answer: the options in the order of the day, the number of right answers, never which
+        // ones, and never the explanation.
+        QuestionOfTheDayResponse question = result.Value;
+        return new QuestionView(
+            question.Id,
+            question.Level,
+            question.HasSeveralAnswers,
+            question.CorrectKeys.Count,
+            ToText(question.Statement),
+            [.. question.Options.Select(o => new OptionView(o.Key, ToText(o.Text)))]);
+    }
+
     // The statements live in Sessions, the answers in Progression: the host joins them for the screen.
     private async Task<Dictionary<string, WebText>> StatementsAsync(
         IReadOnlyList<string> questionIds,
@@ -256,4 +277,6 @@ internal sealed class DojoApiAdapter(ISender sender) : IDojoApi
         result.IsSuccess ? ApiResult<Guid>.Success(result.Value) : ApiResult<Guid>.Failure(result.Error.Code);
 
     private static WebText ToText(KataText text) => new(text.En, text.Fr);
+
+    private static WebText ToText(QuestionOfTheDayText text) => new(text.En, text.Fr);
 }

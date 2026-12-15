@@ -69,4 +69,10 @@ public interface IDojoApi
     /// sans le détail des réponses du jour, que la page ne montre qu'après la réponse du visiteur.
     /// </summary>
     Task<QuestionOfTheDayStatsView> GetQuestionOfTheDayStatsAsync(int days, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// La question du jour <paramref name="day"/> (jour UTC, celle du widget), telle qu'on la montre avant la réponse :
+    /// réponses dans l'ordre du jour, sans les bonnes ni l'explication ; nulle tant que la banque est vide.
+    /// </summary>
+    Task<QuestionView?> GetQuestionOfTheDayAsync(DateOnly day, CancellationToken cancellationToken = default);
 }

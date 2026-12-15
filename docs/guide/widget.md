@@ -57,3 +57,22 @@ Les bonnes et les mauvaises réponses gardent leurs couleurs, écrites en foncé
 
 Une variante Blazor WebAssembly existe (`src/Widget`, servie sous `/widget/a`). Elle sert de démonstration : elle
 pèse 350 fois plus. Les mesures sont dans l'[ADR 0008](../adr/0008-widget-web-component-natif.md).
+
+## Image pour LinkedIn
+
+La même question, en image, pour un post :
+
+```text
+GET /question-du-jour/image?lang=fr&format=paysage&date=2026-12-20
+```
+
+| Paramètre | Valeurs | Défaut |
+|---|---|---|
+| `lang` | `fr`, `en` | `fr` |
+| `format` | `paysage` (1200 × 627), `carre` (1080 × 1080) | `paysage` |
+| `date` | `AAAA-MM-JJ`, du 13/12/2026 (mise en ligne) à aujourd'hui + 60 jours | aujourd'hui (UTC, comme le widget) |
+
+L'image montre le niveau, l'énoncé et les options dans l'ordre du widget, jamais la bonne réponse ni l'explication.
+Un paramètre invalide donne `400`. L'image reste en cache jusqu'à minuit (Bruxelles) pour aujourd'hui et les jours à
+venir, un jour pour une date passée. Le choix de SkiaSharp, les polices et les limites de la mise en page sont dans
+l'[ADR 0013](../adr/0013-image-de-la-question-du-jour.md).

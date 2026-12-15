@@ -59,6 +59,10 @@ public sealed class FakeDojoApi : IDojoApi
     public IReadOnlyDictionary<string, string> GetLevelUnlocks() =>
         new Dictionary<string, string> { ["Junior"] = "White", ["Medior"] = "White", ["Senior"] = "Green", ["Expert"] = "Blue" };
 
+    /// <summary>The question of every day: the one with several answers.</summary>
+    public Task<QuestionView?> GetQuestionOfTheDayAsync(DateOnly day, CancellationToken cancellationToken = default) =>
+        Task.FromResult<QuestionView?>(SeveralAnswers);
+
     public Task<ApiResult<Guid>> StartKataAsync(
         string themeCode,
         int questionCount,

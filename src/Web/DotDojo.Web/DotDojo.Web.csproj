@@ -18,8 +18,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Texts, catalogue, language and browser storage serve the components only: internal, seen by their tests. -->
+    <!-- The image of the question of the day (ADR 0013): drawn by SkiaSharp, with its fonts embedded. -->
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    <EmbeddedResource Include="QuestionImage\Fonts\*.ttf" LogicalName="DotDojo.Web.QuestionImage.Fonts.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Texts, catalogue, language and browser storage serve the components only: internal, seen by their tests.
+      The integration tests compare the image the site serves with the layout of the same question. -->
     <InternalsVisibleTo Include="DotDojo.Web.Tests" />
+    <InternalsVisibleTo Include="DotDojo.IntegrationTests" />
   </ItemGroup>
 
 </Project>
