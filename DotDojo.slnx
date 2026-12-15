@@ -16,6 +16,7 @@
     <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.Infrastructure/DotDojo.Modules.Diffusion.Infrastructure.csproj" />
     <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.IntegrationEvents/DotDojo.Modules.Diffusion.IntegrationEvents.csproj" />
     <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.IntegrationTests/DotDojo.Modules.Diffusion.IntegrationTests.csproj" />
+    <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.Presentation/DotDojo.Modules.Diffusion.Presentation.csproj" />
     <Project Path="src/Modules/Diffusion/DotDojo.Modules.Diffusion.UnitTests/DotDojo.Modules.Diffusion.UnitTests.csproj" />
   </Folder>
   <Folder Name="/Modules/Progression/">

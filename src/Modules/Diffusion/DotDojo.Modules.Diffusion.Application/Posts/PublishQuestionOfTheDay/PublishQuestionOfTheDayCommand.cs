@@ -4,8 +4,9 @@ namespace DotDojo.Modules.Diffusion.Application.Posts.PublishQuestionOfTheDay;
 
 /// <summary>
 /// Publie une fois la question du jour <paramref name="Day"/> sur LinkedIn : un jour déjà publié, essayé ou en échec
-/// n'envoie plus rien. En essai, le post est écrit au journal et sur disque au lieu d'être envoyé. Lancée par
-/// l'ordonnanceur.
+/// n'envoie plus rien. En essai, le post est écrit au journal et sur disque au lieu d'être envoyé, avec ou sans
+/// connexion à LinkedIn. Hors essai, sans jeton utilisable (absent, expiré ou illisible), le jour passe en échec avec
+/// sa raison, une alerte part par mail, et rien n'est retenté. Lancée par l'ordonnanceur.
 /// </summary>
 /// <param name="Day">Le jour (UTC) de la question.</param>
 /// <param name="Language">La langue du texte et de l'image : <c>fr</c> ou <c>en</c>.</param>

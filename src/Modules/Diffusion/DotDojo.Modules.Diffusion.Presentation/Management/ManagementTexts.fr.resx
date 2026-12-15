@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The texts of the LinkedIn management page, in French. Same keys and placeholders as ManagementTexts.resx. -->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>DotDojo · connexion à LinkedIn</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>Cette page n'existe que sur le port de gestion. Elle relie DotDojo au profil LinkedIn qui publie la question du jour.</value>
+  </data>
+  <data name="NotConnected" xml:space="preserve">
+    <value>DotDojo n'est pas connecté à LinkedIn.</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Connecté en tant que {0}. Le jeton expire le {1:d MMMM yyyy à HH:mm} UTC, dans {2} jours.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>Le jeton de {0} a expiré le {1:d MMMM yyyy à HH:mm} UTC : les posts sont arrêtés.</value>
+  </data>
+  <data name="JustConnected" xml:space="preserve">
+    <value>Connexion réussie.</value>
+  </data>
+  <data name="Limit" xml:space="preserve">
+    <value>LinkedIn donne un jeton de 60 jours, jamais renouvelé tout seul : un mail part sept jours avant son expiration.</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Se connecter à LinkedIn</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Se reconnecter</value>
+  </data>
+  <data name="StateInvalid" xml:space="preserve">
+    <value>Cette demande de connexion est invalide ou a déjà servi. Recommence depuis la page de gestion.</value>
+  </data>
+  <data name="StateExpired" xml:space="preserve">
+    <value>Cette demande de connexion a expiré (dix minutes). Recommence depuis la page de gestion.</value>
+  </data>
+  <data name="Denied" xml:space="preserve">
+    <value>LinkedIn a refusé la connexion ({0}).</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>La connexion n'a pas abouti ({0}). Rien n'a été enregistré.</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>L'application LinkedIn n'est pas configurée : définis Diffusion__LinkedIn__ClientId et Diffusion__LinkedIn__ClientSecret dans l'environnement.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Retour à la page de gestion</value>
+  </data>
+  <data name="OtherLanguage" xml:space="preserve">
+    <value>English</value>
+  </data>
+</root>

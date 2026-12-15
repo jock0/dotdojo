@@ -1,9 +1,13 @@
 using System.Reflection;
 using DotDojo.Common.Application.Clock;
+using DotDojo.Common.Application.Email;
+using DotDojo.Common.Domain;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Cards;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Data;
+using DotDojo.Modules.Diffusion.Application.Abstractions.LinkedIn;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Publishing;
 using DotDojo.Modules.Diffusion.Application.LinkedIn;
+using DotDojo.Modules.Diffusion.Domain.Connections;
 using DotDojo.Modules.Diffusion.Domain.Posts;
 using MediatR;
 using Microsoft.Extensions.Logging;
@@ -13,6 +17,80 @@ namespace DotDojo.Modules.Diffusion.UnitTests.Abstractions;
 internal sealed class FixedClock(DateTime utcNow) : IDateTimeProvider
 {
     public DateTime UtcNow { get; } = utcNow;
+}
+
+/// <summary>A clock a test moves forward.</summary>
+internal sealed class MovableClock(DateTime utcNow) : IDateTimeProvider
+{
+    public DateTime UtcNow { get; set; } = utcNow;
+}
+
+/// <summary>The LinkedIn connection in memory; saved by the unit of work of <see cref="InMemoryPosts"/>.</summary>
+internal sealed class InMemoryConnections : ILinkedInConnectionRepository
+{
+    public LinkedInConnection? Connection { get; set; }
+
+    public Task<LinkedInConnection?> GetAsync(string channel, CancellationToken cancellationToken = default) =>
+        Task.FromResult(Connection?.Channel == channel ? Connection : null);
+
+    public void Add(LinkedInConnection connection) => Connection = connection;
+}
+
+/// <summary>A reversible stand-in for Data Protection: never the clear text, and a value it did not write fails.</summary>
+internal sealed class FakeProtector : IAccessTokenProtector
+{
+    private const string Prefix = "protected:";
+
+    public static string Encrypt(string token) => Prefix + new string([.. token.Reverse()]);
+
+    public string Protect(string accessToken) => Encrypt(accessToken);
+
+    public string? Unprotect(string protectedAccessToken) =>
+        protectedAccessToken.StartsWith(Prefix, StringComparison.Ordinal)
+            ? new string([.. protectedAccessToken[Prefix.Length..].Reverse()])
+            : null;
+}
+
+/// <summary>A LinkedIn that answers what the test says, and counts the calls.</summary>
+internal sealed class FakeOAuthClient : ILinkedInOAuthClient
+{
+    public Result<LinkedInAccessGrant> Grant { get; set; } =
+        new LinkedInAccessGrant("token-value", TimeSpan.FromDays(60), "openid,profile,w_member_social");
+
+    public Result<string> Member { get; set; } = "member-sub";
+
+    public List<string> ExchangedCodes { get; } = [];
+
+    public Result<Uri> AuthorizationUrl(string state) =>
+        new Uri($"https://www.linkedin.com/oauth/v2/authorization?state={state}");
+
+    public Task<Result<LinkedInAccessGrant>> ExchangeCodeAsync(string code, CancellationToken cancellationToken = default)
+    {
+        ExchangedCodes.Add(code);
+        return Task.FromResult(Grant);
+    }
+
+    public Task<Result<string>> GetMemberIdAsync(string accessToken, CancellationToken cancellationToken = default) =>
+        Task.FromResult(Member);
+}
+
+/// <summary>Keeps the messages sent; fails the next ones while <see cref="Failing"/> is true.</summary>
+internal sealed class FakeEmailSender : IEmailSender
+{
+    public List<EmailMessage> Sent { get; } = [];
+
+    public bool Failing { get; set; }
+
+    public Task<Result> SendAsync(EmailMessage message, CancellationToken cancellationToken = default)
+    {
+        if (Failing)
+        {
+            return Task.FromResult(Result.Failure(Error.Failure("Email.Refused", "refused")));
+        }
+
+        Sent.Add(message);
+        return Task.FromResult(Result.Success());
+    }
 }
 
 /// <summary>The posts in memory, with the rule of the unique index (day, channel) checked on save.</summary>
@@ -132,6 +210,9 @@ internal sealed class ListLogger<T> : ILogger<T>
 {
     public List<string> Lines { get; } = [];
 
+    /// <summary>Each line with its level and its structured values.</summary>
+    public List<(LogLevel Level, string Line, IReadOnlyDictionary<string, object?> Values)> Entries { get; } = [];
+
     public IDisposable? BeginScope<TState>(TState state)
         where TState : notnull =>
         null;
@@ -145,6 +226,13 @@ internal sealed class ListLogger<T> : ILogger<T>
         Exception? exception,
         Func<TState, Exception?, string> formatter)
     {
-        Lines.Add(formatter(state, exception));
+        string line = formatter(state, exception);
+        Lines.Add(line);
+        Entries.Add((
+            logLevel,
+            line,
+            state as IEnumerable<KeyValuePair<string, object?>> is { } values
+                ? values.ToDictionary(v => v.Key, v => v.Value)
+                : new Dictionary<string, object?>()));
     }
 }

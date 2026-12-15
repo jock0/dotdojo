@@ -9,7 +9,7 @@ namespace DotDojo.Common.Infrastructure.Email;
 
 /// <summary>
 /// Sends through the Brevo transactional API: <c>POST /v3/smtp/email</c>, the key in the <c>api-key</c> header.
-/// The key never reaches the log: neither this class nor the HTTP client logging (headers redacted) writes it.
+/// The key never reaches the log: this class never writes it, and the HTTP client logging is removed for this client.
 /// </summary>
 public sealed partial class BrevoEmailSender(
     HttpClient httpClient,

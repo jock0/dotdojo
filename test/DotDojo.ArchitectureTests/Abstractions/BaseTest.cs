@@ -42,6 +42,7 @@ public abstract class BaseTest
         [
             DotDojo.Modules.Diffusion.Domain.AssemblyReference.Assembly,
             DotDojo.Modules.Diffusion.Application.AssemblyReference.Assembly,
+            DotDojo.Modules.Diffusion.Presentation.AssemblyReference.Assembly,
             DotDojo.Modules.Diffusion.IntegrationEvents.AssemblyReference.Assembly,
             typeof(DiffusionModule).Assembly
         ]

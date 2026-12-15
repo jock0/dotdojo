@@ -79,6 +79,34 @@ public sealed class EmailSenderTests : IDisposable
     }
 
     [Fact]
+    public async Task Brevo_AsRegistered_Should_NeverHandTheKey_ToTheHttpClientLogging_EvenAtTrace()
+    {
+        // The client as AddEmail registers it, every category at Trace (System.Net.Http included), and every log line
+        // kept with its structured values, as Serilog keeps them: a redacted message is not enough.
+        using var handler = new RecordingHandler(HttpStatusCode.Created);
+        using var logs = new CapturingLoggerProvider();
+        IConfiguration configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Email:Provider"] = "Brevo",
+                ["Email:Brevo:ApiKey"] = ApiKey
+            })
+            .Build();
+        var services = new ServiceCollection();
+        services.AddLogging(logging => logging.SetMinimumLevel(LogLevel.Trace).AddProvider(logs));
+        services.AddEmail(configuration);
+        services.AddHttpClient(nameof(IEmailSender)).ConfigurePrimaryHttpMessageHandler(() => handler);
+        await using ServiceProvider provider = services.BuildServiceProvider();
+
+        Result result = await provider.GetRequiredService<IEmailSender>().SendAsync(Alert);
+
+        result.IsSuccess.Should().BeTrue();
+        handler.Requests.Should().ContainSingle().Which.Headers.GetValues("api-key").Should().Equal(ApiKey);
+        logs.Lines.Should().Contain(line => line.Contains("Email sent through Brevo", StringComparison.Ordinal));
+        logs.Lines.Should().NotContain(line => line.Contains(ApiKey, StringComparison.Ordinal));
+    }
+
+    [Fact]
     public async Task Brevo_Should_ReturnAFailure_WhenRefused()
     {
         using var handler = new RecordingHandler(HttpStatusCode.Unauthorized);
@@ -204,6 +232,48 @@ public sealed class EmailSenderTests : IDisposable
             Requests.Add(request);
             Bodies.Add(request.Content is null ? string.Empty : await request.Content.ReadAsStringAsync(cancellationToken));
             return new HttpResponseMessage(status) { Content = new StringContent("""{"messageId":"<1@smtp-relay>"}""") };
+        }
+    }
+
+    /// <summary>Every line of every category and level, with its structured values, collections expanded.</summary>
+    private sealed class CapturingLoggerProvider : ILoggerProvider
+    {
+        private readonly System.Collections.Concurrent.ConcurrentQueue<string> _lines = new();
+
+        public IReadOnlyList<string> Lines => [.. _lines];
+
+        public ILogger CreateLogger(string categoryName) => new CapturingLogger(categoryName, _lines);
+
+        public void Dispose()
+        {
+        }
+
+        private sealed class CapturingLogger(string category, System.Collections.Concurrent.ConcurrentQueue<string> lines)
+            : ILogger
+        {
+            public IDisposable? BeginScope<TState>(TState state)
+                where TState : notnull =>
+                null;
+
+            public bool IsEnabled(LogLevel logLevel) => true;
+
+            public void Log<TState>(
+                LogLevel logLevel,
+                EventId eventId,
+                TState state,
+                Exception? exception,
+                Func<TState, Exception?, string> formatter)
+            {
+                string values = state is IEnumerable<KeyValuePair<string, object?>> pairs
+                    ? string.Join(", ", pairs.Select(p => $"{p.Key}={Render(p.Value)}"))
+                    : string.Empty;
+                lines.Enqueue($"{logLevel} {category}: {formatter(state, exception)} [{values}] {exception}");
+            }
+
+            private static string Render(object? value) =>
+                value is System.Collections.IEnumerable items and not string
+                    ? $"[{string.Join(", ", items.Cast<object?>().Select(Render))}]"
+                    : value?.ToString() ?? string.Empty;
         }
     }
 

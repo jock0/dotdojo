@@ -17,6 +17,9 @@ internal sealed class LinkedInOptions
     /// <summary>Tuesday and Thursday at 08:30 (Quartz cron: seconds, minutes, hours, day, month, weekday).</summary>
     public const string DefaultSchedule = "0 30 8 ? * TUE,THU";
 
+    /// <summary>Every day at 08:00.</summary>
+    public const string DefaultExpiryCheckSchedule = "0 0 8 * * ?";
+
     public const string DefaultTimeZone = "Europe/Brussels";
 
     /// <summary>The monthly version of the LinkedIn API (header <c>LinkedIn-Version</c>), AAAAMM.</summary>
@@ -42,11 +45,27 @@ internal sealed class LinkedInOptions
     /// <summary>Where a dry run writes the image and the request; empty for <see cref="DefaultDryRunOutputDirectory"/>.</summary>
     public string DryRunOutputDirectory { get; set; } = string.Empty;
 
-    /// <summary>A secret of the LinkedIn app, read from the environment. Unused before the connection to LinkedIn.</summary>
+    /// <summary>
+    /// The daily check of the token expiry (Quartz cron, in <see cref="TimeZone"/>): 08:00 by default, before the
+    /// posts of 08:30.
+    /// </summary>
+    public string ExpiryCheckSchedule { get; set; } = DefaultExpiryCheckSchedule;
+
+    /// <summary>
+    /// The callback address declared in the LinkedIn app; empty for
+    /// <c>http://localhost:{Diffusion:Management:Port}/diffusion/linkedin/callback</c>, reached through an SSH tunnel.
+    /// </summary>
+    public string RedirectUri { get; set; } = string.Empty;
+
+    /// <summary>The identifier of the LinkedIn app, read from the environment only.</summary>
     public string ClientId { get; set; } = string.Empty;
 
-    /// <summary>A secret of the LinkedIn app, read from the environment. Unused before the connection to LinkedIn.</summary>
+    /// <summary>The secret of the LinkedIn app, read from the environment only and never logged.</summary>
     public string ClientSecret { get; set; } = string.Empty;
+
+    /// <summary>True when both the identifier and the secret of the LinkedIn app are set.</summary>
+    public bool HasClientCredentials =>
+        !string.IsNullOrWhiteSpace(ClientId) && !string.IsNullOrWhiteSpace(ClientSecret);
 
     public string OutputDirectory =>
         string.IsNullOrWhiteSpace(DryRunOutputDirectory) ? DefaultDryRunOutputDirectory : DryRunOutputDirectory;
@@ -58,7 +77,7 @@ internal sealed class LinkedInOptions
     public override string ToString() =>
         string.Create(
             CultureInfo.InvariantCulture,
-            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}");
+            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}, ExpiryCheckSchedule={ExpiryCheckSchedule}, Credentials={(HasClientCredentials ? "set" : "missing")}");
 }
 
 /// <summary>Checks <c>Diffusion:LinkedIn</c> at start-up, once it is enabled: a wrong value stops the host.</summary>
@@ -77,6 +96,16 @@ internal sealed class LinkedInOptionsValidator : IValidateOptions<LinkedInOption
         if (!CronExpression.IsValidExpression(options.Schedule))
         {
             failures.Add($"Diffusion:LinkedIn:Schedule is not a Quartz cron expression: '{options.Schedule}'.");
+        }
+
+        if (!CronExpression.IsValidExpression(options.ExpiryCheckSchedule))
+        {
+            failures.Add($"Diffusion:LinkedIn:ExpiryCheckSchedule is not a Quartz cron expression: '{options.ExpiryCheckSchedule}'.");
+        }
+
+        if (options.RedirectUri.Length > 0 && !Uri.TryCreate(options.RedirectUri, UriKind.Absolute, out _))
+        {
+            failures.Add($"Diffusion:LinkedIn:RedirectUri must be an absolute address: '{options.RedirectUri}'.");
         }
 
         if (!TimeZoneInfo.TryFindSystemTimeZoneById(options.TimeZone, out _))

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The alerts mailed to the owner of the site about the LinkedIn connection, in English (neutral culture);
+  AlertTemplates.fr.resx holds the French ones. Every alert goes out in both languages, French first.
+  Placeholders: {0} the days left, {1} the author (urn:li:person:…), {2} the expiry (UTC), {3} the day of the post,
+  {4} the reason of the failure. Never a token, a code or a secret.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ExpirySubject" xml:space="preserve">
+    <value>DotDojo: the LinkedIn token expires in {0} days</value>
+  </data>
+  <data name="ExpiryBody" xml:space="preserve">
+    <value>The LinkedIn token of DotDojo ({1}) expires on {2:MMMM d, yyyy, HH:mm} UTC, in {0} days. LinkedIn does not renew it: connect again through the management page (/diffusion/linkedin on the management port, through an SSH tunnel). Without a new connection, the posts of the question of the day stop on that date.</value>
+  </data>
+  <data name="ExpiredSubject" xml:space="preserve">
+    <value>DotDojo: the LinkedIn token has expired</value>
+  </data>
+  <data name="ExpiredBody" xml:space="preserve">
+    <value>The LinkedIn token of DotDojo ({1}) expired on {2:MMMM d, yyyy, HH:mm} UTC. The posts of the question of the day have stopped: connect again through the management page (/diffusion/linkedin on the management port, through an SSH tunnel).</value>
+  </data>
+  <data name="PublishFailedSubject" xml:space="preserve">
+    <value>DotDojo: the LinkedIn post of {3:yyyy-MM-dd} did not go out</value>
+  </data>
+  <data name="PublishFailedBody" xml:space="preserve">
+    <value>The LinkedIn post of the question of {3:MMMM d, yyyy} did not go out: {4} The day is marked as failed and will not be tried again. Connect through the management page (/diffusion/linkedin on the management port, through an SSH tunnel) before the next post.</value>
+  </data>
+  <data name="ReasonNotConnected" xml:space="preserve">
+    <value>DotDojo is not connected to LinkedIn.</value>
+  </data>
+  <data name="ReasonExpired" xml:space="preserve">
+    <value>the LinkedIn token expired on {2:MMMM d, yyyy, HH:mm} UTC.</value>
+  </data>
+  <data name="ReasonUnreadable" xml:space="preserve">
+    <value>the saved LinkedIn token can no longer be decrypted.</value>
+  </data>
+</root>

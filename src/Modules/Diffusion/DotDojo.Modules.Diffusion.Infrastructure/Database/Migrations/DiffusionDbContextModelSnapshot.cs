@@ -23,6 +23,59 @@ namespace DotDojo.Modules.Diffusion.Infrastructure.Database.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("DotDojo.Modules.Diffusion.Domain.Connections.LinkedInConnection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AuthorUrn")
+                        .IsRequired()
+                        .HasMaxLength(128)
+                        .HasColumnType("nvarchar(128)")
+                        .HasColumnName("author_urn");
+
+                    b.Property<string>("Channel")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .HasColumnName("channel");
+
+                    b.Property<DateTime>("ConnectedOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("connected_on_utc");
+
+                    b.Property<DateTime>("ExpiresOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expires_on_utc");
+
+                    b.Property<DateTime?>("ExpiryAlertSentOnUtc")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("expiry_alert_sent_on_utc");
+
+                    b.Property<string>("ProtectedAccessToken")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)")
+                        .HasColumnName("protected_access_token");
+
+                    b.Property<string>("Scope")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)")
+                        .HasColumnName("scope");
+
+                    b.HasKey("Id")
+                        .HasName("pk_connections");
+
+                    b.HasIndex("Channel")
+                        .IsUnique()
+                        .HasDatabaseName("ix_connections_channel");
+
+                    b.ToTable("connections", "diffusion");
+                });
+
             modelBuilder.Entity("DotDojo.Modules.Diffusion.Domain.Posts.DiffusionPost", b =>
                 {
                     b.Property<Guid>("Id")
@@ -78,6 +131,29 @@ namespace DotDojo.Modules.Diffusion.Infrastructure.Database.Migrations
                         .HasDatabaseName("ix_posts_question_day_channel");
 
                     b.ToTable("posts", "diffusion");
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("FriendlyName")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("friendly_name");
+
+                    b.Property<string>("Xml")
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("xml");
+
+                    b.HasKey("Id")
+                        .HasName("pk_data_protection_keys");
+
+                    b.ToTable("data_protection_keys", "diffusion");
                 });
 #pragma warning restore 612, 618
         }

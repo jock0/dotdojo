@@ -24,3 +24,5 @@
   href: 0012-comptage-anonyme-question-du-jour.md
 - name: "0013 — L'image de la question du jour, dessinée par SkiaSharp"
   href: 0013-image-de-la-question-du-jour.md
+- name: "0014 — Publication LinkedIn par l'API officielle"
+  href: 0014-publication-linkedin-par-api-officielle.md

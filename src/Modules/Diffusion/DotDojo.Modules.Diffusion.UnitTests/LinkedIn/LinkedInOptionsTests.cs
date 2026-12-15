@@ -78,6 +78,8 @@ public class LinkedInOptionsTests
     [InlineData("TimeZone", "Europe/Nowhere")]
     [InlineData("Language", "de")]
     [InlineData("ApiVersion", "2026-11")]
+    [InlineData("ExpiryCheckSchedule", "every day")]
+    [InlineData("RedirectUri", "diffusion/linkedin/callback")]
     public void AnEnabledDiffusion_Should_RefuseAWrongSetting(string setting, string value)
     {
         var options = new LinkedInOptions { Enabled = true };

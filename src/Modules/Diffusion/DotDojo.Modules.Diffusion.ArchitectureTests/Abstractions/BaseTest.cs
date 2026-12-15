@@ -11,5 +11,7 @@ public abstract class BaseTest
 
     protected static readonly Assembly InfrastructureAssembly = typeof(DiffusionModule).Assembly;
 
+    protected static readonly Assembly PresentationAssembly = Diffusion.Presentation.AssemblyReference.Assembly;
+
     protected static readonly Assembly IntegrationEventsAssembly = Diffusion.IntegrationEvents.AssemblyReference.Assembly;
 }

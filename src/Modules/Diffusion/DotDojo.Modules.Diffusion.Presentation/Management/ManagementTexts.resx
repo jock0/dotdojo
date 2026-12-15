@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The texts of the LinkedIn management page, in English (neutral culture); ManagementTexts.fr.resx holds the French
+  ones, with the same keys (a test checks it). Placeholders: Connected and Expired {0} the author, {1} the expiry
+  (UTC), {2} the days left; Denied and Failed {0} an error code.
+-->
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Title" xml:space="preserve">
+    <value>DotDojo · LinkedIn connection</value>
+  </data>
+  <data name="Intro" xml:space="preserve">
+    <value>This page exists only on the management port. It connects DotDojo to the LinkedIn profile that posts the question of the day.</value>
+  </data>
+  <data name="NotConnected" xml:space="preserve">
+    <value>DotDojo is not connected to LinkedIn.</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Connected as {0}. The token expires on {1:MMMM d, yyyy, HH:mm} UTC, in {2} days.</value>
+  </data>
+  <data name="Expired" xml:space="preserve">
+    <value>The token of {0} expired on {1:MMMM d, yyyy, HH:mm} UTC: the posts have stopped.</value>
+  </data>
+  <data name="JustConnected" xml:space="preserve">
+    <value>Connection successful.</value>
+  </data>
+  <data name="Limit" xml:space="preserve">
+    <value>LinkedIn gives a 60-day token, never renewed on its own: a mail goes out seven days before it expires.</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Connect to LinkedIn</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Connect again</value>
+  </data>
+  <data name="StateInvalid" xml:space="preserve">
+    <value>This connection request is invalid or was already used. Start again from the management page.</value>
+  </data>
+  <data name="StateExpired" xml:space="preserve">
+    <value>This connection request has expired (ten minutes). Start again from the management page.</value>
+  </data>
+  <data name="Denied" xml:space="preserve">
+    <value>LinkedIn refused the connection ({0}).</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>The connection failed ({0}). Nothing was saved.</value>
+  </data>
+  <data name="NotConfigured" xml:space="preserve">
+    <value>The LinkedIn app is not configured: set Diffusion__LinkedIn__ClientId and Diffusion__LinkedIn__ClientSecret in the environment.</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back to the management page</value>
+  </data>
+  <data name="OtherLanguage" xml:space="preserve">
+    <value>Français</value>
+  </data>
+</root>

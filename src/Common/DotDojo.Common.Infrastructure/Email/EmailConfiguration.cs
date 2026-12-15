@@ -23,8 +23,10 @@ public static class EmailConfiguration
         {
             services
                 .AddHttpClient<IEmailSender, BrevoEmailSender>(client => client.BaseAddress = settings.Brevo.BaseAddress)
-                // The api-key header holds a secret: the logging of the HTTP client never prints a header value.
-                .RedactLoggedHeaders(_ => true);
+                // The api-key header holds a secret. Redacting the logged headers is not enough: at Trace, the HTTP
+                // client logging still hands their raw values to a structured logger (Serilog) as properties. It is
+                // removed for this client; BrevoEmailSender logs the outcome itself, without the key.
+                .RemoveAllLoggers();
         }
         else
         {

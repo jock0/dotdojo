@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Common\DotDojo.Common.Presentation\DotDojo.Common.Presentation.csproj" />
+    <ProjectReference Include="..\DotDojo.Modules.Diffusion.Application\DotDojo.Modules.Diffusion.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The state of the OAuth flow and the page are internal: their tests see them. -->
+    <InternalsVisibleTo Include="DotDojo.Modules.Diffusion.UnitTests" />
+    <InternalsVisibleTo Include="DotDojo.Modules.Diffusion.IntegrationTests" />
+  </ItemGroup>
+
+</Project>

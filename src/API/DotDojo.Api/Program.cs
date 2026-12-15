@@ -65,6 +65,9 @@ builder.Services.AddProgressionModule(builder.Configuration);
 builder.Services.AddDiffusionModule(builder.Configuration);
 builder.Services.AddScoped<IQuestionOfTheDayCardSource, QuestionOfTheDayCardSource>();
 
+// The pages of the LinkedIn connection answer on a management port of their own, never on the public one (ADR 0014).
+builder.WebHost.UseDiffusionManagementPort(builder.Configuration);
+
 // Alerts to the site owner: written to the log by default, sent through Brevo when Email:Provider says so.
 builder.Services.AddEmail(builder.Configuration);
 
@@ -130,6 +133,9 @@ app.MapLanguageChoice();
 
 // The image of the question of the day for LinkedIn posts (ADR 0013): drawing costs, so calls are limited per address.
 app.MapQuestionOfTheDayImage().RequireRateLimiting(EndpointPolicies.PublicWidget);
+
+// The LinkedIn connection pages, on Diffusion:Management:Port only (off by default): 404 on the public port.
+app.MapDiffusionManagement();
 
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 

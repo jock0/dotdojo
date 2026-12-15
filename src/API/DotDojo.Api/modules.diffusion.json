@@ -4,10 +4,15 @@
       "Enabled": false,
       "DryRun": true,
       "Schedule": "0 30 8 ? * TUE,THU",
+      "ExpiryCheckSchedule": "0 0 8 * * ?",
       "TimeZone": "Europe/Brussels",
       "Language": "fr",
       "ApiVersion": "202611",
-      "DryRunOutputDirectory": ""
+      "DryRunOutputDirectory": "",
+      "RedirectUri": ""
+    },
+    "Management": {
+      "Port": null
     }
   }
 }

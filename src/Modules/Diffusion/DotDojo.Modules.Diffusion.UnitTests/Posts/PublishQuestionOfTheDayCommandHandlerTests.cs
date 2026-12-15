@@ -1,5 +1,8 @@
+using DotDojo.Common.Application.Email;
 using DotDojo.Common.Domain;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Cards;
+using DotDojo.Modules.Diffusion.Application.LinkedIn;
+using DotDojo.Modules.Diffusion.Domain.Connections;
 using DotDojo.Modules.Diffusion.Application.Posts.PublishQuestionOfTheDay;
 using DotDojo.Modules.Diffusion.Domain.Posts;
 using DotDojo.Modules.Diffusion.UnitTests.Abstractions;
@@ -15,12 +18,20 @@ public class PublishQuestionOfTheDayCommandHandlerTests
     private static readonly QuestionOfTheDayCard Card =
         new(new byte[] { 137, 80, 78, 71 }, "dotnet.efcore", "EF Core", "Medior", CardFormat.Landscape);
 
+    private static readonly DateTime Now = new(2026, 12, 15, 7, 30, 0, DateTimeKind.Utc);
+
     private readonly InMemoryPosts _posts = new();
     private readonly FakeDryRun _dryRun = new();
+    private readonly InMemoryConnections _connections = new();
+    private readonly FakeEmailSender _email = new();
     private FakeCardSource _cards = new(Card);
 
     private PublishQuestionOfTheDayCommandHandler Handler() =>
-        new(_posts, _posts, _cards, _dryRun, new FixedClock(new DateTime(2026, 12, 15, 7, 30, 0, DateTimeKind.Utc)));
+        new(_posts, _posts, _cards, _dryRun, _connections, new FakeProtector(), _email, new FixedClock(Now));
+
+    private void Connect(DateTime expiresOnUtc, string protectedToken = "protected:nekot") =>
+        _connections.Connection = LinkedInConnection.Connect(
+            Channels.LinkedIn, "urn:li:person:member", protectedToken, "w_member_social", expiresOnUtc, Now.AddDays(-50));
 
     private Task<Result<PublishOutcome>> RunAsync(bool dryRun = true) =>
         Handler().Handle(new PublishQuestionOfTheDayCommand(Day, "fr", Site, dryRun), CancellationToken.None);
@@ -87,12 +98,69 @@ public class PublishQuestionOfTheDayCommandHandlerTests
     }
 
     [Fact]
-    public async Task ARealPublication_Should_BeRefused_UntilLinkedInIsConnected()
+    public async Task ARealPublication_WithAValidToken_Should_ReserveNothing_UntilPostingExists()
     {
+        Connect(Now.AddDays(10));
+
         Result<PublishOutcome> result = await RunAsync(dryRun: false);
 
         result.Error.Code.Should().Be("Diffusion.PublishingUnavailable");
         _cards.Calls.Should().Be(0);
         _posts.Saves.Should().Be(0);
+        _email.Sent.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ADryRun_WithoutToken_Should_StillRun_WithTheAuthorAsAPlaceholder()
+    {
+        Result<PublishOutcome> result = await RunAsync();
+
+        result.Value.Should().Be(PublishOutcome.DryRun);
+        _dryRun.Recorded.Should().ContainSingle()
+            .Which.RequestBody().Should().Contain(LinkedInPostDraft.AuthorPlaceholder);
+        _email.Sent.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ARealPublication_WithAnExpiredToken_Should_FailTheDay_AlertOnce_AndNeverRetry()
+    {
+        Connect(Now.AddMinutes(-1));
+
+        Result<PublishOutcome> first = await RunAsync(dryRun: false);
+        Result<PublishOutcome> rerun = await RunAsync(dryRun: false);
+
+        first.Error.Code.Should().Be("Diffusion.LinkedIn.TokenExpired");
+        DiffusionPost post = _posts.Saved.Should().ContainSingle().Subject;
+        post.Status.Should().Be(PostStatus.Failed);
+        post.Error.Should().Contain("expired");
+        rerun.Value.Should().Be(PublishOutcome.AlreadyHandled, "a failed day is never tried again");
+        EmailMessage alert = _email.Sent.Should().ContainSingle().Subject;
+        alert.Subject.Should().Contain("n'est pas parti").And.Contain("did not go out");
+        alert.TextBody.Should().Contain("a expiré").And.Contain("expired").And.NotContain("token-value");
+        _cards.Calls.Should().Be(0);
+        _dryRun.Recorded.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ARealPublication_WithoutToken_Should_FailTheDay_AndAlert()
+    {
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Error.Code.Should().Be("Diffusion.LinkedIn.NotConnected");
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(PostStatus.Failed);
+        _email.Sent.Should().ContainSingle()
+            .Which.TextBody.Should().Contain("n'est pas connecté").And.Contain("is not connected");
+    }
+
+    [Fact]
+    public async Task ARealPublication_WithATokenThatNoLongerDecrypts_Should_FailTheDay_AndAlert()
+    {
+        Connect(Now.AddDays(10), protectedToken: "written-with-lost-keys");
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Error.Code.Should().Be("Diffusion.LinkedIn.TokenUnreadable");
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(PostStatus.Failed);
+        _email.Sent.Should().ContainSingle();
     }
 }

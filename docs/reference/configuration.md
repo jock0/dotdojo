@@ -38,16 +38,19 @@ Publication de la question du jour sur LinkedIn, dans `modules.diffusion.json`.
 | Réglage | Défaut | Rôle |
 |---|---|---|
 | `Diffusion:LinkedIn:Enabled` | `false` | Interrupteur général. À `false`, la tâche n'est pas planifiée. |
-| `Diffusion:LinkedIn:DryRun` | `true` | Mode essai : la tâche prépare le post, journalise la requête qui serait envoyée (sans jeton), écrit l'image et la requête sur disque, et n'envoie rien. Seul mode disponible pour l'instant. |
+| `Diffusion:LinkedIn:DryRun` | `true` | Mode essai : la tâche prépare le post, journalise la requête qui serait envoyée (sans jeton), écrit l'image et la requête sur disque, et n'envoie rien. Il ne demande pas de connexion à LinkedIn. Seul mode disponible pour l'instant ; hors essai, sans jeton valide, le jour passe en échec et une alerte part. |
 | `Diffusion:LinkedIn:Schedule` | `0 30 8 ? * TUE,THU` | Expression cron Quartz : mardi et jeudi à 08:30. |
 | `Diffusion:LinkedIn:TimeZone` | `Europe/Brussels` | Fuseau de `Schedule`. |
 | `Diffusion:LinkedIn:Language` | `fr` | Langue du texte et de l'image : `fr` ou `en`. |
 | `Diffusion:LinkedIn:ApiVersion` | `202611` | Version mensuelle de l'API LinkedIn (en-tête `LinkedIn-Version`), au format AAAAMM. |
 | `Diffusion:LinkedIn:DryRunOutputDirectory` | *(vide)* | Dossier des fichiers du mode essai ; vide : `dotdojo-diffusion` dans le dossier temporaire. |
-| `Diffusion__LinkedIn__ClientId`, `Diffusion__LinkedIn__ClientSecret` | *(aucun)* | Identifiants de l'application LinkedIn. Secrets : variables d'environnement seulement, jamais dans un fichier du dépôt. |
+| `Diffusion:LinkedIn:ExpiryCheckSchedule` | `0 0 8 * * ?` | Expression cron Quartz de la vérification quotidienne du jeton : à sept jours de son expiration, un mail d'alerte part, une fois par jeton. |
+| `Diffusion:LinkedIn:RedirectUri` | *(vide)* | Adresse de rappel déclarée dans l'application LinkedIn ; vide : `http://localhost:{Diffusion:Management:Port}/diffusion/linkedin/callback`. |
+| `Diffusion__LinkedIn__ClientId`, `Diffusion__LinkedIn__ClientSecret` | *(aucun)* | Identifiants de l'application LinkedIn. Secrets : variables d'environnement seulement, jamais dans un fichier du dépôt ni dans un journal. |
+| `Diffusion:Management:Port` | *(aucun)* | Port de gestion, 8081 en production : les pages de connexion à LinkedIn ne répondent que sur lui, jamais sur le port public. Sans port, elles n'existent pas. À publier sur `127.0.0.1` seulement ([ADR 0014](../adr/0014-publication-linkedin-par-api-officielle.md)). |
 
-Une fois activée, la configuration est vérifiée au démarrage : une expression cron, un fuseau, une langue ou une
-version invalide arrête l'hôte.
+Une fois activée, la configuration est vérifiée au démarrage : une expression cron, un fuseau, une langue, une
+version ou une adresse de rappel invalide arrête l'hôte.
 
 ## Mails
 
