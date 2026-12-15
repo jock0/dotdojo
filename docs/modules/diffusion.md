@@ -70,9 +70,13 @@ Un jour déjà essayé peut encore être publié pour de vrai. Un jour publié o
    « Sign In with LinkedIn using OpenID Connect », et l'adresse de rappel
    `http://localhost:8081/diffusion/linkedin/callback`.
 2. Fournir `Diffusion__LinkedIn__ClientId` et `Diffusion__LinkedIn__ClientSecret` par l'environnement, régler
-   `Diffusion:Management:Port` à `8081` et publier ce port sur `127.0.0.1` seulement.
-3. Passer `Diffusion:LinkedIn:Enabled` à `true` : la tâche tourne en mode essai.
-4. Se connecter par la page de gestion, puis cliquer sur « Publier pour de vrai » pour le premier post.
-5. Passer `Diffusion:LinkedIn:DryRun` à `false` : les posts partent seuls.
+   `Diffusion:Management:Port` à `8081` et publier ce port sur `127.0.0.1` seulement, au même numéro : le tunnel
+   `ssh -L 8081:127.0.0.1:8081` arrive alors sur l'adresse de rappel déclarée.
+3. Pour recevoir les alertes, régler `Email:Provider` à `Brevo` et fournir `Email__Brevo__ApiKey` par l'environnement :
+   une clé limitée aux e-mails transactionnels, avec l'expéditeur `Email:From` vérifié chez Brevo. Sans cela, les
+   alertes ne vont qu'au journal.
+4. Passer `Diffusion:LinkedIn:Enabled` à `true` : la tâche tourne en mode essai.
+5. Se connecter par la page de gestion, cliquer sur « Essai », puis sur « Publier pour de vrai » pour le premier post.
+6. Passer `Diffusion:LinkedIn:DryRun` à `false` : les posts partent seuls.
 
 Les réglages sont décrits dans la [configuration](../reference/configuration.md#diffusion).
