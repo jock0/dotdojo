@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Http;
 namespace DotDojo.Web.Browser;
 
 /// <summary>
-/// Un choix du visiteur retenu un an dans un cookie (thème de couleurs, mode) : posé par une route du serveur, lu au
-/// rendu de chaque page ; ni script, ni style en ligne (CSP).
+/// Un choix du visiteur retenu un an dans un cookie persistant (thème de couleurs, mode, langue) : posé par une route
+/// du serveur, lu au rendu de chaque page ; ni script, ni style en ligne (CSP).
 /// </summary>
 internal static class Preference
 {

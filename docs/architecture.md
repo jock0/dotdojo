@@ -32,7 +32,9 @@ flowchart TB
 - L'interface ne connaît aucun module. Elle passe par le contrat `IDojoApi`, que l'hôte implémente au-dessus des
   commandes et des requêtes des modules. Elle lit seulement les constantes du domaine partagé (`Common.Domain.Grades`)
   pour expliquer les règles du dojo.
-- La langue est dans l'adresse : `/en/…` en anglais, le reste en français.
+- La langue est dans l'adresse : `/en/…` en anglais, le reste en français. Le cookie `dotdojo.lang` retient le
+  dernier choix du lien FR · EN et ne sert qu'à mener la racine, atteinte de l'extérieur, vers `/en` (voir les
+  [règles de l'interface](reference/interface.md)).
 
 ## Les modules et leurs événements
 

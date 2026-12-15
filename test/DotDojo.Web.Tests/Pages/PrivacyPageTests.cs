@@ -32,4 +32,16 @@ public sealed class PrivacyPageTests : BunitContext
         page.Find("[data-anonymous-count]").TextContent
             .Should().Contain("counts its answers anonymously").And.Contain("no IP address, no cookie, no identifier");
     }
+
+    [Theory]
+    [InlineData("confidentialite", "cookies de préférences, strictement fonctionnels", "aucun suivi")]
+    [InlineData("en/confidentialite", "preference cookies, strictly functional", "track nothing")]
+    public void PreferenceCookies_Should_BeSaidStrictlyFunctional_WithoutTracking(string path, string kind, string tracking)
+    {
+        Navigation.NavigateTo(path);
+
+        IRenderedComponent<PrivacyPage> page = Render<PrivacyPage>();
+
+        page.Find("[data-preference-cookies]").TextContent.Should().Contain(kind).And.Contain(tracking);
+    }
 }

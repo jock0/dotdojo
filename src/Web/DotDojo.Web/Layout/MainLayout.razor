@@ -19,18 +19,15 @@
             <NavLink href="@SiteLanguage.Href(language, "question-du-jour")" data-enhance-nav="false">@UiText.QuestionOfTheDay.In(language)</NavLink>
             <NavLink href="@SiteLanguage.Href(language, "a-propos")">@UiText.About.In(language)</NavLink>
         </nav>
-        <a class="lang" href="@SiteLanguage.Switch(Navigation)" hreflang="@Other" title="@UiText.OtherLanguage.In(language)">
+        @* The same page in the other language, through /langue/{fr|en}, which remembers the choice (SiteLanguageChoice);
+           a full load, as the language of the whole page changes. Search engines read the alternate addresses of the
+           head instead (PageMeta). *@
+        <a class="lang" href="@SiteLanguageChoice.ChoiceHref(Other, OtherHere)" hreflang="@Other" rel="nofollow"
+           data-enhance-nav="false" title="@UiText.OtherLanguage.In(language)">
             <span class="@(language == Languages.French ? "on" : null)">FR</span> · <span class="@(language == Languages.English ? "on" : null)">EN</span>
         </a>
         <ModeSwitch Language="@language" Free="@free" Return="@Here" />
-        @* Plain links, followed with a full load: the server sets the cookie, then the page comes back in its colours. *@
-        <nav class="colour-themes" aria-label="@UiText.ColourTheme.In(language)">
-            @foreach (ColourTheme theme in SiteTheme.All)
-            {
-                <a href="@ThemeHref(theme)" data-enhance-nav="false" class="@(theme.Name == colourTheme ? "on" : null)" aria-current="@(theme.Name == colourTheme ? "true" : null)">@theme.Label.In(language)</a>
-            }
-        </nav>
-        <a class="btn start" href="@SiteLanguage.Href(language, "katas")">@UiText.Start.In(language)</a>
+        <ThemeSwitch Language="@language" Theme="@colourTheme" Return="@Here" />
     </div>
 </header>
 
@@ -76,6 +73,13 @@
     // The page itself, where a choice of theme or mode comes back to.
     private string Here => "/" + Navigation.ToBaseRelativePath(Navigation.Uri);
 
+    // The page in the other language, where the choice of a language leads ("./" is the French home page).
+    private string OtherHere => SiteLanguage.Switch(Navigation) switch
+    {
+        "./" => "/",
+        string other => "/" + other
+    };
+
     // Rendered on the server for every page, interactive ones included: the request carries the cookie.
     [CascadingParameter]
     private HttpContext? HttpContext { get; set; }
@@ -86,6 +90,4 @@
         colourTheme = SiteTheme.Of(HttpContext?.Request.Cookies[SiteTheme.CookieName]);
         free = SiteMode.IsFree(HttpContext);
     }
-
-    private string ThemeHref(ColourTheme theme) => $"theme/{theme.Name}?retour={Uri.EscapeDataString(Here)}";
 }

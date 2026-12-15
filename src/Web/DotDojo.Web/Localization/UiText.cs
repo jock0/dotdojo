@@ -22,8 +22,6 @@ internal static class UiText
 
     public static readonly Text About = new("About", "À propos");
 
-    public static readonly Text Start = new("Start", "Commencer");
-
     public static readonly Text MainNavigation = new("Main navigation", "Navigation principale");
 
     public static readonly Text OtherLanguage = new("Lire en français", "Read in English");
@@ -298,7 +296,10 @@ internal static class UiText
     /// <summary>Le même, quand le thème est entamé : « Continuer le kata EF Core ».</summary>
     public static Text ContinueKata(Text theme) => new($"Continue the {theme.En} kata", $"Continuer le kata {theme.Fr}");
 
-    public static readonly Text ColourTheme = new("Colour theme", "Thème de couleurs");
+    /// <summary>Le nom du bouton de thème de l'en-tête, qui passe au thème suivant.</summary>
+    public static Text ThemeButton(Text theme) => new(
+        $"Theme: {theme.En}, click to change",
+        $"Thème : {theme.Fr}, cliquer pour changer");
 
     public static readonly Text Level = new("Level", "Niveau");
 
@@ -537,8 +538,8 @@ internal static class UiText
 
     public static readonly Text KatasCompleted = new("Katas completed", "Katas terminés");
 
-    // Privacy: the cookies as the code sets them (Browser/Preference.cs for the theme and the mode, ASP.NET Core for
-    // the antiforgery token, with its default options: a session cookie).
+    // Privacy: the cookies as the code sets them (Browser/Preference.cs for the theme, the mode and the language,
+    // ASP.NET Core for the antiforgery token, with its default options: a session cookie).
     public static readonly Text PrivacyTitle = new("Privacy", "Confidentialité");
 
     public static readonly Text PrivacyNoAccount = new(
@@ -546,16 +547,24 @@ internal static class UiText
         "DotDojo ne demande ni compte, ni adresse mail, ni nom. Il n'y a ni publicité, ni traceur.");
 
     public static readonly Text PrivacyCookies = new(
-        "Three cookies at most, none for advertising or for measuring your visits:",
-        "Trois cookies au plus, aucun pour la publicité ni pour mesurer tes visites\u00A0:");
+        "Four cookies at most, none for advertising or for measuring your visits:",
+        "Quatre cookies au plus, aucun pour la publicité ni pour mesurer tes visites\u00A0:");
 
     public static readonly Text PrivacyThemeCookie = new(
-        "set only when you choose a colour theme in the header: it keeps that choice for a year, and nothing else.",
-        "posé seulement quand tu choisis un thème de couleurs dans l'en-tête\u00A0: il retient ce choix pendant un an, rien d'autre.");
+        "set only when you change the colour theme in the header: it keeps that choice for a year, and nothing else.",
+        "posé seulement quand tu changes de thème de couleurs dans l'en-tête\u00A0: il retient ce choix pendant un an, rien d'autre.");
 
     public static readonly Text PrivacyModeCookie = new(
         "set only when you switch between Dojo mode and free mode: it keeps that choice for a year, and nothing else.",
         "posé seulement quand tu passes du mode Dojo au mode libre ou l'inverse\u00A0: il retient ce choix pendant un an, rien d'autre.");
+
+    public static readonly Text PrivacyLanguageCookie = new(
+        "set only when you choose FR or EN in the header: it keeps that choice for a year, so that the address of the site opens in your language, and nothing else.",
+        $"posé seulement quand tu choisis FR ou EN dans l'en-tête{NoBreak}: il retient ce choix pendant un an, pour que l'adresse du site s'ouvre dans ta langue, rien d'autre.");
+
+    public static readonly Text PrivacyPreferenceCookies = new(
+        "The theme, mode and language cookies are preference cookies, strictly functional: they track nothing and go to no one else.",
+        $"Les cookies de thème, de mode et de langue sont des cookies de préférences, strictement fonctionnels{NoBreak}: ils ne servent à aucun suivi et ne sont transmis à personne.");
 
     public static readonly Text PrivacyAntiforgeryCookie = new(
         "set by ASP.NET Core, which runs the site, from the first page you open: a random token that protects the site against requests forged by another site. It says nothing about you and is deleted when you close your browser.",

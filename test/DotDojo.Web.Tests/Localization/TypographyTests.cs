@@ -81,6 +81,7 @@ public sealed class TypographyTests : BunitContext
         page.FindAll(".cookies li").Select(li => li.TextContent).Should().SatisfyRespectively(
             theme => theme.Should().StartWith("dotdojo.theme"),
             mode => mode.Should().StartWith("dotdojo.mode"),
+            language => language.Should().StartWith("dotdojo.lang"),
             antiforgery => antiforgery.Should().StartWith(".AspNetCore.Antiforgery."));
     }
 

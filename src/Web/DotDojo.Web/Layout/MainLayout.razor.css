@@ -3,8 +3,7 @@
     background: var(--blanc);
 }
 
-/* Wider than the pages: logo, menu, languages, mode switch and start button on a first line, the colour themes on a
-   second one. */
+/* Wider than the pages, on one line from 1280 px: logo, menu, languages, mode switch and theme button. */
 .top .wrap {
     max-width: 1240px;
     display: flex;
@@ -66,36 +65,6 @@
     font-weight: 800;
 }
 
-.start {
-    padding: 8px 16px;
-    background: var(--cta);
-    color: var(--sur-cta);
-}
-
-/* The colour themes: words only, the chosen one in bold on a chip. */
-.colour-themes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
-    padding: 3px;
-    border: 1px solid var(--gris);
-    border-radius: 8px;
-}
-
-.colour-themes a {
-    font-size: 13px;
-    color: var(--gris);
-    padding: 4px 8px;
-    border-radius: 6px;
-    white-space: nowrap;
-}
-
-.colour-themes a.on {
-    color: var(--encre);
-    font-weight: 700;
-    background: var(--puce);
-}
-
 /* Free mode: a band in ink under the header, on every page, with the way back to Dojo mode. */
 .free-banner {
     background: var(--encre);
@@ -137,18 +106,7 @@
     gap: 12px;
 }
 
-/* With the Question of the day in the menu, the header holds on two lines: logo, menu, languages, mode switch and the
-   start button, then the colour themes on the right; never the start button alone on the left. */
-.start {
-    order: 4;
-}
-
-.colour-themes {
-    order: 5;
-    margin-left: auto;
-}
-
-/* On a phone the menu goes on its own line under the logo, and the start button gives way to it. */
+/* On a phone: logo and languages, then the menu, then the mode switch and the theme button side by side. */
 @media (max-width: 700px) {
     .top .wrap {
         flex-wrap: wrap;
@@ -162,10 +120,6 @@
         margin-left: auto;
     }
 
-    .start {
-        display: none;
-    }
-
     .nav {
         order: 3;
         width: 100%;
@@ -174,8 +128,8 @@
         gap: 6px 20px;
     }
 
-    .colour-themes {
+    .top .wrap ::deep .mode-switch,
+    .top .wrap ::deep .theme-switch {
         order: 4;
-        margin-left: 0;
     }
 }

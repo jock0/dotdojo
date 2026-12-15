@@ -12,13 +12,15 @@
 
 <section class="wrap section text">
     <p>@UiText.PrivacyNoAccount.In(language)</p>
-    @* The cookies as set in the code: Preference.Remember (theme, mode) and the antiforgery of ASP.NET Core. *@
+    @* The cookies as set in the code: Preference.Remember (theme, mode, language) and the antiforgery of ASP.NET Core. *@
     <p>@UiText.PrivacyCookies.In(language)</p>
     <ul class="cookies">
         <li><code>dotdojo.theme</code>, @UiText.PrivacyThemeCookie.In(language)</li>
         <li><code>dotdojo.mode</code>, @UiText.PrivacyModeCookie.In(language)</li>
+        <li><code>dotdojo.lang</code>, @UiText.PrivacyLanguageCookie.In(language)</li>
         <li><code>.AspNetCore.Antiforgery.*</code>, @UiText.PrivacyAntiforgeryCookie.In(language)</li>
     </ul>
+    <p data-preference-cookies>@UiText.PrivacyPreferenceCookies.In(language)</p>
     <p>@UiText.PrivacyLearnerId.In(language)</p>
     <p>@UiText.PrivacyErase.In(language)</p>
     @* What the counter of the question of the day keeps: Questions module, table question_of_the_day_answers. *@

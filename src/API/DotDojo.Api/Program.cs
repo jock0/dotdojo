@@ -100,6 +100,9 @@ app.UseContentSecurityPolicy();
 
 app.UsePublicWidgetPolicies();
 
+// The root address, reached from outside the site, follows the language last chosen in the header (dotdojo.lang).
+app.UseLanguageChoice();
+
 app.UseAntiforgery();
 
 app.MapStaticAssets();
@@ -107,9 +110,10 @@ app.MapStaticAssets();
 // The HTTP API lives under /api; the pages of the user interface take the other paths.
 app.MapEndpoints(app.MapGroup("api"));
 
-// The colour theme chosen in the header, kept in a cookie (no script: the CSP).
+// The colour theme, the mode and the language chosen in the header, each kept a year in a cookie (no script: the CSP).
 app.MapThemeChoice();
 app.MapModeChoice();
+app.MapLanguageChoice();
 
 // The image of the question of the day for LinkedIn posts (ADR 0013): drawing costs, so calls are limited per address.
 app.MapQuestionOfTheDayImage().RequireRateLimiting(EndpointPolicies.PublicWidget);

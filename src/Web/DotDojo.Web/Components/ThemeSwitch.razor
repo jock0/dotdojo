@@ -1,0 +1,40 @@
+@* The colour theme button of the header: one button, in the style of the mode switch, that names the current theme and
+   moves to the next one, in a loop. A GET form, no script: the browser asks /theme/{next}?retour=…, the server sets
+   the cookie and comes back to the page, in its new colours (a full load: Blazor enhances a form only when it carries
+   data-enhance). Every name is laid in the same cell, the others hidden: the button keeps the width of the longest
+   one, and the header does not move when the name changes. *@
+<form class="theme-switch" method="get" action="theme/@next.Name">
+    <input type="hidden" name="retour" value="@Return" />
+    <button type="submit" aria-label="@UiText.ThemeButton(current.Label).In(Language)" title="@UiText.ThemeButton(current.Label).In(Language)"
+            data-theme-switch="@current.Name">
+        <span class="swatch swatch-@current.Name" aria-hidden="true"></span>
+        <span class="names">
+            @foreach (ColourTheme theme in SiteTheme.All)
+            {
+                <span class="@(theme == current ? "on" : null)" aria-hidden="@(theme == current ? null : "true")">@theme.Label.In(Language)</span>
+            }
+        </span>
+    </button>
+</form>
+
+@code {
+    private ColourTheme current = SiteTheme.Get(SiteTheme.Default);
+    private ColourTheme next = SiteTheme.Next(SiteTheme.Default);
+
+    [Parameter]
+    public string Language { get; set; } = Languages.French;
+
+    /// <summary>The name of the current theme (<c>dracula</c>), as read in the cookie.</summary>
+    [Parameter]
+    public string Theme { get; set; } = SiteTheme.Default;
+
+    /// <summary>The page to come back to once the theme is set (<c>/katas?niveau=Senior</c>).</summary>
+    [Parameter, EditorRequired]
+    public string Return { get; set; } = "/";
+
+    protected override void OnParametersSet()
+    {
+        current = SiteTheme.Get(Theme);
+        next = SiteTheme.Next(Theme);
+    }
+}

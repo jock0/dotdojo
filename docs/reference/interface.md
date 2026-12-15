@@ -34,6 +34,30 @@ texte en blanc. Écrite sur le papier des cartes, par exemple le lien « Débute
 La liste exacte des thèmes est dans le [format des questions](../question-format.md). Le rouge `#B8253D` est réservé
 aux erreurs.
 
+## En-tête
+
+L'en-tête tient sur une ligne dès 1280 px : logo, menu, FR · EN, interrupteur de mode, bouton de thème. Il n'a pas de
+bouton « Commencer » : l'accueil (« Commencer un kata ») et la question du jour (« Faire un kata ») ont le leur.
+
+- **Bouton de thème** : un seul bouton, au style de l'interrupteur de mode. Une pastille du thème courant (son fond et
+  son appel à l'action), puis son nom. Chaque clic passe au thème suivant, dans l'ordre Dojo, Gruvbox clair, Gruvbox
+  sombre, Dracula, en boucle. C'est un formulaire GET vers `/theme/{suivant}` : il marche sans script, au clavier, et
+  revient à la page. Les quatre noms occupent la même case, un seul visible, pour que la largeur ne bouge pas.
+- **FR · EN** : un lien vers `/langue/{fr|en}`, qui retient le choix puis mène à la même page dans l'autre langue.
+
+## Préférences retenues
+
+Le thème (`dotdojo.theme`), le mode (`dotdojo.mode`) et la langue (`dotdojo.lang`) sont des cookies persistants :
+un an (`Max-Age`), `Secure`, `SameSite=Lax`, `Path=/`, `HttpOnly`. Posés par le serveur, ils ne contiennent que le
+choix, ne servent à aucun suivi, et la page de confidentialité les nomme. Le serveur lit le thème et le mode au rendu :
+le HTML arrive avec son `data-theme`, sans éclair du thème par défaut.
+
+L'adresse fait foi pour la langue : une page `/en/…` est en anglais, les autres en français, quel que soit le cookie.
+Le cookie de langue ne sert qu'à la racine `/` atteinte de l'extérieur du site (adresse tapée, favori, lien d'un autre
+site) : avec `en`, elle renvoie vers `/en`. Un clic dans le site vers `/`, comme le logo d'une page française, reste en
+français (`Sec-Fetch-Site: same-origin`, ou à défaut un référent du site). Sans cookie, cas d'un moteur de recherche,
+la racine reste la page française ; sa réponse porte `Vary: Cookie`.
+
 ## Mode Dojo et mode libre
 
 L'interrupteur, seul dans l'en-tête, est un lien vers `/mode/dojo` ou `/mode/libre`, qui pose le cookie

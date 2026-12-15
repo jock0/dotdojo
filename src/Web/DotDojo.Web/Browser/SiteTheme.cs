@@ -11,9 +11,9 @@ namespace DotDojo.Web.Browser;
 public sealed record ColourTheme(string Name, Text Label);
 
 /// <summary>
-/// Les thèmes de couleurs du site (variables CSS de <c>wwwroot/app.css</c>). Le choix se fait par un lien vers
-/// <c>/theme/{nom}</c>, qui pose le cookie <c>dotdojo.theme</c> et revient à la page : ni script, ni style en ligne
-/// (CSP). Le serveur lit le cookie et pose <c>data-theme</c> sur la page dès son rendu.
+/// Les thèmes de couleurs du site (variables CSS de <c>wwwroot/app.css</c>). Le bouton de l'en-tête (un formulaire
+/// GET) demande <c>/theme/{suivant}</c>, qui pose le cookie <c>dotdojo.theme</c> et revient à la page : ni script, ni
+/// style en ligne (CSP). Le serveur lit le cookie et pose <c>data-theme</c> sur la page dès son rendu.
 /// </summary>
 public static class SiteTheme
 {
@@ -34,6 +34,17 @@ public static class SiteTheme
 
     /// <summary>Le thème d'un nom lu dans une adresse ou un cookie ; le thème par défaut s'il est inconnu.</summary>
     public static string Of(string? name) => All.Any(t => t.Name == name) ? name! : Default;
+
+    /// <summary>Le thème d'un nom ; le thème par défaut s'il est inconnu.</summary>
+    public static ColourTheme Get(string? name) => All.First(t => t.Name == Of(name));
+
+    /// <summary>Le thème suivant dans l'ordre du sélecteur, le premier après le dernier : le bouton de l'en-tête.</summary>
+    public static ColourTheme Next(string? name)
+    {
+        string current = Of(name);
+        int index = All.Select((theme, position) => (theme, position)).First(t => t.theme.Name == current).position;
+        return All[(index + 1) % All.Count];
+    }
 
     /// <summary>
     /// La route <c>GET /theme/{nom}?retour=/katas</c> : retient le thème un an et revient à la page d'où vient le lien

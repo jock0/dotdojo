@@ -41,7 +41,7 @@ public sealed class PagesTests : BaseIntegrationTest
         html.Should().Contain("<html lang=\"en\" data-theme=\"dojo\" data-mode=\"dojo\">");
         html.Should().Contain("One question, one explanation, no gap at the interview.");
         html.Should().Contain("href=\"en/katas?famille=data\"");
-        html.Should().Contain("href=\"./\"", "the language switch leads back to the French home page");
+        html.Should().Contain("href=\"langue/fr?retour=%2F\"", "the language switch leads back to the French home page");
     }
 
     [Fact]
@@ -82,7 +82,7 @@ public sealed class PagesTests : BaseIntegrationTest
         chosen.StatusCode.Should().Be(HttpStatusCode.Redirect);
         chosen.Headers.Location!.OriginalString.Should().Be("/katas?niveau=Expert");
         chosen.Headers.GetValues("Set-Cookie").Single()
-            .Should().StartWith("dotdojo.mode=libre;").And.Contain("httponly").And.Contain("samesite=lax");
+            .Should().StartWith("dotdojo.mode=libre;").And.Contain("max-age=31536000").And.Contain("httponly").And.Contain("samesite=lax");
         (await client.GetAsync("/mode/unknown?retour=%2F")).Headers.GetValues("Set-Cookie").Single()
             .Should().StartWith("dotdojo.mode=dojo;");
     }
@@ -178,7 +178,11 @@ public sealed class PagesTests : BaseIntegrationTest
         request.Headers.Add("Cookie", "dotdojo.theme=dracula");
         string html = await (await client.SendAsync(request)).Content.ReadAsStringAsync();
         html.Should().Contain("data-theme=\"dracula\"");
-        html.Should().Contain("href=\"theme/dracula?retour=%2Fkatas\" data-enhance-nav=\"false\" class=\"on\" aria-current=\"true\"");
+        // One button, named after the current theme, that asks for the next one: Dracula, the last, leads back to Dojo.
+        html.Should().Contain("<form class=\"theme-switch\" method=\"get\" action=\"theme/dojo\"");
+        html.Should().Contain("<input type=\"hidden\" name=\"retour\" value=\"/katas\"");
+        WebUtility.HtmlDecode(html).Should().Contain("aria-label=\"Thème : Dracula, cliquer pour changer\"");
+        html.Should().NotContain("href=\"theme/", "the four theme tabs are gone");
     }
 
     [Theory]
@@ -219,7 +223,7 @@ public sealed class PagesTests : BaseIntegrationTest
     [InlineData("/a-propos", "Les règles du dojo")]
     [InlineData("/en/a-propos", "The rules of the dojo")]
     [InlineData("/confidentialite", "ni publicité, ni traceur")]
-    [InlineData("/confidentialite", "Trois cookies au plus, aucun pour la publicité")]
+    [InlineData("/confidentialite", "Quatre cookies au plus, aucun pour la publicité")]
     [InlineData("/question-du-jour", "<dotdojo-question-du-jour lang=\"fr\">")]
     [InlineData("/en/question-du-jour", "<dotdojo-question-du-jour lang=\"en\">")]
     [InlineData("/", "data-grade-start")]
