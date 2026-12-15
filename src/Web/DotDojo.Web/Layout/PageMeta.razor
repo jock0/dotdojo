@@ -2,6 +2,7 @@
    address of the page in each language. Rendered on the server with the page, so readable without any script. *@
 @using DotDojo.Web.Pages
 @inject NavigationManager Navigation
+@inject IOptions<PublicSite> Site
 
 <HeadContent>
     <meta name="description" content="@description" />
@@ -69,15 +70,16 @@
         title = $"DotDojo — {texts.Title.In(language)}";
         description = texts.Description.In(language);
 
-        // Absolute addresses, from the request: the query (a filter, a level) is not another page.
+        // Absolute addresses on the public address (DotDojo:PublicBaseUrl), never the host of the request; the query (a
+        // filter, a level) is not another page.
         string path = Navigation.ToBaseRelativePath(Navigation.Uri).Split('#')[0].Split('?')[0];
         bool inEnglish = path == EnglishPrefix || path.StartsWith(EnglishPrefix + "/", StringComparison.Ordinal);
         string frenchPath = inEnglish ? path[EnglishPrefix.Length..].TrimStart('/') : path;
 
-        french = Navigation.BaseUri + frenchPath;
-        english = Navigation.BaseUri + (frenchPath.Length == 0 ? EnglishPrefix : $"{EnglishPrefix}/{frenchPath}");
+        french = Site.Value.Url(frenchPath);
+        english = Site.Value.Url(frenchPath.Length == 0 ? EnglishPrefix : $"{EnglishPrefix}/{frenchPath}");
         address = inEnglish ? english : french;
         // A raster image of the home page at the Open Graph size: link previews do not show SVG.
-        image = Navigation.BaseUri + "_content/DotDojo.Web/dotdojo-apercu.png";
+        image = Site.Value.Url("_content/DotDojo.Web/dotdojo-apercu.png");
     }
 }

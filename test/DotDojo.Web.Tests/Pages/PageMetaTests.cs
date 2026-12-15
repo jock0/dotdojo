@@ -39,13 +39,13 @@ public sealed class PageMetaTests : BunitContext
         Meta(head, "property", "og:description").Should().Be(PageText.RulesDescription.En);
         Meta(head, "property", "og:type").Should().Be("website");
         Meta(head, "property", "og:locale").Should().Be("en_GB");
-        Meta(head, "property", "og:url").Should().Be("http://localhost/en/a-propos");
-        Meta(head, "property", "og:image").Should().Be("http://localhost/_content/DotDojo.Web/dotdojo-apercu.png");
-        head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("http://localhost/en/a-propos", "a query is not another page");
+        Meta(head, "property", "og:url").Should().Be("https://dotdojo.maconsult.ltd/en/a-propos");
+        Meta(head, "property", "og:image").Should().Be("https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu.png");
+        head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("https://dotdojo.maconsult.ltd/en/a-propos", "a query is not another page");
         Alternates(head).Should().Equal(
-            "fr http://localhost/a-propos",
-            "en http://localhost/en/a-propos",
-            "x-default http://localhost/a-propos");
+            "fr https://dotdojo.maconsult.ltd/a-propos",
+            "en https://dotdojo.maconsult.ltd/en/a-propos",
+            "x-default https://dotdojo.maconsult.ltd/a-propos");
     }
 
     [Fact]
@@ -57,8 +57,8 @@ public sealed class PageMetaTests : BunitContext
 
         Meta(head, "name", "description").Should().Be(PageText.HomeDescription.Fr);
         Meta(head, "property", "og:locale").Should().Be("fr_FR");
-        head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("http://localhost/");
-        Alternates(head).Should().Equal("fr http://localhost/", "en http://localhost/en", "x-default http://localhost/");
+        head.Find("link[rel=canonical]").GetAttribute("href").Should().Be("https://dotdojo.maconsult.ltd/");
+        Alternates(head).Should().Equal("fr https://dotdojo.maconsult.ltd/", "en https://dotdojo.maconsult.ltd/en", "x-default https://dotdojo.maconsult.ltd/");
     }
 
     [Fact]

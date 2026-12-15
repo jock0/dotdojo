@@ -44,9 +44,9 @@ public sealed class NotFoundTests(IntegrationTestWebAppFactory factory) : BaseIn
         string html = WebUtility.HtmlDecode(await (await Client.GetAsync("/en/a-propos")).Content.ReadAsStringAsync());
 
         html.Should().Contain("<meta name=\"description\" content=\"The rules of the dojo:");
-        html.Should().Contain("<link rel=\"canonical\" href=\"http://localhost/en/a-propos\"");
-        html.Should().Contain("<link rel=\"alternate\" hreflang=\"fr\" href=\"http://localhost/a-propos\"");
-        html.Should().Contain("<link rel=\"alternate\" hreflang=\"x-default\" href=\"http://localhost/a-propos\"");
-        html.Should().Contain("<meta property=\"og:image\" content=\"http://localhost/_content/DotDojo.Web/dotdojo-apercu.png\"");
+        html.Should().Contain("<link rel=\"canonical\" href=\"https://dotdojo.maconsult.ltd/en/a-propos\"");
+        html.Should().Contain("<link rel=\"alternate\" hreflang=\"fr\" href=\"https://dotdojo.maconsult.ltd/a-propos\"");
+        html.Should().Contain("<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://dotdojo.maconsult.ltd/a-propos\"");
+        html.Should().Contain("<meta property=\"og:image\" content=\"https://dotdojo.maconsult.ltd/_content/DotDojo.Web/dotdojo-apercu.png\"");
     }
 }
