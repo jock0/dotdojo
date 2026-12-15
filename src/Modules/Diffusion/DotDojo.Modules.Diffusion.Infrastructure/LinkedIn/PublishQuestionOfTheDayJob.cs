@@ -10,8 +10,8 @@ using Quartz;
 namespace DotDojo.Modules.Diffusion.Infrastructure.LinkedIn;
 
 /// <summary>
-/// Posts the question of the day (UTC, as the widget) on LinkedIn, or rehearses it in a dry run. Does nothing while
-/// "Diffusion:LinkedIn:Enabled" is false, even if something scheduled it.
+/// Posts the question of the day (UTC, as the widget) on LinkedIn, or rehearses it while "Diffusion:LinkedIn:DryRun"
+/// is true (the default). Does nothing while "Diffusion:LinkedIn:Enabled" is false, even if something scheduled it.
 /// </summary>
 [DisallowConcurrentExecution]
 internal sealed partial class PublishQuestionOfTheDayJob(
@@ -37,9 +37,7 @@ internal sealed partial class PublishQuestionOfTheDayJob(
         }
 
         var day = DateOnly.FromDateTime(clock.UtcNow);
-        var publicBaseUrl = new Uri(
-            configuration[PublicBaseUrlKey] is { Length: > 0 } url ? url : DefaultPublicBaseUrl,
-            UriKind.Absolute);
+        Uri publicBaseUrl = PublicationSettings.PublicBaseUrlOf(configuration);
 
         Result<PublishOutcome> result = await sender.Send(
             new PublishQuestionOfTheDayCommand(day, linkedIn.Language, publicBaseUrl, linkedIn.DryRun),

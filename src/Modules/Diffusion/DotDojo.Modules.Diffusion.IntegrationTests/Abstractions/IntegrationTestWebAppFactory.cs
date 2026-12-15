@@ -3,6 +3,7 @@ using DotDojo.Common.Application.Email;
 using DotDojo.Common.Infrastructure.Email;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Cards;
 using DotDojo.Modules.Diffusion.Application.Abstractions.LinkedIn;
+using DotDojo.Modules.Diffusion.Application.Abstractions.Publishing;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
@@ -14,7 +15,8 @@ namespace DotDojo.Modules.Diffusion.IntegrationTests.Abstractions;
 /// <summary>
 /// The real API in memory, against a throwaway SQL Server 2022 container (same image as docker-compose). The card of
 /// the question of the day is a fixed image: these tests check the posts, not the drawing. LinkedIn is a stubbed HTTP
-/// handler and the mails stay in memory: nothing leaves the test. The management port is on (8081), and every log
+/// handler (OAuth) and a WireMock server on a local port (images and posts), and the mails stay in memory: nothing
+/// leaves the machine. The management port is on (8081), and every log
 /// event of the site, at every level the configuration lets through, is captured.
 /// </summary>
 public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program>, IAsyncLifetime
@@ -33,8 +35,14 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
     /// <summary>The card source the host hands to Diffusion, counting its calls.</summary>
     public CountingCardSource Cards { get; } = new();
 
-    /// <summary>LinkedIn, as an HTTP handler.</summary>
+    /// <summary>LinkedIn's OAuth endpoints, as an HTTP handler.</summary>
     public FakeLinkedIn LinkedIn { get; } = new();
+
+    /// <summary>LinkedIn's REST API (images and posts), as a WireMock server.</summary>
+    public FakeLinkedInApi LinkedInApi { get; } = new();
+
+    /// <summary>What « Publish now » reads: off by default, as in production; a test switches it on.</summary>
+    public SwitchablePublicationSettings Publication { get; } = new();
 
     /// <summary>The mails the site would have sent.</summary>
     public InMemoryEmailSender Emails { get; } = new();
@@ -50,6 +58,8 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
         Environment.SetEnvironmentVariable("Diffusion__Management__Port", "8081");
         Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ClientId", ClientId);
         Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ClientSecret", ClientSecret);
+        Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ImageAvailabilityAttempts", "3");
+        Environment.SetEnvironmentVariable("Diffusion__LinkedIn__ImageAvailabilityDelay", "00:00:00.050");
         CapturedLog.Install();
 
         builder.ConfigureTestServices(services =>
@@ -59,11 +69,14 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
             services.AddSingleton<IEmailSender>(Emails);
             services.AddSingleton<IDateTimeProvider>(Clock);
             services.AddHttpClient(nameof(ILinkedInOAuthClient)).ConfigurePrimaryHttpMessageHandler(() => LinkedIn);
+            services.AddHttpClient(nameof(ILinkedInPublisher)).ConfigurePrimaryHttpMessageHandler(LinkedInApi.Redirect);
+            services.AddSingleton<IPublicationSettings>(Publication);
         });
     }
 
     public async Task InitializeAsync()
     {
+        LinkedInApi.Start();
         await _dbContainer.StartAsync();
     }
 
@@ -71,6 +84,7 @@ public sealed class IntegrationTestWebAppFactory : WebApplicationFactory<Program
     {
         await _dbContainer.StopAsync();
         await base.DisposeAsync();
+        LinkedInApi.Dispose();
 
         if (Directory.Exists(DryRunFolder))
         {
@@ -93,6 +107,16 @@ public sealed class CountingCardSource : IQuestionOfTheDayCardSource
         return Task.FromResult<QuestionOfTheDayCard?>(
             new QuestionOfTheDayCard(new byte[] { 137, 80, 78, 71 }, "dotnet.csharp", "C#", "Senior", CardFormat.Landscape));
     }
+}
+
+/// <summary>The settings of « Publish now », switched on by the tests that need it.</summary>
+public sealed class SwitchablePublicationSettings : IPublicationSettings
+{
+    public bool Enabled { get; set; }
+
+    public string Language => "fr";
+
+    public Uri PublicBaseUrl { get; } = new("https://dotdojo.maconsult.ltd");
 }
 
 /// <summary>The real time, plus an offset a test sets to make a state or a token expire.</summary>

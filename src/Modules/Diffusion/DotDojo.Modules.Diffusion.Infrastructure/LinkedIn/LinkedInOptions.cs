@@ -57,6 +57,21 @@ internal sealed class LinkedInOptions
     /// </summary>
     public string RedirectUri { get; set; } = string.Empty;
 
+    /// <summary>
+    /// How many times the status of an uploaded image is read before giving up (the post then fails), between
+    /// <see cref="MinImageAvailabilityAttempts"/> and <see cref="MaxImageAvailabilityAttempts"/>.
+    /// </summary>
+    public int ImageAvailabilityAttempts { get; set; } = 10;
+
+    /// <summary>The wait between two reads of the image status, at most <see cref="MaxImageAvailabilityDelay"/>.</summary>
+    public TimeSpan ImageAvailabilityDelay { get; set; } = TimeSpan.FromSeconds(3);
+
+    public const int MinImageAvailabilityAttempts = 1;
+
+    public const int MaxImageAvailabilityAttempts = 60;
+
+    public static readonly TimeSpan MaxImageAvailabilityDelay = TimeSpan.FromSeconds(60);
+
     /// <summary>The identifier of the LinkedIn app, read from the environment only.</summary>
     public string ClientId { get; set; } = string.Empty;
 
@@ -77,7 +92,7 @@ internal sealed class LinkedInOptions
     public override string ToString() =>
         string.Create(
             CultureInfo.InvariantCulture,
-            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}, ExpiryCheckSchedule={ExpiryCheckSchedule}, Credentials={(HasClientCredentials ? "set" : "missing")}");
+            $"Enabled={Enabled}, DryRun={DryRun}, Schedule={Schedule}, TimeZone={TimeZone}, Language={Language}, ApiVersion={ApiVersion}, ExpiryCheckSchedule={ExpiryCheckSchedule}, ImageAvailabilityAttempts={ImageAvailabilityAttempts}, ImageAvailabilityDelay={ImageAvailabilityDelay}, Credentials={(HasClientCredentials ? "set" : "missing")}");
 }
 
 /// <summary>Checks <c>Diffusion:LinkedIn</c> at start-up, once it is enabled: a wrong value stops the host.</summary>
@@ -121,6 +136,18 @@ internal sealed class LinkedInOptionsValidator : IValidateOptions<LinkedInOption
         if (options.ApiVersion.Length != 6 || !options.ApiVersion.All(char.IsAsciiDigit))
         {
             failures.Add("Diffusion:LinkedIn:ApiVersion must be a month written AAAAMM (yyyyMM).");
+        }
+
+        if (options.ImageAvailabilityAttempts is < LinkedInOptions.MinImageAvailabilityAttempts or > LinkedInOptions.MaxImageAvailabilityAttempts)
+        {
+            failures.Add(string.Create(
+                CultureInfo.InvariantCulture,
+                $"Diffusion:LinkedIn:ImageAvailabilityAttempts must be between {LinkedInOptions.MinImageAvailabilityAttempts} and {LinkedInOptions.MaxImageAvailabilityAttempts}."));
+        }
+
+        if (options.ImageAvailabilityDelay < TimeSpan.Zero || options.ImageAvailabilityDelay > LinkedInOptions.MaxImageAvailabilityDelay)
+        {
+            failures.Add("Diffusion:LinkedIn:ImageAvailabilityDelay must be between 00:00:00 and 00:01:00.");
         }
 
         return failures.Count == 0 ? ValidateOptionsResult.Success : ValidateOptionsResult.Fail(failures);

@@ -24,6 +24,43 @@ public class LinkedInOptionsTests
         options.OutputDirectory.Should().Be(LinkedInOptions.DefaultDryRunOutputDirectory);
     }
 
+    [Theory]
+    [InlineData(0, "00:00:03")]
+    [InlineData(61, "00:00:03")]
+    [InlineData(10, "-00:00:01")]
+    [InlineData(10, "00:01:01")]
+    public void TheWaitForTheImage_Should_StayBounded(int attempts, string delay)
+    {
+        var options = new LinkedInOptions
+        {
+            Enabled = true,
+            ImageAvailabilityAttempts = attempts,
+            ImageAvailabilityDelay = TimeSpan.Parse(delay, System.Globalization.CultureInfo.InvariantCulture)
+        };
+
+        Validator.Validate(null, options).Failed.Should().BeTrue();
+        Validator.Validate(null, new LinkedInOptions { Enabled = true }).Succeeded.Should().BeTrue();
+    }
+
+    [Fact]
+    public void ThePublicationSettings_Should_ReadTheSwitch_TheLanguage_AndThePublicAddress()
+    {
+        IConfiguration configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?> { ["DotDojo:PublicBaseUrl"] = "https://example.org" })
+            .Build();
+        var settings = new PublicationSettings(
+            Microsoft.Extensions.Options.Options.Create(new LinkedInOptions { Enabled = true, Language = "en" }),
+            configuration);
+
+        settings.Enabled.Should().BeTrue();
+        settings.Language.Should().Be("en");
+        settings.PublicBaseUrl.Should().Be(new Uri("https://example.org"));
+        new PublicationSettings(
+                Microsoft.Extensions.Options.Options.Create(new LinkedInOptions()),
+                new ConfigurationBuilder().Build())
+            .PublicBaseUrl.Should().Be(new Uri("https://dotdojo.maconsult.ltd"));
+    }
+
     [Fact]
     public void TheModuleFile_Should_KeepDiffusionOff_AndInDryRun()
     {

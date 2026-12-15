@@ -40,4 +40,16 @@
   <data name="ReasonUnreadable" xml:space="preserve">
     <value>le jeton LinkedIn enregistré ne se déchiffre plus.</value>
   </data>
+  <data name="ReasonRefused" xml:space="preserve">
+    <value>LinkedIn a refusé le jeton : il a expiré ou a été révoqué.</value>
+  </data>
+  <data name="PublishErrorBody" xml:space="preserve">
+    <value>Le post LinkedIn de la question du {3:d MMMM yyyy} n'est pas parti : LinkedIn a répondu par une erreur ({4}). Le jour est marqué en échec et ne sera pas retenté ; le prochain post part comme prévu. Le journal du site donne le détail.</value>
+  </data>
+  <data name="PublishUncertainSubject" xml:space="preserve">
+    <value>DotDojo : le post LinkedIn du {3:dd/MM/yyyy} est peut-être parti</value>
+  </data>
+  <data name="PublishUncertainBody" xml:space="preserve">
+    <value>Le post LinkedIn de la question du {3:d MMMM yyyy} a été envoyé, mais LinkedIn n'a pas répondu ({4}) : il est peut-être publié. Pour ne jamais publier deux fois, il n'est pas renvoyé, et le jour est marqué en échec. Vérifie le profil LinkedIn.</value>
+  </data>
 </root>

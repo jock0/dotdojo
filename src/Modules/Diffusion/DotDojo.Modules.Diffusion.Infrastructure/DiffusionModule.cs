@@ -48,7 +48,9 @@ public static class DiffusionModule
         services.Configure<ManagementOptions>(configuration.GetSection(ManagementOptions.Section));
 
         services.AddScoped<IDryRunPublisher, DryRunPublisher>();
+        services.AddSingleton<IPublicationSettings, PublicationSettings>();
         services.AddLinkedInOAuthClient(RetryDelay);
+        services.AddLinkedInPublisher(RetryDelay);
         services.AddLinkedInManagement();
 
         services.ConfigureOptions<ConfigurePublishQuestionOfTheDayJob>();
@@ -120,6 +122,34 @@ public static class DiffusionModule
                 UseJitter = true
             })
             .AddTimeout(TimeSpan.FromSeconds(10)));
+
+        return client;
+    }
+
+    /// <summary>
+    /// The typed client of the publication (Images API, Posts API). Polly retries a 429 or a 5xx answer only, at most
+    /// <see cref="LinkedInPublisher.MaxRetryAttempts"/> times, after the wait that <c>Retry-After</c> gives when there
+    /// is one (exponential, with jitter, otherwise); never a network error or a timeout, and the creation of the post
+    /// on a 429 only (<see cref="LinkedInPublisher.ShouldRetry"/>). Each attempt has
+    /// <see cref="LinkedInPublisher.AttemptTimeout"/>. The HTTP client logging is removed, as for the OAuth client.
+    /// </summary>
+    internal static IHttpClientBuilder AddLinkedInPublisher(this IServiceCollection services, TimeSpan retryDelay)
+    {
+        IHttpClientBuilder client = services
+            .AddHttpClient<ILinkedInPublisher, LinkedInPublisher>()
+            .RemoveAllLoggers();
+
+        client.AddResilienceHandler("linkedin-publish", pipeline => pipeline
+            .AddRetry(new HttpRetryStrategyOptions
+            {
+                MaxRetryAttempts = LinkedInPublisher.MaxRetryAttempts,
+                Delay = retryDelay,
+                BackoffType = DelayBackoffType.Exponential,
+                UseJitter = true,
+                ShouldRetryAfterHeader = true,
+                ShouldHandle = args => ValueTask.FromResult(LinkedInPublisher.ShouldRetry(args.Outcome, args.Context))
+            })
+            .AddTimeout(LinkedInPublisher.AttemptTimeout));
 
         return client;
     }

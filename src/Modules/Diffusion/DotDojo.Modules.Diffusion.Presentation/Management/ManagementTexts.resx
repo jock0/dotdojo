@@ -2,7 +2,7 @@
 <!--
   The texts of the LinkedIn management page, in English (neutral culture); ManagementTexts.fr.resx holds the French
   ones, with the same keys (a test checks it). Placeholders: Connected and Expired {0} the author, {1} the expiry
-  (UTC), {2} the days left; Denied and Failed {0} an error code.
+  (UTC), {2} the days left; Denied, Failed and PublishFailed {0} an error code.
 -->
 <root>
   <resheader name="resmimetype">
@@ -64,5 +64,29 @@
   </data>
   <data name="OtherLanguage" xml:space="preserve">
     <value>Français</value>
+  </data>
+  <data name="PublishNowIntro" xml:space="preserve">
+    <value>Publish now sends today's question to LinkedIn for real, even in dry-run mode. Once per day: a second click sends nothing.</value>
+  </data>
+  <data name="PublishNow" xml:space="preserve">
+    <value>Publish now</value>
+  </data>
+  <data name="PublishedNow" xml:space="preserve">
+    <value>Today's post is published on LinkedIn.</value>
+  </data>
+  <data name="PublishAlreadyHandled" xml:space="preserve">
+    <value>Today's post was already handled: nothing was sent again.</value>
+  </data>
+  <data name="PublishNoQuestion" xml:space="preserve">
+    <value>There is no question of the day yet: nothing was sent.</value>
+  </data>
+  <data name="PublishDisabled" xml:space="preserve">
+    <value>The publication is off (Diffusion:LinkedIn:Enabled is false): nothing was sent.</value>
+  </data>
+  <data name="PublishFailed" xml:space="preserve">
+    <value>The post did not go out ({0}). The day is marked as failed and will not be tried again; a mail gives the details.</value>
+  </data>
+  <data name="FormInvalid" xml:space="preserve">
+    <value>This form has expired or does not come from the management page. Reload the management page and try again.</value>
   </data>
 </root>

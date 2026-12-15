@@ -39,6 +39,42 @@ public static class ManagementRequests
 
         return new Answer(context.Response.StatusCode, context.Response.Headers, body);
     }
+
+    /// <summary>A form POST, as a browser sends it from a page, on the given TCP port.</summary>
+    public static async Task<Answer> PostFormAsync(
+        this TestServer server,
+        string path,
+        int localPort,
+        IReadOnlyDictionary<string, string> form,
+        int? hostPort = null,
+        string? cookie = null)
+    {
+        ArgumentNullException.ThrowIfNull(server);
+
+        byte[] content = System.Text.Encoding.UTF8.GetBytes(
+            string.Join('&', form.Select(f => $"{Uri.EscapeDataString(f.Key)}={Uri.EscapeDataString(f.Value)}")));
+        HttpContext context = await server.SendAsync(request =>
+        {
+            request.Request.Method = HttpMethods.Post;
+            request.Request.Scheme = "http";
+            request.Request.Host = new HostString("localhost", hostPort ?? localPort);
+            request.Request.Path = path;
+            request.Request.ContentType = "application/x-www-form-urlencoded";
+            request.Request.ContentLength = content.Length;
+            request.Request.Body = new MemoryStream(content);
+            request.Request.Headers.Accept = "text/html";
+            request.Connection.LocalPort = localPort;
+            if (cookie is not null)
+            {
+                request.Request.Headers.Cookie = cookie;
+            }
+        });
+
+        using var reader = new StreamReader(context.Response.Body);
+        string body = await reader.ReadToEndAsync();
+
+        return new Answer(context.Response.StatusCode, context.Response.Headers, body);
+    }
 }
 
 /// <summary>The status, the headers and the body of an answer.</summary>
@@ -51,4 +87,10 @@ public sealed record Answer(int Status, IHeaderDictionary Headers, string Body)
         Headers.SetCookie
             .Select(header => header!.Split(';')[0])
             .FirstOrDefault(pair => pair.StartsWith($"{name}=", StringComparison.Ordinal) && pair.Length > name.Length + 1);
+
+    /// <summary>The <c>name=value</c> part of the first cookie whose name starts with <paramref name="prefix"/>, or null.</summary>
+    public string? CookieStartingWith(string prefix) =>
+        Headers.SetCookie
+            .Select(header => header!.Split(';')[0])
+            .FirstOrDefault(pair => pair.StartsWith(prefix, StringComparison.Ordinal));
 }

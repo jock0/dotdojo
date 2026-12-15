@@ -1,6 +1,7 @@
 using DotDojo.Common.Application.Email;
 using DotDojo.Common.Domain;
 using DotDojo.Modules.Diffusion.Application.Abstractions.Cards;
+using DotDojo.Modules.Diffusion.Application.Connections;
 using DotDojo.Modules.Diffusion.Application.LinkedIn;
 using DotDojo.Modules.Diffusion.Domain.Connections;
 using DotDojo.Modules.Diffusion.Application.Posts.PublishQuestionOfTheDay;
@@ -24,10 +25,11 @@ public class PublishQuestionOfTheDayCommandHandlerTests
     private readonly FakeDryRun _dryRun = new();
     private readonly InMemoryConnections _connections = new();
     private readonly FakeEmailSender _email = new();
+    private readonly FakeLinkedInPublisher _linkedIn = new();
     private FakeCardSource _cards = new(Card);
 
     private PublishQuestionOfTheDayCommandHandler Handler() =>
-        new(_posts, _posts, _cards, _dryRun, _connections, new FakeProtector(), _email, new FixedClock(Now));
+        new(_posts, _posts, _cards, _dryRun, _linkedIn, _connections, new FakeProtector(), _email, new FixedClock(Now));
 
     private void Connect(DateTime expiresOnUtc, string protectedToken = "protected:nekot") =>
         _connections.Connection = LinkedInConnection.Connect(
@@ -98,16 +100,79 @@ public class PublishQuestionOfTheDayCommandHandlerTests
     }
 
     [Fact]
-    public async Task ARealPublication_WithAValidToken_Should_ReserveNothing_UntilPostingExists()
+    public async Task ARealPublication_WithAValidToken_Should_PostWithTheClearToken_AndKeepTheUrn()
     {
         Connect(Now.AddDays(10));
 
         Result<PublishOutcome> result = await RunAsync(dryRun: false);
 
-        result.Error.Code.Should().Be("Diffusion.PublishingUnavailable");
-        _cards.Calls.Should().Be(0);
-        _posts.Saves.Should().Be(0);
+        result.Value.Should().Be(PublishOutcome.Published);
+        (string token, string author, LinkedInPostDraft draft) = _linkedIn.Published.Should().ContainSingle().Subject;
+        token.Should().Be("token", "the protector gives back the clear token");
+        author.Should().Be("urn:li:person:member");
+        draft.Commentary.Should().StartWith("Question du jour .NET · EF Core · Medior.");
+        DiffusionPost post = _posts.Saved.Should().ContainSingle().Subject;
+        post.Status.Should().Be(PostStatus.Published);
+        post.PostUrn.Should().Be("urn:li:share:7000000000000000001");
+        _dryRun.Recorded.Should().BeEmpty();
         _email.Sent.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task APublishedDay_Should_NeverBePostedAgain()
+    {
+        Connect(Now.AddDays(10));
+        await RunAsync(dryRun: false);
+
+        Result<PublishOutcome> rerun = await RunAsync(dryRun: false);
+
+        rerun.Value.Should().Be(PublishOutcome.AlreadyHandled);
+        _linkedIn.Published.Should().ContainSingle();
+    }
+
+    [Fact]
+    public async Task ARefusalOfLinkedIn_Should_FailTheDay_AndAlert_WithoutTheToken()
+    {
+        Connect(Now.AddDays(10));
+        _linkedIn.Answer = Result.Failure<string>(LinkedInErrors.TokenRefused("POST /rest/images?action=initializeUpload"));
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+        Result<PublishOutcome> rerun = await RunAsync(dryRun: false);
+
+        result.Error.Code.Should().Be(LinkedInErrors.TokenRefusedCode);
+        rerun.Value.Should().Be(PublishOutcome.AlreadyHandled);
+        DiffusionPost post = _posts.Saved.Should().ContainSingle().Subject;
+        post.Status.Should().Be(PostStatus.Failed);
+        post.Error.Should().Contain("401");
+        EmailMessage alert = _email.Sent.Should().ContainSingle().Subject;
+        alert.TextBody.Should().Contain("révoqué").And.Contain("revoked").And.NotContain("token-value");
+        _linkedIn.Published.Should().ContainSingle("a failed day is never tried again");
+    }
+
+    [Fact]
+    public async Task AnUnknownOutcome_Should_FailTheDay_AndSayThePostMayExist()
+    {
+        Connect(Now.AddDays(10));
+        _linkedIn.Answer = Result.Failure<string>(LinkedInErrors.PostOutcomeUnknown("TimeoutRejectedException"));
+
+        Result<PublishOutcome> result = await RunAsync(dryRun: false);
+
+        result.Error.Code.Should().Be(LinkedInErrors.PostOutcomeUnknownCode);
+        _posts.Saved.Should().ContainSingle().Which.Status.Should().Be(PostStatus.Failed);
+        EmailMessage alert = _email.Sent.Should().ContainSingle().Subject;
+        alert.Subject.Should().Contain("peut-être parti").And.Contain("may have gone out");
+    }
+
+    [Fact]
+    public async Task AnyOtherFailure_Should_AlertWithItsCode()
+    {
+        Connect(Now.AddDays(10));
+        _linkedIn.Answer = Result.Failure<string>(LinkedInErrors.ImageNotAvailable(10, "PROCESSING"));
+
+        await RunAsync(dryRun: false);
+
+        _email.Sent.Should().ContainSingle()
+            .Which.TextBody.Should().Contain("Diffusion.LinkedIn.ImageNotAvailable").And.Contain("n'est pas parti");
     }
 
     [Fact]

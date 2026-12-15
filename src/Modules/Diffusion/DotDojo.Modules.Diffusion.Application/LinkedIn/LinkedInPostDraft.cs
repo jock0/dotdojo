@@ -39,13 +39,20 @@ public sealed record LinkedInPostDraft(
     };
 
     /// <summary>
-    /// Le corps de <c>POST /rest/posts</c> (Posts API) : un post public dans le fil principal, avec l'image. Aucun
-    /// jeton : il passe dans un en-tête, jamais dans le corps.
+    /// Le corps de <c>POST /rest/posts</c> tel que l'essai l'écrit : l'auteur et l'image sont des marqueurs
+    /// (<see cref="AuthorPlaceholder"/>, <see cref="ImagePlaceholder"/>).
     /// </summary>
-    public string RequestBody() => JsonSerializer.Serialize(
+    public string RequestBody() => RequestBody(AuthorPlaceholder, ImagePlaceholder);
+
+    /// <summary>
+    /// Le corps de <c>POST /rest/posts</c> (Posts API) : un post public dans le fil principal, de
+    /// <paramref name="author"/>, avec l'image <paramref name="image"/> (<c>urn:li:image:…</c>) et sa description.
+    /// Aucun jeton : il passe dans un en-tête, jamais dans le corps.
+    /// </summary>
+    public string RequestBody(string author, string image) => JsonSerializer.Serialize(
         new
         {
-            author = AuthorPlaceholder,
+            author,
             commentary = Commentary,
             visibility = "PUBLIC",
             distribution = new
@@ -54,7 +61,7 @@ public sealed record LinkedInPostDraft(
                 targetEntities = Array.Empty<object>(),
                 thirdPartyDistributionChannels = Array.Empty<object>()
             },
-            content = new { media = new { id = ImagePlaceholder, altText = AltText } },
+            content = new { media = new { id = image, altText = AltText } },
             lifecycleState = "PUBLISHED",
             isReshareDisabledByAuthor = false
         },

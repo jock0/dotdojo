@@ -1,6 +1,8 @@
 using System.Globalization;
 using System.Resources;
 using DotDojo.Common.Application.Email;
+using DotDojo.Common.Domain;
+using DotDojo.Modules.Diffusion.Application.Connections;
 using DotDojo.Modules.Diffusion.Domain.Connections;
 
 namespace DotDojo.Modules.Diffusion.Application.LinkedIn;
@@ -60,6 +62,30 @@ public static class LinkedInAlerts
                 Format("PublishFailedBody", Languages.French, [.. values, Format(reason, Languages.French, values)]),
                 LanguageSeparator,
                 Format("PublishFailedBody", Languages.English, [.. values, Format(reason, Languages.English, values)])));
+    }
+
+    /// <summary>
+    /// Le post du jour <paramref name="day"/> n'est pas parti, ou son issue est inconnue : LinkedIn a refusé le jeton,
+    /// une étape a échoué, ou la création du post n'a pas eu de réponse. Le mail cite le code de
+    /// <paramref name="error"/>, jamais sa description.
+    /// </summary>
+    public static EmailMessage PublishFailed(DateOnly day, Error error)
+    {
+        ArgumentNullException.ThrowIfNull(error);
+
+        object[] values = [0, string.Empty, day.ToDateTime(TimeOnly.MinValue), day.ToDateTime(TimeOnly.MinValue), error.Code];
+
+        return error.Code switch
+        {
+            LinkedInErrors.TokenRefusedCode => new EmailMessage(
+                $"{Format("PublishFailedSubject", Languages.French, values)} / {Format("PublishFailedSubject", Languages.English, values)}",
+                string.Concat(
+                    Format("PublishFailedBody", Languages.French, [.. values[..4], Format("ReasonRefused", Languages.French, values)]),
+                    LanguageSeparator,
+                    Format("PublishFailedBody", Languages.English, [.. values[..4], Format("ReasonRefused", Languages.English, values)]))),
+            LinkedInErrors.PostOutcomeUnknownCode => Bilingual("PublishUncertainSubject", "PublishUncertainBody", values),
+            _ => Bilingual("PublishFailedSubject", "PublishErrorBody", values)
+        };
     }
 
     private static EmailMessage Bilingual(string subject, string body, object[] values) =>

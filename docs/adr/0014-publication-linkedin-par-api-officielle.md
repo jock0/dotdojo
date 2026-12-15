@@ -16,8 +16,8 @@ Deux contraintes en découlent :
 - **Le jeton d'un membre dure 60 jours et ne se renouvelle pas tout seul.** Les jetons de rafraîchissement
   programmatiques sont réservés aux partenaires de LinkedIn. Tous les 60 jours, il faut se reconnecter.
 
-Ce document décrit la connexion, la garde du jeton et la limite des 60 jours. La publication elle-même (envoi de
-l'image et du post, réessais, idempotence) le complétera.
+Ce document décrit la connexion, la garde du jeton, la limite des 60 jours, puis la publication elle-même : l'envoi
+de l'image et du post, l'idempotence et la politique de réessai.
 
 ## Décision
 
@@ -139,6 +139,88 @@ déchiffrer.
 - **Se reconnecter avant l'échéance** : tant que le membre est connecté sur linkedin.com et que son jeton est valide,
   LinkedIn saute l'écran de consentement et renvoie aussitôt un nouveau jeton de 60 jours.
 
+### La publication : l'image, puis le post
+
+Hors essai (`Diffusion:LinkedIn:DryRun` à `false`), avec `Diffusion:LinkedIn:Enabled` à `true` et un jeton valide,
+la tâche publie. Trois appels à l'Images API, puis un à la Posts API, tous avec `Authorization: Bearer`,
+`LinkedIn-Version` (réglage `Diffusion:LinkedIn:ApiVersion`) et `X-Restli-Protocol-Version: 2.0.0` :
+
+1. `POST https://api.linkedin.com/rest/images?action=initializeUpload`, avec `initializeUploadRequest.owner` égal à
+   l'auteur (`urn:li:person:{sub}`). La réponse donne l'URN de l'image et une adresse d'envoi.
+2. `PUT` du PNG sur cette adresse, avec le jeton (l'Images API le demande pour une image). Le jeton ne part que vers
+   une adresse `https` de `linkedin.com` ou d'un de ses sous-domaines ; toute autre adresse fait échouer le post sans
+   rien envoyer.
+3. `GET /rest/images/{URN encodée}`, jusqu'à l'état `AVAILABLE` : au plus `Diffusion:LinkedIn:ImageAvailabilityAttempts`
+   lectures (10 par défaut, de 1 à 60), espacées de `Diffusion:LinkedIn:ImageAvailabilityDelay` (3 secondes par
+   défaut, une minute au plus). `PROCESSING_FAILED`, ou des lectures épuisées, font passer le jour à `Failed` avec la
+   raison, sans post.
+4. `POST /rest/posts` : `author`, `commentary` (le texte au format little), `visibility: PUBLIC`,
+   `distribution.feedDistribution: MAIN_FEED`, `targetEntities` et `thirdPartyDistributionChannels` vides,
+   `content.media` (l'URN de l'image et sa description `altText`), `lifecycleState: PUBLISHED`,
+   `isReshareDisabledByAuthor: false`. LinkedIn répond 201 et donne l'identifiant du post dans l'en-tête
+   `x-restli-id` ; il est enregistré, et le jour passe à `Published`.
+
+Tout échec fait passer le jour à `Failed` avec sa raison, et un mail part : « le post n'est pas parti », ou « le post
+est peut-être parti » quand la réponse à sa création s'est perdue (voir plus bas). Un 401 dit que LinkedIn refuse le
+jeton (expiré avant l'heure prévue, ou révoqué par le membre) : le mail demande de se reconnecter.
+
+Le journal ne garde ni le jeton ni l'adresse d'envoi de l'image (elle est signée) : la journalisation de `HttpClient`
+est retirée pour ce client comme pour celui de la connexion, et les messages ne citent que les URN, les étapes et les
+statuts. Les mêmes tests que pour la connexion le vérifient, tous niveaux ouverts.
+
+### L'idempotence : un post par jour et par canal
+
+- **Le jour est réservé avant tout envoi.** La ligne (jour, canal) est écrite en base à l'état `Planned` avant le
+  premier appel à LinkedIn ; l'index unique (jour, canal) refuse une seconde exécution, même simultanée.
+- **Une ligne existante arrête tout**, quel que soit son état : `Published`, `Failed`, `DryRun` ou `Planned` (une
+  exécution arrêtée en route). Une relance du même jour répond « déjà traité » et n'appelle pas LinkedIn.
+- **Un post publié dont l'enregistrement échoue** reste à `Planned` : il n'est pas renvoyé non plus.
+- **La création du post n'est jamais réessayée sur une réponse ambiguë.** Un délai dépassé après l'envoi, une
+  connexion coupée, une réponse 5xx ou un 201 sans `x-restli-id` laissent ouverte la possibilité que LinkedIn ait créé
+  le post. Le jour passe à `Failed` avec l'erreur `Diffusion.LinkedIn.PostOutcomeUnknown`, et le mail demande de
+  vérifier le profil. Un post manquant se rattrape à la main ; un doublon publié au nom du membre, non.
+
+### La politique de réessai
+
+Polly, derrière le client HTTP typé de la publication :
+
+- **Seulement sur une réponse 429 ou 5xx**, trois réessais au plus. Jamais sur une erreur réseau ni sur un délai
+  dépassé, jamais sur une autre réponse 4xx : un 400, un 401 ou un 403 sont définitifs.
+- **`Retry-After` respecté** quand la réponse le donne ; sinon un délai exponentiel avec gigue, à partir d'une
+  seconde. Un `Retry-After` de plus d'une minute n'est pas attendu : l'appel échoue aussitôt (`RateLimited`), plutôt
+  que de rappeler LinkedIn trop tôt ou de bloquer la tâche.
+- **La création du post (`POST /rest/posts`) n'est réessayée que sur un 429** : c'est la seule réponse qui dit que
+  LinkedIn n'a pas traité la requête. Un 5xx peut venir après la création.
+- **Rien n'est réessayé après une création réussie** : la réponse 201 termine la publication.
+- **Trente secondes au plus par appel**, l'envoi de l'image compris.
+
+Le jeton refusé (401) n'est jamais réessayé, ni par Polly ni par la tâche : le jour est en échec, et il faut se
+reconnecter.
+
+### « Publier maintenant »
+
+- **Un POST sur le port de gestion seulement**, `/diffusion/linkedin/publish` (et `/en/…`), avec les deux mêmes
+  gardes que les autres pages : 404 sur le port public, même avec un en-tête `Host` forgé.
+- **Protégé contre la falsification de requête** par le jeton antiforgery d'ASP.NET Core : la page de gestion pose
+  son cookie et place le jeton dans un champ caché du formulaire ; un POST sans jeton, avec un jeton forgé ou sans le
+  cookie répond 400, avant tout appel à LinkedIn. La politique de sécurité du contenu des pages passe de
+  `form-action 'none'` à `form-action 'self'`.
+- **Il publie le post du jour pour de bon**, même quand `Diffusion:LinkedIn:DryRun` vaut `true` : c'est le premier post
+  réel, déclenché à la main avant de quitter le mode essai. Il exige `Diffusion:LinkedIn:Enabled` à `true` et un jeton
+  valide ; le bouton n'apparaît qu'avec une connexion valide.
+- **Il respecte l'unicité (jour, canal)** : un second clic le même jour répond « déjà traité » (409) et n'appelle pas
+  LinkedIn. Un jour déjà traité par la tâche, en essai compris, l'est aussi pour le bouton.
+
+### Ce que la documentation ne tranche pas
+
+- **La lecture de l'état de l'image avec `w_member_social` seul.** L'Images API indique qu'un jeton qui n'a que
+  `w_member_social` ne peut pas faire le `GET` de `rest/images` par la passerelle versionnée (403), et que ce droit
+  suffit pour l'ancien `GET`. **Non vérifié** contre LinkedIn. Si l'attente de l'état répond 403, le jour passe à
+  `Failed` (`Diffusion.LinkedIn.Refused`, 403) sans post ; la parade serait de publier sans attendre l'état, ou de le
+  lire sans l'en-tête `LinkedIn-Version`.
+- **Le type de contenu de l'envoi de l'image** : l'exemple de la documentation (`curl --upload-file`) n'en donne pas ;
+  le PNG part sans en-tête `Content-Type`.
+
 ## Alternatives écartées
 
 - **Les pages sur le site public, derrière un mot de passe** : DotDojo n'a pas de comptes
@@ -156,6 +238,13 @@ déchiffrer.
   presse-papiers, et il faut quand même une page pour le saisir.
 - **Un conteneur à part pour la gestion** : un second déploiement, avec sa configuration et ses secrets, pour trois
   pages.
+- **Réessayer la création du post sur un délai dépassé ou un 5xx** : la plupart des pannes passagères seraient
+  rattrapées, au prix d'un doublon possible au nom du membre. LinkedIn ne documente pas de clé d'idempotence pour
+  `POST /rest/posts`, et vérifier l'existence du post avant de le renvoyer demanderait `r_member_social`, réservé aux
+  partenaires.
+- **Un formulaire « Publier maintenant » protégé par le seul port de gestion** : une page d'un autre site ouverte dans
+  le même navigateur peut soumettre un formulaire vers `http://localhost:8081` tant que le tunnel est ouvert ; le
+  jeton antiforgery l'en empêche.
 
 ## Conséquences et limites
 

@@ -9,7 +9,9 @@
       "Language": "fr",
       "ApiVersion": "202611",
       "DryRunOutputDirectory": "",
-      "RedirectUri": ""
+      "RedirectUri": "",
+      "ImageAvailabilityAttempts": 10,
+      "ImageAvailabilityDelay": "00:00:03"
     },
     "Management": {
       "Port": null

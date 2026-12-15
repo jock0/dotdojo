@@ -15,10 +15,18 @@ internal sealed class StubLinkedIn : HttpMessageHandler
 
     public List<(HttpMethod Method, Uri Uri, string? Authorization, string Body)> Requests { get; } = [];
 
-    public StubLinkedIn Answer(string url, HttpStatusCode status, string json = "{}")
+    /// <summary>When each request arrived, in the order of <see cref="Requests"/>.</summary>
+    public List<DateTimeOffset> Times { get; } = [];
+
+    /// <summary>The headers of each request, in the order of <see cref="Requests"/>.</summary>
+    public List<IReadOnlyDictionary<string, string>> Headers { get; } = [];
+
+    public StubLinkedIn Answer(string url, HttpStatusCode status, string json = "{}") =>
+        Answer(url, () => new HttpResponseMessage(status) { Content = new StringContent(json, Encoding.UTF8, "application/json") });
+
+    public StubLinkedIn Answer(string url, Func<HttpResponseMessage> response)
     {
-        _answers.GetOrAdd(url, _ => new Queue<Func<HttpResponseMessage>>())
-            .Enqueue(() => new HttpResponseMessage(status) { Content = new StringContent(json, Encoding.UTF8, "application/json") });
+        _answers.GetOrAdd(url, _ => new Queue<Func<HttpResponseMessage>>()).Enqueue(response);
         return this;
     }
 
@@ -35,6 +43,8 @@ internal sealed class StubLinkedIn : HttpMessageHandler
     {
         string body = request.Content is null ? string.Empty : await request.Content.ReadAsStringAsync(cancellationToken);
         Requests.Add((request.Method, request.RequestUri!, request.Headers.Authorization?.ToString(), body));
+        Times.Add(DateTimeOffset.UtcNow);
+        Headers.Add(request.Headers.ToDictionary(h => h.Key, h => string.Join(",", h.Value), StringComparer.OrdinalIgnoreCase));
 
         string url = request.RequestUri!.GetLeftPart(UriPartial.Path);
         if (!_answers.TryGetValue(url, out Queue<Func<HttpResponseMessage>>? answers) || answers.Count == 0)

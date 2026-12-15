@@ -30,14 +30,15 @@ internal static class ManagementPage
     }
 
     /// <summary>
-    /// Une page : le titre, les paragraphes donnés, puis les liens (texte, adresse relative) et le lien vers l'autre
-    /// langue.
+    /// Une page : le titre, les paragraphes donnés, le formulaire s'il y en a un, puis les liens (texte, adresse
+    /// relative) et le lien vers l'autre langue.
     /// </summary>
     public static string Render(
         string language,
         string otherLanguagePath,
         IEnumerable<string> paragraphs,
-        IEnumerable<(string Text, string Path)> links)
+        IEnumerable<(string Text, string Path)> links,
+        PageForm? form = null)
     {
         HtmlEncoder html = Encoder;
         string title = html.Encode(Text("Title", language));
@@ -49,6 +50,14 @@ internal static class ManagementPage
         foreach (string paragraph in paragraphs)
         {
             page.Append(CultureInfo.InvariantCulture, $"<p>{html.Encode(paragraph)}</p>\n");
+        }
+
+        if (form is not null)
+        {
+            page.Append(CultureInfo.InvariantCulture, $"<form method=\"post\" action=\"{html.Encode(form.Action)}\">\n");
+            page.Append(CultureInfo.InvariantCulture,
+                $"<input type=\"hidden\" name=\"{html.Encode(form.TokenField)}\" value=\"{html.Encode(form.Token)}\">\n");
+            page.Append(CultureInfo.InvariantCulture, $"<button type=\"submit\">{html.Encode(form.Button)}</button>\n</form>\n");
         }
 
         foreach ((string text, string path) in links)
@@ -65,3 +74,10 @@ internal static class ManagementPage
     private static CultureInfo Culture(string language) =>
         CultureInfo.GetCultureInfo(language == "en" ? "en" : "fr");
 }
+
+/// <summary>Un formulaire POST d'un seul bouton, avec son jeton anti-CSRF dans un champ caché.</summary>
+/// <param name="Action">L'adresse relative où part le formulaire.</param>
+/// <param name="TokenField">Le nom du champ du jeton anti-CSRF.</param>
+/// <param name="Token">Le jeton anti-CSRF de la requête.</param>
+/// <param name="Button">Le texte du bouton.</param>
+internal sealed record PageForm(string Action, string TokenField, string Token, string Button);

@@ -157,6 +157,24 @@ internal sealed class FakeDryRun : IDryRunPublisher
     }
 }
 
+/// <summary>LinkedIn as the handler sees it: answers what the test says, and keeps what it was asked to post.</summary>
+internal sealed class FakeLinkedInPublisher : ILinkedInPublisher
+{
+    public Result<string> Answer { get; set; } = "urn:li:share:7000000000000000001";
+
+    public List<(string AccessToken, string Author, LinkedInPostDraft Post)> Published { get; } = [];
+
+    public Task<Result<string>> PublishAsync(
+        string accessToken,
+        string author,
+        LinkedInPostDraft post,
+        CancellationToken cancellationToken = default)
+    {
+        Published.Add((accessToken, author, post));
+        return Task.FromResult(Answer);
+    }
+}
+
 /// <summary>Records the requests sent; answers each with the response given.</summary>
 internal sealed class RecordingSender(object response) : ISender
 {

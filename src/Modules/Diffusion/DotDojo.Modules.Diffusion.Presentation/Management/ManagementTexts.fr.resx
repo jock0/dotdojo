@@ -61,4 +61,28 @@
   <data name="OtherLanguage" xml:space="preserve">
     <value>English</value>
   </data>
+  <data name="PublishNowIntro" xml:space="preserve">
+    <value>« Publier maintenant » envoie pour de bon la question du jour sur LinkedIn, même en mode essai. Une fois par jour : un second clic n'envoie rien.</value>
+  </data>
+  <data name="PublishNow" xml:space="preserve">
+    <value>Publier maintenant</value>
+  </data>
+  <data name="PublishedNow" xml:space="preserve">
+    <value>Le post du jour est publié sur LinkedIn.</value>
+  </data>
+  <data name="PublishAlreadyHandled" xml:space="preserve">
+    <value>Le post du jour est déjà traité : rien n'a été renvoyé.</value>
+  </data>
+  <data name="PublishNoQuestion" xml:space="preserve">
+    <value>Il n'y a pas encore de question du jour : rien n'a été envoyé.</value>
+  </data>
+  <data name="PublishDisabled" xml:space="preserve">
+    <value>La publication est éteinte (Diffusion:LinkedIn:Enabled vaut false) : rien n'a été envoyé.</value>
+  </data>
+  <data name="PublishFailed" xml:space="preserve">
+    <value>Le post n'est pas parti ({0}). Le jour est marqué en échec et ne sera pas retenté ; un mail donne le détail.</value>
+  </data>
+  <data name="FormInvalid" xml:space="preserve">
+    <value>Ce formulaire a expiré ou ne vient pas de la page de gestion. Recharge la page de gestion et recommence.</value>
+  </data>
 </root>

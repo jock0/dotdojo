@@ -3,7 +3,8 @@
   The alerts mailed to the owner of the site about the LinkedIn connection, in English (neutral culture);
   AlertTemplates.fr.resx holds the French ones. Every alert goes out in both languages, French first.
   Placeholders: {0} the days left, {1} the author (urn:li:person:…), {2} the expiry (UTC), {3} the day of the post,
-  {4} the reason of the failure. Never a token, a code or a secret.
+  {4} the reason of the failure, or the error code of DotDojo (Diffusion.LinkedIn.…). Never a token, an authorization
+  code or a secret.
 -->
 <root>
   <resheader name="resmimetype">
@@ -44,5 +45,17 @@
   </data>
   <data name="ReasonUnreadable" xml:space="preserve">
     <value>the saved LinkedIn token can no longer be decrypted.</value>
+  </data>
+  <data name="ReasonRefused" xml:space="preserve">
+    <value>LinkedIn refused the token: it expired or was revoked.</value>
+  </data>
+  <data name="PublishErrorBody" xml:space="preserve">
+    <value>The LinkedIn post of the question of {3:MMMM d, yyyy} did not go out: LinkedIn answered with an error ({4}). The day is marked as failed and will not be tried again; the next post goes out as planned. The log of the site gives the details.</value>
+  </data>
+  <data name="PublishUncertainSubject" xml:space="preserve">
+    <value>DotDojo: the LinkedIn post of {3:yyyy-MM-dd} may have gone out</value>
+  </data>
+  <data name="PublishUncertainBody" xml:space="preserve">
+    <value>The LinkedIn post of the question of {3:MMMM d, yyyy} was sent, but LinkedIn did not answer ({4}): it may be published. So that nothing is ever posted twice, it is not sent again, and the day is marked as failed. Check the LinkedIn profile.</value>
   </data>
 </root>

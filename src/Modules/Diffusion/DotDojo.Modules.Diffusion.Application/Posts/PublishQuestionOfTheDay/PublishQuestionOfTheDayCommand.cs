@@ -3,10 +3,12 @@ using DotDojo.Common.Application.Messaging;
 namespace DotDojo.Modules.Diffusion.Application.Posts.PublishQuestionOfTheDay;
 
 /// <summary>
-/// Publie une fois la question du jour <paramref name="Day"/> sur LinkedIn : un jour déjà publié, essayé ou en échec
-/// n'envoie plus rien. En essai, le post est écrit au journal et sur disque au lieu d'être envoyé, avec ou sans
-/// connexion à LinkedIn. Hors essai, sans jeton utilisable (absent, expiré ou illisible), le jour passe en échec avec
-/// sa raison, une alerte part par mail, et rien n'est retenté. Lancée par l'ordonnanceur.
+/// Publie une fois la question du jour <paramref name="Day"/> sur LinkedIn : un jour déjà publié, essayé, en échec ou
+/// en cours n'envoie plus rien (index unique jour, canal). En essai, le post est écrit au journal et sur disque au lieu
+/// d'être envoyé, avec ou sans connexion à LinkedIn. Hors essai, le jour est réservé avant tout envoi, puis l'image et
+/// le post partent ; sans jeton utilisable (absent, expiré ou illisible), ou quand LinkedIn refuse, le jour passe en
+/// échec avec sa raison, une alerte part par mail, et rien n'est retenté. Lancée par l'ordonnanceur, ou par « Publier
+/// maintenant » sur la page de gestion.
 /// </summary>
 /// <param name="Day">Le jour (UTC) de la question.</param>
 /// <param name="Language">La langue du texte et de l'image : <c>fr</c> ou <c>en</c>.</param>
@@ -25,5 +27,8 @@ public enum PublishOutcome
     AlreadyHandled,
 
     /// <summary>Pas encore de question du jour (banque vide) : rien n'est réservé, une exécution suivante peut publier.</summary>
-    NoQuestion
+    NoQuestion,
+
+    /// <summary>LinkedIn a accepté le post ; son identifiant est enregistré, état « publié ».</summary>
+    Published
 }
