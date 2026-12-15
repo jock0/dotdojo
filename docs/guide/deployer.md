@@ -9,7 +9,7 @@ docker build -t dotdojo-web .
 | Commande du conteneur | Effet |
 |---|---|
 | *(aucune)* | Le site, sur le port 8080 |
-| `migrate-database` | Crée ou met à jour les trois schémas, puis s'arrête |
+| `migrate-database` | Crée ou met à jour les schémas des modules, puis s'arrête |
 | `import-questions content/questions` | Charge ou met à jour la banque, puis s'arrête |
 | `republish-questions` | Republie toute la banque vers Sessions |
 
@@ -34,5 +34,8 @@ docker run -d -p 8080:8080 -e ConnectionStrings__Database="<chaîne>" dotdojo-we
 - La chaîne de connexion ne vient que de l'environnement.
 - Les clés Data Protection (antiforgery, circuits Blazor) sont écrites dans
   `/home/app/.aspnet/DataProtection-Keys` : montez-y un volume pour qu'elles survivent à un redémarrage.
+
+La publication sur LinkedIn est éteinte par défaut. Pour l'allumer, avec son port de gestion publié sur la boucle
+locale seulement, suivre [Diffusion](../modules/diffusion.md#mettre-en-service).
 
 Tous les réglages sont dans [Configuration](../reference/configuration.md).

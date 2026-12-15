@@ -1,6 +1,6 @@
 # Architecture
 
-DotDojo est un **monolithe modulaire** .NET 10 : un seul processus, trois modules aux frontières strictes, une base
+DotDojo est un **monolithe modulaire** .NET 10 : un seul processus, quatre modules aux frontières strictes, une base
 SQL Server avec un schéma par module.
 
 ## Vue d'ensemble
@@ -17,14 +17,17 @@ flowchart TB
         questions["Questions"]
         sessions["Sessions"]
         progression["Progression"]
+        diffusion["Diffusion"]
     end
     db[("SQL Server<br/>un schéma par module")]
+    linkedin["LinkedIn"]
 
     pages --> ui
     widget --> api
     ui --> questions & sessions & progression
     api --> questions & sessions & progression
-    questions & sessions & progression --> db
+    questions & sessions & progression & diffusion --> db
+    diffusion -- "post de la question du jour" --> linkedin
 ```
 
 - L'interface est une Blazor Web App. Les pages publiques sont rendues côté serveur ; le kata, l'examen et la
@@ -56,6 +59,10 @@ flowchart LR
 | Questions | Banque de questions, import, question du jour | `questions` | [Questions](modules/questions.md) |
 | Sessions | Katas et examens, sur sa copie des questions | `sessions` | [Sessions](modules/sessions.md) |
 | Progression | Score par thème, préparation, questions à revoir | `progression` | [Progression](modules/progression.md) |
+| Diffusion | Post de la question du jour sur LinkedIn, deux fois par semaine | `diffusion` | [Diffusion](modules/diffusion.md) |
+
+Diffusion n'écoute aucun événement : l'image de la question du jour lui vient de l'hôte, qui l'obtient du moteur
+d'image du site, derrière une interface que le module déclare (`IQuestionOfTheDayCardSource`).
 
 ## Le parcours d'une question
 
@@ -139,7 +146,8 @@ l'indépendance de l'interface.
 | Lecture de la progression | Dapper |
 | Commandes et requêtes | MediatR |
 | Bus d'intégration | MassTransit v8 : RabbitMQ en production, en mémoire en développement ([ADR 0009](adr/0009-rabbitmq-bascule-par-parametre.md)) |
-| Jobs | Quartz |
+| Jobs | Quartz : outbox, inbox, clôture des examens, posts LinkedIn ([ADR 0014](adr/0014-publication-linkedin-par-api-officielle.md)) |
+| Appels HTTP sortants | `HttpClient` typés : LinkedIn, avec Polly ; Brevo, pour les mails |
 | Base | SQL Server 2022 Express |
 | Tests | xUnit, bUnit, NetArchTest, Testcontainers |
 | Documentation | DocFX |

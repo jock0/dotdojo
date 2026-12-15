@@ -2,24 +2,51 @@
 
 ## Contexte
 
-Deux fois par semaine, le module Diffusion publie la question du jour sur le profil LinkedIn du propriétaire du site.
+Deux fois par semaine, le module Diffusion publie la question du jour sur le profil LinkedIn du propriétaire du site :
+l'image de la question ([ADR 0013](0013-image-de-la-question-du-jour.md)), un texte qui donne le thème et le niveau sans
+jamais la réponse, et un lien vers la page. Personne ne prépare le post à la main ; le propriétaire se reconnecte
+seulement de temps en temps.
+
+Deux voies existent pour publier sans intervention : un outil tiers de planification de posts, comme Postiz, qui se
+connecte lui-même à LinkedIn ; ou l'API officielle de LinkedIn, appelée par DotDojo.
+
 L'API officielle demande un jeton de membre, obtenu par le flux OAuth 2.0 à code d'autorisation (« 3-legged OAuth ») :
 le membre se connecte sur linkedin.com, accorde les autorisations `openid profile w_member_social`, et LinkedIn renvoie
 son navigateur sur une adresse de rappel du site avec un code, que le site échange contre un jeton. L'auteur des posts,
 `urn:li:person:{sub}`, se lit ensuite sur `https://api.linkedin.com/v2/userinfo`.
 
-Deux contraintes en découlent :
+Quatre contraintes en découlent :
 
 - **La page de connexion et l'adresse de rappel donnent le droit de publier au nom du propriétaire.** Le conteneur sert
   le site public sur le port 8080, derrière un tunnel ouvert sur Internet : ces pages ne doivent jamais y être
   joignables.
 - **Le jeton d'un membre dure 60 jours et ne se renouvelle pas tout seul.** Les jetons de rafraîchissement
   programmatiques sont réservés aux partenaires de LinkedIn. Tous les 60 jours, il faut se reconnecter.
+- **Un post publié ne se reprend pas.** Une tâche relancée, un double clic ou une réponse perdue ne doivent jamais
+  publier deux fois le même jour au nom du membre.
+- **Le propriétaire doit être prévenu** quand le jeton approche de sa fin ou qu'un post échoue. Le port SMTP sortant
+  n'est pas ouvert depuis l'hôte de production.
 
-Ce document décrit la connexion, la garde du jeton, la limite des 60 jours, puis la publication elle-même : l'envoi
-de l'image et du post, l'idempotence et la politique de réessai.
+Ce document décrit le choix de l'API officielle, la connexion, la garde du jeton, la limite des 60 jours, puis la
+publication elle-même : l'envoi de l'image et du post, l'idempotence et la politique de réessai ; enfin
+l'ordonnancement de la tâche et l'envoi des alertes.
 
 ## Décision
+
+### L'API officielle, appelée par DotDojo
+
+DotDojo publie lui-même par l'API de LinkedIn : la Posts API et l'Images API, avec le produit « Share on LinkedIn »
+(autorisation `w_member_social`) et la connexion « Sign In with LinkedIn using OpenID Connect » (`openid profile`).
+
+- **Le post naît là où vit la question.** Le texte, l'image et le lien sont produits par le site, à partir de la
+  banque et du moteur d'image, sans repasser par HTTP. Un outil tiers demanderait de lui pousser l'image et le texte
+  avant chaque post, ou de les lui faire télécharger.
+- **Le droit de publier reste dans DotDojo.** Le jeton est chiffré dans sa base ; aucun autre service ne le garde.
+- **Tout est dans le dépôt.** Le format du texte, l'échappement, l'unicité du jour et la politique de réessai se lisent
+  et se testent ici, contre un faux LinkedIn ; aucun test ni la CI n'appelle le vrai.
+- **Le prix : la mécanique de LinkedIn est à la charge du site**, c'est-à-dire la connexion OAuth, la limite des
+  60 jours, la version mensuelle de l'API (`LinkedIn-Version`) et la protection des pages de connexion. La suite de
+  ce document la décrit.
 
 ### Les pages de connexion sur un port de gestion
 
@@ -241,6 +268,31 @@ passerelle versionnée (403). Le jeton de DotDojo est dans ce cas.
   prévient qu'un post créé avant la fin du traitement de son image n'est pas visible. La durée de ce traitement n'est
   pas documentée ; le délai se règle sans changer le code.
 
+### La tâche planifiée : Quartz seul
+
+- **Deux tâches Quartz**, enregistrées par le module comme les autres (`IConfigureOptions<QuartzOptions>`) : la
+  publication, sur `Diffusion:LinkedIn:Schedule` (mardi et jeudi à 08:30), et la vérification du jeton, sur
+  `Diffusion:LinkedIn:ExpiryCheckSchedule` (chaque jour à 08:00), toutes deux dans le fuseau
+  `Diffusion:LinkedIn:TimeZone` (Europe/Brussels). Avec `Diffusion:LinkedIn:Enabled` à `false`, ni l'une ni l'autre
+  n'est planifiée.
+- **Une seule exécution à la fois** (`[DisallowConcurrentExecution]`). L'unicité du jour ne repose pas sur elle :
+  l'index unique (jour, canal) tient même contre un bouton de la page de gestion pressé au même moment.
+- **Le jour de la question est le jour UTC**, comme pour le widget : la tâche de 08:30 publie la question que la page
+  affiche à cette heure.
+- **Pas de tâche « manquée » rattrapée** : un site arrêté à l'heure prévue ne publie pas au redémarrage. Le bouton
+  « Publier pour de vrai » rattrape un jour à la main.
+
+### Les alertes : l'API HTTP de Brevo
+
+- **Les mails passent par `IEmailSender`**, l'abstraction commune du site : le module ne sait pas comment ils partent.
+- **En production, `Email:Provider` vaut `Brevo`** : un `POST /v3/smtp/email` sur l'API HTTP transactionnelle de
+  Brevo, en https, la clé dans l'en-tête `api-key`. La clé vient de l'environnement (`Email__Brevo__ApiKey`) et n'est
+  jamais journalisée ; la journalisation de `HttpClient` est retirée pour ce client, comme pour ceux de LinkedIn.
+- **Par défaut, `Log`** : le destinataire et le sujet vont au journal, rien ne part. Le développement et les tests
+  n'envoient donc aucun mail.
+- **Un envoi qui échoue ne fait pas échouer la publication** : l'état du jour est déjà enregistré. Pour l'alerte de
+  J-7, l'heure d'envoi n'est notée qu'après un envoi réussi : la vérification du lendemain réessaie.
+
 ### Ce que la documentation ne tranche pas
 
 - **Le type de contenu de l'envoi de l'image** : l'exemple de la documentation (`curl --upload-file`) n'en donne pas ;
@@ -248,6 +300,17 @@ passerelle versionnée (403). Le jeton de DotDojo est dans ce cas.
 
 ## Alternatives écartées
 
+- **Un outil tiers de planification, comme Postiz** : il gère la connexion à LinkedIn et le calendrier des posts. Mais
+  c'est un service de plus à héberger, à mettre à jour et à sauvegarder, avec sa propre base, qui garde le droit de
+  publier au nom du membre. Le texte et l'image, produits par DotDojo, devraient lui être poussés avant chaque post ;
+  l'unicité du jour et le format du texte vivraient hors du dépôt. Et sans statut de partenaire, il reste soumis à la
+  même limite des 60 jours.
+- **Hangfire à côté de Quartz, ou un choix entre les deux par un réglage** : les trois tâches existantes du site, la
+  publication de l'outbox, le traitement de l'inbox et la clôture des examens expirés, sont des tâches Quartz. Une
+  seule bibliothèque d'ordonnancement suffit : une seconde apporterait ses tables, son tableau de bord à protéger et
+  deux façons d'écrire une tâche, pour deux tâches de plus qui tiennent dans une expression cron.
+- **Un envoi par SMTP** : le port SMTP sortant n'est pas ouvert depuis l'hôte de production. L'API HTTP de Brevo
+  passe par https, comme les appels à LinkedIn.
 - **Les pages sur le site public, derrière un mot de passe** : DotDojo n'a pas de comptes
   ([ADR 0007](0007-pas-de-comptes-au-mvp.md)). Ajouter une authentification pour trois pages élargit la surface
   publique ; une faille ou un mot de passe faible donne le droit de publier.
@@ -277,6 +340,15 @@ passerelle versionnée (403). Le jeton de DotDojo est dans ce cas.
 
 ## Conséquences et limites
 
+- DotDojo suit l'API de LinkedIn : la version mensuelle (`Diffusion:LinkedIn:ApiVersion`) se change par un réglage,
+  à mettre à jour avant que LinkedIn ne retire la version en place.
+- La publication sur une page entreprise n'est pas couverte : elle demande `w_organization_social` et l'accès à la
+  Community Management API, soumis à validation de LinkedIn.
+- Les statistiques des posts ne sont pas lues : le lien porte `?src=linkedin`, que le comptage anonyme de la question
+  du jour retient déjà ([ADR 0012](0012-comptage-anonyme-question-du-jour.md)).
+- Avant le premier post réel, tout se vérifie en mode essai : la tâche planifiée, réglée comme en production, écrit
+  l'image et la requête sur disque, et n'envoie rien. Un test d'intégration le fait, avec Quartz, contre SQL Server et
+  la vraie banque de questions.
 - Avec la gestion activée, le conteneur écoute deux ports. Le déploiement publie le second sur la boucle locale
   seulement et fournit l'identifiant et le secret de l'application par l'environnement.
 - Tous les 60 jours : un tunnel SSH, la page de gestion, « Se reconnecter ». Le mail de J-7 le rappelle.

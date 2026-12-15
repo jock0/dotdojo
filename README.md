@@ -32,14 +32,17 @@
 - **Progression sans compte** : la préparation par thème et les questions à revoir, rattachées à un identifiant
   anonyme du navigateur.
 - **Question du jour** à poser sur n'importe quel site, en deux lignes de HTML et 6 Ko.
+- **Diffusion sur LinkedIn** : deux fois par semaine, la question du jour part seule en image, par l'API officielle,
+  jamais deux fois le même jour.
 - **Une image Docker** qui porte le site, les migrations et l'import des questions.
 
 ![Une question de kata, corrigée](docs/images/kata.png)
 
 ## Architecture
 
-Un monolithe modulaire .NET 10 : un seul processus, trois modules qui ne se parlent que par événements, une base
-SQL Server avec un schéma par module. Les événements passent par une outbox et une inbox : rien ne se perd, rien
+Un monolithe modulaire .NET 10 : un seul processus, quatre modules (Questions, Sessions, Progression, Diffusion) qui
+ne se référencent jamais, une base SQL Server avec un schéma par module. Les trois premiers ne se parlent que par
+événements. Les événements passent par une outbox et une inbox : rien ne se perd, rien
 n'est traité deux fois. Des tests d'architecture vérifient qu'aucun module ne dépend d'un autre. Détails :
 [Architecture](docs/architecture.md).
 
@@ -62,6 +65,7 @@ Puis ouvrir <http://localhost:8080>. Pour développer avec `dotnet run` et lance
 | Application | ASP.NET Core, Blazor (.NET 10) |
 | Données | SQL Server 2022, EF Core 10 en écriture, Dapper en lecture |
 | Messagerie | MassTransit v8, outbox et inbox, Quartz |
+| Diffusion | API LinkedIn (OAuth 2.0, Posts et Images), Polly, mails par Brevo |
 | Tests | xUnit, bUnit, NetArchTest, Testcontainers |
 | Documentation | DocFX, Mermaid |
 
