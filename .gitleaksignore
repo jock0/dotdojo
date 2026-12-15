@@ -1,0 +1,3 @@
+# Findings reviewed and accepted, one gitleaks fingerprint per line (commit:file:rule:line).
+# Fake Brevo key "test-api-key-0123456789" used by the e-mail sender tests; never a real key.
+4671b69ff207943634b729ae6ef4df6114646580:test/DotDojo.Common.Tests/Email/EmailSenderTests.cs:generic-api-key:19
