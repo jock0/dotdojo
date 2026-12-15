@@ -69,12 +69,15 @@ public static class AnswerStatistics
         return keys;
     }
 
-    /// <summary>Le nombre de sites qui affichent la question : toutes les sources connues, <c>autre</c> exclue.</summary>
+    /// <summary>
+    /// Le nombre de sources externes : toutes les sources sauf la page de DotDojo elle-même, soit les sites autorisés,
+    /// les liens nommés (<c>linkedin</c>) et <c>autre</c>.
+    /// </summary>
     public static int Sites(IReadOnlyCollection<DailyAnswerCount> counts)
     {
         ArgumentNullException.ThrowIfNull(counts);
 
-        return counts.Select(c => c.Source).Where(s => s != AnswerSources.Other).Distinct(StringComparer.Ordinal).Count();
+        return counts.Select(c => c.Source).Where(s => s != AnswerSources.Site).Distinct(StringComparer.Ordinal).Count();
     }
 
     /// <summary>

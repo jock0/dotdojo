@@ -135,7 +135,8 @@ internal static class UiText
 
     public static readonly Text AnswersLastDays = new("Answers, last 7 days", "Réponses, 7 derniers jours");
 
-    public static readonly Text SitesShowingIt = new("Sites showing it", "Sites qui l'affichent");
+    // The tile counts every source but the page itself: allowed sites, linkedin and « autre ».
+    public static readonly Text ExternalSources = new("External sources", "Sources externes");
 
     public static readonly Text MostMissed = new("Most missed question", "Question la plus ratée");
 

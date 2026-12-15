@@ -23,7 +23,7 @@ public sealed record GetQuestionOfTheDayStatsQuery(int Days) : IQuery<QuestionOf
 /// <param name="Correct">Les bonnes réponses parmi elles.</param>
 /// <param name="Days">Les réponses de chaque jour, du plus ancien à aujourd'hui.</param>
 /// <param name="Sources">Les réponses par site et par canal, du plus actif au moins actif.</param>
-/// <param name="Sites">Le nombre de sites qui ont affiché la question, <c>autre</c> exclu.</param>
+/// <param name="Sites">Le nombre de sources externes : toutes sauf la page de DotDojo (sites, <c>linkedin</c>, <c>autre</c>).</param>
 /// <param name="MostMissed">La question la moins réussie de la période, s'il y a eu des réponses.</param>
 public sealed record QuestionOfTheDayStatsResponse(
     DateOnly From,

@@ -149,7 +149,7 @@ public sealed class QuestionOfTheDayAnswerTests(IntegrationTestWebAppFactory fac
             after["today"]!["questionId"]!.GetValue<string>().Should().Be(question["id"]!.GetValue<string>());
             after["today"]!["answers"]!.GetValue<int>().Should().Be(before["today"]!["answers"]!.GetValue<int>() + 1);
         }
-        after["sites"]!.GetValue<int>().Should().Be(1);
+        after["sites"]!.GetValue<int>().Should().Be(0, "an answer on the page itself is no external source");
         after["mostMissed"].Should().NotBeNull();
         after.ToJsonString().Should().NotContain("\"options\"", "the detail by answer only comes back to whoever answers");
     }

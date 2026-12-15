@@ -22,7 +22,7 @@ n'est retenu. `level` vaut `Junior`, `Medior`, `Senior` ou `Expert` : facultatif
 | `GET` | `/api/learners/{learnerId}/progress` | La progression d'un apprenant : ceinture, maîtrise par famille et par thème, état des cinq grades, questions à revoir |
 | `GET` | `/api/widget/question-of-the-day?lang=fr` | La question du jour et sa correction (CORS limité) |
 | `POST` | `/api/widget/answer` | Compte une réponse à la question du jour, sans rien garder du visiteur : `questionId`, `date` (le `day` de la question : aujourd'hui ou hier), `option` (`B`, ou `A,C`), `source` (le `?src=` de la page, ignoré pour un autre site). Renvoie le détail du jour : réponses, bonnes réponses, par option et par site. `400` pour une autre question, une option inconnue ou un jour plus ancien ; 10 appels par minute et par adresse ([ADR 0012](../adr/0012-comptage-anonyme-question-du-jour.md)) |
-| `GET` | `/api/widget/stats?days=7` | Les totaux du compteur sur 1 à 30 jours : par jour, par source et canal, sites, question la plus ratée, réponses d'aujourd'hui (total et par site, `today.sources`). Sans le détail par option. En cache cinq minutes, vidé par une nouvelle réponse ; la page Question du jour lit le même cache |
+| `GET` | `/api/widget/stats?days=7` | Les totaux du compteur sur 1 à 30 jours : par jour, par source et canal (une ligne par couple), nombre de sources externes (`sites` : toutes sauf la page de DotDojo), question la plus ratée, réponses d'aujourd'hui (total et par site, `today.sources`). Sans le détail par option. En cache cinq minutes, vidé par une nouvelle réponse ; la page Question du jour lit le même cache |
 | `GET` | `/health` | Répond si la base répond |
 
 Exemple : un kata de 5 questions sur EF Core.

@@ -100,17 +100,24 @@ public class AnswerStatisticsTests
     }
 
     [Fact]
-    public void Sites_Should_CountTheKnownSources_NotOther()
+    public void Sites_Should_CountTheExternalSources_NotThePage()
     {
         DailyAnswerCount[] counts =
         [
             One(Monday, "q-1", Page, "B", true),
             One(Monday, "q-1", Blog, "B", true),
             One(Monday, "q-1", new AnswerSource("maconsult.ltd", AnswerChannel.Link), "B", true),
+            One(Monday, "q-1", new AnswerSource("linkedin", AnswerChannel.Link), "B", true),
             One(Monday, "q-1", Other, "B", true)
         ];
 
-        AnswerStatistics.Sites(counts).Should().Be(2);
+        AnswerStatistics.Sites(counts).Should().Be(3, "maconsult.ltd, linkedin and « autre »");
+    }
+
+    [Fact]
+    public void Sites_Should_BeZero_WhenOnlyThePageWasUsed()
+    {
+        AnswerStatistics.Sites([One(Monday, "q-1", Page, "B", true)]).Should().Be(0);
     }
 
     [Fact]
