@@ -10,8 +10,8 @@ indent_size = 4
 indent_style = space
 tab_width = 4
 
-# New line preferences
-end_of_line = crlf
+# New line preferences (every C# file of the repository ends its lines with LF, and the CI runs on Linux)
+end_of_line = lf
 insert_final_newline = true
 
 #### .NET Coding Conventions ####
