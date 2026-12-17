@@ -34,6 +34,9 @@ jobs:
       - name: Validate the questions
         run: python3 tools/validate-questions.py
 
+      - name: Code format (dotnet format, no change allowed)
+        run: dotnet format DotDojo.slnx --verify-no-changes
+
       - name: Build
         run: dotnet build DotDojo.slnx -c Release
 

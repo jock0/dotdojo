@@ -16,6 +16,7 @@ CC BY-SA 4.0.
 ## Modifier le code
 
 ```bash
+dotnet format     # met le code au format du .editorconfig ; la CI le vérifie (--verify-no-changes)
 dotnet build      # les avertissements sont des erreurs
 dotnet test       # Docker requis pour les tests d'intégration
 ```
