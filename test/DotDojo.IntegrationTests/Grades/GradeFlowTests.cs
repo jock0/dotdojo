@@ -35,7 +35,11 @@ public sealed class GradeFlowTests(IntegrationTestWebAppFactory factory) : BaseI
         questions.Select(q => q!["level"]!.GetValue<string>()).Distinct().Should().BeSubsetOf(["Junior", "Medior"]);
         (await FamiliesAsync(questions)).Should().BeEquivalentTo(new Dictionary<string, int>
         {
-            ["Language"] = 5, ["Architecture"] = 5, ["Data"] = 4, ["Scrum"] = 4, ["Practices"] = 2
+            ["Language"] = 5,
+            ["Architecture"] = 5,
+            ["Data"] = 4,
+            ["Scrum"] = 4,
+            ["Practices"] = 2
         });
 
         foreach (JsonNode? question in questions)

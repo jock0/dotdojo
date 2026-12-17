@@ -111,15 +111,22 @@ public class GradeExamTests
         // Published questions per family and level on 13/12/2026 (docs/adr/0011).
         Dictionary<(ThemeFamily, string), int> bank = new()
         {
-            [(ThemeFamily.Language, QuestionLevels.Junior)] = 17, [(ThemeFamily.Language, QuestionLevels.Medior)] = 33,
-            [(ThemeFamily.Language, QuestionLevels.Senior)] = 18, [(ThemeFamily.Language, QuestionLevels.Expert)] = 8,
-            [(ThemeFamily.Data, QuestionLevels.Junior)] = 7, [(ThemeFamily.Data, QuestionLevels.Medior)] = 19,
-            [(ThemeFamily.Data, QuestionLevels.Senior)] = 23, [(ThemeFamily.Data, QuestionLevels.Expert)] = 2,
-            [(ThemeFamily.Architecture, QuestionLevels.Junior)] = 29, [(ThemeFamily.Architecture, QuestionLevels.Medior)] = 52,
+            [(ThemeFamily.Language, QuestionLevels.Junior)] = 17,
+            [(ThemeFamily.Language, QuestionLevels.Medior)] = 33,
+            [(ThemeFamily.Language, QuestionLevels.Senior)] = 18,
+            [(ThemeFamily.Language, QuestionLevels.Expert)] = 8,
+            [(ThemeFamily.Data, QuestionLevels.Junior)] = 7,
+            [(ThemeFamily.Data, QuestionLevels.Medior)] = 19,
+            [(ThemeFamily.Data, QuestionLevels.Senior)] = 23,
+            [(ThemeFamily.Data, QuestionLevels.Expert)] = 2,
+            [(ThemeFamily.Architecture, QuestionLevels.Junior)] = 29,
+            [(ThemeFamily.Architecture, QuestionLevels.Medior)] = 52,
             [(ThemeFamily.Architecture, QuestionLevels.Senior)] = 15,
-            [(ThemeFamily.Practices, QuestionLevels.Junior)] = 9, [(ThemeFamily.Practices, QuestionLevels.Medior)] = 10,
+            [(ThemeFamily.Practices, QuestionLevels.Junior)] = 9,
+            [(ThemeFamily.Practices, QuestionLevels.Medior)] = 10,
             [(ThemeFamily.Practices, QuestionLevels.Senior)] = 2,
-            [(ThemeFamily.Scrum, QuestionLevels.Junior)] = 71, [(ThemeFamily.Scrum, QuestionLevels.Medior)] = 90,
+            [(ThemeFamily.Scrum, QuestionLevels.Junior)] = 71,
+            [(ThemeFamily.Scrum, QuestionLevels.Medior)] = 90,
             [(ThemeFamily.Scrum, QuestionLevels.Senior)] = 20
         };
         int Published(ThemeFamily family, string level) => bank.GetValueOrDefault((family, level));

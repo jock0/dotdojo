@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
 using DotDojo.Modules.Questions.Infrastructure.Database;
-using FluentAssertions;
 using DotDojo.Modules.Sessions.Infrastructure.Database;
+using FluentAssertions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;

@@ -66,7 +66,7 @@ public sealed class ScheduledDryRunTests(ScheduledDryRunWebAppFactory factory, I
         (await File.ReadAllBytesAsync(png)).Take(PngSignature.Length).Should().Equal(PngSignature);
 
         string request = await File.ReadAllTextAsync(files.Single(file => file.EndsWith(".json", StringComparison.Ordinal)));
-        using var body =JsonDocument.Parse(request);
+        using var body = JsonDocument.Parse(request);
         body.RootElement.GetProperty("visibility").GetString().Should().Be("PUBLIC");
         body.RootElement.GetProperty("lifecycleState").GetString().Should().Be("PUBLISHED");
         body.RootElement.GetProperty("commentary").GetString().Should()

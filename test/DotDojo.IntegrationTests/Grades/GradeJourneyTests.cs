@@ -62,7 +62,11 @@ public sealed class GradeJourneyTests(IntegrationTestWebAppFactory factory) : Ba
             .ToDictionary(g => g.Key, g => g.Count())
             .Should().BeEquivalentTo(new Dictionary<string, int>
             {
-                ["Language"] = 5, ["Architecture"] = 5, ["Data"] = 4, ["Scrum"] = 4, ["Practices"] = 2
+                ["Language"] = 5,
+                ["Architecture"] = 5,
+                ["Data"] = 4,
+                ["Scrum"] = 4,
+                ["Practices"] = 2
             });
 
         foreach (JsonNode? question in questions)

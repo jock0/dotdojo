@@ -22,7 +22,7 @@ internal sealed class CheckLinkedInTokenExpiryCommandHandler(
     {
         DateTime now = clock.UtcNow;
         LinkedInConnection? connection = await connections.GetAsync(Channels.LinkedIn, cancellationToken);
-        var view =LinkedInConnectionView.Of(connection, now);
+        var view = LinkedInConnectionView.Of(connection, now);
 
         if (connection is null || connection.ExpiresOnUtc - now > LinkedInConnection.ExpiryAlertNotice)
         {
