@@ -10,11 +10,17 @@
 
 name: ci
 
-# The CI checks what enters main: it runs on each push to main (a merged pull request), and by hand on any
-# branch (workflow_dispatch). A newer run on the same branch cancels the one in progress, so a merge replaces
-# the previous one instead of waiting for it.
+# The CI checks each pull request to main before it is merged (decision of 17/12/2026, replacing "CI on push to
+# main only" of 12/12): one run per change, i.e. per push to the pull request branch, an update from main included.
+# It no longer runs on push to main. It still runs by hand on any branch (workflow_dispatch).
+# The protection of main requires the "ci / build-test (pull_request)" status and a pull request up to date with
+# main (homelab-ansible: docs/forgejo-norme.md). Renaming the workflow, the job or the trigger changes that status
+# name: update the rule in the same change, or every pull request stays blocked.
+# On a pull request, github.ref is refs/pull/<n>/head: a newer push to the same pull request cancels the run in
+# progress.
+# Publication is not here: the GitHub mirror publishes the documentation site from main (.github/workflows/docs.yml).
 on:
-  push:
+  pull_request:
     branches:
       - main
   workflow_dispatch:

@@ -47,4 +47,5 @@ n'apprend rien au lecteur passe en `internal`.
 ## Proposer une modification
 
 Une pull request à la fois, basée sur le `main` courant ; elle est fusionnée en avance rapide (fast-forward). La CI
-tourne à l'entrée dans `main`.
+tourne sur chaque pull request vers `main` : la fusion attend le statut `ci / build-test (pull_request)` vert, et une
+pull request en retard sur `main` est refusée tant qu'elle n'est pas mise à jour (ce qui relance la CI).
