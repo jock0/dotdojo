@@ -21,7 +21,7 @@ Projet vitrine de M.A CONSULT SRL. La qualité de lecture compte autant que le f
 
 - Blazor Web App : SSR statique pour les pages publiques, Interactive Server pour les sessions, Interactive
   WebAssembly pour l'administration (V1).
-- Pas de bibliothèque de composants (MudBlazor, Fluent) : CSS isolé par composant + variables de `docs/charte.md`.
+- Pas de bibliothèque de composants (MudBlazor, Fluent) : CSS isolé par composant + variables CSS communes.
 - Widget « question du jour » : Blazor Custom Element **et** web component natif JS (deux variantes).
 - Textes de l'interface : tutoiement, FR et EN.
 
@@ -51,8 +51,7 @@ Projet vitrine de M.A CONSULT SRL. La qualité de lecture compte autant que le f
 ## Commandes
 
 - Build : `dotnet build` · Tests : `dotnet test`
-- Documentation : `dotnet tool restore`, puis `dotnet docfx docs/docfx.json --serve` (règles dans
-  `docs/analyses/documentation-regles.md`)
+- Documentation : `dotnet tool restore`, puis `dotnet docfx docs/docfx.json --serve`
 - Base locale : `docker compose up -d --wait` (SQL Server 2022 Express ; mot de passe SA dans `.env`, hors dépôt)
 - Chaîne de connexion : `dotnet user-secrets --project src/API/DotDojo.Api set "ConnectionStrings:Database" "<...>"`
 - Import des questions : `dotnet run --project src/API/DotDojo.Api -e ASPNETCORE_ENVIRONMENT=Development -- import-questions "$PWD/content/questions"`
